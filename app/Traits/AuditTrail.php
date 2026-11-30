@@ -40,6 +40,22 @@ trait AuditTrail
                 'url' => request()->fullUrl(),
             ]);
 
+            if ($action === 'DELETE') {
+                $attributes = !empty($this->getOriginal()) ? $this->getOriginal() : $this->getAttributes();
+                foreach ($attributes as $field => $oldValue) {
+                    if (in_array($field, ['updated_at', 'created_at'])) {
+                        continue;
+                    }
+
+                    $audit->details()->create([
+                        'field_name' => $field,
+                        'old_value' => $oldValue,
+                        'new_value' => null,
+                    ]);
+                }
+                return;
+            }
+
             if ($action !== 'UPDATE') {
                 return;
             }

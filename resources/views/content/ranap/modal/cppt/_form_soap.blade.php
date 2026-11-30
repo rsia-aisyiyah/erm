@@ -231,16 +231,16 @@
                         <label for="plan" class="form-label mb-1 fw-semibold">
                             <span class="badge bg-danger me-1">P</span>Plan (Rencana Terapi / Tindak Lanjut / RTL)
                         </label>
-                        <textarea class="form-control form-control-sm" name="plan" id="plan" cols="30" rows="6"
+                        <textarea class="form-control form-control-sm" name="plan" id="plan" cols="30" rows="7"
                             onfocus="removeZero(this)" onblur="cekKosong(this)">-</textarea>
                     </div>
-                    <div class="col-12">
+                    {{-- <div class="col-12">
                         <label for="instruksi" class="form-label mb-1 fw-semibold">
                             <span class="badge bg-info text-dark me-1">I</span>Instruksi (Instruksi Medis / PPA)
                         </label>
                         <textarea class="form-control form-control-sm" name="instruksi" id="instruksi" cols="30" rows="3"
                             onfocus="removeZero(this)" onblur="cekKosong(this)">-</textarea>
-                    </div>
+                    </div> --}}
                 </div>
 
                 {{-- Action Buttons --}}

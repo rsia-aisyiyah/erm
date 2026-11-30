@@ -356,11 +356,12 @@
             let html = '';
             data.forEach((item) => {
                 const detail = item.detail.map((detail, index) => {
+                    const labStatus = (typeof getLabelLab === 'function') ? getLabelLab(detail.keterangan) : { badge: '' };
                     return `<tr class="${setWarnaPemeriksaan(detail.keterangan)}" onclick="setTextHasil(this)">
                                     <td>${detail.template.Pemeriksaan}</td>
                                     <td>${detail.nilai} ${detail.template.satuan}</td>
                                     <td>${detail.nilai_rujukan} ${detail.template.satuan}</td>
-                                    <td>${detail.keterangan}</td>
+                                    <td>${labStatus.badge || '-'}</td>
                                 </tr>`
 
                 }).join('');
@@ -378,11 +379,12 @@
 
         function renderDetailHasilPemeriksaanLab(data) {
             return data.map((item) => {
+                const labStatus = (typeof getLabelLab === 'function') ? getLabelLab(item.keterangan) : { badge: '' };
                 return `<tr class="${setWarnaPemeriksaan(item.keterangan)}" onclick="setTextHasil(this)">
                                     <td>${item.template.Pemeriksaan}</td>
                                     <td>${item.nilai} ${item.template.satuan}</td>
                                     <td>${item.nilai_rujukan} ${item.template.satuan}</td>
-                                    <td>${item.keterangan}</td>
+                                    <td>${labStatus.badge || '-'}</td>
                                 </tr>`
             }).join('');
         }

@@ -1,54 +1,227 @@
+@push('style')
+    <style>
+        #modalPersetujuanAnestesi .modal-content {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+            overflow: hidden;
+        }
+
+        #modalPersetujuanAnestesi .modal-header {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 12px 20px;
+        }
+
+        /* Hero Patient Card */
+        .anestesi-patient-hero {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb !important;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            padding: 14px 18px;
+            margin-bottom: 14px;
+        }
+
+        .anestesi-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            border: 1px solid #dbeafe;
+        }
+
+        .anestesi-patient-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.25;
+        }
+
+        .anestesi-info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px 14px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .anestesi-info-item {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .anestesi-info-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .anestesi-info-val {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1e293b;
+            word-break: break-word;
+        }
+
+        /* Radio Pernyataan Cards */
+        .anestesi-radio-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .anestesi-radio-card:hover {
+            background: #f8fafc;
+        }
+
+        .anestesi-radio-card.is-setuju input:checked ~ label,
+        .anestesi-radio-card.is-setuju:has(input:checked) {
+            border-color: #16a34a;
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .anestesi-radio-card.is-menolak input:checked ~ label,
+        .anestesi-radio-card.is-menolak:has(input:checked) {
+            border-color: #dc2626;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .anestesi-sig-box {
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+
+        .anestesi-sig-box:hover {
+            border-color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .anestesi-info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+@endpush
+
 <div class="modal fade" id="modalPersetujuanAnestesi" tabindex="-1" aria-labelledby="modalPersetujuanAnestesiLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
-        <div class="modal-content shadow-lg">
-            <div class="modal-header bg-primary text-white py-2 px-3">
-                <h5 class="modal-title fs-6 fw-bold" id="modalPersetujuanAnestesiLabel">
-                    <i class="bi bi-file-earmark-medical me-2"></i> INFORMED CONSENT TINDAKAN MEDIS REGIONAL ANESTESI /
-                    RA
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title fs-6 fw-bold text-white mb-0" id="modalPersetujuanAnestesiLabel">
+                        <i class="bi bi-file-earmark-medical me-2"></i> INFORMED CONSENT TINDAKAN REGIONAL ANESTESI (RA)
+                    </h5>
+                    <small class="text-white-50 d-block mt-0.5" style="font-size: 11px;">
+                        Persetujuan / Penolakan Tindakan Pembiusan Spinal, Epidural, atau Blok Saraf Perifer
+                    </small>
+                </div>
+                <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal"
                     aria-label="Close"></button>
             </div>
             <div class="modal-body p-3 bg-light">
-                <!-- Info Pasien -->
-                <div class="card mb-3 border-0 shadow-sm bg-white">
-                    <div class="card-body py-2 px-3">
-                        <div class="row g-2 text-dark align-items-center" style="font-size: 12.5px;">
-                            <div class="col-md-3 col-6">
-                                <span class="text-muted d-block small">No. Rawat</span>
-                                <strong class="text-primary" id="info_anestesi_no_rawat">-</strong>
+                <!-- Info Pasien Hero Card -->
+                <div class="anestesi-patient-hero">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="anestesi-avatar" id="info_anestesi_avatar">
+                                <i class="bi bi-person-fill"></i>
                             </div>
-                            <div class="col-md-3 col-6">
-                                <span class="text-muted d-block small">No. Rekam Medis</span>
-                                <strong id="info_anestesi_no_rkm_medis">-</strong>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <h5 class="anestesi-patient-title mb-0" id="info_anestesi_nm_pasien">Memuat data pasien...</h5>
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-0.5" id="info_anestesi_badge_rm">
+                                        <i class="bi bi-person-vcard me-1"></i>RM: <span id="info_anestesi_no_rkm_medis">-</span>
+                                    </span>
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-0.5" id="info_anestesi_badge_jk" style="display: none;">
+                                        -
+                                    </span>
+                                </div>
+                                <div class="small text-muted mt-1 d-flex align-items-center gap-2 flex-wrap" style="font-size: 12px;">
+                                    <span><i class="bi bi-hash text-secondary"></i> No. Rawat: <strong class="text-primary font-monospace" id="info_anestesi_no_rawat">-</strong></span>
+                                    <span id="info_anestesi_kamar_wrap" style="display: none;">&bull; <i class="bi bi-door-open text-primary"></i> Bangsal: <strong class="text-dark" id="info_anestesi_kamar">-</strong></span>
+                                </div>
                             </div>
-                            <div class="col-md-3 col-6">
-                                <span class="text-muted d-block small">Nama Pasien</span>
-                                <strong id="info_anestesi_nm_pasien">-</strong>
-                            </div>
-                            <div class="col-md-3 col-6">
-                                <span class="text-muted d-block small">Tgl Lahir / Umur / JK</span>
-                                <strong id="info_anestesi_ttl_jk">-</strong>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-light text-secondary border py-1 px-2" style="font-size: 11px;">
+                                <i class="bi bi-shield-check text-success me-1"></i>Rekam Medis Rawat Inap
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Data Detail Pasien Grid -->
+                    <div class="anestesi-info-grid">
+                        <div class="anestesi-info-item">
+                            <span class="anestesi-info-label"><i class="bi bi-gender-ambiguous text-primary"></i> Jenis Kelamin</span>
+                            <span class="anestesi-info-val" id="info_anestesi_jk">-</span>
+                        </div>
+                        <div class="anestesi-info-item">
+                            <span class="anestesi-info-label"><i class="bi bi-calendar-event text-info"></i> Tanggal Lahir</span>
+                            <span class="anestesi-info-val" id="info_anestesi_tgl_lahir">-</span>
+                        </div>
+                        <div class="anestesi-info-item">
+                            <span class="anestesi-info-label"><i class="bi bi-clock-history text-warning"></i> Usia Saat Dirawat</span>
+                            <span class="anestesi-info-val" id="info_anestesi_usia_rawat">-</span>
+                        </div>
+                        <div class="anestesi-info-item">
+                            <span class="anestesi-info-label"><i class="bi bi-geo-alt text-danger"></i> Alamat Pasien</span>
+                            <span class="anestesi-info-val" id="info_anestesi_alamat" title="Alamat Pasien">-</span>
+                        </div>
+                        <div class="anestesi-info-item" style="grid-column: 1 / -1;">
+                            <span class="anestesi-info-label"><i class="bi bi-people text-success"></i> Penanggung Jawab (PJ)</span>
+                            <div class="d-flex align-items-center flex-wrap gap-1">
+                                <strong class="anestesi-info-val text-dark" id="info_anestesi_pj">-</strong>
+                                <span class="text-muted small" id="info_anestesi_pj_detail"></span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- DAFTAR RIWAYAT INFORMED CONSENT (MULTI-RECORD) -->
-                <div class="card mb-3 border-0 shadow-sm bg-white">
-                    <div
-                        class="card-header bg-white py-2 d-flex justify-content-between align-items-center border-bottom">
-                        <span class="fw-bold text-dark" style="font-size: 13px;">
-                            <i class="bi bi-clock-history text-primary me-1"></i> Riwayat Informed Consent Anestesi
-                        </span>
-                        <button type="button" class="btn btn-outline-primary btn-sm py-1 px-3"
+                <div class="card mb-3 border-0 shadow-sm bg-white" style="border-radius: 10px; overflow: hidden;">
+                    <div class="card-header bg-white py-2 px-3 d-flex justify-content-between align-items-center border-bottom">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold text-dark" style="font-size: 13px;">
+                                <i class="bi bi-clock-history text-primary me-1"></i> Riwayat Informed Consent Anestesi
+                            </span>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle" id="badge_count_riwayat_anestesi" style="font-size: 10.5px;">0 Riwayat</span>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary btn-sm py-1 px-3 fw-semibold"
                             onclick="resetFormPersetujuanAnestesi()">
                             <i class="bi bi-plus-circle me-1"></i> + Buat Form Baru
                         </button>
                     </div>
                     <div class="card-body p-0 table-responsive">
-                        <table class="table table-bordered table-hover table-sm mb-0 align-middle"
+                        <table class="table table-hover table-sm mb-0 align-middle"
                             id="tb_riwayat_anestesi">
                             <thead class="table-light text-center" style="font-size: 12px;">
                                 <tr>
@@ -62,7 +235,7 @@
                             </thead>
                             <tbody style="font-size: 12px;" id="list_riwayat_anestesi">
                                 <tr>
-                                    <td colspan="6" class="text-center py-2 text-muted">Belum ada riwayat persetujuan
+                                    <td colspan="6" class="text-center py-3 text-muted">Belum ada riwayat persetujuan
                                         tindakan anestesi.</td>
                                 </tr>
                             </tbody>
@@ -71,13 +244,13 @@
                 </div>
 
                 <!-- FORM INPUT / EDIT -->
-                <div class="card border-0 shadow-sm bg-white">
+                <div class="card border-0 shadow-sm bg-white" style="border-radius: 10px; overflow: hidden;">
                     <div
                         class="card-header bg-primary text-white py-2 px-3 d-flex justify-content-between align-items-center">
                         <span class="fw-bold" style="font-size: 13px;" id="lbl_status_form_anestesi">
                             <i class="bi bi-pencil-square me-1"></i> Form Input Informed Consent
                         </span>
-                        <span class="badge bg-light text-primary" id="badge_mode_anestesi">Mode: Tambah Baru</span>
+                        <span class="badge bg-white text-primary fw-bold" id="badge_mode_anestesi">Mode: Tambah Baru</span>
                     </div>
                     <div class="card-body p-3">
                         <form id="formPersetujuanAnestesi" autocomplete="off">
@@ -284,20 +457,20 @@
                                     <div class="col-md-6">
                                         <label class="form-label fw-bold small mb-1">Pernyataan Sikap <span
                                                 class="text-danger">*</span></label>
-                                        <div class="d-flex gap-3">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio"
+                                        <div class="d-flex gap-2">
+                                            <div class="anestesi-radio-card is-setuju flex-fill">
+                                                <input class="form-check-input mt-0 me-1" type="radio"
                                                     name="jenis_pernyataan" id="pernyataan_setuju" value="SETUJU"
                                                     checked>
-                                                <label class="form-check-label fw-bold text-success"
+                                                <label class="form-check-label fw-bold text-success mb-0 cursor-pointer w-100"
                                                     for="pernyataan_setuju">
                                                     <i class="bi bi-check-circle-fill me-1"></i> SETUJU
                                                 </label>
                                             </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio"
+                                            <div class="anestesi-radio-card is-menolak flex-fill">
+                                                <input class="form-check-input mt-0 me-1" type="radio"
                                                     name="jenis_pernyataan" id="pernyataan_menolak" value="MENOLAK">
-                                                <label class="form-check-label fw-bold text-danger"
+                                                <label class="form-check-label fw-bold text-danger mb-0 cursor-pointer w-100"
                                                     for="pernyataan_menolak">
                                                     <i class="bi bi-x-circle-fill me-1"></i> MENOLAK
                                                 </label>
@@ -371,7 +544,7 @@
                                             <i class="bi bi-pen me-1"></i> Tanda Tangan Pasien / Wali
                                         </span>
                                         <input type="hidden" name="tanda_tangan_pj" id="anestesi_tanda_tangan_pj">
-                                        <div class="border rounded bg-white p-1 shadow-sm mt-1"
+                                        <div class="anestesi-sig-box p-1 shadow-sm mt-1"
                                             style="width: 100%; max-width: 360px; height: 160px; position: relative;">
                                             <canvas id="canvasSignatureAnestesi" width="350" height="150"
                                                 style="touch-action: none; cursor: crosshair; width: 100%; height: 100%;"></canvas>
@@ -397,7 +570,7 @@
                                             </span>
                                             <input type="hidden" name="tanda_tangan_saksi_keluarga"
                                                 id="anestesi_tanda_tangan_saksi_keluarga">
-                                            <div class="border rounded bg-white p-1 shadow-sm mt-1"
+                                            <div class="anestesi-sig-box p-1 shadow-sm mt-1"
                                                 style="width: 100%; max-width: 360px; height: 160px; position: relative;">
                                                 <canvas id="canvasSignatureSaksiKeluarga" width="350"
                                                     height="150"
@@ -595,7 +768,15 @@
 
         function showModalPersetujuanAnestesi(no_rawat) {
             $('#anestesi_no_rawat').val(no_rawat);
-            $('#info_anestesi_no_rawat').text(no_rawat);
+            $('#info_anestesi_no_rawat').text(no_rawat || '-');
+            $('#info_anestesi_nm_pasien').text('Memuat data...');
+            $('#info_anestesi_no_rkm_medis').text('-');
+            $('#info_anestesi_jk').text('-');
+            $('#info_anestesi_tgl_lahir').text('-');
+            $('#info_anestesi_usia_rawat').text('-');
+            $('#info_anestesi_alamat').text('-');
+            $('#info_anestesi_pj').text('-');
+            $('#info_anestesi_pj_detail').text('');
 
             getRegPeriksa(no_rawat).done((response) => {
                 const {
@@ -619,12 +800,70 @@
                 pjPasienAnestesi = {
                     nama_pj: response.p_jawab,
                     almt_pj: response.almt_pj,
+                };
+
+                // Identitas Pasien
+                $('#info_anestesi_no_rawat').text(no_rawat || '-');
+                $('#info_anestesi_no_rkm_medis').text(pasien?.no_rkm_medis || response.no_rkm_medis || '-');
+                $('#info_anestesi_nm_pasien').text(pasien?.nm_pasien || '-');
+
+                // Jenis Kelamin
+                const jk = pasien?.jk || '';
+                const jkLabel = jk === 'L' ? 'Laki-laki' : (jk === 'P' ? 'Perempuan' : (jk || '-'));
+                $('#info_anestesi_jk').text(jkLabel);
+
+                if (jk === 'L') {
+                    $('#info_anestesi_avatar').html('<i class="bi bi-gender-male text-primary"></i>');
+                    $('#info_anestesi_badge_jk')
+                        .removeClass('bg-danger-subtle text-danger border-danger-subtle')
+                        .addClass('bg-primary-subtle text-primary border-primary-subtle')
+                        .html('<i class="bi bi-gender-male me-1"></i>Laki-laki')
+                        .show();
+                } else if (jk === 'P') {
+                    $('#info_anestesi_avatar').html('<i class="bi bi-gender-female text-danger"></i>');
+                    $('#info_anestesi_badge_jk')
+                        .removeClass('bg-primary-subtle text-primary border-primary-subtle')
+                        .addClass('bg-danger-subtle text-danger border-danger-subtle')
+                        .html('<i class="bi bi-gender-female me-1"></i>Perempuan')
+                        .show();
+                } else {
+                    $('#info_anestesi_avatar').html('<i class="bi bi-person-fill text-secondary"></i>');
+                    $('#info_anestesi_badge_jk').hide();
                 }
 
-                $('#info_anestesi_no_rkm_medis').text(pasien.no_rkm_medis || '-');
-                $('#info_anestesi_nm_pasien').text(pasien.nm_pasien || '-');
-                $('#info_anestesi_ttl_jk').text(
-                    `${pasien.tgl_lahir || ''} / ${umurDaftarText} / ${pasien.jk || ''}`);
+                // Tanggal Lahir (formatted)
+                let tglLahirFormatted = '-';
+                if (pasien?.tgl_lahir) {
+                    tglLahirFormatted = (typeof formatTanggal === 'function') ? formatTanggal(pasien.tgl_lahir) : (typeof splitTanggal === 'function' ? splitTanggal(pasien.tgl_lahir) : pasien.tgl_lahir);
+                }
+                $('#info_anestesi_tgl_lahir').text(tglLahirFormatted);
+
+                // Usia saat dirawat
+                $('#info_anestesi_usia_rawat').text(umurDaftarText);
+
+                // Alamat Pasien
+                const alamatPasien = pasien?.alamat || response.almt_pj || '-';
+                $('#info_anestesi_alamat').text(alamatPasien);
+
+                // Penanggung Jawab
+                const namaPj = response.p_jawab || '-';
+                const hubPj = response.hubunganpj ? `(${response.hubunganpj})` : '';
+                const almtPj = response.almt_pj ? `&bull; ${response.almt_pj}` : '';
+                $('#info_anestesi_pj').text(namaPj);
+                $('#info_anestesi_pj_detail').html(`${hubPj} ${almtPj}`.trim());
+
+                // Kamar / Bangsal
+                let namaKamar = '-';
+                if (response.kamar_inap && response.kamar_inap.length > 0) {
+                    const ki = response.kamar_inap[0];
+                    namaKamar = (ki.kamar?.bangsal?.nm_bangsal || '') + (ki.kd_kamar ? ` (${ki.kd_kamar})` : '');
+                }
+                $('#info_anestesi_kamar').text(namaKamar);
+                if (namaKamar !== '-') {
+                    $('#info_anestesi_kamar_wrap').show();
+                } else {
+                    $('#info_anestesi_kamar_wrap').hide();
+                }
             });
 
             initDokterAnestesiSelect();
@@ -650,33 +889,36 @@
 
         function renderTableRiwayatAnestesi() {
             let html = '';
+            $('#badge_count_riwayat_anestesi').text(`${daftarRiwayatAnestesi.length} Riwayat`);
             if (daftarRiwayatAnestesi.length === 0) {
                 html =
-                    '<tr><td colspan="6" class="text-center py-2 text-muted">Belum ada riwayat persetujuan tindakan anestesi.</td></tr>';
+                    '<tr><td colspan="6" class="text-center py-3 text-muted"><i class="bi bi-clock-history d-block fs-3 mb-1 text-secondary opacity-50"></i>Belum ada riwayat persetujuan tindakan anestesi pada pasien ini.</td></tr>';
             } else {
                 daftarRiwayatAnestesi.forEach(function(item, idx) {
                     let badgeStatus = item.jenis_pernyataan === 'SETUJU' ?
-                        '<span class="badge bg-success">SETUJU</span>' :
-                        '<span class="badge bg-danger">MENOLAK</span>';
+                        '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-check-circle me-1"></i>SETUJU</span>' :
+                        '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1"><i class="bi bi-x-circle me-1"></i>MENOLAK</span>';
                     let drName = item.dokter_anestesi ? item.dokter_anestesi.nm_dokter : '-';
 
                     html += `
                     <tr>
-                        <td class="text-center">${idx + 1}</td>
-                        <td class="text-center">${item.tanggal} ${item.jam}</td>
-                        <td>${drName}</td>
+                        <td class="text-center fw-bold">${idx + 1}</td>
+                        <td class="text-center font-monospace">${item.tanggal} <span class="text-muted small">${item.jam}</span></td>
+                        <td><strong>${drName}</strong></td>
                         <td class="text-center">${badgeStatus}</td>
                         <td>${item.diagnosis || '-'}</td>
                         <td class="text-center">
-                            <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2" title="Edit Data" onclick="editPersetujuanAnestesi(${item.id})">
-                                <i class="bi bi-pencil"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" title="Cetak PDF" onclick="cetakPersetujuanAnestesi(${item.id})">
-                                <i class="bi bi-printer"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" title="Hapus Data" onclick="hapusPersetujuanAnestesi(${item.id})">
-                                <i class="bi bi-trash"></i>
-                            </button>
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2" title="Edit Data" onclick="editPersetujuanAnestesi(${item.id})">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" title="Cetak PDF" onclick="cetakPersetujuanAnestesi(${item.id})">
+                                    <i class="bi bi-printer"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" title="Hapus Data" onclick="hapusPersetujuanAnestesi(${item.id})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;

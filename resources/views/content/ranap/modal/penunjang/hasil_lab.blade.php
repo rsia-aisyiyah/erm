@@ -20,7 +20,7 @@
                                     <th>Pemeriksaan</th>
                                     <th>Hasil</th>
                                     <th>Nilai Rujukan</th>
-                                    <th>Keterangan</th>
+                                    <th>Keterangan (H/L/K)</th>
                                 </tr>
                             </thead>
                             <tbody id="tabel-lab">

@@ -88,12 +88,29 @@
         const btnBatalSbar = $('#btnBatalSbar')
 
 
-        btnBatalSbar.on('click', () => {
+        function resetFormSbar() {
             formSbarRanap.trigger('reset');
-            btnTabSbar.trigger('click');
-            formSbarRanap.find('input[name=tgl_perawatan]').val(moment().format('DD-MM-YYYY HH:mm:ss'))
-            formSbarRanap.find('input[name=petugas]').val('{{ session()->get('pegawai')->nik }}')
-            formSbarRanap.find('input[name=nm_petugas]').val('{{ session()->get('pegawai')->nama }}')
+            formSbarRanap.find('input[name=tgl_perawatan]').val(moment().format('DD-MM-YYYY HH:mm:ss'));
+            formSbarRanap.find('input[name=petugas]').val('{{ session()->get('pegawai')->nik }}');
+            formSbarRanap.find('input[name=nm_petugas]').val('{{ session()->get('pegawai')->nama }}');
+            formSbarRanap.find('input[name=tgl_perawatan_awal]').val('');
+            formSbarRanap.find('input[name=jam_rawat_awal]').val('');
+            btnSimpanSbar.removeClass('d-none');
+            btnUbahSbar.addClass('d-none');
+            btnBatalSbar.addClass('d-none');
+            const no_rawat = formInfoPasien.find('input[name=no_rawat]').val();
+            if (no_rawat) {
+                getRegPeriksa(no_rawat).done((response) => {
+                    formSbarRanap.find('input[name=dokter]').val(response.kd_dokter);
+                    formSbarRanap.find('input[name=nm_dokter]').val(response.dokter.nm_dokter);
+                    const option = new Option(response.dokter.nm_dokter, response.kd_dokter, true, true);
+                    dokterSbar.append(option).trigger('change');
+                });
+            }
+        }
+
+        btnBatalSbar.on('click', () => {
+            resetFormSbar();
         })
 
         btnUbahSbar.on('click', () => {
@@ -104,14 +121,10 @@
             data['sumber'] = 'SBAR';
             // data['jam_rawat'] = .val();
             $.post(`${url}/ranap/sbar/update`, data).done((response) => {
-                alertSuccessAjax('Data SBAR berhasil diubah')
-                alertSuccessAjax('Data SBAR berhasil disimpan')
-                formSbarRanap.trigger('reset')
+                alertSuccessAjax('Data SBAR berhasil diubah');
+                resetFormSbar();
                 tbSoapRanap(data['no_rawat']);
                 $('#tab-tabel-pane').click();
-                btnSimpanSbar.removeClass('d-none');
-                btnUbahSbar.addClass('d-none');
-                btnBatalSbar.addClass('d-none');
             })
         })
 
@@ -124,13 +137,10 @@
             data['tgl_perawatan'] = splitTanggal(data['tgl_perawatan'].split(' ')[0]);
 
             $.post(`${url}/soap/simpan`, data).done((response) => {
-                alertSuccessAjax('Data SBAR berhasil disimpan')
-                formSbarRanap.trigger('reset')
+                alertSuccessAjax('Data SBAR berhasil disimpan');
+                resetFormSbar();
                 tbSoapRanap(data['no_rawat']);
                 $('#tab-tabel-pane').click();
-                btnSimpanSbar.removeClass('d-none');
-                btnUbahSbar.addClass('d-none');
-                btnBatalSbar.addClass('d-none');
             }).fail((error) => {
                 alertErrorAjax(error)
             })
@@ -138,22 +148,7 @@
         })
 
         btnTabSbar.on('click', () => {
-            btnSimpanSbar.removeClass('d-none');
-            btnUbahSbar.addClass('d-none');
-            btnBatalSbar.addClass('d-none');
-            const no_rawat = formInfoPasien.find('input[name=no_rawat]').val();
-            getRegPeriksa(no_rawat).done((response) => {
-                formSbarRanap.find('input[name=dokter]').val(response.kd_dokter)
-                formSbarRanap.find('input[name=nm_dokter]').val(response.dokter.nm_dokter)
-                const option = new Option(response.dokter.nm_dokter, response.kd_dokter, true, true)
-                dokterSbar.append(option).trigger('change')
-            });
-
-            formSbarRanap.find('input[name=tgl_perawatan]').val(moment().format('DD-MM-YYYY HH:mm:ss'))
-            formSbarRanap.find('input[name=petugas]').val('{{ session()->get('pegawai')->nik }}')
-            formSbarRanap.find('input[name=nm_petugas]').val('{{ session()->get('pegawai')->nama }}')
-
-
+            resetFormSbar();
         })
 
         dokterSbar.select2({

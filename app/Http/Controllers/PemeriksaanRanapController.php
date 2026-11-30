@@ -375,7 +375,12 @@ class PemeriksaanRanapController extends Controller
 			'tgl_perawatan' => $request->tgl_perawatan,
 			'jam_rawat' => $request->jam_rawat,
 		];
-		$pemeriksaan = PemeriksaanRanap::where($clause)->delete();
+		$model = PemeriksaanRanap::where($clause)->first();
+		if ($model) {
+			$pemeriksaan = $model->delete();
+		} else {
+			$pemeriksaan = PemeriksaanRanap::where($clause)->delete();
+		}
 		$this->track->deleteSql($this->pemeriksaan, $clause);
 
 		$grafik = array_merge($clause, ['sumber' => 'SOAP']);
@@ -385,6 +390,90 @@ class PemeriksaanRanapController extends Controller
 		$this->logger->handle($request, 'DELETE');
 		return response()->json(['Berhasil', $pemeriksaan], 200);
 
+	}
+
+	public function getTrash(Request $request)
+	{
+		$no_rawat = $request->no_rawat;
+
+		$trashLogs = \App\Models\AuditLog::with(['details'])
+			->where('table_name', 'pemeriksaan_ranap')
+			->where('no_rawat', $no_rawat)
+			->where('audit_action', 'DELETE')
+			->orderByDesc('created_at')
+			->get();
+
+		$trash = $trashLogs->map(function ($log) {
+			$details = $log->details->pluck('old_value', 'field_name')->toArray();
+			$keys = is_array($log->entity_keys) ? $log->entity_keys : json_decode($log->entity_keys, true);
+
+			return [
+				'audit_id' => $log->id,
+				'no_rawat' => $log->no_rawat,
+				'tgl_perawatan' => $details['tgl_perawatan'] ?? ($keys['tgl_perawatan'] ?? null),
+				'jam_rawat' => $details['jam_rawat'] ?? ($keys['jam_rawat'] ?? null),
+				'suhu_tubuh' => $details['suhu_tubuh'] ?? '-',
+				'tensi' => $details['tensi'] ?? '-',
+				'nadi' => $details['nadi'] ?? '-',
+				'respirasi' => $details['respirasi'] ?? '-',
+				'tinggi' => $details['tinggi'] ?? '-',
+				'berat' => $details['berat'] ?? '-',
+				'spo2' => $details['spo2'] ?? '-',
+				'gcs' => $details['gcs'] ?? '-',
+				'kesadaran' => $details['kesadaran'] ?? '-',
+				'keluhan' => $details['keluhan'] ?? '-',
+				'pemeriksaan' => $details['pemeriksaan'] ?? '-',
+				'penilaian' => $details['penilaian'] ?? '-',
+				'rtl' => $details['rtl'] ?? '-',
+				'instruksi' => $details['instruksi'] ?? '-',
+				'evaluasi' => $details['evaluasi'] ?? '-',
+				'alergi' => $details['alergi'] ?? '-',
+				'lingkar_perut' => $details['lingkar_perut'] ?? '-',
+				'nip' => $details['nip'] ?? '-',
+				'kd_dokter' => $details['kd_dokter'] ?? null,
+				'dihapus_oleh' => $log->username,
+				'dihapus_oleh_nik' => $log->user_id,
+				'waktu_dihapus' => $log->created_at ? $log->created_at->format('Y-m-d H:i:s') : '-',
+				'raw_details' => $details,
+			];
+		});
+
+		return response()->json($trash, 200);
+	}
+
+	public function restoreTrash(Request $request)
+	{
+		$auditId = $request->audit_id;
+		$log = \App\Models\AuditLog::with('details')->find($auditId);
+
+		if (!$log || $log->audit_action !== 'DELETE') {
+			return response()->json(['message' => 'Data log tidak ditemukan atau bukan data yang dihapus'], 404);
+		}
+
+		$details = $log->details->pluck('old_value', 'field_name')->toArray();
+		if (empty($details)) {
+			return response()->json(['message' => 'Rincian data untuk dipulihkan tidak tersedia'], 422);
+		}
+
+		$clause = [
+			'no_rawat' => $details['no_rawat'] ?? $log->no_rawat,
+			'tgl_perawatan' => $details['tgl_perawatan'],
+			'jam_rawat' => $details['jam_rawat'],
+		];
+
+		$exists = PemeriksaanRanap::where($clause)->exists();
+		if ($exists) {
+			return response()->json(['message' => 'Pemeriksaan pada tanggal & jam tersebut sudah ada di data aktif!'], 422);
+		}
+
+		// Ensure no_rawat is filled
+		$details['no_rawat'] = $clause['no_rawat'];
+
+		$restored = PemeriksaanRanap::create($details);
+		$this->track->insertSql($this->pemeriksaan, $details);
+		$this->log->insert($clause, 'Restore');
+
+		return response()->json(['message' => 'Data pemeriksaan berhasil dipulihkan', 'data' => $restored], 200);
 	}
 
 	function ambilPemeriksaan(Request $request)

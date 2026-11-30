@@ -743,24 +743,54 @@
 
         function setWarnaPemeriksaan(keterangan) {
             let warna = '';
-            if (keterangan.includes('L') || keterangan == 'L') {
-                warna = 'row-primary';
-            } else if (keterangan.includes('H') || keterangan == '*' || keterangan == '**') {
+            if (!keterangan) return '';
+            let ket = keterangan.toString().trim().toUpperCase();
+            if (ket.includes('KRITIS') || ket === 'K' || ket === '*' || ket === '**') {
+                warna = 'row-warning';
+            } else if (ket.includes('H') || ket === 'H') {
                 warna = 'row-danger';
+            } else if (ket.includes('L') || ket === 'L') {
+                warna = 'row-primary';
             }
             return warna;
         }
-        // function setWarnaPemeriksaan(keterangan) {
-        //     let warna = '';
-        //     if (keterangan == 'L') {
-        //         warna = 'row-success';
-        //     } else if (keterangan == 'H' || keterangan == '*' || keterangan == '**') {
-        //         warna = 'row-primary';
-        //     } else if (keterangan == 'K' || keterangan == 'k') {
-        //         warna = 'row-warning';
-        //     }
-        //     return warna;
-        // }
+
+        function getLabelLab(keterangan) {
+            let ket = (keterangan || '').toString().trim().toUpperCase();
+            if (ket.includes('KRITIS') || ket === 'K' || ket === '*' || ket === '**') {
+                return {
+                    label: 'K',
+                    badge: '<span class="badge bg-warning text-dark fw-bold px-2 py-1" title="Kritis">K</span>',
+                    class: 'row-warning',
+                    textClass: 'text-warning fw-bold',
+                    status: 'Kritis'
+                };
+            } else if (ket.includes('H') || ket === 'H') {
+                return {
+                    label: 'H',
+                    badge: '<span class="badge bg-danger text-white fw-bold px-2 py-1" title="High (Tinggi)">H</span>',
+                    class: 'row-danger',
+                    textClass: 'text-danger fw-bold',
+                    status: 'High (Tinggi)'
+                };
+            } else if (ket.includes('L') || ket === 'L') {
+                return {
+                    label: 'L',
+                    badge: '<span class="badge bg-primary text-white fw-bold px-2 py-1" title="Low (Rendah)">L</span>',
+                    class: 'row-primary',
+                    textClass: 'text-primary fw-bold',
+                    status: 'Low (Rendah)'
+                };
+            } else {
+                return {
+                    label: '',
+                    badge: '',
+                    class: '',
+                    textClass: 'text-dark',
+                    status: 'Normal'
+                };
+            }
+        }
 
         function cariPetugas(nama) {
             $.ajax({

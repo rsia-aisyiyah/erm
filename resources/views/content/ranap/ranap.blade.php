@@ -176,7 +176,7 @@
 @endpush
 @section('contents')
     {{-- Display Statistik Pasien Rawat Inap (Otomatis mengikuti tanggal & filter tabel) --}}
-    <div class="ranap-kpi-grid" id="ranapStatDisplay">
+    {{-- <div class="ranap-kpi-grid" id="ranapStatDisplay">
         <button type="button" class="ranap-kpi-card is-dirawat is-active" id="kpiCardDirawat" onclick="pilihStatusRanapCepat('-')" title="Klik untuk menampilkan pasien yang sedang dirawat">
             <div class="min-w-0">
                 <div class="ranap-kpi-title">Sedang Dirawat</div>
@@ -212,7 +212,7 @@
             </div>
             <div class="ranap-kpi-icon"><i class="bi bi-send-exclamation-fill"></i></div>
         </button>
-    </div>
+    </div> --}}
 
     {{-- Modern Filter Panel Rawat Inap --}}
     <div class="ranap-filter-card">
@@ -355,6 +355,8 @@
     </table>
 
     @include('content.ranap.modal.modal_persetujuan_regional_anestesi')
+    @include('content.ranap.modal.modal_monitoring_transfusi_darah')
+    @include('content.ranap.modal.modal_audit_log')
     @include('content.ranap.modal.modal_hasil_kritis')
     @include('content.ranap.modal.modal_lab')
     @include('content.ranap.modal.modal_soap')
@@ -596,7 +598,7 @@
             $('#cari-kamar').val(kamar)
             $('.tanggal').datepicker('setDate', dateStart)
             syncRanapFilterDateVisibility();
-            loadStatistikRanap();
+            // loadStatistikRanap();
 
             let isDokter = "{{ session()->get('pegawai')->dokter }}"
 
@@ -757,54 +759,54 @@
             };
         }
 
-        function loadStatistikRanap() {
-            const rng = getActiveRanapDateRange();
-            $.ajax({
-                url: '/erm/ranap/statistik',
-                method: 'GET',
-                dataType: 'JSON',
-                ermSilent: true,
-                data: {
-                    tgl_pertama: rng.awalYmd,
-                    tgl_kedua: rng.akhirYmd,
-                    kd_dokter: kd_dokter || '',
-                    spesialis: sps || '',
-                    kamar: kamar || '',
-                },
-            }).done(function (res) {
-                if (!res || !res.success) return;
-                const st = res.stats || {};
-                const per = res.periode || {};
+        // function loadStatistikRanap() {
+        //     const rng = getActiveRanapDateRange();
+        //     $.ajax({
+        //         url: '/erm/ranap/statistik',
+        //         method: 'GET',
+        //         dataType: 'JSON',
+        //         ermSilent: true,
+        //         data: {
+        //             tgl_pertama: rng.awalYmd,
+        //             tgl_kedua: rng.akhirYmd,
+        //             kd_dokter: kd_dokter || '',
+        //             spesialis: sps || '',
+        //             kamar: kamar || '',
+        //         },
+        //     }).done(function (res) {
+        //         if (!res || !res.success) return;
+        //         const st = res.stats || {};
+        //         const per = res.periode || {};
 
-                $('#statRanapDirawat').text(st.sedang_dirawat ?? 0);
-                $('#statRanapMasuk').text(st.baru_masuk ?? 0);
-                $('#statRanapPulang').text(st.pulang ?? 0);
-                $('#statRanapRujuk').text(st.rujuk ?? 0);
+        //         $('#statRanapDirawat').text(st.sedang_dirawat ?? 0);
+        //         $('#statRanapMasuk').text(st.baru_masuk ?? 0);
+        //         $('#statRanapPulang').text(st.pulang ?? 0);
+        //         $('#statRanapRujuk').text(st.rujuk ?? 0);
 
-                let periodeLabel = 'Hari ini';
-                if (!per.is_today && per.awal && per.akhir) {
-                    periodeLabel = (per.awal === per.akhir)
-                        ? splitTanggal(per.awal)
-                        : `${splitTanggal(per.awal)} s/d ${splitTanggal(per.akhir)}`;
-                }
-                $('.ranap-stat-periode-label').text(periodeLabel);
-                $('#ranapActivePeriodBadge').html(`<i class="bi bi-calendar3 me-1"></i>${periodeLabel}`);
-            });
-        }
+        //         let periodeLabel = 'Hari ini';
+        //         if (!per.is_today && per.awal && per.akhir) {
+        //             periodeLabel = (per.awal === per.akhir)
+        //                 ? splitTanggal(per.awal)
+        //                 : `${splitTanggal(per.awal)} s/d ${splitTanggal(per.akhir)}`;
+        //         }
+        //         $('.ranap-stat-periode-label').text(periodeLabel);
+        //         $('#ranapActivePeriodBadge').html(`<i class="bi bi-calendar3 me-1"></i>${periodeLabel}`);
+        //     });
+        // }
 
-        function setQuickRanapDate(daysBack) {
-            const end = new Date();
-            const start = new Date();
-            start.setDate(end.getDate() - Number(daysBack || 0));
+        // function setQuickRanapDate(daysBack) {
+        //     const end = new Date();
+        //     const start = new Date();
+        //     start.setDate(end.getDate() - Number(daysBack || 0));
 
-            const fmt = (d) => `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
-            const startStr = fmt(start);
-            const endStr = fmt(end);
+        //     const fmt = (d) => `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+        //     const startStr = fmt(start);
+        //     const endStr = fmt(end);
 
-            $('#tgl_masuk_awal, #tgl_pulang_awal').datepicker('setDate', startStr);
-            $('#tgl_masuk_akhir, #tgl_pulang_akhir').datepicker('setDate', endStr);
-            $('#cari').trigger('click');
-        }
+        //     $('#tgl_masuk_awal, #tgl_pulang_awal').datepicker('setDate', startStr);
+        //     $('#tgl_masuk_akhir, #tgl_pulang_akhir').datepicker('setDate', endStr);
+        //     $('#cari').trigger('click');
+        // }
 
         function pilihStatusRanapCepat(statusKey) {
             if (statusKey === '-') {
@@ -886,7 +888,7 @@
 
             $('#tb_ranap').DataTable().destroy();
             tb_ranap();
-            loadStatistikRanap();
+            // loadStatistikRanap();
 
             if (typeof loadMonitoringPulangRanap === 'function') {
                 if (stts_pulang === 'Pulang' || stts_pulang === 'Rujuk') {
@@ -898,9 +900,9 @@
         });
 
         // Otomatis sinkronkan KPI Display setiap kali tabel #tb_ranap memuat ulang (dari filter spesialis, dokter, kamar, dll.)
-        $(document).on('xhr.dt', '#tb_ranap', function () {
-            loadStatistikRanap();
-        });
+        // $(document).on('xhr.dt', '#tb_ranap', function () {
+        //     loadStatistikRanap();
+        // });
 
         function tb_ranap() {
             $('#tb_ranap').DataTable({

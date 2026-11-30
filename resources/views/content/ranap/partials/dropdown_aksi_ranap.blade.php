@@ -420,6 +420,24 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             ],
                         },
                         {
+                            key: 'asesmen',
+                            title: 'Tindakan Operasi & Anestesi',
+                            icon: 'bi-heart-pulse-fill',
+                            iconClass: 'is-asesmen',
+                            items: [
+                                {
+                                    label: 'Persetujuan Tindakan Anestesi',
+                                    icon: 'bi bi-clipboard text-success',
+                                    onclick: `showModalPersetujuanAnestesi('${noRawat}')`,
+                                },
+                                {
+                                    label: 'Monitoring Transfusi Darah (RM.60)',
+                                    icon: 'bi bi-droplet-half text-danger',
+                                    onclick: `showModalMonitoringTransfusi('${noRawat}')`,
+                                },
+                            ],
+                        },
+                        {
                             key: 'obat',
                             title: 'Terapi Obat & Gizi',
                             icon: 'bi-capsule-pill',
@@ -496,11 +514,11 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                     // 3) MENU LANGSUNG TERPISAH (1 KLIK)
                     directHeader: 'Dokumen &amp; Riwayat',
                     direct: [
-                        {
-                            label: 'Informed Consent',
-                            icon: 'bi bi-file-earmark-medical text-primary',
-                            onclick: `showModalPersetujuanAnestesi('${noRawat}')`,
-                        },
+                        // {
+                        //     label: 'Informed Consent',
+                        //     icon: 'bi bi-file-earmark-medical text-primary',
+                        //     onclick: `showModalPersetujuanAnestesi('${noRawat}')`,
+                        // },
 
 
                         {

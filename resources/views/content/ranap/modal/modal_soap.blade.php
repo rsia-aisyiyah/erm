@@ -1119,6 +1119,7 @@
 {{-- </div> --}}
 @include('content.poliklinik.modal.modal_resep')
 @include('content.ranap.modal.modal_audit_log')
+@include('content.ranap.modal.modal_sampah_soap')
 @push('script')
     <script>
         let no_rawat_soap = '';

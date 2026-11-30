@@ -306,9 +306,14 @@
                 <option value="2">Petugas Medis Lain</option>
             </select>
         </div>
-        <div class="col-12 col-md-3 col-lg-2">
+        <div class="col-6 col-md-3 col-lg-2">
             <button type="button" class="btn btn-success btn-sm w-100" id="cariCppt" onclick="cariSoap()">
                 <i class="bi bi-search me-1"></i> Cari SOAP
+            </button>
+        </div>
+        <div class="col-6 col-md-12 col-lg-3 text-lg-end">
+            <button type="button" class="btn btn-outline-danger btn-sm" id="btnLihatTrashSoap" onclick="bukaModalSampahSoap()" title="Lihat pemeriksaan ranap yang telah dihapus (Audit Log)">
+                <i class="bi bi-trash3 me-1"></i> Data Sampah <span class="badge bg-danger ms-1" id="badgeCountSampah">0</span>
             </button>
         </div>
     </div>
@@ -326,9 +331,6 @@
         <tbody></tbody>
     </table>
 </div>
-
-
-
 
 @push('script')
     <script>
@@ -400,6 +402,9 @@
 
         function tbSoapRanap(no_rawat = '', tglSoap1 = '', tglSoap2 = '', petugas = '') {
             no_rawat_soap = no_rawat;
+            if (typeof updateCountSampahSoap === 'function') {
+                updateCountSampahSoap(no_rawat);
+            }
 
             var tbSoapRanap = $('#tbSoap').dataTable({
                 processing: true,
@@ -557,12 +562,23 @@
                                     </div>
                                 </div>`;
 
-                            if (Array.isArray(row.log)) {
-                                row.log.filter((item) => item.tgl_perawatan === row.tgl_perawatan && item.jam_rawat === row.jam_rawat).map((item) => {
-                                    html += `<div class="erm-cppt-log-pill" data-no_rawat="${item.no_rawat}" data-tgl_perawatan="${item.tgl_perawatan}" data-jam_rawat="${item.jam_rawat}" onclick="getTrackerLog('pemeriksaan_ranap',this)" role="button" title="Klik untuk melihat log perubahan">
-                                        <i class="bi bi-clock-history me-1"></i>Di${item.aksi.toLowerCase()} oleh <strong>${item.pegawai?.nama ?? '-'}</strong> &bull; ${formatTanggal(item.waktu)}
+                            if (Array.isArray(row.log) && row.log.length > 0) {
+                                const matchingLogs = row.log.filter((item) => item.tgl_perawatan === row.tgl_perawatan && item.jam_rawat === row.jam_rawat);
+                                if (matchingLogs.length > 0) {
+                                    const lastLog = matchingLogs.reduce((prev, curr) => {
+                                        if (!prev) return curr;
+                                        const timePrev = prev.waktu ? new Date(prev.waktu).getTime() : 0;
+                                        const timeCurr = curr.waktu ? new Date(curr.waktu).getTime() : 0;
+                                        return timeCurr >= timePrev ? curr : prev;
+                                    }, matchingLogs[0]);
+
+                                    const totalEdit = matchingLogs.length;
+                                    const countBadge = totalEdit > 1 ? `<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size:9.5px;">${totalEdit}x</span>` : '';
+
+                                    html += `<div class="erm-cppt-log-pill mt-1" data-no_rawat="${lastLog.no_rawat}" data-tgl_perawatan="${lastLog.tgl_perawatan}" data-jam_rawat="${lastLog.jam_rawat}" onclick="getTrackerLog('pemeriksaan_ranap',this)" role="button" title="Terakhir diubah oleh ${lastLog.pegawai?.nama ?? '-'}. Klik untuk melihat ${totalEdit} riwayat perubahan">
+                                        <i class="bi bi-clock-history me-1"></i>Terakhir diubah oleh <strong>${lastLog.pegawai?.nama ?? '-'}</strong> &bull; ${formatTanggal(lastLog.waktu)}${countBadge}
                                     </div>`;
-                                });
+                                }
                             }
 
                             html += '</div>';
@@ -630,25 +646,6 @@
                     "infoEmpty": "Tidak ada data data pemeriksaan",
                     "search": "Pencarian",
                 },
-            });
-        }
-
-
-        function getTrackerLog(...args) {
-
-            $.ajax({
-                url: '/erm/log/track', // ganti dengan route kamu
-                method: 'GET',
-                data: {
-                    keywords: args // otomatis jadi keywords[]=...
-                },
-                success: function(res) {
-                    console.log("RESULT:", res);
-                    modalLogTracker.modal('show')
-                },
-                error: function(err) {
-                    console.error("ERROR:", err);
-                }
             });
         }
 
@@ -1022,7 +1019,7 @@
 
                 formSbarRanap.find('input[name=jam_rawat]').val(response.jam_rawat);
                 formSbarRanap.find('input[name=petugas]').val(response.petugas.nip);
-                formSbarRanap.find('input[name=nm_petugas]').attr(response.petugas.nama);
+                formSbarRanap.find('input[name=nm_petugas]').val(response.petugas.nama);
                 formSbarRanap.find('textarea[name=keluhan]').val(response.keluhan);
                 formSbarRanap.find('textarea[name=pemeriksaan]').val(response.pemeriksaan);
                 formSbarRanap.find('textarea[name=penilaian]').val(response.penilaian);

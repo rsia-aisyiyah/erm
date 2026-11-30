@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ResumePasienRanapRequest;
+use App\Models\AuditLog;
 use App\Models\BridgingSep;
 use App\Models\RegPeriksa;
 use App\Models\RencanaKontrol;
@@ -13,22 +14,29 @@ use Illuminate\Support\Facades\DB;
 
 class ResumePasienRanapController extends Controller
 {
-
     protected $resume;
     protected $track;
+
     public function __construct()
     {
         $this->resume = new ResumePasienRanap();
         $this->track = new TrackerSqlController();
     }
 
-    function get(Request $request)
+    /**
+     * Ambil data resume medis ranap berdasarkan no_rawat
+     */
+    public function get(Request $request)
     {
-        $resume = $this->resume->where('no_rawat', $request->no_rawat)->with([
-            'regPeriksa.pasien', 'dokter.spesialis', 'regPeriksa.penjab', 'regPeriksa.poliklinik',
+        $resume = ResumePasienRanap::where('no_rawat', $request->no_rawat)->with([
+            'regPeriksa.pasien',
+            'dokter.spesialis',
+            'regPeriksa.penjab',
+            'regPeriksa.poliklinik',
             'regPeriksa.kamarInap' => function ($query) {
                 return $query->where('stts_pulang', '!=', 'Pindah Kamar')->with(['kamar.bangsal']);
-            }, 'bayiGabung.kamarIbu' => function ($query) {
+            },
+            'bayiGabung.kamarIbu' => function ($query) {
                 return $query->where('stts_pulang', '!=', 'Pindah Kamar')->with(['kamar.bangsal']);
             }
         ])->first();
@@ -36,39 +44,113 @@ class ResumePasienRanapController extends Controller
         return response()->json($resume);
     }
 
-    function insert(ResumePasienRanapRequest $request)
+    /**
+     * Simpan data resume medis ranap baru
+     */
+    public function insert(ResumePasienRanapRequest $request)
     {
         try {
             $data = $request->validated();
-			$isAvailResume = $this->resume->where('no_rawat', $data['no_rawat'])->first();
-			if($isAvailResume){
-				return $this->edit($request);
-			}
-            $resume = $this->resume->create($data);
+            $isAvailResume = ResumePasienRanap::find($data['no_rawat']);
+
+            // Jika resume medis sudah ada, alihkan ke proses edit
+            if ($isAvailResume) {
+                return $this->edit($request);
+            }
+
+            // Simpan via Eloquent create agar memicu model event created -> AuditTrail (INSERT)
+            $resume = ResumePasienRanap::create($data);
             if ($resume) {
-                $this->track->insertSql($this->resume, $data);
+                $this->track->insertSql($resume, $data);
                 $this->syncOrderSuratKontrol($data);
             }
+
+            return response()->json('Sukses', 200);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
-        return response()->json('Sukses');
     }
 
-    function edit(ResumePasienRanapRequest $request)
+    /**
+     * Perbarui data resume medis ranap
+     */
+    public function edit(ResumePasienRanapRequest $request)
     {
         try {
-	    $data = $request->validated();
-            $update = $this->resume->where('no_rawat', $data['no_rawat'])->update($data);
-            if ($update) {
-                $this->track->updateSql($this->resume, $data, ['no_rawat', $data['no_rawat']]);
+            $data = $request->validated();
+            $resume = ResumePasienRanap::find($data['no_rawat']);
+
+            // Jika record belum ditemukan, buat baru
+            if (!$resume) {
+                $resume = ResumePasienRanap::create($data);
+                if ($resume) {
+                    $this->track->insertSql($resume, $data);
+                    $this->syncOrderSuratKontrol($data);
+                }
+                return response()->json('Sukses', 200);
             }
+
+            // Gunakan fill & save pada model instance agar memicu Eloquent updated event -> AuditTrail (UPDATE)
+            $resume->fill($data);
+            $isDirty = $resume->isDirty();
+            $resume->save();
+
+            if ($isDirty) {
+                $this->track->updateSql($resume, $data, ['no_rawat' => $data['no_rawat']]);
+            }
+
             $this->syncOrderSuratKontrol($data);
+
+            return response()->json('Sukses', 200);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
 
-        return response()->json('Sukses');
+    /**
+     * Hapus resume medis ranap (memicu event deleted -> dicatat di AuditTrail)
+     */
+    public function delete(Request $request)
+    {
+        try {
+            $noRawat = $request->input('no_rawat');
+            if (!$noRawat) {
+                return response()->json('No. Rawat wajib disertakan', 422);
+            }
+
+            $resume = ResumePasienRanap::find($noRawat);
+            if (!$resume) {
+                return response()->json('Data resume medis tidak ditemukan', 404);
+            }
+
+            $deleted = $resume->delete();
+            if ($deleted) {
+                $this->track->deleteSql($resume, ['no_rawat' => $noRawat]);
+            }
+
+            return response()->json('Sukses', 200);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    /**
+     * Ambil riwayat audit log untuk resume medis ranap
+     */
+    public function getAuditLog(Request $request)
+    {
+        $noRawat = $request->query('no_rawat');
+        if (!$noRawat) {
+            return response()->json([], 200);
+        }
+
+        $logs = AuditLog::with('details')
+            ->where('table_name', 'resume_pasien_ranap')
+            ->where('no_rawat', $noRawat)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return response()->json($logs);
     }
 
     /**

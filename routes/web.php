@@ -186,6 +186,8 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/soap/ubah', [PemeriksaanRanapController::class, 'ubah']);
 	Route::post('/soap/simpan', [PemeriksaanRanapController::class, 'simpan']);
 	Route::delete('/soap/hapus', [PemeriksaanRanapController::class, 'hapus']);
+	Route::get('/soap/trash', [PemeriksaanRanapController::class, 'getTrash']);
+	Route::post('/soap/restore', [PemeriksaanRanapController::class, 'restoreTrash']);
 	Route::post('/soap/verifikasi', [RsiaVerifPemeriksaanRanapController::class, 'create']);
 	Route::post('/soap/aso/simpan', [\App\Http\Controllers\RsiaAsoPemeriksaanRanapController::class, 'create'])->middleware('erm.role:superadmin,farmasi');
 	Route::post('/soap/aso/hapus', [\App\Http\Controllers\RsiaAsoPemeriksaanRanapController::class, 'delete'])->middleware('erm.role:superadmin,farmasi');
@@ -487,6 +489,8 @@ Route::middleware(['auth'])->group(function () {
 	Route::get('resume/ranap/get', [ResumePasienRanapController::class, 'get']);
 	Route::post('resume/ranap/insert', [ResumePasienRanapController::class, 'insert']);
 	Route::post('resume/ranap/edit', [ResumePasienRanapController::class, 'edit']);
+	Route::post('resume/ranap/delete', [ResumePasienRanapController::class, 'delete']);
+	Route::get('resume/ranap/audit', [ResumePasienRanapController::class, 'getAuditLog']);
 
 	Route::get('asesmen/kebutuhan/edukasi', [\App\Http\Controllers\AsesmenKebutuhanEdukasiController::class, 'get']);
 	Route::post('asesmen/kebutuhan/edukasi', [\App\Http\Controllers\AsesmenKebutuhanEdukasiController::class, 'create']);
@@ -537,6 +541,14 @@ Route::middleware(['auth'])->group(function () {
 		Route::post('/simpan', [\App\Http\Controllers\RsiaPersetujuanAnestesiController::class, 'simpan'])->name('persetujuan-anestesi.simpan');
 		Route::delete('/hapus', [\App\Http\Controllers\RsiaPersetujuanAnestesiController::class, 'hapus'])->name('persetujuan-anestesi.hapus');
 		Route::get('/print', [\App\Http\Controllers\RsiaPersetujuanAnestesiController::class, 'print'])->name('persetujuan-anestesi.print');
+	});
+
+	Route::prefix('transfusi-darah')->group(function () {
+		Route::get('/get', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'get'])->name('transfusi-darah.get');
+		Route::post('/kantong/simpan', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'simpanKantong'])->name('transfusi-darah.kantong.simpan');
+		Route::delete('/kantong/hapus', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'hapusKantong'])->name('transfusi-darah.kantong.hapus');
+		Route::post('/observasi/simpan', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'simpanObservasi'])->name('transfusi-darah.observasi.simpan');
+		Route::delete('/observasi/hapus', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'hapusObservasi'])->name('transfusi-darah.observasi.hapus');
 	});
 
 	Route::get('audit-logs', [AuditLogController::class, 'get'])->name('audit-logs.get');

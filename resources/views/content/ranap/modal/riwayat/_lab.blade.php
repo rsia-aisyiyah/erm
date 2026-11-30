@@ -20,11 +20,12 @@
                     lab.forEach((item, index) => {
                         if (item.detail.length) {
                             const detailLab = item.detail.map((detail, index) => {
+                                const labStatus = (typeof getLabelLab === 'function') ? getLabelLab(detail.keterangan) : { badge: '' };
                                 return `<tr class="${setWarnaPemeriksaan(detail.keterangan)}">
                                 <td>${detail.template.Pemeriksaan}</td>
                                 <td>${detail.nilai} ${detail.template.satuan}</td>
                                 <td>${detail.nilai_rujukan} ${detail.template.satuan}</td>
-                                <td>${detail.keterangan}</td></tr>`
+                                <td>${labStatus.badge || '-'}</td></tr>`
                             }).join('');
                             listHasilLab += `<div class="card position-relative mt-2">
                                                 <div class="card-header">
@@ -50,7 +51,7 @@
                                                                     Nilai Rujukan
                                                                 </th>
                                                                 <th>
-                                                                    Keterangan
+                                                                    Keterangan (H/L/K)
                                                                 </th>
                                                             </tr>
                                                         </thead>
