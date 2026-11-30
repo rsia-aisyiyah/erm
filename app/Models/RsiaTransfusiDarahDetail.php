@@ -21,6 +21,7 @@ class RsiaTransfusiDarahDetail extends Model
 
     protected $casts = [
         'tgl_monitoring' => 'datetime',
+        'waktu_lapor'    => 'datetime',
         'suhu'           => 'decimal:1',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',

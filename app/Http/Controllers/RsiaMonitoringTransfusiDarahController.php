@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\PemeriksaanRanap;
+use App\Models\RegPeriksa;
 use App\Models\RsiaTransfusiDarah;
 use App\Models\RsiaTransfusiDarahDetail;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
@@ -112,26 +114,32 @@ class RsiaMonitoringTransfusiDarahController extends Controller
     public function simpanKantong(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'id'               => 'nullable|numeric',
-            'no_rawat'         => 'required|string',
-            'transfusi_ke'     => 'required|numeric',
-            'no_kantong'       => 'required|string',
-            'jenis_darah'      => 'required|string',
-            'golongan_darah'   => 'required|string',
-            'rhesus'           => 'required|string',
-            'tgl_kadaluarsa'   => 'nullable|string',
-            'waktu_penyerahan' => 'nullable|string',
-            'penerima_darah'   => 'nullable|string',
-            'waktu_transfusi'  => 'nullable|string',
-            'status'           => 'nullable|string',
-            'petugas_1'        => 'nullable|string',
-            'petugas_2'        => 'nullable|string',
+            'id'                       => 'nullable|numeric',
+            'no_rawat'                 => 'required|string',
+            'transfusi_ke'             => 'required|numeric',
+            'no_kantong'               => 'required|string',
+            'jenis_darah'              => 'required|string',
+            'golongan_darah'           => 'required|string',
+            'rhesus'                   => 'required|string',
+            'tgl_kadaluarsa'           => 'nullable|string',
+            'waktu_penyerahan'         => 'nullable|string',
+            'penerima_darah'           => 'nullable|string',
+            'waktu_transfusi'          => 'nullable|string',
+            'status'                   => 'nullable|string',
+            'status_konfirmasi_dokter' => 'nullable|string',
+            'waktu_konfirmasi_dokter'  => 'nullable|string',
+            'kd_dokter_konfirmasi'     => 'nullable|string',
+            'catatan_dokter'           => 'nullable|string',
+            'petugas_1'                => 'nullable|string',
+            'petugas_2'                => 'nullable|string',
         ]);
 
-        $validated['waktu_penyerahan'] = $this->parseDateTime($request->waktu_penyerahan);
-        $validated['waktu_transfusi']  = $this->parseDateTime($request->waktu_transfusi);
-        $validated['tgl_kadaluarsa']   = $this->parseDate($request->tgl_kadaluarsa);
-        $validated['status']           = $validated['status'] ?: 'Berjalan';
+        $validated['waktu_penyerahan']         = $this->parseDateTime($request->waktu_penyerahan);
+        $validated['waktu_transfusi']          = $this->parseDateTime($request->waktu_transfusi);
+        $validated['waktu_konfirmasi_dokter']  = $this->parseDateTime($request->waktu_konfirmasi_dokter);
+        $validated['tgl_kadaluarsa']           = $this->parseDate($request->tgl_kadaluarsa);
+        $validated['status']                   = $validated['status'] ?: 'Berjalan';
+        $validated['status_konfirmasi_dokter'] = $validated['status_konfirmasi_dokter'] ?: 'Belum Dikonfirmasi';
 
         // Default Petugas 1 dari session jika kosong
         if (empty($validated['petugas_1']) && session()->has('pegawai')) {
@@ -195,10 +203,19 @@ class RsiaMonitoringTransfusiDarahController extends Controller
             'reaksi_hematuria'    => 'nullable',
             'gejala_lain'         => 'nullable|string',
             'keterangan_evaluasi' => 'nullable|string',
+            'lapor_dokter'        => 'nullable|string',
+            'waktu_lapor'         => 'nullable|string',
+            'catatan_lapor'       => 'nullable|string',
             'nip_petugas'         => 'nullable|string',
         ]);
 
         $validated['tgl_monitoring'] = $this->parseDateTime($request->tgl_monitoring) ?? Carbon::now()->format('Y-m-d H:i:s');
+        $validated['waktu_lapor']    = $this->parseDateTime($request->waktu_lapor);
+        $validated['lapor_dokter']   = (!empty($request->lapor_dokter) && in_array($request->lapor_dokter, [1, '1', 'Sudah', true], true)) ? 'Sudah' : 'Belum';
+
+        if ($validated['lapor_dokter'] === 'Sudah' && empty($validated['waktu_lapor'])) {
+            $validated['waktu_lapor'] = Carbon::now()->format('Y-m-d H:i:s');
+        }
 
         // Normalisasi checkbox reaksi
         $reaksiKeys = [
@@ -384,5 +401,65 @@ class RsiaMonitoringTransfusiDarahController extends Controller
         } catch (\Exception $e) {
             \Log::error('Gagal sinkron CPPT Ranap Transfusi: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Cetak PDF Dokumen Monitoring Transfusi Darah (RM.60)
+     */
+    public function print(Request $request)
+    {
+        $noRawat = $request->get('no_rawat');
+        if (!$noRawat) {
+            abort(400, 'Parameter no_rawat harus diisi');
+        }
+
+        $cleanNoRawat = str_replace('-', '/', $noRawat);
+
+        $regPeriksa = RegPeriksa::with([
+            'pasien.kel',
+            'pasien.kec',
+            'pasien.kab',
+            'dokter',
+            'kamarInap' => function ($q) {
+                $q->orderBy('tgl_masuk', 'desc')
+                  ->with('kamar.bangsal');
+            },
+        ])->where('no_rawat', $cleanNoRawat)->first();
+
+        if (!$regPeriksa) {
+            abort(404, 'Data pasien tidak ditemukan');
+        }
+
+        $query = $this->transfusi->with([
+            'details' => function ($q) {
+                $q->with('petugas')->orderBy('tgl_monitoring', 'asc');
+            },
+            'petugas1',
+            'petugas2',
+            'dokterKonfirmasi',
+        ])->where('no_rawat', $cleanNoRawat);
+
+        if ($request->filled('transfusi_id')) {
+            $query->where('id', $request->transfusi_id);
+        }
+
+        $daftarKantong = $query->orderBy('transfusi_ke', 'asc')
+            ->orderBy('created_at', 'asc')
+            ->get();
+
+        if ($daftarKantong->isEmpty()) {
+            abort(404, 'Belum ada data transfusi darah untuk pasien ini.');
+        }
+
+        $kamar = $regPeriksa->kamarInap->first();
+
+        $pdf = Pdf::loadView('content.print.monitoring_transfusi_darah', [
+            'regPeriksa'    => $regPeriksa,
+            'kamar'         => $kamar,
+            'daftarKantong' => $daftarKantong,
+        ])->setPaper('A4', 'landscape');
+
+        $cleanFileName = str_replace('/', '_', $cleanNoRawat);
+        return $pdf->stream('RM60_Monitoring_Transfusi_' . $cleanFileName . '.pdf');
     }
 }

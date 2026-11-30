@@ -21,12 +21,13 @@ class RsiaTransfusiDarah extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'waktu_penyerahan' => 'datetime',
-        'waktu_transfusi'  => 'datetime',
-        'tgl_kadaluarsa'   => 'date',
-        'transfusi_ke'     => 'integer',
-        'created_at'       => 'datetime',
-        'updated_at'       => 'datetime',
+        'waktu_penyerahan'         => 'datetime',
+        'waktu_transfusi'          => 'datetime',
+        'waktu_konfirmasi_dokter'  => 'datetime',
+        'tgl_kadaluarsa'           => 'date',
+        'transfusi_ke'             => 'integer',
+        'created_at'               => 'datetime',
+        'updated_at'               => 'datetime',
     ];
 
     /**
@@ -85,5 +86,13 @@ class RsiaTransfusiDarah extends Model
     public function petugas2(): BelongsTo
     {
         return $this->belongsTo(Pegawai::class, 'petugas_2', 'nik');
+    }
+
+    /**
+     * Relasi ke Dokter yang Mengonfirmasi / Memvalidasi Transfusi
+     */
+    public function dokterKonfirmasi(): BelongsTo
+    {
+        return $this->belongsTo(Dokter::class, 'kd_dokter_konfirmasi', 'kd_dokter');
     }
 }

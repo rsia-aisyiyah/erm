@@ -549,6 +549,7 @@ Route::middleware(['auth'])->group(function () {
 		Route::delete('/kantong/hapus', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'hapusKantong'])->name('transfusi-darah.kantong.hapus');
 		Route::post('/observasi/simpan', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'simpanObservasi'])->name('transfusi-darah.observasi.simpan');
 		Route::delete('/observasi/hapus', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'hapusObservasi'])->name('transfusi-darah.observasi.hapus');
+		Route::get('/print', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'print'])->name('transfusi-darah.print');
 	});
 
 	Route::get('audit-logs', [AuditLogController::class, 'get'])->name('audit-logs.get');

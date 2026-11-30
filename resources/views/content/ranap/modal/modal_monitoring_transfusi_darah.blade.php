@@ -354,7 +354,10 @@
                         <span class="badge bg-secondary rounded-pill" id="badge_total_kantong">0 Kantong</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="lihatAuditLogTransfusi()" title="Lihat Rekam Jejak / Log Perubahan Transfusi Pasien Ini">
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="cetakPdfTransfusi()" title="Cetak Lembar Monitoring Transfusi Darah (RM.60) ke PDF">
+                            <i class="bi bi-printer me-1"></i> Cetak PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="lihatAuditLogTransfusi()" title="Lihat Rekam Jejak / Log Perubahan Transfusi Pasien Ini">
                             <i class="bi bi-clock-history me-1"></i> Log Perubahan
                         </button>
                         <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadRiwayatTransfusi($('#info_transfusi_no_rawat').text())">
@@ -490,6 +493,32 @@
                                     <div class="col-md-6 col-12">
                                         <label class="form-label small mb-1">Perawat Double Check 2 <span class="text-danger">*</span></label>
                                         <select name="petugas_2" id="kantong_petugas_2" class="select2 w-100" data-dropdown-parent="#modalFormKantongTransfusi"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Validasi / Konfirmasi Dokter DPJP -->
+                        <div class="col-12 mt-2">
+                            <div class="p-2.5 rounded bg-primary bg-opacity-10 border border-primary border-opacity-25 p-3">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="fw-bold small text-primary">
+                                        <i class="bi bi-shield-check me-1"></i> Validasi / Konfirmasi Dokter DPJP:
+                                    </div>
+                                    <div class="form-check form-switch mb-0">
+                                        <input class="form-check-input" type="checkbox" id="kantong_konfirmasi_dokter_toggle" onchange="toggleKonfirmasiDokter(this.checked)">
+                                        <label class="form-check-label small fw-bold text-dark" for="kantong_konfirmasi_dokter_toggle">Status Telah Dikonfirmasi Dokter</label>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="status_konfirmasi_dokter" id="kantong_status_konfirmasi_dokter" value="Belum Dikonfirmasi">
+                                <div class="row g-2">
+                                    <div class="col-md-6 col-12">
+                                        <label class="form-label small mb-1">Waktu Pelaporan / Konfirmasi Dokter</label>
+                                        <input type="text" name="waktu_konfirmasi_dokter" id="kantong_waktu_konfirmasi_dokter" class="form-control form-control-sm font-monospace" placeholder="dd-mm-yyyy hh:ii">
+                                    </div>
+                                    <div class="col-md-6 col-12">
+                                        <label class="form-label small mb-1">Catatan / Arahan Dokter DPJP</label>
+                                        <input type="text" name="catatan_dokter" id="kantong_catatan_dokter" class="form-control form-control-sm" placeholder="Contoh: Acc transfusi, observasi ketat tanda vital">
                                     </div>
                                 </div>
                             </div>
@@ -695,11 +724,21 @@
                         </div>
                     </div>
 
-                    <!-- Petugas Pelaksana Observasi -->
+                    <!-- Petugas Pelaksana Observasi & Pelaporan ke DPJP -->
                     <div class="row g-2 mb-3">
-                        <div class="col-md-7 col-12">
+                        <div class="col-md-6 col-12">
                             <label class="form-label small fw-bold mb-1">Petugas / Perawat Pelaksana Observasi</label>
                             <select name="nip_petugas" id="obs_nip_petugas" class="select2 w-100" data-dropdown-parent="#modalFormObservasiTransfusi"></select>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <label class="form-label small fw-bold mb-1">Pelaporan ke Dokter DPJP</label>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-text">
+                                    <input class="form-check-input mt-0" type="checkbox" name="lapor_dokter" id="obs_lapor_dokter" value="Sudah" onchange="toggleLaporDokterObs(this.checked)">
+                                </div>
+                                <span class="input-group-text bg-light text-dark small">Telah Lapor DPJP</span>
+                                <input type="text" name="waktu_lapor" id="obs_waktu_lapor" class="form-control font-monospace" placeholder="dd-mm-yyyy hh:ii">
+                            </div>
                         </div>
                     </div>
 
@@ -1204,6 +1243,12 @@
                 const pill2h = stages.includes('2 Jam Transfusi') ? 'is-done' : (stages.includes('15-30 Menit Transfusi') ? 'is-active' : '');
                 const pill2hPost = stages.includes('2 Jam Pasca Transfusi') ? 'is-done' : (stages.includes('2 Jam Transfusi') ? 'is-active' : '');
 
+                // Status konfirmasi dokter badge
+                let dokterBadge = '<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle"><i class="bi bi-clock me-1"></i>Belum Konfirmasi DPJP</span>';
+                if (kantong.status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter') {
+                    dokterBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle-fill me-1"></i>Dikonfirmasi DPJP</span>';
+                }
+
                 html += `
                     <div class="card-kantong-transfusi" id="card_kantong_${kantong.id}">
                         <!-- Header Kantong -->
@@ -1214,6 +1259,7 @@
                                 <span class="badge bg-light text-dark border">${kantong.jenis_darah}</span>
                                 <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Gol: ${kantong.golongan_darah} (Rh ${kantong.rhesus})</span>
                                 ${statusBadge}
+                                ${dokterBadge}
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <button type="button" class="btn btn-primary btn-sm fw-bold px-2.5 py-1" onclick="bukaModalFormObservasi(${kantong.id})">
@@ -1221,6 +1267,9 @@
                                 </button>
                                 <button type="button" class="btn btn-outline-secondary btn-sm py-1 px-2" onclick="editKantong(${kantong.id})" title="Edit Data Kantong">
                                     <i class="bi bi-pencil"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2" onclick="cetakPdfTransfusi(${kantong.id})" title="Cetak PDF Kantong Transfusi Ini">
+                                    <i class="bi bi-printer"></i>
                                 </button>
                                 <button type="button" class="btn btn-outline-info btn-sm py-1 px-2" onclick="lihatAuditLogTransfusi(${kantong.id})" title="Log Perubahan Kantong Ini">
                                     <i class="bi bi-clock-history"></i>
@@ -1303,6 +1352,12 @@
             $('#kantong_rhesus').val('+');
             setWaktuMulaiKantongSekarang();
 
+            // Reset Konfirmasi Dokter
+            $('#kantong_konfirmasi_dokter_toggle').prop('checked', false);
+            $('#kantong_status_konfirmasi_dokter').val('Belum Dikonfirmasi');
+            $('#kantong_waktu_konfirmasi_dokter').val('');
+            $('#kantong_catatan_dokter').val('');
+
             $('#btnHapusKantongForm').hide();
 
             // Inisialisasi Petugas
@@ -1349,12 +1404,36 @@
                 $('#kantong_waktu_transfusi').val('');
             }
 
+            // Validasi & Konfirmasi Dokter DPJP
+            const isConfirmed = kantong.status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter';
+            $('#kantong_konfirmasi_dokter_toggle').prop('checked', isConfirmed);
+            $('#kantong_status_konfirmasi_dokter').val(kantong.status_konfirmasi_dokter || 'Belum Dikonfirmasi');
+            if (kantong.waktu_konfirmasi_dokter) {
+                $('#kantong_waktu_konfirmasi_dokter').val(moment(kantong.waktu_konfirmasi_dokter).format('DD-MM-YYYY HH:mm'));
+            } else {
+                $('#kantong_waktu_konfirmasi_dokter').val('');
+            }
+            $('#kantong_catatan_dokter').val(kantong.catatan_dokter || '');
+
             // Petugas
             initSelect2PetugasGeneric('#kantong_petugas_1', '#modalFormKantongTransfusi', kantong.petugas_1, kantong.petugas1?.nama);
             initSelect2PetugasGeneric('#kantong_petugas_2', '#modalFormKantongTransfusi', kantong.petugas_2, kantong.petugas2?.nama);
 
             $('#btnHapusKantongForm').show();
             $('#modalFormKantongTransfusi').modal('show');
+        }
+
+        function toggleKonfirmasiDokter(checked) {
+            $('#kantong_status_konfirmasi_dokter').val(checked ? 'Telah Dikonfirmasi Dokter' : 'Belum Dikonfirmasi');
+            if (checked && !$('#kantong_waktu_konfirmasi_dokter').val()) {
+                $('#kantong_waktu_konfirmasi_dokter').val(moment().format('DD-MM-YYYY HH:mm'));
+            }
+        }
+
+        function toggleLaporDokterObs(checked) {
+            if (checked && !$('#obs_waktu_lapor').val()) {
+                $('#obs_waktu_lapor').val(moment().format('DD-MM-YYYY HH:mm'));
+            }
         }
 
         /**
@@ -1489,6 +1568,7 @@
             $('#obs_keadaan_umum').val('Baik');
             $('#obs_sinkron_cppt').prop('checked', true);
             $('#formObservasiTransfusi input[type="checkbox"]:not(#obs_sinkron_cppt)').prop('checked', false);
+            $('#obs_waktu_lapor').val('');
 
             $('#btnHapusObsForm').hide();
 
@@ -1546,6 +1626,14 @@
 
                     $('#obs_gejala_lain').val(obs.gejala_lain || '');
                     $('#obs_keterangan_evaluasi').val(obs.keterangan_evaluasi || '');
+
+                    // Lapor Dokter
+                    $('#obs_lapor_dokter').prop('checked', obs.lapor_dokter === 'Sudah');
+                    if (obs.waktu_lapor) {
+                        $('#obs_waktu_lapor').val(moment(obs.waktu_lapor).format('DD-MM-YYYY HH:mm'));
+                    } else {
+                        $('#obs_waktu_lapor').val('');
+                    }
 
                     // Petugas
                     initSelect2PetugasGeneric('#obs_nip_petugas', '#modalFormObservasiTransfusi', obs.nip_petugas, obs.petugas?.nama);
@@ -1749,6 +1837,25 @@
             } else {
                 Swal.fire('Informasi', 'Modal Audit Log belum dimuat di halaman ini.', 'info');
             }
+        }
+
+        /**
+         * Cetak Lembar Monitoring Transfusi Darah (RM.60) ke Format PDF
+         */
+        function cetakPdfTransfusi(transfusiId = null) {
+            const noRawat = $('#info_transfusi_no_rawat').text();
+            if (!noRawat || noRawat === '-') {
+                Swal.fire('Perhatian', 'No. Rawat tidak valid atau belum dipilih.', 'warning');
+                return;
+            }
+
+            const cleanRawat = noRawat.replace(/\//g, '-');
+            let url = `{{ route('transfusi-darah.print') }}?no_rawat=${encodeURIComponent(cleanRawat)}`;
+            if (transfusiId) {
+                url += `&transfusi_id=${encodeURIComponent(transfusiId)}`;
+            }
+
+            window.open(url, '_blank');
         }
     </script>
 @endpush
