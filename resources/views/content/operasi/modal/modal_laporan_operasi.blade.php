@@ -13,9 +13,6 @@
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-outline-light btn-sm py-0.5 px-2" id="btnTransfusiLaporanModal" onclick="showModalMonitoringTransfusi($('#laporan_no_rawat').val())" style="font-size: 11.5px;">
-                        <i class="bi bi-droplet-half me-1 text-danger"></i> Transfusi Darah
-                    </button>
                     <button type="button" class="btn btn-outline-light btn-sm py-0.5 px-2 d-none" id="btnCetakLaporanModal" onclick="cetakLaporanOperasiAktif()" style="font-size: 11.5px;">
                         <i class="bi bi-printer me-1"></i> Cetak PDF
                     </button>

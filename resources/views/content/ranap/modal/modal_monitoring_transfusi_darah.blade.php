@@ -869,43 +869,6 @@
             }
         }
 
-        // Multi-modal Stacking & Backdrop Handler
-        $(document).on('show.bs.modal', '#modalMonitoringTransfusiDarah, #modalFormKantongTransfusi, #modalFormObservasiTransfusi, #modalPilihTtvTransfusi', function() {
-            if ($(this).parent().prop('tagName') !== 'BODY') {
-                $(this).appendTo('body');
-            }
-            const numOpen = $('.modal.show').not(this).length;
-            if (numOpen > 0) {
-                const zIndex = 1055 + (numOpen * 20);
-                $(this).css('z-index', zIndex);
-            }
-        });
-
-        $(document).on('shown.bs.modal', '#modalMonitoringTransfusiDarah, #modalFormKantongTransfusi, #modalFormObservasiTransfusi, #modalPilihTtvTransfusi', function() {
-            const numOpen = $('.modal.show').not(this).length;
-            if (numOpen > 0) {
-                const modalZ = 1055 + (numOpen * 20);
-                const backdropZ = modalZ - 5;
-                $(this).css('z-index', modalZ);
-                const backdrops = $('.modal-backdrop');
-                if (backdrops.length > 1) {
-                    backdrops.last().css('z-index', backdropZ);
-                }
-            }
-        });
-
-        $(document).on('hidden.bs.modal', '#modalMonitoringTransfusiDarah, #modalFormKantongTransfusi, #modalFormObservasiTransfusi, #modalPilihTtvTransfusi', function() {
-            $(this).css('z-index', '');
-            if ($('.modal.show').length > 0) {
-                $('body').addClass('modal-open');
-                const openModals = $('.modal.show');
-                const backdrops = $('.modal-backdrop');
-                if (backdrops.length > openModals.length) {
-                    backdrops.slice(openModals.length).remove();
-                }
-            }
-        });
-
         /**
          * Buka Modal Utama Monitoring Transfusi Darah
          */

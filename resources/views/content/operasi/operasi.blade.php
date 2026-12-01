@@ -119,7 +119,7 @@
                                 <th style="width: 180px;">Dokter Operator</th>
                                 <th class="text-center" style="width: 130px;">Status</th>
                                 <th class="text-center" style="width: 120px;">Laporan OK</th>
-                                <th class="text-center" style="width: 175px;">Aksi</th>
+                                <th class="text-center" style="width: 120px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="tbodyJadwalOperasi">
@@ -139,10 +139,6 @@
     <!-- Sertakan Modal Booking & Modal Laporan Operasi -->
     @include('content.operasi.modal.modal_booking_operasi')
     @include('content.operasi.modal.modal_laporan_operasi')
-
-    <!-- Sertakan Modal Monitoring Transfusi Darah (RM.60) & Audit Log -->
-    @include('content.ranap.modal.modal_monitoring_transfusi_darah')
-    @include('content.ranap.modal.modal_audit_log')
 @endsection
 
 @push('script')
@@ -444,9 +440,6 @@
                                 <div class="d-inline-flex align-items-center gap-1">
                                     <button type="button" class="btn btn-sm ${hasLaporan ? 'btn-outline-primary' : 'btn-primary'} py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="bukaModalLaporanOperasi('${safeNoRawat}')" title="${hasLaporan ? 'Lihat / Edit Laporan Operasi' : 'Isi Laporan Operasi'}">
                                         <i class="bi ${hasLaporan ? 'bi-pencil-square' : 'bi-plus-circle'}"></i> Laporan
-                                    </button>
-                                    <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalMonitoringTransfusi('${safeNoRawat}')" title="Monitoring Transfusi Darah (RM.60)">
-                                        <i class="bi bi-droplet-half"></i> Transfusi
                                     </button>
                                     ${hasLaporan ? `
                                                 <a href="{{ url('/operasi/laporan/cetak') }}/${encodeURIComponent(safeNoRawat.replace(/\//g, '-'))}" target="_blank" class="btn btn-outline-secondary btn-sm py-1 px-2 shadow-none" style="font-size: 11px;" title="Cetak Laporan Operasi PDF">
