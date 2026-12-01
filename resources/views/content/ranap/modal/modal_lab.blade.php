@@ -158,9 +158,10 @@
             tabPenunjang.find('.nav-link').removeClass('active')
             tabPenunjang.find('[data-bs-target="#laborat-tab-pane"]').addClass('active')
 
-            const tabContent = $('.tab-content')
-            tabContent.find('.tab-pane').removeClass('show active')
+            const tabContent = $('#modalLabRanap').find('#myTabContent')
+            tabContent.find('> .tab-pane').removeClass('show active')
             tabContent.find('#laborat-tab-pane').addClass('show active')
+            $('#tabPeriksaLaborat').find('.tab-pane').removeClass('show active')
             $('#tabPeriksaLaborat').find('#paneLabPK').addClass('show active')
             getRegPeriksa(no_rawat).done((regPeriksa) => {
                 $('#modalLabRanap').modal('show')
@@ -307,6 +308,9 @@
             $.get(`/erm/lab/permintaan`, {
                 no_rawat: no_rawat
             }).done((response) => {
+                if (typeof registerLabExportData === 'function') {
+                    registerLabExportData(response);
+                }
                 let table = '';
                 response.forEach((item, index) => {
                     table += `<div id="tablePenunjangLab${item.noorder}">
@@ -317,11 +321,16 @@
                             <div class="p-2 bd-highlight fw-bold">JK. : ${item.pasien.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</div>
                             <div class="p-2 bd-highlight fw-bold">Tgl. Lahir : ${formatTanggal(item.pasien.tgl_lahir)}</div>
                         </div>
-                        <div class="d-flex align-items-center justify-content-between bg-warning p-1" style="font-size:12px" onclick="renderToImagePenunjangLab('${item.noorder}')">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between bg-warning p-1 gap-1" style="font-size:12px">
                             <div class="p-2 bd-highlight fw-bold">No. Order : ${item.noorder}</div>
                             <div class="p-2 bd-highlight fw-bold">Diagnosa Klinis : ${item.diagnosa_klinis}</div>
                             <div class="p-2 bd-highlight fw-bold">Informasi : ${item.informasi_tambahan}</div>
-                            <div class="p-2 bd-highlight fw-bold">Tgl. Permintaan : ${splitTanggal(item.tgl_permintaan)} ${item.jam_permintaan}</div>
+                            <div class="p-2 bd-highlight fw-bold d-flex align-items-center gap-2">
+                                <span>Tgl. Permintaan : ${splitTanggal(item.tgl_permintaan)} ${item.jam_permintaan}</span>
+                                <button type="button" class="btn btn-success btn-sm py-0 px-2" style="font-size:11px" onclick="exportHasilLabToJpg('${item.noorder}')" title="Export hasil lab ke JPG (dengan identitas pasien &amp; diagnosis)">
+                                    <i class="bi bi-file-earmark-image me-1"></i>Export JPG
+                                </button>
+                            </div>
                         </div>
                         <table class='table table-bordered table-hover'>
                             <thead>
@@ -418,33 +427,36 @@
         }
 
         function renderToImagePenunjangLab(index) {
+            if (typeof exportHasilLabToJpg === 'function') {
+                exportHasilLabToJpg(index);
+                return;
+            }
             const content = document.getElementById(`tablePenunjangLab${index}`);
-            document.querySelector('.infoPasien').classList.remove('d-none');
+            if (!content) return;
+            const infoEl = content.querySelector('.infoPasien');
+            if (infoEl) infoEl.classList.remove('d-none');
 
-            // Proses html2canvas
-            html2canvas(content).then(function(canvas) {
-                const imageDataURL = canvas.toDataURL('image/png');
+            html2canvas(content, { scale: 2, backgroundColor: '#ffffff' }).then(function(canvas) {
+                const imageDataURL = canvas.toDataURL('image/jpeg', 0.95);
                 const link = document.createElement('a');
                 link.href = imageDataURL;
-                link.download = `${index}.png`;
+                link.download = `${index}.jpg`;
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
 
-
-                // Bisa kasih notifikasi sukses
                 Swal.fire({
                     icon: 'success',
-                    text: 'Gambar berhasil diunduh',
+                    text: 'Gambar JPG berhasil diunduh',
                     toast: true,
                     position: 'top-end',
                     showConfirmButton: false,
                     timer: 2000
                 }).then(() => {
-                    document.querySelector('.infoPasien').classList.add('d-none');
+                    if (infoEl) infoEl.classList.add('d-none');
                 });
-
             }).catch(function(error) {
+                if (infoEl) infoEl.classList.add('d-none');
                 Swal.close();
                 Swal.fire({
                     icon: 'error',

@@ -89,6 +89,14 @@ class RsiaTransfusiDarah extends Model
     }
 
     /**
+     * Relasi ke Petugas Penerima Darah dari BDRS/UTD
+     */
+    public function penerima(): BelongsTo
+    {
+        return $this->belongsTo(Pegawai::class, 'penerima_darah', 'nik');
+    }
+
+    /**
      * Relasi ke Dokter yang Mengonfirmasi / Memvalidasi Transfusi
      */
     public function dokterKonfirmasi(): BelongsTo

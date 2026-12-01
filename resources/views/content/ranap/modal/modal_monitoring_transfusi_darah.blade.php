@@ -300,13 +300,16 @@
                                     <span class="badge border py-1 px-2" id="info_transfusi_badge_jk" style="font-size: 11px; display: none;"></span>
                                 </div>
                                 <div class="text-muted small mt-0.5">
-                                    No. Rawat: <strong class="text-dark font-monospace" id="info_transfusi_no_rawat">-</strong>
+                                    No. Rawat: <strong class="text-dark" id="info_transfusi_no_rawat">-</strong>
                                     <span class="mx-1">•</span>
-                                    No. RM: <strong class="text-dark font-monospace" id="info_transfusi_no_rkm_medis">-</strong>
+                                    No. RM: <strong class="text-dark" id="info_transfusi_no_rkm_medis">-</strong>
                                 </div>
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-danger text-white py-1.5 px-2" style="font-size: 11px;">
+                                <i class="bi bi-droplet-fill me-1"></i> Gol. Darah: <span id="info_transfusi_gol_darah">-</span>
+                            </span>
                             <span class="badge bg-danger-subtle text-danger border border-danger-subtle py-1.5 px-2" style="font-size: 11px;">
                                 <i class="bi bi-shield-plus me-1"></i> Form RM.60
                             </span>
@@ -409,11 +412,11 @@
                     <div class="row g-2">
                         <div class="col-md-3 col-6">
                             <label class="form-label small fw-bold mb-1">Transfusi Ke- <span class="text-danger">*</span></label>
-                            <input type="number" min="1" name="transfusi_ke" id="kantong_transfusi_ke" class="form-control form-control-sm font-monospace fw-bold" value="1" required>
+                            <input type="number" min="1" name="transfusi_ke" id="kantong_transfusi_ke" class="form-control form-control-sm  fw-bold" value="1" required>
                         </div>
                         <div class="col-md-5 col-6">
                             <label class="form-label small fw-bold mb-1">Nomor Kantong Darah <span class="text-danger">*</span></label>
-                            <input type="text" name="no_kantong" id="kantong_no_kantong" class="form-control form-control-sm font-monospace fw-bold" placeholder="Nomor barcode / kantong" required>
+                            <input type="text" name="no_kantong" id="kantong_no_kantong" class="form-control form-control-sm  fw-bold" placeholder="Nomor barcode / kantong" required>
                         </div>
                         <div class="col-md-4 col-12">
                             <label class="form-label small fw-bold mb-1">Status Transfusi <span class="text-danger">*</span></label>
@@ -445,6 +448,7 @@
                                 <option value="AB">AB</option>
                                 <option value="O">O</option>
                             </select>
+                            <small class="text-muted d-block mt-0.5" id="info_gol_darah_status_pasien" style="font-size: 10px;"></small>
                         </div>
                         <div class="col-md-3 col-6">
                             <label class="form-label small fw-bold mb-1">Rhesus <span class="text-danger">*</span></label>
@@ -461,11 +465,11 @@
                         </div>
                         <div class="col-md-4 col-12">
                             <label class="form-label small mb-1">Waktu Penyerahan BDRS/UTD</label>
-                            <input type="text" name="waktu_penyerahan" id="kantong_waktu_penyerahan" class="form-control form-control-sm" placeholder="DD-MM-YYYY HH:mm">
+                            <input type="datetime-local" name="waktu_penyerahan" id="kantong_waktu_penyerahan" class="form-control form-control-sm" placeholder="DD-MM-YYYY HH:mm">
                         </div>
                         <div class="col-md-4 col-12">
                             <label class="form-label small mb-1">Nama Penerima Darah</label>
-                            <input type="text" name="penerima_darah" id="kantong_penerima_darah" class="form-control form-control-sm" placeholder="Petugas / Perawat penerima">
+                            <select name="penerima_darah" id="kantong_penerima_darah" class="select2 w-100" data-dropdown-parent="#modalFormKantongTransfusi"></select>
                         </div>
 
                         <div class="col-md-6 col-12">
@@ -473,7 +477,7 @@
                                 <i class="bi bi-clock me-1"></i> Waktu Mulai Transfusi Digantung <span class="text-danger">*</span>
                             </label>
                             <div class="input-group input-group-sm">
-                                <input type="text" name="waktu_transfusi" id="kantong_waktu_transfusi" class="form-control form-control-sm font-monospace fw-bold" placeholder="DD-MM-YYYY HH:mm" required>
+                                <input type="text" name="waktu_transfusi" id="kantong_waktu_transfusi" class="form-control form-control-sm  fw-bold" placeholder="DD-MM-YYYY HH:mm" required>
                                 <button class="btn btn-outline-danger" type="button" onclick="setWaktuMulaiKantongSekarang()">
                                     <i class="bi bi-arrow-clockwise"></i> Sekarang
                                 </button>
@@ -498,28 +502,17 @@
                             </div>
                         </div>
 
-                        <!-- Validasi / Konfirmasi Dokter DPJP -->
+                        <!-- Status Validasi / Konfirmasi Dokter DPJP (Read-Only, dilakukan oleh DPJP via Notifikasi) -->
                         <div class="col-12 mt-2">
-                            <div class="p-2.5 rounded bg-primary bg-opacity-10 border border-primary border-opacity-25 p-3">
-                                <div class="d-flex align-items-center justify-content-between mb-2">
+                            <div class="rounded bg-primary bg-opacity-10 border border-primary border-opacity-25 p-2.5" id="box_status_konfirmasi_dpjp_form">
+                                <div class="d-flex align-items-center justify-content-between">
                                     <div class="fw-bold small text-primary">
-                                        <i class="bi bi-shield-check me-1"></i> Validasi / Konfirmasi Dokter DPJP:
+                                        <i class="bi bi-shield-check me-1"></i> Status Validasi Dokter DPJP
                                     </div>
-                                    <div class="form-check form-switch mb-0">
-                                        <input class="form-check-input" type="checkbox" id="kantong_konfirmasi_dokter_toggle" onchange="toggleKonfirmasiDokter(this.checked)">
-                                        <label class="form-check-label small fw-bold text-dark" for="kantong_konfirmasi_dokter_toggle">Status Telah Dikonfirmasi Dokter</label>
-                                    </div>
+                                    <span class="badge bg-warning text-dark" id="badge_status_dpjp_form">Menunggu Konfirmasi DPJP</span>
                                 </div>
-                                <input type="hidden" name="status_konfirmasi_dokter" id="kantong_status_konfirmasi_dokter" value="Belum Dikonfirmasi">
-                                <div class="row g-2">
-                                    <div class="col-md-6 col-12">
-                                        <label class="form-label small mb-1">Waktu Pelaporan / Konfirmasi Dokter</label>
-                                        <input type="text" name="waktu_konfirmasi_dokter" id="kantong_waktu_konfirmasi_dokter" class="form-control form-control-sm font-monospace" placeholder="dd-mm-yyyy hh:ii">
-                                    </div>
-                                    <div class="col-md-6 col-12">
-                                        <label class="form-label small mb-1">Catatan / Arahan Dokter DPJP</label>
-                                        <input type="text" name="catatan_dokter" id="kantong_catatan_dokter" class="form-control form-control-sm" placeholder="Contoh: Acc transfusi, observasi ketat tanda vital">
-                                    </div>
+                                <div class="small text-muted mt-1" id="ket_status_dpjp_form" style="font-size: 11px;">
+                                    Setelah kantong disimpan, notifikasi otomatis akan dikirim ke akun Dokter DPJP pasien untuk melakukan konfirmasi &amp; validasi elektronik.
                                 </div>
                             </div>
                         </div>
@@ -566,7 +559,7 @@
                                 <i class="bi bi-calendar-event me-1"></i> Tanggal & Jam Monitoring <span class="text-danger">*</span>
                             </label>
                             <div class="input-group input-group-sm">
-                                <input type="text" name="tgl_monitoring" id="obs_tgl_monitoring" class="form-control form-control-sm font-monospace fw-bold" placeholder="DD-MM-YYYY HH:mm:ss" required>
+                                <input type="text" name="tgl_monitoring" id="obs_tgl_monitoring" class="form-control form-control-sm  fw-bold" placeholder="DD-MM-YYYY HH:mm:ss" required>
                                 <button class="btn btn-outline-danger" type="button" onclick="setWaktuObservasiSekarang()">
                                     <i class="bi bi-arrow-clockwise"></i> Sekarang
                                 </button>
@@ -737,7 +730,7 @@
                                     <input class="form-check-input mt-0" type="checkbox" name="lapor_dokter" id="obs_lapor_dokter" value="Sudah" onchange="toggleLaporDokterObs(this.checked)">
                                 </div>
                                 <span class="input-group-text bg-light text-dark small">Telah Lapor DPJP</span>
-                                <input type="text" name="waktu_lapor" id="obs_waktu_lapor" class="form-control font-monospace" placeholder="dd-mm-yyyy hh:ii">
+                                <input type="datetime-local" name="waktu_lapor" id="obs_waktu_lapor" class="form-control " placeholder="dd-mm-yyyy hh:ii">
                             </div>
                         </div>
                     </div>
@@ -866,6 +859,8 @@
             if (defaultNik && defaultNama) {
                 let opt = new Option(defaultNama, defaultNik, true, true);
                 $(elemId).empty().append(opt).trigger('change');
+            } else {
+                $(elemId).empty().val(null).trigger('change');
             }
         }
 
@@ -882,6 +877,7 @@
             $('#info_transfusi_alamat').text('-');
             $('#info_transfusi_dpjp').text('-');
             $('#info_transfusi_diagnosa_awal').text('-');
+            $('#info_transfusi_gol_darah').text('-');
 
             getRegPeriksa(no_rawat).done((response) => {
                 const { pasien, tgl_registrasi, dokter } = response;
@@ -893,7 +889,16 @@
                 };
                 let umurText = `${umurObj.tahun} Th ${umurObj.bulan} Bln ${umurObj.hari} Hari`;
 
-                dataPasienTransfusi = { ...pasien, umurText: umurText };
+                const golDarahPasien = (pasien?.gol_darah || '-').trim();
+                dataPasienTransfusi = {
+                    ...pasien,
+                    gol_darah: golDarahPasien,
+                    kd_dokter: response.kd_dokter || dokter?.kd_dokter || '',
+                    nm_dokter: dokter?.nm_dokter || '',
+                    umurText: umurText
+                };
+
+                $('#info_transfusi_gol_darah').text(golDarahPasien || '-');
 
                 $('#info_transfusi_no_rawat').text(no_rawat || '-');
                 $('#info_transfusi_no_rkm_medis').text(pasien?.no_rkm_medis || response.no_rkm_medis || '-');
@@ -1176,10 +1181,10 @@
 
                         obsRows += `
                             <tr>
-                                <td class="text-center font-monospace">${idx + 1}</td>
+                                <td class="text-center ">${idx + 1}</td>
                                 <td>
-                                    <strong class="font-monospace text-dark">${tglMon}</strong>
-                                    <div class="small text-muted font-monospace" style="font-size: 10.5px;">Input: ${tglIn}</div>
+                                    <strong class=" text-dark">${tglMon}</strong>
+                                    <div class="small text-muted " style="font-size: 10.5px;">Input: ${tglIn}</div>
                                 </td>
                                 <td>
                                     <span class="badge ${badgeClass} badge-tahap">${obs.waktu_observasi}</span>
@@ -1218,7 +1223,7 @@
                         <div class="card-kantong-header">
                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                 <span class="kantong-badge-ke">Transfusi Ke-${kantong.transfusi_ke}</span>
-                                <span class="fs-6 fw-bold font-monospace text-danger">#${kantong.no_kantong}</span>
+                                <span class="fs-6 fw-bold  text-danger">#${kantong.no_kantong}</span>
                                 <span class="badge bg-light text-dark border">${kantong.jenis_darah}</span>
                                 <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Gol: ${kantong.golongan_darah} (Rh ${kantong.rhesus})</span>
                                 ${statusBadge}
@@ -1252,9 +1257,18 @@
                                 <i class="bi bi-calendar-x text-warning"></i> Expired: <strong>${tglExpired}</strong>
                             </div>
                             <div class="kantong-meta-item">
+                                <i class="bi bi-person-check text-info"></i> Penerima: <strong>${kantong.penerima?.nama || kantong.penerima_darah || '-'}</strong>
+                            </div>
+                            <div class="kantong-meta-item">
                                 <i class="bi bi-shield-check text-success"></i> Double Check: <strong>${p1}</strong> & <strong>${p2}</strong>
                             </div>
                         </div>
+                        ${kantong.status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter' ? `
+                            <div class="px-3 py-1.5 bg-success-subtle border-bottom small text-success d-flex align-items-center flex-wrap gap-2">
+                                <span><i class="bi bi-patch-check-fill me-1"></i> Dikonfirmasi DPJP: <strong>${kantong.dokter_konfirmasi?.nm_dokter || $('#info_transfusi_dpjp').text()}</strong> (${kantong.waktu_konfirmasi_dokter ? moment(kantong.waktu_konfirmasi_dokter).format('DD-MM-YYYY HH:mm') : '-'})</span>
+                                ${kantong.catatan_dokter ? `<span class="text-dark">&bull; Catatan: <em>"${kantong.catatan_dokter}"</em></span>` : ''}
+                            </div>
+                        ` : ''}
 
                         <!-- Timeline Tracker Tahapan -->
                         <div class="tahap-tracker">
@@ -1311,21 +1325,33 @@
             }
 
             $('#kantong_status').val('Berjalan');
-            $('#kantong_golongan_darah').val('-');
+
+            // Ambil Golongan Darah otomatis berdasarkan golongan darah di status pasien
+            const golStatusPasien = (dataPasienTransfusi?.gol_darah || '-').trim();
+            const validGol = ['A', 'B', 'AB', 'O', '-'].includes(golStatusPasien) ? golStatusPasien : '-';
+            $('#kantong_golongan_darah').val(validGol);
+            if (validGol !== '-') {
+                $('#info_gol_darah_status_pasien').html(`<i class="bi bi-check-circle text-success"></i> Dari status pasien (${validGol})`);
+            } else {
+                $('#info_gol_darah_status_pasien').html(`<i class="bi bi-info-circle"></i> Status pasien belum tercatat (-)`);
+            }
+
             $('#kantong_rhesus').val('+');
             setWaktuMulaiKantongSekarang();
 
-            // Reset Konfirmasi Dokter
-            $('#kantong_konfirmasi_dokter_toggle').prop('checked', false);
-            $('#kantong_status_konfirmasi_dokter').val('Belum Dikonfirmasi');
-            $('#kantong_waktu_konfirmasi_dokter').val('');
-            $('#kantong_catatan_dokter').val('');
+            // Info Read-Only Status Validasi Dokter DPJP
+            $('#badge_status_dpjp_form')
+                .removeClass('bg-success text-white')
+                .addClass('bg-warning text-dark')
+                .text('Menunggu Konfirmasi DPJP');
+            $('#ket_status_dpjp_form').html('Setelah kantong disimpan, notifikasi otomatis akan dikirim ke akun Dokter DPJP pasien untuk melakukan konfirmasi &amp; validasi elektronik.');
 
             $('#btnHapusKantongForm').hide();
 
-            // Inisialisasi Petugas
+            // Inisialisasi Petugas & Penerima
             const sessionNik = "{{ session()->get('pegawai')->nik ?? '' }}";
             const sessionNama = "{{ session()->get('pegawai')->nama ?? '' }}";
+            initSelect2PetugasGeneric('#kantong_penerima_darah', '#modalFormKantongTransfusi', sessionNik, sessionNama);
             initSelect2PetugasGeneric('#kantong_petugas_1', '#modalFormKantongTransfusi', sessionNik, sessionNama);
             initSelect2PetugasGeneric('#kantong_petugas_2', '#modalFormKantongTransfusi');
 
@@ -1345,7 +1371,12 @@
             $('#kantong_no_kantong').val(kantong.no_kantong);
             $('#kantong_status').val(kantong.status || 'Berjalan');
             $('#kantong_jenis_darah').val(kantong.jenis_darah);
-            $('#kantong_golongan_darah').val(kantong.golongan_darah);
+
+            const golStatusPasien = (dataPasienTransfusi?.gol_darah || '-').trim();
+            const golKantong = (kantong.golongan_darah && kantong.golongan_darah !== '-') ? kantong.golongan_darah : (['A', 'B', 'AB', 'O', '-'].includes(golStatusPasien) ? golStatusPasien : '-');
+            $('#kantong_golongan_darah').val(golKantong);
+            $('#info_gol_darah_status_pasien').html(`Status pasien: <strong>${golStatusPasien}</strong>`);
+
             $('#kantong_rhesus').val(kantong.rhesus);
 
             if (kantong.tgl_kadaluarsa) {
@@ -1355,11 +1386,10 @@
             }
 
             if (kantong.waktu_penyerahan) {
-                $('#kantong_waktu_penyerahan').val(moment(kantong.waktu_penyerahan).format('DD-MM-YYYY HH:mm'));
+                $('#kantong_waktu_penyerahan').val(moment(kantong.waktu_penyerahan).format('YYYY-MM-DDTHH:mm'));
             } else {
                 $('#kantong_waktu_penyerahan').val('');
             }
-            $('#kantong_penerima_darah').val(kantong.penerima_darah || '');
 
             if (kantong.waktu_transfusi) {
                 $('#kantong_waktu_transfusi').val(moment(kantong.waktu_transfusi).format('DD-MM-YYYY HH:mm'));
@@ -1367,18 +1397,29 @@
                 $('#kantong_waktu_transfusi').val('');
             }
 
-            // Validasi & Konfirmasi Dokter DPJP
+            // Status Read-Only Validasi Dokter DPJP
             const isConfirmed = kantong.status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter';
-            $('#kantong_konfirmasi_dokter_toggle').prop('checked', isConfirmed);
-            $('#kantong_status_konfirmasi_dokter').val(kantong.status_konfirmasi_dokter || 'Belum Dikonfirmasi');
-            if (kantong.waktu_konfirmasi_dokter) {
-                $('#kantong_waktu_konfirmasi_dokter').val(moment(kantong.waktu_konfirmasi_dokter).format('DD-MM-YYYY HH:mm'));
+            if (isConfirmed) {
+                const tglKonf = kantong.waktu_konfirmasi_dokter ? moment(kantong.waktu_konfirmasi_dokter).format('DD-MM-YYYY HH:mm:ss') : '-';
+                const drKonf = kantong.dokter_konfirmasi?.nm_dokter || $('#info_transfusi_dpjp').text();
+                $('#badge_status_dpjp_form')
+                    .removeClass('bg-warning text-dark')
+                    .addClass('bg-success text-white')
+                    .text('Telah Dikonfirmasi DPJP');
+                $('#ket_status_dpjp_form').html(
+                    `Telah divalidasi oleh <strong>${drKonf}</strong> pada <strong class="font-monospace">${tglKonf}</strong>.` +
+                    (kantong.catatan_dokter ? `<br>Catatan Dokter: <em>"${kantong.catatan_dokter}"</em>` : '')
+                );
             } else {
-                $('#kantong_waktu_konfirmasi_dokter').val('');
+                $('#badge_status_dpjp_form')
+                    .removeClass('bg-success text-white')
+                    .addClass('bg-warning text-dark')
+                    .text('Menunggu Konfirmasi DPJP');
+                $('#ket_status_dpjp_form').html('Validasi konfirmasi dilakukan oleh Dokter DPJP melalui notifikasi monitoring transfusi darah.');
             }
-            $('#kantong_catatan_dokter').val(kantong.catatan_dokter || '');
 
-            // Petugas
+            // Petugas & Penerima Darah
+            initSelect2PetugasGeneric('#kantong_penerima_darah', '#modalFormKantongTransfusi', kantong.penerima_darah, kantong.penerima?.nama || kantong.penerima_darah);
             initSelect2PetugasGeneric('#kantong_petugas_1', '#modalFormKantongTransfusi', kantong.petugas_1, kantong.petugas1?.nama);
             initSelect2PetugasGeneric('#kantong_petugas_2', '#modalFormKantongTransfusi', kantong.petugas_2, kantong.petugas2?.nama);
 
@@ -1731,7 +1772,7 @@
                         html += `
                             <tr>
                                 <td class="text-nowrap">${tgl}</td>
-                                <td class="text-nowrap font-monospace">${item.jam_rawat || '-'}</td>
+                                <td class="text-nowrap">${item.jam_rawat || '-'}</td>
                                 <td class="text-nowrap fw-bold text-danger">${suhu} °C</td>
                                 <td class="text-nowrap">${nadi} x/m</td>
                                 <td class="text-nowrap">${tensi} mmHg</td>

@@ -1,10 +1,16 @@
+@php
+    $paketList = $paketList ?? \App\Models\PaketOperasi::orderBy('nm_perawatan', 'asc')->get(['kode_paket', 'nm_perawatan']);
+    $dokterList = $dokterList ?? \App\Models\Dokter::where('status', '1')->orderBy('nm_dokter', 'asc')->get(['kd_dokter', 'nm_dokter']);
+    $pegawaiList = $pegawaiList ?? \App\Models\Petugas::where('status', '1')->orderBy('nama', 'asc')->get(['nip', 'nama']);
+@endphp
+
 <!-- Modal Pengisian Laporan Operasi Komprehensif -->
 <div class="modal fade" id="modalLaporanOperasi" tabindex="-1" aria-labelledby="modalLaporanOperasiLabel" aria-hidden="true" style="z-index: 1060;">
     <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content border-0 shadow">
             
             <!-- Header Modal -->
-            <div class="modal-header bg-primary text-white py-2 px-3">
+            <div class="modal-header bg-primary text-white py-2 px-3 justify-content-between align-items-center">
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-file-earmark-medical-fill fs-5"></i>
                     <div>
@@ -12,11 +18,11 @@
                         <small class="text-white-50" style="font-size: 11px;">Rekam Medis Laporan Pembedahan Kamar Operasi (IBS)</small>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 ms-auto">
                     <button type="button" class="btn btn-outline-light btn-sm py-0.5 px-2 d-none" id="btnCetakLaporanModal" onclick="cetakLaporanOperasiAktif()" style="font-size: 11.5px;">
                         <i class="bi bi-printer me-1"></i> Cetak PDF
                     </button>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
             </div>
 
@@ -259,4 +265,237 @@
         </div>
     </div>
 </div>
+
+@push('script')
+    <script>
+        let aktifNoRawatLaporan = null;
+
+        $(document).ready(function() {
+            // Simpan Laporan Operasi
+            $('#btnSimpanLaporanOperasi').off('click').on('click', function() {
+                const form = $('#formLaporanOperasi');
+                if (!form[0].checkValidity()) {
+                    form[0].reportValidity();
+                    return;
+                }
+
+                const dataPayload = form.serialize() + '&_token={{ csrf_token() }}';
+
+                $.ajax({
+                    url: "{{ route('operasi.laporan.simpan') }}",
+                    type: "POST",
+                    data: dataPayload,
+                    beforeSend: function() {
+                        Swal.fire({
+                            title: 'Menyimpan Laporan Operasi...',
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+                    },
+                    success: function(resp) {
+                        Swal.fire('Berhasil!', resp.message || 'Laporan operasi berhasil disimpan.', 'success');
+                        $('#modalLaporanOperasi').modal('hide');
+                        if (typeof loadDataJadwalOperasi === 'function') {
+                            loadDataJadwalOperasi();
+                        }
+                    },
+                    error: function(xhr) {
+                        const msg = xhr.responseJSON?.message || 'Gagal menyimpan laporan operasi.';
+                        Swal.fire('Gagal!', msg, 'error');
+                    }
+                });
+            });
+        });
+
+        // Modal Laporan Operasi
+        function bukaModalLaporanOperasi(noRawat) {
+            aktifNoRawatLaporan = noRawat;
+            $('#formLaporanOperasi')[0].reset();
+            $('#laporan_no_rawat').val(noRawat);
+            $('#btnCetakLaporanModal').addClass('d-none');
+            $('#btnHapusLaporanModal').addClass('d-none');
+
+            Swal.fire({
+                title: 'Memuat Laporan Operasi...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.get("{{ route('operasi.laporan.detail') }}", {
+                no_rawat: noRawat
+            }).done(function(res) {
+                Swal.close();
+                const data = res?.data || {};
+                const isNew = !!res.is_new;
+
+                // Info Pasien
+                const reg = data.reg_periksa || {};
+                const pas = data.pasien || reg.pasien || {};
+                $('#lblLaporanNamaPasien').text(pas.nm_pasien || '-');
+                $('#lblLaporanNoRm').text(pas.no_rkm_medis || '-');
+                $('#lblLaporanNoRawat').text(noRawat);
+                $('#lblLaporanJkLahir').text(
+                    `${pas.jk === 'L' ? 'Laki-Laki' : 'Perempuan'} / ${pas.tgl_lahir || '-'}`);
+
+                const kamar = reg.kamar_inap && reg.kamar_inap.length > 0 ?
+                    (reg.kamar_inap[0]?.kamar?.bangsal?.nm_bangsal || reg.kamar_inap[0]?.kd_kamar || '-') :
+                    '-';
+                $('#lblLaporanKamar').text(kamar);
+
+                // Populate Form
+                $('#laporan_tgl_operasi').val(data.tgl_operasi ? moment(data.tgl_operasi).format(
+                    'YYYY-MM-DDTHH:mm') : moment().format('YYYY-MM-DDTHH:mm'));
+                $('#laporan_tgl_selesai').val(data.tgl_selesai ? moment(data.tgl_selesai).format(
+                    'YYYY-MM-DDTHH:mm') : moment().format('YYYY-MM-DDTHH:mm'));
+                $('#laporan_kategori').val(data.kategori || 'Elektive');
+                $('#laporan_jenis_anestesi').val(data.jenis_anestesi || 'GA');
+                $('#laporan_kode_paket').val(data.kode_paket || '');
+
+                $('#laporan_operator1').val(data.operator1 || '');
+                $('#laporan_dokter_anestesi').val(data.dokter_anestesi || '-');
+                $('#laporan_dr_anestesi_hadir').val(data.dr_anestesi_hadir || 'Ya');
+                $('#laporan_asisten_operator1').val(data.asisten_operator1 || '-');
+                $('#laporan_asisten_anestesi').val(data.asisten_anestesi || '-');
+                $('#laporan_asisten_operator2').val(data.asisten_operator2 || '-');
+                $('#laporan_dokter_anak').val(data.dokter_anak || '-');
+                $('#laporan_dr_anak_hadir').val(data.dr_anak_hadir || 'Tidak');
+                $('#laporan_onloop').val(data.onloop || '-');
+
+                $('#laporan_diagnosa_preop').val(data.diagnosa_preop || '');
+                $('#laporan_diagnosa_postop').val(data.diagnosa_postop || '');
+                $('#laporan_jaringan_insisi').val(data.jaringan_insisi || '');
+                $('#laporan_pemeriksaan_pa').val(data.pemeriksaan_pa || 'Tidak');
+                $('#laporan_narasi_operasi').val(data.laporan_operasi || '');
+
+                if (!isNew) {
+                    $('#btnCetakLaporanModal').removeClass('d-none');
+                    $('#btnHapusLaporanModal').removeClass('d-none');
+                }
+
+                $('#modalLaporanOperasi').modal('show');
+            }).fail(function(xhr) {
+                Swal.fire('Gagal!', xhr.responseJSON?.message || 'Gagal mengambil data laporan operasi.', 'error');
+            });
+        }
+
+        function cetakLaporanOperasiAktif() {
+            if (!aktifNoRawatLaporan) return;
+            const safeRawat = aktifNoRawatLaporan.replace(/\//g, '-');
+            const urlTemplate = "{{ route('operasi.laporan.cetak', ['no_rawat' => '__NO_RAWAT__']) }}";
+            window.open(urlTemplate.replace('__NO_RAWAT__', encodeURIComponent(safeRawat)), '_blank');
+        }
+
+        function hapusLaporanOperasiAktif() {
+            if (!aktifNoRawatLaporan) return;
+            Swal.fire({
+                title: 'Hapus Laporan Operasi?',
+                text: 'Data laporan operasi yang sudah tersimpan akan dihapus secara permanen.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                confirmButtonText: 'Ya, Hapus'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: "{{ route('operasi.laporan.hapus') }}",
+                        type: "DELETE",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            no_rawat: aktifNoRawatLaporan
+                        },
+                        success: function(res) {
+                            Swal.fire('Berhasil!', res.message || 'Laporan operasi berhasil dihapus.', 'success');
+                            $('#modalLaporanOperasi').modal('hide');
+                            if (typeof loadDataJadwalOperasi === 'function') {
+                                loadDataJadwalOperasi();
+                            }
+                        },
+                        error: function(xhr) {
+                            Swal.fire('Gagal!', xhr.responseJSON?.message || 'Gagal menghapus laporan operasi.', 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Insert Template Cepat Laporan Operasi
+        function insertTemplateLaporan(tipe) {
+            let tpl = '';
+            if (tipe === 'sc') {
+                tpl = `- Pasien posisi terlentang dalam anestesi spinal.
+- Dilakukan tindakan asepsis dan antisepsis pada lapangan operasi, kemudian dipasang doek steril.
+- Dilakukan insisi pfannenstiel / mediana inferior sepanjang ± 10 cm, menembus kutis, subkutis, fasia.
+- Fasia digunting ke kranial dan kaudal. Otot diregangkan secara tumpul.
+- Peritoneum dibuka secara tajam kemudian diperlebar.
+- Tampak uterus gravida aterm. Dilakukan plika vesikouterina dijepit, digunting melintang dan disisihkan ke kaudal.
+- Dilakukan sayatan semilunar pada SBR sampai menembus kavum uteri. Ketuban dipecahkan, jernih.
+- Bayi dilahirkan dengan meluksir kepala: Lahir bayi (Laki-laki / Perempuan), BB: ... gram, PB: ... cm, APGAR Score: .../...
+- Plasenta dilahirkan secara manual lengkap, insersi normal.
+- Kavum uteri dibersihkan dengan kasa steril, kontraksi uterus baik.
+- SBR dijahit dua lapis (two-layer). Perdarahan terkontrol.
+- Eksplorasi kedua adneksa dalam batas normal.
+- Rongga abdomen dibersihkan dari bekuan darah.
+- Dinding abdomen dijahit lapis demi lapis.
+- Kulit dijahit secara subkutikuler. Operasi selesai.`;
+            } else if (tipe === 'kuret') {
+                tpl = `- Pasien posisi litotomi dalam anestesi umum / sedasi.
+- Asepsis dan antisepsis genitalia eksterna dan vagina, pasang doek steril.
+- Pasang spekulum sims anterior dan posterior, portio dijepit dengan tenakulum pada arah jam 11.
+- Dilakukan sondase uterus: antefleksi / retrofleksi, ukuran ... cm.
+- Dilakukan kuretase secara bertahap dan sistematis searah jarum jam hingga kavum uteri bersih (teraba sensasi krip).
+- Didapatkan massa / jaringan konsepsi ± ... gram.
+- Tenakulum dan spekulum dilepas, perdarahan minimal.
+- Vagina dibersihkan dari sisa darah. Operasi selesai.`;
+            } else if (tipe === 'apendiktomi') {
+                tpl = `- Pasien posisi supine dalam anestesi general / spinal.
+- Tindakan aseptik dan antiseptik, drapping lapangan operasi.
+- Insisi McBurney ± 5 cm menembus kutis, subkutis, fasia oblikus eksternus.
+- Otot displit secara tumpul, peritoneum dibuka.
+- Identifikasi sekum dan apendiks: tampak apendiks inflamasi / perforasi.
+- Mesoapendiks diligasi dan dipotong. Basis apendiks diligasi ganda dan diamputasi.
+- Stump apendiks diinvaginasi dengan jahitan z-stitch / tabung purse string.
+- Perdarahan dirawat dengan baik, rongga abdomen dibersihkan.
+- Luka operasi ditutup lapis demi lapis. Operasi selesai.`;
+            } else if (tipe === 'hernia') {
+                tpl = `- Pasien posisi terlentang dalam anestesi spinal / general.
+- Asepsis dan antisepsis daerah inguinal, pasang doek steril.
+- Insisi transversal / oblique inguinal menembus kutis dan subkutis.
+- Fasia oblikus eksternus dibuka searah seratnya, funikulus spermatikus diidentifikasi dan dibebaskan.
+- Kantong hernia diidentifikasi, dibebaskan dari jaringan sekitarnya hingga leher kantong.
+- Kantong dibuka, isi dikembalikan ke kavum abdomen. Dilakukan ligasi tinggi kantong hernia.
+- Dilakukan hernioplasty / pemasangan mesh (bila diindikasikan).
+- Kontrol hemostasis, luka operasi ditutup bertingkat. Operasi selesai.`;
+            } else {
+                tpl = `- Pasien posisi tidur terlentang dalam narkose umum / regional.
+- Tindakan aseptik dan antisepsis lapangan operasi, pasang linen steril.
+- Dilakukan insisi lapangan operasi.
+- Dilakukan eksplorasi dan tindakan bedah...
+- Kontrol hemostasis dengan baik, hitung kasa dan instrumen lengkap.
+- Luka ditutup lapis demi lapis sampai kulit. Operasi selesai.`;
+            }
+
+            const current = $('#laporan_narasi_operasi').val();
+            if (current && current.trim().length > 0) {
+                Swal.fire({
+                    title: 'Timpa Laporan?',
+                    text: 'Area laporan sudah berisi teks. Apakah Anda ingin menggantinya dengan template baru?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Ya, Ganti',
+                    cancelButtonText: 'Batal'
+                }).then((res) => {
+                    if (res.isConfirmed) {
+                        $('#laporan_narasi_operasi').val(tpl);
+                    }
+                });
+            } else {
+                $('#laporan_narasi_operasi').val(tpl);
+            }
+        }
+    </script>
+@endpush
 

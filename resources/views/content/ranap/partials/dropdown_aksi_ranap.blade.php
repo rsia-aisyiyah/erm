@@ -426,6 +426,12 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             iconClass: 'is-asesmen',
                             items: [
                                 {
+                                    label: 'Laporan Operasi',
+                                    icon: 'bi bi-file-earmark-medical-fill text-primary',
+                                    onclick: `bukaModalLaporanOperasi('${noRawat}')`,
+                                    checked: row.reg_periksa?.laporan_operasi,
+                                },
+                                {
                                     label: 'Persetujuan Tindakan Anestesi',
                                     icon: 'bi bi-clipboard text-success',
                                     onclick: `showModalPersetujuanAnestesi('${noRawat}')`,

@@ -79,6 +79,22 @@ class PermintaanLabController extends Controller
             },
             'saranKesan',
             'pasien',
+            'dokter:kd_dokter,nm_dokter',
+            'regPeriksa' => function ($q) {
+                return $q->select('no_rawat', 'no_rkm_medis', 'umurdaftar', 'sttsumur')
+                    ->with([
+                        'kamarInap' => function ($kq) {
+                            $kq->select('no_rawat', 'diagnosa_awal', 'stts_pulang', 'tgl_masuk', 'jam_masuk')
+                                ->orderBy('tgl_masuk', 'desc')
+                                ->orderBy('jam_masuk', 'desc');
+                        },
+                        'diagnosaPasien' => function ($dq) {
+                            $dq->select('no_rawat', 'kd_penyakit', 'prioritas')
+                                ->with('penyakit:kd_penyakit,nm_penyakit')
+                                ->orderBy('prioritas', 'asc');
+                        },
+                    ]);
+            },
             'detailSaran' => function ($q) {
                 $q->join('dokter', 'rsia_saran_kesan.kd_dokter', '=', 'dokter.kd_dokter')
                     ->select(['noorder', 'created_at', 'updated_at', 'dokter.kd_dokter', 'dokter.nm_dokter', 'saran', 'kesan']);

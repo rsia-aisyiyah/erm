@@ -27,15 +27,19 @@
                 <input type="hidden" value="{{ session()->get('pegawai')->nik }}" name="kd_dokter">
             @endif
             <div class="col-md-6 col-lg-3 col-sm-12 d-flex align-items-end gap-2">
-                <button type="button" class="btn btn-outline-danger btn-sm" onclick="showTabelHasilKritis()" title="Monitoring Pelaporan Nilai Kritis">
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="showTabelHasilKritis()"
+                    title="Monitoring Pelaporan Nilai Kritis">
                     <i class="bi bi-exclamation-triangle-fill me-1"></i> Nilai Kritis
                 </button>
-                <button type="button" class="btn btn-danger btn-sm fw-bold text-nowrap" onclick="showModalTriasePreReg()" title="Input Triase Pasien Baru Sebelum Registrasi">
-                    <i class="bi bi-diagram-3-fill me-1"></i> + Triase Pre-Reg <span class="badge bg-white text-danger ms-1" id="badgeCountUnlinkedTriase">0</span>
+                <button type="button" class="btn btn-danger btn-sm fw-bold text-nowrap" onclick="showModalTriasePreReg()"
+                    title="Input Triase Pasien Baru Sebelum Registrasi">
+                    <i class="bi bi-diagram-3-fill me-1"></i> + Triase Pre-Reg <span class="badge bg-white text-danger ms-1"
+                        id="badgeCountUnlinkedTriase">0</span>
                 </button>
             </div>
         </div>
     </form>
+    @include('content.ugd.partials.dropdown_aksi_ugd')
     <div class="table-responsive">
         <table class="table table-responsive text-sm table-sm" id="tb_ugd" width="100%">
             <thead>
@@ -109,7 +113,8 @@
             let t1 = ''
             let t2 = ''
             tgl_awal = localStorage.getItem('tgl_awal') ? localStorage.getItem('tgl_awal') : splitTanggal(dateStart)
-            tgl_akhir = localStorage.getItem('tgl_akhir') ? localStorage.getItem('tgl_akhir') : splitTanggal(dateStart)
+            tgl_akhir = localStorage.getItem('tgl_akhir') ? localStorage.getItem('tgl_akhir') : splitTanggal(
+                dateStart)
             $('.tgl_awal').datepicker({
                 format: 'dd-mm-yyyy',
                 orientation: 'bottom',
@@ -189,7 +194,8 @@
                                 confirmButtonText: 'OK',
                             }).then((result) => {
                                 if (result.isConfirmed) {
-                                    window.location.href = (window.ERM_BASE_URL || "{{ url('/') }}");
+                                    window.location.href = (window.ERM_BASE_URL ||
+                                        "{{ url('/') }}");
                                 }
                             })
                         } else {
@@ -267,7 +273,8 @@
                             renderInfectionAlertRow(alertContainer, response.infection_alert, noRkmMedis);
                             if (response.infection_alert?.highest_risk === 'HIGH') {
                                 $(`#pasien[data-no-rkm-medis="${noRkmMedis}"]`)
-                                    .addClass('text-danger fw-bold').attr('onclick', `showLabInfectionAlert('${noRkmMedis}')`);
+                                    .addClass('text-danger fw-bold').attr('onclick',
+                                        `showLabInfectionAlert('${noRkmMedis}')`);
                             }
                         });
                 },
@@ -275,43 +282,9 @@
                         data: '',
                         title: '',
                         render: function(data, type, row, meta) {
-                            const pasien = row.pasien || {};
-                            const dokter = row.dokter || {};
-
-                            list = `<li><a class="dropdown-item" href="javascript:void(0)" onclick="modalSoapUgd('${row.no_rawat}')"><i class="bi bi-journal-medical text-info me-1"></i> CPPT</a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="modalPemeriksaanPenunjang('${row.no_rawat}')"><i class="bi bi-file-earmark-medical text-primary me-1"></i> Pemeriksaan Penunjang</a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="modalAsmedUgd('${row.no_rawat}')"><i class="bi bi-hospital text-danger me-1"></i> Asesmen Medis UGD ${cekList(row.asmed_igd)} </a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="modalAskepUgd('${row.no_rawat}')"><i class="bi bi-clipboard-pulse text-info me-1"></i> Asesmen Keperawatan UGD ${cekList(row.askep_igd)} </a></li>`;
-                            if ((pasien.jk || '').toUpperCase() === 'P') {
-                                list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="modalAskepKebidananUgd('${row.no_rawat}')"><i class="bi bi-gender-female text-danger me-1"></i> Asesmen Keperawatan Kebidanan ${cekList(row.askep_kebidanan)} </a></li>`;
-                            }
-                            if (pasien.tgl_lahir) {
-                                list += renderListsAsesmenNyeri(pasien.tgl_lahir, row.tgl_registrasi, row.no_rawat);
-                            }
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="hasilKritis('${row.no_rawat}')" data-id="${row.no_rawat}"><i class="bi bi-exclamation-triangle text-danger me-1"></i> Hasil Kritis</a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="detailPeriksa('${row.no_rawat}', 'Ralan')"><i class="bi bi-upload text-secondary me-1"></i> Upload Berkas Penunjang</a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="skoringTb('${row.no_rawat}')"><i class="bi bi-lungs text-danger me-1"></i> Skoring & Skrining TB ${cekList(row.skrining_tb)}</a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="listRiwayatPasien('${row.no_rkm_medis}')" data-id="${row.no_rkm_medis}"><i class="bi bi-clock-history text-secondary me-1"></i> Riwayat Pemeriksaan</a></li>`;
-
-                            if (row.kd_pj == 'A01' || row.kd_pj == 'A05') {
-                                list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="riwayatIcare('${pasien.no_peserta || ''}', '${dokter.mapping_dokter?.kd_dokter_bpjs || ''}')"><i class="bi bi-card-checklist text-primary me-1"></i> Riwayat Perawatan ICare</a></li>`;
-                            }
-
-                            if (row.umurdaftar > 13 && row.sttsumur === 'Th') {
-                                list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="showModalAsesmenResikoJatuhDewasa('${row.no_rawat}')"><i class="bi bi-person-exclamation text-danger me-1"></i> Asesmen Resiko Jatuh Dewasa</a></li>`;
-                            } else {
-                                list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="showModalAsesmenResikoJatuhAnak('${row.no_rawat}')"><i class="bi bi-person-exclamation text-danger me-1"></i> Asesmen Resiko Jatuh Anak</a></li>`;
-                            }
-                            list += `<li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="modalPermintaanObatRanap('${row.no_rawat}')"><i class="bi bi-cart-plus text-success me-1"></i> Permintaan Obat Pasien (UGD)</a></li>`;
-                            list += `<li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="modalPemberianObatRanap('${row.no_rawat}')"><i class="bi bi-capsule-pill text-primary me-1"></i> Jadwal & Pemberian Obat (E-MAR)</a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="showModalTransferPasien('${row.no_rawat}')"><i class="bi bi-arrow-left-right text-primary me-1"></i> Transfer Pasien Antar Ruang</a></li>`;
-                            list += `<li><a class="dropdown-item" href="javascript:void(0)" onclick="showModalAsesmenGeriatri('${row.no_rawat}')"><i class="bi bi-person-heart text-success me-1"></i> Asesmen Awal Geriatri ${cekList(row.asesmen_geriatri)}</a></li>`;
-
-                            if (row.triase_pre_reg) {
-                                list += `<li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="unlinkTriasePreReg('${row.no_rawat}', '${pasien.nm_pasien || ''}')"><i class="bi bi-link-45deg me-1"></i> Lepas Tautan Triase Pre-Reg</a></li>`;
-                            }
-                            button = '<div class="dropdown-center"><button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size:11px"><i class="bi bi-list-task"></i></button><ul class="dropdown-menu" style="font-size:12px">' + list + '</ul></div>'
-                            return button;
+                            // Komponen dropdown aksi terkategori dipisahkan di: resources/views/content/ugd/partials/dropdown_aksi_ugd.blade.php
+                            const listItems = buildCategorizedMenuUgd(row);
+                            return buildDropdownButtonUgd(meta.row, row.no_rawat, listItems);
                         }
                     },
                     {
@@ -330,9 +303,12 @@
                             }
                             const pasien = row.pasien || data || {};
                             const umurDaftar = hitungUmurDaftar(pasien.tgl_lahir, row.tgl_registrasi);
-                            const umur = `${umurDaftar.tahun} Th ${umurDaftar.bulan} Bln ${umurDaftar.hari} Hr`;
+                            const umur =
+                                `${umurDaftar.tahun} Th ${umurDaftar.bulan} Bln ${umurDaftar.hari} Hr`;
 
-                            const kamarInap = (row.kamar_inap && Object.keys(row.kamar_inap).length) ? `<button title="Pindah Kamar" class="btn btn-sm btn-success rounded-circle" type="button"><i class="bi bi-box-arrow-right"></i></button>` : '';
+                            const kamarInap = (row.kamar_inap && Object.keys(row.kamar_inap).length) ?
+                                `<button title="Pindah Kamar" class="btn btn-sm btn-success rounded-circle" type="button"><i class="bi bi-box-arrow-right"></i></button>` :
+                                '';
 
                             // Tentukan warna berdasarkan jenis kelamin
                             const badgeColor = pasien.jk == 'L' ? 'bg-info' : '';
@@ -353,7 +329,8 @@
                         title: 'Dokter',
                         data: 'dokter',
                         render: (data, type, row, meta) => {
-                            return (row.dokter && row.dokter.nm_dokter) ? row.dokter.nm_dokter : (data && data.nm_dokter ? data.nm_dokter : (row.kd_dokter || '-'));
+                            return (row.dokter && row.dokter.nm_dokter) ? row.dokter.nm_dokter : (data &&
+                                data.nm_dokter ? data.nm_dokter : (row.kd_dokter || '-'));
                         }
                     },
                     {
@@ -393,7 +370,8 @@
                             if (data.kd_pj == 'A03') {
                                 penjab = `<span class="text-danger"><b>${row.penjab.png_jawab}</b></span>`
                             } else if (data.kd_pj == 'A01' || row.penjab.kd_pj == 'A05') {
-                                penjab = `<span class="text-success"><b>${row.penjab.png_jawab} ${row.sep?.no_sep ? '<i class="fa fa-check text-success"></i>' : ''}</b></span>`
+                                penjab =
+                                    `<span class="text-success"><b>${row.penjab.png_jawab} ${row.sep?.no_sep ? '<i class="fa fa-check text-success"></i>' : ''}</b></span>`
                             }
 
                             return penjab;
@@ -431,24 +409,31 @@
                         render: (data, type, row, meta) => {
                             let ats = '';
                             let atsClass = '';
-                            if (row.triase_skala1.length > 0 || (row.triase_pre_reg && row.triase_pre_reg.skala_triase == '1')) {
+                            if (row.triase_skala1.length > 0 || (row.triase_pre_reg && row.triase_pre_reg
+                                    .skala_triase == '1')) {
                                 ats = `ATS I`
                                 atsClass = 'bg-danger text-white';
-                            } else if (row.triase_skala2.length > 0 || (row.triase_pre_reg && row.triase_pre_reg.skala_triase == '2')) {
+                            } else if (row.triase_skala2.length > 0 || (row.triase_pre_reg && row
+                                    .triase_pre_reg.skala_triase == '2')) {
                                 ats = `ATS II`
                                 atsClass = 'bg-warning text-dark';
-                            } else if (row.triase_skala3.length > 0 || (row.triase_pre_reg && row.triase_pre_reg.skala_triase == '3')) {
+                            } else if (row.triase_skala3.length > 0 || (row.triase_pre_reg && row
+                                    .triase_pre_reg.skala_triase == '3')) {
                                 ats = `ATS III`
                                 atsClass = 'bg-success text-white';
-                            } else if (row.triase_skala4.length > 0 || (row.triase_pre_reg && row.triase_pre_reg.skala_triase == '4')) {
+                            } else if (row.triase_skala4.length > 0 || (row.triase_pre_reg && row
+                                    .triase_pre_reg.skala_triase == '4')) {
                                 ats = `ATS IV`
                                 atsClass = 'bg-primary text-white';
-                            } else if (row.triase_skala5.length > 0 || (row.triase_pre_reg && row.triase_pre_reg.skala_triase == '5')) {
+                            } else if (row.triase_skala5.length > 0 || (row.triase_pre_reg && row
+                                    .triase_pre_reg.skala_triase == '5')) {
                                 ats = `ATS V`
                                 atsClass = 'bg-secondary text-white';
                             }
 
-                            let preBadge = row.triase_pre_reg ? `<div class="mt-1"><span class="badge bg-dark" style="font-size:9px;" title="Pre-Reg Linked: ${row.triase_pre_reg.id_triase}"><i class="bi bi-link-45deg"></i> Pre-Reg</span></div>` : '';
+                            let preBadge = row.triase_pre_reg ?
+                                `<div class="mt-1"><span class="badge bg-dark" style="font-size:9px;" title="Pre-Reg Linked: ${row.triase_pre_reg.id_triase}"><i class="bi bi-link-45deg"></i> Pre-Reg</span></div>` :
+                                '';
 
                             return `<div class="${atsClass} p-1 text-center" style="font-family:monospace">${ats}${preBadge}</div>`
                         }
@@ -482,7 +467,8 @@
                     if (res.resep_dokter.length) {
                         let no = 1;
                         $.map(res.resep_dokter, (rd) => {
-                            html = `<tr class="obat-${no}">
+                            html =
+                                `<tr class="obat-${no}">
                                                                                                                                                             <td>${rd.no_resep}</td>
                                                                                                                                                             <td>${rd.data_barang.nama_brng}</td>
                                                                                                                                                             <td class="jml-${no}">${rd.jml}</td>
@@ -499,7 +485,8 @@
                     if (res.resep_racikan.length) {
                         let no = 1;
                         $.map(res.resep_racikan, (rr) => {
-                            html = `<tr class="racikan-${no}">
+                            html =
+                                `<tr class="racikan-${no}">
                                                                                                                                                         <td>${rr.no_racik}</td>
                                                                                                                                                             <td>${rr.no_resep}</td>
                                                                                                                                                             <td>${rr.nama_racik}</td>
@@ -514,7 +501,8 @@
                             if (rr.detail_racikan.length) {
                                 html += `<tr><td colspan="2"></td><td colspan="5">`
                                 $.map(rr.detail_racikan, (dr) => {
-                                    html += `<span class="badge text-bg-success">${dr.databarang.nama_brng} ${dr.kandungan} mg</span> `
+                                    html +=
+                                        `<span class="badge text-bg-success">${dr.databarang.nama_brng} ${dr.kandungan} mg</span> `
                                 })
                                 html += `</td></tr>`
                             }
@@ -536,15 +524,18 @@
                 const kamarInapList = response.kamar_inap || [];
 
                 $('#formSoapUgd input[name="no_rawat"]').val(response.no_rawat || noRawat)
-                $('#formSoapUgd input[name="nm_pasien"]').val(`${pasien.nm_pasien || '-'} (${pasien.tgl_lahir ? hitungUmur(pasien.tgl_lahir) : '-'})`)
+                $('#formSoapUgd input[name="nm_pasien"]').val(
+                    `${pasien.nm_pasien || '-'} (${pasien.tgl_lahir ? hitungUmur(pasien.tgl_lahir) : '-'})`)
                 $('#formSoapUgd input[name="spesialis"]').val(dokter.kd_sps || '')
                 $('#formResepUgd input[name="no_rawat"]').val(response.no_rawat || noRawat)
                 $('#formResepUgd input[name="kd_dokter"]').val(response.kd_dokter || dokter.kd_dokter || '')
 
                 $('#formInfoPasienResep').find('input[name=no_rawat]').val(response.no_rawat || noRawat);
                 $('#formInfoPasienResep').find('input[name=no_rkm_medis]').val(response.no_rkm_medis || '');
-                $('#formInfoPasienResep').find('input[name=kd_dokter]').val(response.kd_dokter || dokter.kd_dokter || '');
-                $('#formInfoPasienResep').find('input[name=status_lanjut]').val((response.status_lanjut || '').toLowerCase());
+                $('#formInfoPasienResep').find('input[name=kd_dokter]').val(response.kd_dokter || dokter
+                    .kd_dokter || '');
+                $('#formInfoPasienResep').find('input[name=status_lanjut]').val((response.status_lanjut || '')
+                    .toLowerCase());
                 $('#formInfoPasienResep').find('input[name=kelasHarga]').val('ralan');
                 if (typeof setDepoResep === 'function') {
                     setDepoResep('RM', 1);
@@ -558,7 +549,9 @@
                 formInfoPasien.find('input[name=no_rawat]').val(noRawat);
                 formInfoPasien.find('input[name=no_rkm_medis]').val(response.no_rkm_medis || '');
                 formInfoPasien.find('input[name=pasien]').val(`${pasien.nm_pasien || '-'} (${pasien.jk || '-'})`);
-                formInfoPasien.find('input[name=tgl_lahir]').val(`${pasien.tgl_lahir ? formatTanggal(pasien.tgl_lahir) : '-'} (${pasien.tgl_lahir ? hitungUmur(pasien.tgl_lahir) : '-'})`);
+                formInfoPasien.find('input[name=tgl_lahir]').val(
+                    `${pasien.tgl_lahir ? formatTanggal(pasien.tgl_lahir) : '-'} (${pasien.tgl_lahir ? hitungUmur(pasien.tgl_lahir) : '-'})`
+                );
                 formInfoPasien.find('input[name=p_jawab]').val(response.p_jawab || '-');
                 formInfoPasien.find('input[name=penjab]').val(penjab.png_jawab || '-');
                 formInfoPasien.find('input[name=no_kartu]').val(pasien.no_kartu || '-');
@@ -575,6 +568,11 @@
                 })[0];
                 formInfoPasien.find('input[name=kamar]').val(kamar ? kamar.bangsal : '-');
                 formInfoPasien.find('input[name=diagnosa_awal]').val(kamar ? kamar.diagnosa_awal : '-');
+                formInfoPasien.find('input[name=kd_sps_dokter]').val(dokter.kd_sps || '');
+
+                if (typeof syncModalSoapUgdHeader === 'function') {
+                    syncModalSoapUgdHeader(response);
+                }
 
                 $('button[data-bs-toggle="tab"][data-bs-target="#tabSoapPaneUgd"]').trigger('click')
 
@@ -666,8 +664,14 @@
                             var html = '<div class="d-flex flex-column">';
                             skala1.forEach(function(item) {
                                 html += '<div class="form-check form-check-inline">';
-                                html += '<input class="form-check-input item-prereg-skala1" type="checkbox" name="skala1[' + item.kode_skala1 + ']" id="prereg_skala1_' + item.kode_skala1 + '" value="' + item.kode_skala1 + '" onchange="recalculatePreRegAts()">';
-                                html += '<label class="form-check-label text-nowrap" for="prereg_skala1_' + item.kode_skala1 + '">' + item.pengkajian_skala1 + '</label>';
+                                html +=
+                                    '<input class="form-check-input item-prereg-skala1" type="checkbox" name="skala1[' +
+                                    item.kode_skala1 + ']" id="prereg_skala1_' + item.kode_skala1 +
+                                    '" value="' + item.kode_skala1 +
+                                    '" onchange="recalculatePreRegAts()">';
+                                html +=
+                                    '<label class="form-check-label text-nowrap" for="prereg_skala1_' +
+                                    item.kode_skala1 + '">' + item.pengkajian_skala1 + '</label>';
                                 html += '</div>';
                             });
                             html += '</div>';
@@ -681,8 +685,14 @@
                             var html = '<div class="d-flex flex-column">';
                             skala2.forEach(function(item) {
                                 html += '<div class="form-check form-check-inline">';
-                                html += '<input class="form-check-input item-prereg-skala2" type="checkbox" name="skala2[' + item.kode_skala2 + ']" id="prereg_skala2_' + item.kode_skala2 + '" value="' + item.kode_skala2 + '" onchange="recalculatePreRegAts()">';
-                                html += '<label class="form-check-label text-nowrap" for="prereg_skala2_' + item.kode_skala2 + '">' + item.pengkajian_skala2 + '</label>';
+                                html +=
+                                    '<input class="form-check-input item-prereg-skala2" type="checkbox" name="skala2[' +
+                                    item.kode_skala2 + ']" id="prereg_skala2_' + item.kode_skala2 +
+                                    '" value="' + item.kode_skala2 +
+                                    '" onchange="recalculatePreRegAts()">';
+                                html +=
+                                    '<label class="form-check-label text-nowrap" for="prereg_skala2_' +
+                                    item.kode_skala2 + '">' + item.pengkajian_skala2 + '</label>';
                                 html += '</div>';
                             });
                             html += '</div>';
@@ -696,8 +706,14 @@
                             var html = '<div class="d-flex flex-column">';
                             skala3.forEach(function(item) {
                                 html += '<div class="form-check form-check-inline">';
-                                html += '<input class="form-check-input item-prereg-skala3" type="checkbox" name="skala3[' + item.kode_skala3 + ']" id="prereg_skala3_' + item.kode_skala3 + '" value="' + item.kode_skala3 + '" onchange="recalculatePreRegAts()">';
-                                html += '<label class="form-check-label text-nowrap" for="prereg_skala3_' + item.kode_skala3 + '">' + item.pengkajian_skala3 + '</label>';
+                                html +=
+                                    '<input class="form-check-input item-prereg-skala3" type="checkbox" name="skala3[' +
+                                    item.kode_skala3 + ']" id="prereg_skala3_' + item.kode_skala3 +
+                                    '" value="' + item.kode_skala3 +
+                                    '" onchange="recalculatePreRegAts()">';
+                                html +=
+                                    '<label class="form-check-label text-nowrap" for="prereg_skala3_' +
+                                    item.kode_skala3 + '">' + item.pengkajian_skala3 + '</label>';
                                 html += '</div>';
                             });
                             html += '</div>';
@@ -711,8 +727,14 @@
                             var html = '<div class="d-flex flex-column">';
                             skala4.forEach(function(item) {
                                 html += '<div class="form-check form-check-inline">';
-                                html += '<input class="form-check-input item-prereg-skala4" type="checkbox" name="skala4[' + item.kode_skala4 + ']" id="prereg_skala4_' + item.kode_skala4 + '" value="' + item.kode_skala4 + '" onchange="recalculatePreRegAts()">';
-                                html += '<label class="form-check-label text-nowrap" for="prereg_skala4_' + item.kode_skala4 + '">' + item.pengkajian_skala4 + '</label>';
+                                html +=
+                                    '<input class="form-check-input item-prereg-skala4" type="checkbox" name="skala4[' +
+                                    item.kode_skala4 + ']" id="prereg_skala4_' + item.kode_skala4 +
+                                    '" value="' + item.kode_skala4 +
+                                    '" onchange="recalculatePreRegAts()">';
+                                html +=
+                                    '<label class="form-check-label text-nowrap" for="prereg_skala4_' +
+                                    item.kode_skala4 + '">' + item.pengkajian_skala4 + '</label>';
                                 html += '</div>';
                             });
                             html += '</div>';
@@ -726,8 +748,14 @@
                             var html = '<div class="d-flex flex-column">';
                             skala5.forEach(function(item) {
                                 html += '<div class="form-check form-check-inline">';
-                                html += '<input class="form-check-input item-prereg-skala5" type="checkbox" name="skala5[' + item.kode_skala5 + ']" id="prereg_skala5_' + item.kode_skala5 + '" value="' + item.kode_skala5 + '" onchange="recalculatePreRegAts()">';
-                                html += '<label class="form-check-label text-nowrap" for="prereg_skala5_' + item.kode_skala5 + '">' + item.pengkajian_skala5 + '</label>';
+                                html +=
+                                    '<input class="form-check-input item-prereg-skala5" type="checkbox" name="skala5[' +
+                                    item.kode_skala5 + ']" id="prereg_skala5_' + item.kode_skala5 +
+                                    '" value="' + item.kode_skala5 +
+                                    '" onchange="recalculatePreRegAts()">';
+                                html +=
+                                    '<label class="form-check-label text-nowrap" for="prereg_skala5_' +
+                                    item.kode_skala5 + '">' + item.pengkajian_skala5 + '</label>';
                                 html += '</div>';
                             });
                             html += '</div>';
@@ -791,7 +819,8 @@
             $('#lblEditIdTriase').text('');
             $('#skala_triase_select').val('');
             $('#kategori_triase_select').val('');
-            $('.item-prereg-skala1, .item-prereg-skala2, .item-prereg-skala3, .item-prereg-skala4, .item-prereg-skala5').prop('checked', false);
+            $('.item-prereg-skala1, .item-prereg-skala2, .item-prereg-skala3, .item-prereg-skala4, .item-prereg-skala5')
+                .prop('checked', false);
             $('#ats_prereg_1, #ats_prereg_2, #ats_prereg_3, #ats_prereg_4, #ats_prereg_5').prop('checked', false);
             $('#btnSimpanTriasePreReg').html('<i class="bi bi-check-lg me-1"></i> Simpan Triase Pre-Registrasi');
         }
@@ -828,13 +857,15 @@
                 value: JSON.stringify(detailSkalaJson)
             });
 
-            $('#btnSimpanTriasePreReg').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...');
+            $('#btnSimpanTriasePreReg').prop('disabled', true).html(
+                '<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...');
             $.ajax({
                 url: '/erm/triase/prereg/simpan',
                 type: 'POST',
                 data: $.param(formData),
                 success: function(res) {
-                    $('#btnSimpanTriasePreReg').prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Simpan Triase Pre-Registrasi');
+                    $('#btnSimpanTriasePreReg').prop('disabled', false).html(
+                        '<i class="bi bi-check-lg me-1"></i> Simpan Triase Pre-Registrasi');
                     if (res.status === 'success') {
                         alertSuccessAjax(res.message);
                         $('#modalTriasePreReg').modal('hide');
@@ -849,7 +880,8 @@
                     }
                 },
                 error: function(xhr) {
-                    $('#btnSimpanTriasePreReg').prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Simpan Triase Pre-Registrasi');
+                    $('#btnSimpanTriasePreReg').prop('disabled', false).html(
+                        '<i class="bi bi-check-lg me-1"></i> Simpan Triase Pre-Registrasi');
                     alertErrorAjax(xhr.responseJSON?.message || 'Gagal menyimpan Triase Pre-Registrasi');
                 }
             });
@@ -870,12 +902,14 @@
 
                         let statusBadge = '<span class="badge bg-secondary">UNLINKED</span>';
                         if (item.status_link === 'LINKED') {
-                            statusBadge = `<span class="badge bg-success" title="Linked to ${item.no_rawat}"><i class="bi bi-link-45deg me-1"></i> ${item.no_rawat}</span>`;
+                            statusBadge =
+                                `<span class="badge bg-success" title="Linked to ${item.no_rawat}"><i class="bi bi-link-45deg me-1"></i> ${item.no_rawat}</span>`;
                         }
 
                         let deleteBtn = '';
                         if (item.status_link === 'UNLINKED') {
-                            deleteBtn = `<button class="btn btn-outline-danger btn-xs py-0 px-2 text-xs ms-1" onclick="hapusTriasePreReg('${item.id_triase}', '${item.nama_pasien_temp}')" title="Hapus Data"><i class="bi bi-trash"></i> Hapus</button>`;
+                            deleteBtn =
+                                `<button class="btn btn-outline-danger btn-xs py-0 px-2 text-xs ms-1" onclick="hapusTriasePreReg('${item.id_triase}', '${item.nama_pasien_temp}')" title="Hapus Data"><i class="bi bi-trash"></i> Hapus</button>`;
                         }
 
                         html += `<tr>
@@ -897,7 +931,8 @@
                         </tr>`;
                     });
                 } else {
-                    html = '<tr><td colspan="7" class="text-center py-3 text-muted">Belum ada riwayat data triase pre-registrasi.</td></tr>';
+                    html =
+                        '<tr><td colspan="7" class="text-center py-3 text-muted">Belum ada riwayat data triase pre-registrasi.</td></tr>';
                 }
                 $('#tbodyRiwayatTriasePreReg').html(html);
             });
@@ -941,7 +976,8 @@
                                 const keySkala = 'skala' + i;
                                 if (detail[keySkala] && Array.isArray(detail[keySkala])) {
                                     detail[keySkala].forEach(val => {
-                                        $(`.item-prereg-skala${i}[value="${val}"]`).prop('checked', true);
+                                        $(`.item-prereg-skala${i}[value="${val}"]`).prop('checked',
+                                            true);
                                     });
                                 }
                             }
@@ -951,7 +987,8 @@
                     applyCheckboxes();
                     setTimeout(applyCheckboxes, 400);
 
-                    $('#btnSimpanTriasePreReg').html('<i class="bi bi-check-circle-fill me-1"></i> Update Data Triase');
+                    $('#btnSimpanTriasePreReg').html(
+                        '<i class="bi bi-check-circle-fill me-1"></i> Update Data Triase');
                     $('#nav-form-tab').click();
                 } else {
                     alertErrorAjax(res.message || 'Gagal memuat detail Triase');
@@ -1049,7 +1086,8 @@
                         </tr>`;
                     });
                 } else {
-                    html = '<tr><td colspan="8" class="text-center py-3 text-muted">Tidak ada data Triase Pre-Registrasi unlinked yang tersedia.</td></tr>';
+                    html =
+                        '<tr><td colspan="8" class="text-center py-3 text-muted">Tidak ada data Triase Pre-Registrasi unlinked yang tersedia.</td></tr>';
                 }
                 $('#tbodyUnlinkedTriase').html(html);
             });
@@ -1061,7 +1099,9 @@
             $('#btnEksekusiLinkTriase').prop('disabled', false);
 
             if (targetLinkPasienJk && triaseJk && targetLinkPasienJk !== triaseJk) {
-                $('#textLinkMismatch').text(`Peringatan: Jenis Kelamin Registrasi (${targetLinkPasienJk == 'L' ? 'Laki-Laki' : 'Perempuan'}) TIDAK COCOK dengan Triase Pre-Reg (${triaseJk == 'L' ? 'Laki-Laki' : 'Perempuan'}). Harap periksa kembali!`);
+                $('#textLinkMismatch').text(
+                    `Peringatan: Jenis Kelamin Registrasi (${targetLinkPasienJk == 'L' ? 'Laki-Laki' : 'Perempuan'}) TIDAK COCOK dengan Triase Pre-Reg (${triaseJk == 'L' ? 'Laki-Laki' : 'Perempuan'}). Harap periksa kembali!`
+                );
                 $('#alertLinkMismatch').removeClass('d-none');
             } else {
                 $('#alertLinkMismatch').addClass('d-none');
@@ -1074,7 +1114,8 @@
                 return;
             }
 
-            $('#btnEksekusiLinkTriase').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Menautkan...');
+            $('#btnEksekusiLinkTriase').prop('disabled', true).html(
+                '<span class="spinner-border spinner-border-sm me-1"></span> Menautkan...');
             $.ajax({
                 url: '/erm/triase/prereg/link',
                 type: 'POST',
@@ -1084,7 +1125,8 @@
                     no_rawat: targetLinkNoRawat
                 },
                 success: function(res) {
-                    $('#btnEksekusiLinkTriase').prop('disabled', false).html('<i class="bi bi-link-45deg me-1"></i> Tautkan Data Triase Ini');
+                    $('#btnEksekusiLinkTriase').prop('disabled', false).html(
+                        '<i class="bi bi-link-45deg me-1"></i> Tautkan Data Triase Ini');
                     if (res.status === 'success') {
                         alertSuccessAjax(res.message);
                         $('#modalLinkTriasePreReg').modal('hide');
@@ -1103,7 +1145,8 @@
                     }
                 },
                 error: function(xhr) {
-                    $('#btnEksekusiLinkTriase').prop('disabled', false).html('<i class="bi bi-link-45deg me-1"></i> Tautkan Data Triase Ini');
+                    $('#btnEksekusiLinkTriase').prop('disabled', false).html(
+                        '<i class="bi bi-link-45deg me-1"></i> Tautkan Data Triase Ini');
                     alertErrorAjax(xhr.responseJSON?.message || 'Gagal menautkan Triase');
                 }
             });
@@ -1139,7 +1182,8 @@
                             }
                         },
                         error: function(xhr) {
-                            alertErrorAjax(xhr.responseJSON?.message || 'Gagal melepaskan tautan Triase');
+                            alertErrorAjax(xhr.responseJSON?.message ||
+                                'Gagal melepaskan tautan Triase');
                         }
                     });
                 }

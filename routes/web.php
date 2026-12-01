@@ -550,6 +550,8 @@ Route::middleware(['auth'])->group(function () {
 		Route::post('/observasi/simpan', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'simpanObservasi'])->name('transfusi-darah.observasi.simpan');
 		Route::delete('/observasi/hapus', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'hapusObservasi'])->name('transfusi-darah.observasi.hapus');
 		Route::get('/print', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'print'])->name('transfusi-darah.print');
+		Route::get('/notifikasi-dpjp', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'getNotifikasiDpjp'])->name('transfusi-darah.notifikasi-dpjp');
+		Route::post('/konfirmasi-dpjp/{id}', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'konfirmasiDpjp'])->name('transfusi-darah.konfirmasi-dpjp');
 	});
 
 	Route::get('audit-logs', [AuditLogController::class, 'get'])->name('audit-logs.get');

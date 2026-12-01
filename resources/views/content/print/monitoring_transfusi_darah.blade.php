@@ -3,37 +3,28 @@
 @section('content')
     <style>
         @page {
-            margin: 10px 18px 10px 18px;
+            margin: 14px 18px 18px 18px;
             size: A4 landscape;
         }
 
         body {
             font-family: Arial, Helvetica, 'DejaVu Sans', sans-serif;
             font-size: 8.5px;
-            line-height: 1.2;
-            color: #000;
+            line-height: 1.25;
+            color: #111;
         }
 
-        .rm-page {
-            width: 100%;
-            page-break-after: always;
-        }
-
-        .rm-page:last-child {
-            page-break-after: avoid;
-        }
-
-        /* Tabel Kop & Identitas */
+        /* Kop & Identitas Pasien */
         .kop-table {
             width: 100%;
             border-collapse: collapse;
             border: 1px solid #000;
-            margin-bottom: 0px;
+            margin-bottom: 0;
         }
 
         .kop-table td {
             vertical-align: middle;
-            padding: 3px 6px;
+            padding: 4px 7px;
         }
 
         .pasien-box-table {
@@ -47,507 +38,570 @@
             vertical-align: top;
         }
 
-        /* Judul Dokumen */
-        .rm-title-box {
+        .doc-title-bar {
             width: 100%;
             text-align: center;
             font-size: 11px;
             font-weight: bold;
-            padding: 4px;
+            padding: 4px 6px;
             border-left: 1px solid #000;
             border-right: 1px solid #000;
             border-bottom: 1px solid #000;
-            background-color: #f8fafc;
+            background-color: #f1f5f9;
             letter-spacing: 0.5px;
         }
 
-        /* Subheader Data Transfusi (2 Kolom) */
-        .sub-header-table {
+        .pasien-meta-bar {
             width: 100%;
             border-collapse: collapse;
             border-left: 1px solid #000;
             border-right: 1px solid #000;
             border-bottom: 1px solid #000;
+            margin-bottom: 10px;
             font-size: 8.5px;
+            background-color: #fafafa;
         }
 
-        .sub-header-table td {
-            padding: 2.5px 6px;
+        .pasien-meta-bar td {
+            padding: 3px 6px;
+            border-right: 1px solid #cbd5e1;
             vertical-align: top;
         }
 
-        /* Tabel Utama Matriks RM.60 */
-        .matrix-table {
+        .pasien-meta-bar td:last-child {
+            border-right: none;
+        }
+
+        /* Blok Kantong Dinamis */
+        .kantong-section {
+            margin-bottom: 12px;
+            border: 1px solid #000;
+        }
+
+        .kantong-header-bar {
             width: 100%;
             border-collapse: collapse;
-            border: 1px solid #000;
-            margin-top: 0px;
+            background-color: #e2e8f0;
+            border-bottom: 1px solid #000;
+        }
+
+        .kantong-header-bar td {
+            padding: 4px 7px;
+            vertical-align: middle;
+        }
+
+        .kantong-meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #000;
             font-size: 8px;
         }
 
-        .matrix-table th,
-        .matrix-table td {
-            border: 1px solid #000;
-            padding: 2.5px 4px;
+        .kantong-meta-table td {
+            padding: 3px 7px;
+            border-right: 1px solid #cbd5e1;
             vertical-align: top;
         }
 
-        .matrix-table th {
-            text-align: center;
-            font-weight: bold;
+        .kantong-meta-table td:last-child {
+            border-right: none;
+        }
+
+        /* Tabel Observasi Dinamis */
+        .obs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8px;
+        }
+
+        .obs-table thead {
+            display: table-header-group;
+        }
+
+        .obs-table tr {
+            page-break-inside: avoid;
+        }
+
+        .obs-table th,
+        .obs-table td {
+            border: 1px solid #334155;
+            padding: 3.5px 4.5px;
+            vertical-align: top;
+        }
+
+        .obs-table th {
             background-color: #f1f5f9;
-        }
-
-        .col-kondisi {
-            width: 16%;
-            font-weight: bold;
-            background-color: #f8fafc;
-            vertical-align: middle !important;
-        }
-
-        .col-stage {
-            width: 21%;
             text-align: center;
-        }
-
-        .col-stage-header {
             font-weight: bold;
-            font-size: 8.5px;
-        }
-
-        .col-stage-jam {
             font-size: 7.5px;
-            color: #333;
-            font-family: monospace;
-            display: block;
-            margin-top: 1px;
+            text-transform: uppercase;
+            color: #0f172a;
         }
 
-        /* Box Gejala Reaksi Transfusi */
-        .reaksi-cell-table {
-            width: 100%;
-            border-collapse: collapse;
+        .obs-table tbody tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 1.5px 5px;
+            border-radius: 3px;
             font-size: 7.5px;
-            text-align: left;
-        }
-
-        .reaksi-cell-table td {
-            border: none !important;
-            padding: 1px 2px;
-            vertical-align: top;
-        }
-
-        .reaksi-active {
             font-weight: bold;
-            color: #b91c1c;
+            border: 1px solid transparent;
+        }
+
+        .badge-dark {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        .badge-primary {
+            background-color: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+
+        .badge-success {
+            background-color: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+        }
+
+        .badge-warning {
+            background-color: #fef9c3;
+            color: #854d0e;
+            border-color: #fde047;
+        }
+
+        .badge-danger {
             background-color: #fee2e2;
-            padding: 0.5px 2px;
-            border-radius: 2px;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+
+        .badge-light {
+            background-color: #ffffff;
+            color: #1e293b;
+            border-color: #94a3b8;
+        }
+
+        .reaksi-pill {
+            display: inline-block;
+            background-color: #fee2e2;
+            color: #991b1b;
             border: 1px solid #f87171;
-            display: inline-block;
-        }
-
-        .reaksi-inactive {
-            color: #475569;
-        }
-
-        .reaksi-circle {
-            border: 1.5px solid #dc2626;
-            border-radius: 4px;
-            padding: 0.5px 3px;
+            padding: 0.5px 4px;
+            border-radius: 2px;
+            font-size: 7.5px;
             font-weight: bold;
-            color: #dc2626;
-            display: inline-block;
+            margin-right: 2px;
+            margin-bottom: 2px;
         }
 
-        /* QR Code & Signatures */
-        .qr-wrapper {
-            text-align: center;
-            padding: 2px;
-        }
-
-        .footer-note-table {
+        /* Blok Tanda Tangan QR Code */
+        .sign-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 3px;
-            font-size: 7.5px;
+            border-top: 1px solid #000;
+            page-break-inside: avoid;
         }
 
-        .footer-note-table td {
-            padding: 1px;
-            vertical-align: top;
+        .sign-table td {
+            padding: 5px 7px;
+            vertical-align: middle;
+        }
+
+        .doc-footer {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            font-size: 7.5px;
+            color: #475569;
         }
     </style>
 
-    @foreach ($daftarKantong as $kantongIdx => $kantong)
+    @php
+        $pasien = $regPeriksa->pasien ?? null;
+        $golPasien = $pasien->gol_darah ?? '-';
+        $jkText = ($pasien->jk ?? '') == 'L' ? 'Laki-Laki' : (($pasien->jk ?? '') == 'P' ? 'Perempuan' : '-');
+        $tglLahir = !empty($pasien->tgl_lahir) ? date('d-m-Y', strtotime($pasien->tgl_lahir)) : '-';
+        $ruangDisplay = $kamar->kamar->bangsal->nm_bangsal ?? ($kamar->kd_kamar ?? 'Rawat Inap');
+        $diagnosaAwal = $kamar->diagnosa_awal ?? ($regPeriksa->diagnosa_awal ?? '-');
+
+        $alamat = $pasien->alamat ?? '-';
+        if (!empty($pasien->kel->nm_kel)) {
+            $alamat .= ', ' . $pasien->kel->nm_kel;
+        }
+        if (!empty($pasien->kec->nm_kec)) {
+            $alamat .= ', ' . $pasien->kec->nm_kec;
+        }
+        if (!empty($pasien->kab->nm_kab)) {
+            $alamat .= ', ' . $pasien->kab->nm_kab;
+        }
+    @endphp
+
+    <!-- KOP RSIA & IDENTITAS PASIEN -->
+    <table class="kop-table">
+        <tr>
+            <td style="width: 55%; border-right: 1px solid #000;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 54px; padding: 0 6px 0 0; vertical-align: middle;">
+                            <img src="{{ asset('img/logo.png') }}" width="50px" alt="Logo">
+                        </td>
+                        <td style="padding: 0; vertical-align: middle;">
+                            <strong style="font-size: 10.5px; color: #0f172a;">RUMAH SAKIT IBU DAN ANAK AISYIYAH</strong><br>
+                            <strong style="font-size: 10px; color: #0f172a;">PEKAJANGAN - PEKALONGAN</strong><br>
+                            <span style="font-size: 7.5px; color: #334155;">Jl. Raya Pekajangan No. 610 Pekajangan -
+                                Pekalongan, 51172</span><br>
+                            <span style="font-size: 7.5px; color: #334155;">Telp. (0285) 785909 &bull; Email:
+                                pekajangan@rsiaaisyiyah.com &bull; Website: www.rsiaaisyiyah.com</span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td style="width: 45%; padding: 3px 7px;">
+                <table class="pasien-box-table">
+                    <tr>
+                        <td style="width: 72px; font-weight: bold;">Nama Pasien</td>
+                        <td style="width: 6px;">:</td>
+                        <td><strong style="font-size: 9.5px;">{{ $pasien->nm_pasien ?? '-' }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">No. RM / Rawat</td>
+                        <td>:</td>
+                        <td style="">
+                            <strong>{{ $regPeriksa->no_rkm_medis ?? '-' }}</strong> &bull;
+                            {{ $regPeriksa->no_rawat ?? '-' }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Tgl. Lahir / JK</td>
+                        <td>:</td>
+                        <td>{{ $tglLahir }} ({{ $jkText }}) &bull; <strong>Gol. Darah:
+                                {{ $golPasien }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Ruang / Kelas</td>
+                        <td>:</td>
+                        <td>{{ $ruangDisplay }}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- JUDUL LAPORAN -->
+    <div class="">
+        <table class="doc-title-bar">
+            <th>LAPORAN MONITORING TRANSFUSI DARAH / PRODUK DARAH [RM. 60]</th>
+        </table>
+    </div>
+
+    <!-- RINGKASAN KLINIS PASIEN -->
+    <table class="pasien-meta-bar">
+        <tr>
+            <td style="width: 28%;">
+                <strong style="color: #475569;">Dokter DPJP:</strong><br>
+                <strong>{{ $regPeriksa->dokter->nm_dokter ?? '-' }}</strong>
+            </td>
+            <td style="width: 30%;">
+                <strong style="color: #475569;">Diagnosis Awal:</strong><br>
+                {{ $diagnosaAwal }}
+            </td>
+            <td style="width: 30%;">
+                <strong style="color: #475569;">Alamat Pasien:</strong><br>
+                {{ $alamat }}
+            </td>
+            <td style="width: 12%; text-align: center;">
+                <strong style="color: #475569;">Total Kantong:</strong><br>
+                <span class="badge badge-dark">{{ $daftarKantong->count() }} Kantong</span>
+            </td>
+        </tr>
+    </table>
+
+    <!-- DAFTAR KANTONG & RIWAYAT OBSERVASI DINAMIS -->
+    @foreach ($daftarKantong as $kantong)
         @php
             $details = $kantong->details ?? collect();
 
-            // Mapping per tahap observasi sesuai form RM.60
-            $obsSebelum = $details->firstWhere('waktu_observasi', 'Sebelum Transfusi');
-            $obs15m     = $details->firstWhere('waktu_observasi', '15-30 Menit Transfusi');
-            $obs2h      = $details->firstWhere('waktu_observasi', '2 Jam Transfusi');
-            $obs2hPost  = $details->firstWhere('waktu_observasi', '2 Jam Pasca Transfusi');
+            $p1Nama = $kantong->petugas1->nama ?? ($kantong->petugas_1 ?? '-');
+            $p1Nip = $kantong->petugas_1 ?? '-';
+            $p2Nama = $kantong->petugas2->nama ?? ($kantong->petugas_2 ?? '-');
+            $p2Nip = $kantong->petugas_2 ?? '-';
+            $penerimaNama = $kantong->penerima->nama ?? $kantong->penerima_darah ?: '-';
 
-            $stages = [
-                [
-                    'key'    => 'sebelum',
-                    'title'  => 'SEBELUM TRANSFUSI *)',
-                    'obs'    => $obsSebelum,
-                ],
-                [
-                    'key'    => '15m',
-                    'title'  => '15-30 Menit TRANSFUSI',
-                    'obs'    => $obs15m,
-                ],
-                [
-                    'key'    => '2h',
-                    'title'  => '2 Jam TRANSFUSI',
-                    'obs'    => $obs2h,
-                ],
-                [
-                    'key'    => '2hPost',
-                    'title'  => '2 JAM PASCA TRANSFUSI',
-                    'obs'    => $obs2hPost,
-                ],
-            ];
+            $tglPenyerahan = $kantong->waktu_penyerahan
+                ? date('d-m-Y H:i', strtotime($kantong->waktu_penyerahan))
+                : '-';
+            $tglMulai = $kantong->waktu_transfusi ? date('d-m-Y H:i', strtotime($kantong->waktu_transfusi)) : '-';
+            $tglExp = $kantong->tgl_kadaluarsa ? date('d-m-Y', strtotime($kantong->tgl_kadaluarsa)) : '-';
 
-            // Petugas Pelaksana (Double Check)
-            $p1Nama = $kantong->petugas1->nama ?? $kantong->petugas_1 ?? '-';
-            $p1Nip  = $kantong->petugas_1 ?? '-';
-            $p2Nama = $kantong->petugas2->nama ?? $kantong->petugas_2 ?? '-';
-            $p2Nip  = $kantong->petugas_2 ?? '-';
+            $golDarahDisplay =
+                !empty($kantong->golongan_darah) && $kantong->golongan_darah !== '-'
+                    ? $kantong->golongan_darah
+                    : $golPasien;
 
-            // Timestamp penginputan & double check
+            // Timestamp penginputan & double check untuk QR Code
             $tglBuat = $kantong->created_at ? $kantong->created_at->format('d-m-Y H:i:s') : date('d-m-Y H:i:s');
             $tglDoubleCheck = $kantong->updated_at ? $kantong->updated_at->format('d-m-Y H:i:s') : $tglBuat;
 
-            // QR Code Text Petugas Transfusi Sesuai Permintaan
             $qrTextPetugas = "Telah dibuat dan ditandatangani secara elektronik oleh {$p1Nama} (NIP. {$p1Nip}) pada {$tglBuat} dan telah dikonfirmasi/double check oleh {$p2Nama} (NIP. {$p2Nip}) pada {$tglDoubleCheck}";
 
-            // Validasi / Konfirmasi Dokter DPJP
-            $drNama = $kantong->dokterKonfirmasi->nm_dokter ?? $regPeriksa->dokter->nm_dokter ?? '-';
-            $drKd   = $kantong->kd_dokter_konfirmasi ?? $regPeriksa->kd_dokter ?? '-';
-            $statusKonfirmasiDr = $kantong->status_konfirmasi_dokter ?? 'Telah Dikonfirmasi Dokter';
-            $tglKonfirmasiDr = $kantong->waktu_konfirmasi_dokter ? date('d-m-Y H:i:s', strtotime($kantong->waktu_konfirmasi_dokter)) : $tglDoubleCheck;
-            
-            // QR Code Text Validasi Dokter Sesuai Permintaan
-            $qrTextDokter = "Telah dilaporkan dan dikonfirmasi secara elektronik oleh Dokter DPJP: {$drNama} ({$drKd}) pada {$tglKonfirmasiDr}";
+            // Validasi & Konfirmasi Dokter DPJP
+            $drNama = $kantong->dokterKonfirmasi->nm_dokter ?? ($regPeriksa->dokter->nm_dokter ?? '-');
+            $drKd = $kantong->kd_dokter_konfirmasi ?? ($regPeriksa->kd_dokter ?? '-');
+            $isDrConfirmed = $kantong->status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter';
+            $tglKonfirmasiDr = $kantong->waktu_konfirmasi_dokter
+                ? date('d-m-Y H:i:s', strtotime($kantong->waktu_konfirmasi_dokter))
+                : '-';
 
-            // Format tanggal header
-            $tglPenyerahan = $kantong->waktu_penyerahan ? date('d-m-Y H:i', strtotime($kantong->waktu_penyerahan)) : '-';
-            $tglMulai = $kantong->waktu_transfusi ? date('d-m-Y H:i', strtotime($kantong->waktu_transfusi)) : '-';
-            $tglExp = $kantong->tgl_kadaluarsa ? date('d-m-Y', strtotime($kantong->tgl_kadaluarsa)) : '-';
+            $qrTextDokter = "Telah dilaporkan dan dikonfirmasi secara elektronik oleh Dokter DPJP: {$drNama} ({$drKd}) pada {$tglKonfirmasiDr}";
         @endphp
 
-        <div class="rm-page">
-            <!-- KOP RS & KOTAK IDENTITAS PASIEN -->
-            <table class="kop-table">
+        <div class="kantong-section">
+            <!-- Header Kantong -->
+            <table class="kantong-header-bar">
                 <tr>
-                    <td style="width: 58%; border-right: 1px solid #000;">
-                        <table style="width: 100%; border-collapse: collapse;">
-                            <tr>
-                                <td style="width: 55px; vertical-align: middle; padding: 0 4px 0 0;">
-                                    <img src="{{ asset('img/logo.png') }}" width="50px" alt="Logo">
-                                </td>
-                                <td style="vertical-align: middle; padding: 0;">
-                                    <strong style="font-size: 10px; color: #111;">RUMAH SAKIT IBU DAN ANAK AISYIYAH</strong><br>
-                                    <strong style="font-size: 10px; color: #111;">PEKAJANGAN - PEKALONGAN</strong><br>
-                                    <span style="font-size: 7.5px;">Jl. Raya Pekajangan No. 610 Pekajangan - Pekalongan, 51172</span><br>
-                                    <span style="font-size: 7.5px;">Telp. (0285) 785909 Email: rba610@gmail.com Website: www.rsiaaisyiyah.com</span>
-                                </td>
-                            </tr>
-                        </table>
+                    <td style="text-align: left;">
+                        <span class="badge badge-danger" style="font-size: 8.5px;">TRANSFUSI
+                            KE-{{ $kantong->transfusi_ke }}</span>
+                        &nbsp;<strong style="font-size: 9.5px; ">No. Kantong: #{{ $kantong->no_kantong }}</strong>
+                        &nbsp;&bull;&nbsp;<span class="badge badge-light">{{ $kantong->jenis_darah }}</span>
+                        &nbsp;<span class="badge badge-danger">Gol: {{ $golDarahDisplay }} (Rh
+                            {{ $kantong->rhesus }})</span>
                     </td>
-                    <td style="width: 42%; padding: 2px 6px;">
-                        <table class="pasien-box-table">
-                            <tr>
-                                <td style="width: 75px;">Nama</td>
-                                <td style="width: 6px;">:</td>
-                                <td><strong>{{ $regPeriksa->pasien->nm_pasien ?? '-' }}</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Tgl. Lahir</td>
-                                <td>:</td>
-                                <td>
-                                    {{ $regPeriksa->pasien->tgl_lahir ? date('d-m-Y', strtotime($regPeriksa->pasien->tgl_lahir)) : '-' }}
-                                    ({{ ($regPeriksa->pasien->jk ?? '') == 'L' ? 'Laki-Laki' : (($regPeriksa->pasien->jk ?? '') == 'P' ? 'Perempuan' : '-') }})
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>No. RM</td>
-                                <td>:</td>
-                                <td><strong style="font-family: monospace;">{{ $regPeriksa->no_rkm_medis ?? '-' }}</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Ruang/Kelas</td>
-                                <td>:</td>
-                                <td>{{ $kamar->kamar->bangsal->nm_bangsal ?? $kamar->kd_kamar ?? 'Rawat Inap' }}</td>
-                            </tr>
-                        </table>
+                    <td style="text-align: right;">
+                        Status Transfusi:
+                        @if ($kantong->status === 'Selesai')
+                            <span class="badge badge-success">SELESAI</span>
+                        @elseif($kantong->status === 'Dihentikan Reaksi')
+                            <span class="badge badge-danger">DIHENTIKAN REAKSI</span>
+                        @else
+                            <span class="badge badge-primary">BERJALAN</span>
+                        @endif
+                        &nbsp;
+                        @if ($isDrConfirmed)
+                            <span class="badge badge-success m-0">DIKONFIRMASI DPJP</span>
+                        @else
+                            <span class="badge badge-warning m-0">MENUNGGU KONFIRMASI DPJP</span>
+                        @endif
                     </td>
                 </tr>
             </table>
 
-            <!-- JUDUL DOKUMEN -->
-            <div class="rm-title-box">
-                MONITORING TRANSFUSI DARAH/PRODUK DARAH
-            </div>
-
-            <!-- SUB-HEADER INFORMASI TRANFUSI (KIRI & KANAN SESUAI DOKUMEN FISIK) -->
-            <table class="sub-header-table">
+            <!-- Metadata Kantong -->
+            <table class="kantong-meta-table">
                 <tr>
-                    <!-- Kolom Kiri -->
-                    <td style="width: 50%; border-right: 1px solid #000; padding: 3px 6px;">
-                        <table style="width: 100%; border-collapse: collapse;">
-                            <tr>
-                                <td style="width: 140px;">Golongan Darah</td>
-                                <td style="width: 6px;">:</td>
-                                <td><strong>{{ $kantong->golongan_darah }} (Rh {{ $kantong->rhesus }})</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Jenis Darah/ Komponen</td>
-                                <td>:</td>
-                                <td><strong>{{ $kantong->jenis_darah }}</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Tanggal Kadaluarsa</td>
-                                <td>:</td>
-                                <td>{{ $tglExp }}</td>
-                            </tr>
-                            <tr>
-                                <td>Transfusi Ke</td>
-                                <td>:</td>
-                                <td><strong>{{ $kantong->transfusi_ke }}</strong></td>
-                            </tr>
-                        </table>
+                    <td style="width: 18%;">
+                        <strong style="color: #475569;">Waktu Mulai Transfusi:</strong><br>
+                        <strong>{{ $tglMulai }} WIB</strong>
                     </td>
-
-                    <!-- Kolom Kanan -->
-                    <td style="width: 50%; padding: 3px 6px;">
-                        <table style="width: 100%; border-collapse: collapse;">
-                            <tr>
-                                <td style="width: 185px;">Waktu Penyerahan (tanggal & jam)</td>
-                                <td style="width: 6px;">:</td>
-                                <td>{{ $tglPenyerahan }}</td>
-                            </tr>
-                            <tr>
-                                <td>Nomor Kantong Darah</td>
-                                <td>:</td>
-                                <td><strong style="font-family: monospace; font-size: 9px;">{{ $kantong->no_kantong }}</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Penerima Darah</td>
-                                <td>:</td>
-                                <td>{{ $kantong->penerima_darah ?: '-' }}</td>
-                            </tr>
-                            <tr>
-                                <td>Nama & Tanda Tangan</td>
-                                <td>:</td>
-                                <td>{{ $p1Nama }}</td>
-                            </tr>
-                            <tr>
-                                <td>Waktu Transfusi (tanggal & jam)</td>
-                                <td>:</td>
-                                <td><strong>{{ $tglMulai }} WIB</strong></td>
-                            </tr>
-                        </table>
+                    <td style="width: 14%;">
+                        <strong style="color: #475569;">Tgl. Kadaluarsa:</strong><br>
+                        {{ $tglExp }}
+                    </td>
+                    <td style="width: 20%;">
+                        <strong style="color: #475569;">Waktu Penyerahan BDRS:</strong><br>
+                        {{ $tglPenyerahan }}
+                    </td>
+                    <td style="width: 20%;">
+                        <strong style="color: #475569;">Penerima Darah:</strong><br>
+                        {{ $penerimaNama }}
+                    </td>
+                    <td style="width: 28%;">
+                        <strong style="color: #475569;">Perawat Pelaksana (Double Check):</strong><br>
+                        1. {{ $p1Nama }} &nbsp;|&nbsp; 2. {{ $p2Nama }}
                     </td>
                 </tr>
             </table>
 
-            <!-- TABEL UTAMA MATRIKS OBSERVASI (PERSIS SEPERTI DOKUMEN FISIK) -->
-            <table class="matrix-table">
+            <!-- Tabel Observasi Berkala Dinamis (Mencetak Semua Baris Observasi Secara Kronologis) -->
+            <table class="obs-table">
                 <thead>
                     <tr>
-                        <th class="col-kondisi" style="width: 18%;">KONDISI</th>
-                        @foreach ($stages as $stg)
-                            @php
-                                $waktuStr = '-';
-                                if ($stg['obs'] && $stg['obs']->tgl_monitoring) {
-                                    $waktuStr = date('H:i', strtotime($stg['obs']->tgl_monitoring)) . ' WIB';
-                                }
-                            @endphp
-                            <th class="col-stage">
-                                <span class="col-stage-header">{{ $stg['title'] }}</span>
-                                <span class="col-stage-jam">({{ $waktuStr }})</span>
-                            </th>
-                        @endforeach
+                        <th style="width: 22px;">No</th>
+                        <th style="width: 78px;">Waktu Monitoring</th>
+                        <th style="width: 92px;">Tahap Observasi</th>
+                        <th style="width: 66px;">Keadaan Umum</th>
+                        <th style="width: 44px;">Suhu (°C)</th>
+                        <th style="width: 46px;">Nadi (x/m)</th>
+                        <th style="width: 58px;">TD (mmHg)</th>
+                        <th style="width: 42px;">RR (x/m)</th>
+                        <th style="width: 72px;">Vol &amp; Warna Urin</th>
+                        <th style="width: 145px;">Gejala &amp; Tanda Reaksi</th>
+                        <th>Evaluasi / Tindakan &amp; Lapor DPJP</th>
+                        <th style="width: 88px;">Perawat Pemantau</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Baris 1: Keadaan Umum -->
-                    <tr>
-                        <td class="col-kondisi">Keadaan Umum</td>
-                        @foreach ($stages as $stg)
-                            <td class="text-center" style="text-align: center;">
-                                {{ $stg['obs']->keadaan_umum ?: '-' }}
+                    @forelse ($details as $idx => $obs)
+                        @php
+                            $tglMon = $obs->tgl_monitoring ? date('d-m-Y H:i', strtotime($obs->tgl_monitoring)) : '-';
+                            $perawatObs = $obs->petugas->nama ?? ($obs->nip_petugas ?? '-');
+
+                            $urinParts = [];
+                            if (!empty($obs->volume_urin)) {
+                                $urinParts[] = $obs->volume_urin . ' ml';
+                            }
+                            if (!empty($obs->warna_urin)) {
+                                $urinParts[] = $obs->warna_urin;
+                            }
+
+                            $reaksiList = [];
+                            if ($obs->reaksi_urtikaria == '1') {
+                                $reaksiList[] = 'Urtikaria';
+                            }
+                            if ($obs->reaksi_demam == '1') {
+                                $reaksiList[] = 'Demam';
+                            }
+                            if ($obs->reaksi_gatal == '1') {
+                                $reaksiList[] = 'Gatal';
+                            }
+                            if ($obs->reaksi_takikardi == '1') {
+                                $reaksiList[] = 'Takikardi';
+                            }
+                            if ($obs->reaksi_nyeri_dada == '1') {
+                                $reaksiList[] = 'Nyeri Dada';
+                            }
+                            if ($obs->reaksi_nyeri_kepala == '1') {
+                                $reaksiList[] = 'Nyeri Kepala';
+                            }
+                            if ($obs->reaksi_syok == '1') {
+                                $reaksiList[] = 'Syok**';
+                            }
+                            if ($obs->reaksi_sesak_napas == '1') {
+                                $reaksiList[] = 'Sesak Napas**';
+                            }
+                            if ($obs->reaksi_hematuria == '1') {
+                                $reaksiList[] = 'Hematuria**';
+                            }
+                            if (!empty($obs->gejala_lain)) {
+                                $reaksiList[] = $obs->gejala_lain;
+                            }
+                        @endphp
+                        <tr>
+                            <td style="text-align: center; ">{{ $idx + 1 }}</td>
+                            <td style="text-align: center;">
+                                <strong>{{ $tglMon }}</strong>
                             </td>
-                        @endforeach
-                    </tr>
-
-                    <!-- Baris 2: Suhu Tubuh -->
-                    <tr>
-                        <td class="col-kondisi">Suhu Tubuh</td>
-                        @foreach ($stages as $stg)
-                            <td class="text-center" style="text-align: center;">
-                                {{ $stg['obs'] && $stg['obs']->suhu ? $stg['obs']->suhu . ' °C' : '-' }}
-                            </td>
-                        @endforeach
-                    </tr>
-
-                    <!-- Baris 3: Nadi -->
-                    <tr>
-                        <td class="col-kondisi">Nadi</td>
-                        @foreach ($stages as $stg)
-                            <td class="text-center" style="text-align: center;">
-                                {{ $stg['obs'] && $stg['obs']->nadi ? $stg['obs']->nadi . ' x/menit' : '-' }}
-                            </td>
-                        @endforeach
-                    </tr>
-
-                    <!-- Baris 4: Tekanan Darah -->
-                    <tr>
-                        <td class="col-kondisi">Tekanan Darah</td>
-                        @foreach ($stages as $stg)
-                            <td class="text-center" style="text-align: center;">
-                                {{ $stg['obs'] && $stg['obs']->tensi ? $stg['obs']->tensi . ' mmHg' : '-' }}
-                            </td>
-                        @endforeach
-                    </tr>
-
-                    <!-- Baris 5: Respiratory Rate -->
-                    <tr>
-                        <td class="col-kondisi">Respiratory Rate</td>
-                        @foreach ($stages as $stg)
-                            <td class="text-center" style="text-align: center;">
-                                {{ $stg['obs'] && $stg['obs']->respirasi ? $stg['obs']->respirasi . ' x/menit' : '-' }}
-                            </td>
-                        @endforeach
-                    </tr>
-
-                    <!-- Baris 6: Volume & Warna Urin -->
-                    <tr>
-                        <td class="col-kondisi">Volume &amp; Warna Urin</td>
-                        @foreach ($stages as $stg)
-                            <td class="text-center" style="text-align: center;">
-                                @php
-                                    $urinText = [];
-                                    if ($stg['obs'] && $stg['obs']->volume_urin) $urinText[] = $stg['obs']->volume_urin . ' ml';
-                                    if ($stg['obs'] && $stg['obs']->warna_urin) $urinText[] = '(' . $stg['obs']->warna_urin . ')';
-                                @endphp
-                                {{ count($urinText) > 0 ? implode(' ', $urinText) : '-' }}
-                            </td>
-                        @endforeach
-                    </tr>
-
-                    <!-- Baris 7: Gejala & Tanda Reaksi Transfusi yang ditemukan *) -->
-                    <tr>
-                        <td class="col-kondisi">
-                            Gejala &amp; Tanda Reaksi Transfusi yang ditemukan *)
-                        </td>
-                        @foreach ($stages as $stg)
-                            @php
-                                $obs = $stg['obs'];
-                                $hasUrtikaria = $obs && $obs->reaksi_urtikaria == '1';
-                                $hasDemam     = $obs && $obs->reaksi_demam == '1';
-                                $hasGatal     = $obs && $obs->reaksi_gatal == '1';
-                                $hasTakikardi = $obs && $obs->reaksi_takikardi == '1';
-                                $hasHematuria = $obs && $obs->reaksi_hematuria == '1';
-
-                                $hasNyeriDada   = $obs && $obs->reaksi_nyeri_dada == '1';
-                                $hasNyeriKepala = $obs && $obs->reaksi_nyeri_kepala == '1';
-                                $hasSyok        = $obs && $obs->reaksi_syok == '1';
-                                $hasSesak       = $obs && $obs->reaksi_sesak_napas == '1';
-                            @endphp
+                            <td><strong>{{ $obs->waktu_observasi }}</strong></td>
+                            <td style="text-align: center;">{{ $obs->keadaan_umum ?: '-' }}</td>
+                            <td style="text-align: center;">{{ $obs->suhu ? $obs->suhu : '-' }}</td>
+                            <td style="text-align: center;">{{ $obs->nadi ?: '-' }}</td>
+                            <td style="text-align: center;">{{ $obs->tensi ?: '-' }}</td>
+                            <td style="text-align: center;">{{ $obs->respirasi ?: '-' }}</td>
+                            <td style="text-align: center;">{{ count($urinParts) ? implode(' / ', $urinParts) : '-' }}</td>
                             <td>
-                                <table class="reaksi-cell-table">
-                                    <tr>
-                                        <!-- Kolom Kiri Gejala -->
-                                        <td style="width: 50%;">
-                                            <span class="{{ $hasUrtikaria ? 'reaksi-circle' : 'reaksi-inactive' }}">urtikaria</span><br>
-                                            <span class="{{ $hasDemam ? 'reaksi-circle' : 'reaksi-inactive' }}">demam</span><br>
-                                            <span class="{{ $hasGatal ? 'reaksi-circle' : 'reaksi-inactive' }}">gatal</span><br>
-                                            <span class="{{ $hasTakikardi ? 'reaksi-circle' : 'reaksi-inactive' }}">takikardi</span><br>
-                                            <span class="{{ $hasHematuria ? 'reaksi-circle' : 'reaksi-inactive' }}">hematuria/hemoglobinuria**</span>
-                                        </td>
-                                        <!-- Kolom Kanan Gejala -->
-                                        <td style="width: 50%;">
-                                            <span class="{{ $hasNyeriDada ? 'reaksi-circle' : 'reaksi-inactive' }}">nyeri dada</span><br>
-                                            <span class="{{ $hasNyeriKepala ? 'reaksi-circle' : 'reaksi-inactive' }}">nyeri kepala</span><br>
-                                            <span class="{{ $hasSyok ? 'reaksi-circle' : 'reaksi-inactive' }}">Syok**</span><br>
-                                            <span class="{{ $hasSesak ? 'reaksi-circle' : 'reaksi-inactive' }}">sesak napas**</span>
-                                            @if($obs && !empty($obs->gejala_lain))
-                                                <br><span class="reaksi-circle" style="margin-top:1px;">{{ $obs->gejala_lain }}</span>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                </table>
+                                @if (count($reaksiList) > 0)
+                                    <ul type="disc" style="margin-left: 6px;padding:0">
+                                        @foreach ($reaksiList as $r)
+                                            <li style="color: #c20f08; font-weight: bold;">{{ $r }}</li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    <span style="color: #166534; font-weight: bold;">Aman (Tidak Ada Reaksi)</span>
+                                @endif
                             </td>
-                        @endforeach
-                    </tr>
+                            <td>
+                                {{ $obs->keterangan_evaluasi ?: '-' }}
+                                @if (($obs->lapor_dokter ?? '') === 'Sudah')
+                                    <br>
+                                    <span style="font-size: 7px; color: #1e40af; font-weight: bold;">
+                                        &bull; Dilaporkan ke
+                                        DPJP{{ $obs->waktu_lapor ? ' (' . date('d-m-Y H:i', strtotime($obs->waktu_lapor)) . ')' : '' }}
+                                    </span>
+                                @endif
+                            </td>
+                            <td><strong>{{ $perawatObs }}</strong></td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="12" style="text-align: center; color: #64748b; padding: 8px;">
+                                <em>Belum ada catatan pemantauan observasi klinis berkala untuk kantong darah ini.</em>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
 
-                    <!-- Baris 8: Tanda Tangan QR Petugas Pelaksana (Double Check) -->
-                    <tr>
-                        <td class="col-kondisi">
-                            Nama Perawat yang melakukan transfusi (double check)
-                        </td>
-                        <td colspan="2" style="vertical-align: middle; padding: 4px 6px;">
+            <!-- BLOK PENGESAHAN QR CODE PETUGAS (DOUBLE CHECK) & VALIDASI DOKTER DPJP -->
+            <table class="sign-table">
+                <tr>
+                    <!-- Kiri: QR Code Perawat Pelaksana & Double Check -->
+                    <td style="width: 50%; border-right: 1px solid #000;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 58px; padding: 0; text-align: center; vertical-align: middle;">
+                                    <img src="data:image/png;base64,{!! DNS2D::getBarcodePNG($qrTextPetugas, 'QRCODE', 2.3, 2.3) !!}" height="52" width="52"
+                                        style="border: 1px solid #cbd5e1; padding: 1px;" alt="QR Petugas" />
+                                </td>
+                                <td style="padding: 0 0 0 8px; vertical-align: middle; font-size: 8px;">
+                                    <strong style="color: #0f172a;">VERIFIKASI ELEKTRONIK PETUGAS (DOUBLE
+                                        CHECK)</strong><br>
+                                    1. Pelaksana: <strong>{{ $p1Nama }}</strong> (NIP. {{ $p1Nip }})<br>
+                                    2. Double Check: <strong>{{ $p2Nama }}</strong> (NIP. {{ $p2Nip }})<br>
+                                    <span style="font-size: 7px; color: #475569;">
+                                        Dibuat &amp; dikonfirmasi secara elektronik &bull; {{ $tglBuat }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+
+                    <!-- Kanan: Validasi & Konfirmasi Dokter DPJP -->
+                    <td style="width: 50%; background-color: #fcfcfc;">
+                        @if ($isDrConfirmed)
                             <table style="width: 100%; border-collapse: collapse;">
                                 <tr>
-                                    <td style="width: 60px; vertical-align: middle; text-align: center; border: none; padding: 0;">
-                                        <img src="data:image/png;base64,{!! DNS2D::getBarcodePNG($qrTextPetugas, 'QRCODE', 2.3, 2.3) !!}" height="52" width="52" style="border: 1px solid #ccc; padding: 1px;" alt="QR Petugas" />
+                                    <td style="width: 58px; padding: 0; text-align: center; vertical-align: middle;">
+                                        <img src="data:image/png;base64,{!! DNS2D::getBarcodePNG($qrTextDokter, 'QRCODE', 2.3, 2.3) !!}" height="52"
+                                            width="52" style="border: 1px solid #cbd5e1; padding: 1px;"
+                                            alt="QR Dokter" />
                                     </td>
-                                    <td style="vertical-align: middle; padding-left: 6px; border: none; font-size: 8px;">
-                                        <strong>1. {{ $p1Nama }}</strong> (NIP: {{ $p1Nip }})<br>
-                                        <strong>2. {{ $p2Nama }}</strong> (NIP: {{ $p2Nip }})<br>
-                                        <span style="font-size: 7px; color: #475569;">
-                                            Ditandatangani secara elektronik &bull; {{ $tglBuat }}
-                                        </span>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-
-                        <!-- VALIDASI & KONFIRMASI DOKTER DPJP (TAMBAHAN KOLOM/BARIS SESUAI REQUEST) -->
-                        <td colspan="2" style="vertical-align: middle; padding: 4px 6px; background-color: #fcfcfc;">
-                            <table style="width: 100%; border-collapse: collapse;">
-                                <tr>
-                                    <td style="width: 60px; vertical-align: middle; text-align: center; border: none; padding: 0;">
-                                        <img src="data:image/png;base64,{!! DNS2D::getBarcodePNG($qrTextDokter, 'QRCODE', 2.3, 2.3) !!}" height="52" width="52" style="border: 1px solid #ccc; padding: 1px;" alt="QR Dokter" />
-                                    </td>
-                                    <td style="vertical-align: middle; padding-left: 6px; border: none; font-size: 8px;">
-                                        <strong style="color: #1e3a8a;">STATUS TELAH DIKONFIRMASI DOKTER</strong><br>
+                                    <td style="padding: 0 0 0 8px; vertical-align: middle; font-size: 8px;">
+                                        <strong style="color: #1e3a8a;">STATUS TELAH DIKONFIRMASI DOKTER DPJP</strong><br>
                                         Dokter DPJP: <strong>{{ $drNama }}</strong><br>
                                         <span style="font-size: 7px; color: #166534; font-weight: bold;">
-                                            &check; Status transfusi telah dilaporkan &amp; dikonfirmasi DPJP
-                                        </span><br>
-                                        <span style="font-size: 7px; color: #64748b;">
-                                            Waktu Verifikasi: {{ $tglKonfirmasiDr }}
+                                            Status transfusi telah dilaporkan &amp; dikonfirmasi DPJP pada
+                                            {{ $tglKonfirmasiDr }}
                                         </span>
-                                        @if(!empty($kantong->catatan_dokter))
-                                            <br><span style="font-size: 7px; color: #333; font-style: italic;">Instruksi: "{{ $kantong->catatan_dokter }}"</span>
+                                        @if (!empty($kantong->catatan_dokter))
+                                            <br><span style="font-size: 7.5px; color: #1e293b; font-style: italic;">Catatan
+                                                DPJP: "{{ $kantong->catatan_dokter }}"</span>
                                         @endif
                                     </td>
                                 </tr>
                             </table>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <!-- CATATAN KAKI & NOMOR FORM RM.60 -->
-            <table class="footer-note-table">
-                <tr>
-                    <td style="width: 70%; text-align: left;">
-                        <span>*) Lingkari gejala yang ditemukan</span><br>
-                        <span>**) Hubungi DPJP/Dokter jaga</span>
-                    </td>
-                    <td style="width: 30%; text-align: right; vertical-align: bottom;">
-                        <strong style="font-size: 10px; font-family: Arial, sans-serif;">RM. 60</strong>
+                        @else
+                            <div style="padding: 4px 2px; font-size: 8px;">
+                                <strong style="color: #b45309;">MENUNGGU KONFIRMASI DOKTER DPJP</strong><br>
+                                Dokter DPJP: <strong>{{ $drNama }}</strong><br>
+                                <span style="font-size: 7px; color: #64748b; font-style: italic;">
+                                    Status monitoring transfusi belum dikonfirmasi secara elektronik oleh Dokter DPJP.
+                                </span>
+                            </div>
+                        @endif
                     </td>
                 </tr>
             </table>
         </div>
     @endforeach
+
+    <!-- CATATAN KAKI & METADATA CETAK -->
+    <table class="doc-footer">
+        <tr>
+            <td style="width: 55%; text-align: left;">
+                <span>**) Gejala reaksi berat (Syok, Sesak Napas, Hematuria): segera hentikan transfusi &amp; hubungi
+                    DPJP/Dokter jaga.</span>
+            </td>
+            <td style="width: 45%; text-align: right;">
+                <em>Dicetak dari ERM RSIA Aisyiyah Pekajangan pada {{ date('d-m-Y H:i:s') }}</em> &nbsp;|&nbsp; <strong
+                    style="color: #000; font-size: 9px;">RM. 60</strong>
+            </td>
+        </tr>
+    </table>
 @endsection

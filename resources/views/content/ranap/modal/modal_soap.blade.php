@@ -1475,15 +1475,23 @@
             $.get(`/erm/lab/permintaan`, {
                 no_rawat: no_rawat
             }).done((response) => {
+                if (typeof registerLabExportData === 'function') {
+                    registerLabExportData(response);
+                }
                 let table = '';
 
                 response.forEach((item) => {
                     table += `
-                                                                                                                                <div class="d-flex align-items-center justify-content-between bg-warning p-1" style="font-size:12px">
+                                                                                                                                <div class="d-flex flex-wrap align-items-center justify-content-between bg-warning p-1 gap-1" style="font-size:12px">
                                                                                                                                     <div class="p-2 bd-highlight fw-bold">No. Order : ${item.noorder}</div>
                                                                                                                                     <div class="p-2 bd-highlight fw-bold">Diagnosa Klinis : ${item.diagnosa_klinis}</div>
                                                                                                                                     <div class="p-2 bd-highlight fw-bold">Informasi : ${item.informasi_tambahan}</div>
-                                                                                                                                    <div class="p-2 bd-highlight fw-bold">Tgl. Permintaan : ${splitTanggal(item.tgl_permintaan)} ${item.jam_permintaan}</div>
+                                                                                                                                    <div class="p-2 bd-highlight fw-bold d-flex align-items-center gap-2">
+                                                                                                                                        <span>Tgl. Permintaan : ${splitTanggal(item.tgl_permintaan)} ${item.jam_permintaan}</span>
+                                                                                                                                        <button type="button" class="btn btn-success btn-sm py-0 px-2" style="font-size:11px" onclick="exportHasilLabToJpg('${item.noorder}')" title="Export hasil lab ke JPG (dengan identitas pasien &amp; diagnosis)">
+                                                                                                                                            <i class="bi bi-file-earmark-image me-1"></i>Export JPG
+                                                                                                                                        </button>
+                                                                                                                                    </div>
                                                                                                                                 </div>
                                                                                                                                 <table class='table table-bordered table-hover'>
                                                                                                                                     <thead>

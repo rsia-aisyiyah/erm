@@ -2,6 +2,7 @@
 
 @include('content.ranap.modal.modal_tabel_hasil_kritis')
 @include('content.lab.modal_hasil_permintaan_lab')
+@include('content.ranap.modal.modal_konfirmasi_transfusi_dpjp')
 
 <div class="position-fixed top-0 end-0 pt-3 pe-3 pb-3"
     style="z-index: 1000; margin-top: 50px; max-width: 360px; width: 100%;">
@@ -67,7 +68,37 @@
         </div>
     @endif
 
-    {{-- 3. Alert Hasil Lab Baru --}}
+    {{-- 3. Alert Monitoring Transfusi Darah (Konfirmasi DPJP) --}}
+    @if($notification->getTransfusiDarahCount() > 0)
+        <div id="alertTransfusiDpjp"
+            class="alert alert-danger alert-dismissible fade show shadow-sm border-start border-danger border-3 p-2 mb-2 w-100"
+            role="alert"
+            style="background-color: rgba(254, 226, 226, 0.88) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 0.85rem;">
+
+            <div class="d-flex align-items-center justify-content-between pe-4">
+                <div class="d-flex align-items-center me-2">
+                    <i class="bi bi-droplet-half text-danger me-2 fs-6"></i>
+                    <div>
+                        <span class="fw-bold">Transfusi Darah!</span> Mohon konfirmasi DPJP.
+                    </div>
+                </div>
+
+                <div>
+                    <button type="button" class="btn btn-sm btn-danger fw-bold px-2 py-05 text-white text-nowrap position-relative"
+                        onclick="showModalKonfirmasiTransfusiDpjp()">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark">
+                            <span id="textCountTransfusiDpjp">{{ $notification->getTransfusiDarahCount() }}</span>
+                        </span>
+                        Cek
+                    </button>
+                </div>
+            </div>
+            <button type="button" class="btn-close p-2" data-bs-dismiss="alert" aria-label="Close"
+                style="font-size: 0.65rem; top: 7px;"></button>
+        </div>
+    @endif
+
+    {{-- 4. Alert Hasil Lab Baru --}}
     {{-- @if($notification->getPermintaanLabDoesntHaveSaran() > 0)
     <div id="alertPermintaanLab"
         class="alert alert-info alert-dismissible fade show shadow-sm border-start border-info border-2 p-2 mb-2 w-100"

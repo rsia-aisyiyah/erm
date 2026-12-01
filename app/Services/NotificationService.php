@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\PemeriksaanRanap;
 use App\Models\PermintaanLab;
 use App\Models\RsiaHasilKritis;
+use App\Models\RsiaTransfusiDarah;
 use Illuminate\Support\Facades\Auth;
 
 class NotificationService
@@ -96,5 +97,32 @@ class NotificationService
 
         return $query;
 
+    }
+
+    public function getTransfusiDarahCount()
+    {
+        if (!Auth::check() || !session()->has('pegawai')) {
+            return 0;
+        }
+
+        $nik = session()->get('pegawai')->nik;
+
+        return RsiaTransfusiDarah::where(function ($q) {
+                $q->whereNull('status_konfirmasi_dokter')
+                  ->orWhere('status_konfirmasi_dokter', '!=', 'Telah Dikonfirmasi Dokter');
+            })
+            ->where(function ($q) use ($nik) {
+                $q->where('kd_dokter_konfirmasi', $nik)
+                  ->orWhere(function ($sub) use ($nik) {
+                      $sub->where(function ($empty) {
+                              $empty->whereNull('kd_dokter_konfirmasi')
+                                    ->orWhere('kd_dokter_konfirmasi', '');
+                          })
+                          ->whereHas('regPeriksa', function ($reg) use ($nik) {
+                              $reg->where('kd_dokter', $nik);
+                          });
+                  });
+            })
+            ->count();
     }
 }

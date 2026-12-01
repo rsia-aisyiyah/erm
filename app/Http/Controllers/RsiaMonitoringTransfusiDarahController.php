@@ -6,6 +6,7 @@ use App\Models\PemeriksaanRanap;
 use App\Models\RegPeriksa;
 use App\Models\RsiaTransfusiDarah;
 use App\Models\RsiaTransfusiDarahDetail;
+use App\Services\NotificationService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
@@ -36,7 +37,7 @@ class RsiaMonitoringTransfusiDarahController extends Controller
 
         // Ambil spesifik 1 kantong darah
         if ($request->filled('kantong_id')) {
-            $data = $this->transfusi->with(['details.petugas', 'petugas1', 'petugas2'])
+            $data = $this->transfusi->with(['details.petugas', 'petugas1', 'petugas2', 'penerima', 'dokterKonfirmasi'])
                 ->where('id', $request->kantong_id)
                 ->first();
             return response()->json($data);
@@ -48,6 +49,8 @@ class RsiaMonitoringTransfusiDarahController extends Controller
                 'details.petugas',
                 'petugas1',
                 'petugas2',
+                'penerima',
+                'dokterKonfirmasi',
                 'regPeriksa.pasien',
                 'regPeriksa.dokter',
             ])
@@ -59,7 +62,7 @@ class RsiaMonitoringTransfusiDarahController extends Controller
             return response()->json($data);
         }
 
-        $data = $this->transfusi->with(['details.petugas', 'petugas1', 'petugas2'])
+        $data = $this->transfusi->with(['details.petugas', 'petugas1', 'petugas2', 'penerima', 'dokterKonfirmasi'])
             ->orderBy('created_at', 'desc')
             ->limit(30)
             ->get();
@@ -114,32 +117,37 @@ class RsiaMonitoringTransfusiDarahController extends Controller
     public function simpanKantong(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'id'                       => 'nullable|numeric',
-            'no_rawat'                 => 'required|string',
-            'transfusi_ke'             => 'required|numeric',
-            'no_kantong'               => 'required|string',
-            'jenis_darah'              => 'required|string',
-            'golongan_darah'           => 'required|string',
-            'rhesus'                   => 'required|string',
-            'tgl_kadaluarsa'           => 'nullable|string',
-            'waktu_penyerahan'         => 'nullable|string',
-            'penerima_darah'           => 'nullable|string',
-            'waktu_transfusi'          => 'nullable|string',
-            'status'                   => 'nullable|string',
-            'status_konfirmasi_dokter' => 'nullable|string',
-            'waktu_konfirmasi_dokter'  => 'nullable|string',
-            'kd_dokter_konfirmasi'     => 'nullable|string',
-            'catatan_dokter'           => 'nullable|string',
-            'petugas_1'                => 'nullable|string',
-            'petugas_2'                => 'nullable|string',
+            'id'               => 'nullable|numeric',
+            'no_rawat'         => 'required|string',
+            'transfusi_ke'     => 'required|numeric',
+            'no_kantong'       => 'required|string',
+            'jenis_darah'      => 'required|string',
+            'golongan_darah'   => 'required|string',
+            'rhesus'           => 'required|string',
+            'tgl_kadaluarsa'   => 'nullable|string',
+            'waktu_penyerahan' => 'nullable|string',
+            'penerima_darah'   => 'nullable|string',
+            'waktu_transfusi'  => 'nullable|string',
+            'status'           => 'nullable|string',
+            'petugas_1'        => 'nullable|string',
+            'petugas_2'        => 'nullable|string',
         ]);
 
-        $validated['waktu_penyerahan']         = $this->parseDateTime($request->waktu_penyerahan);
-        $validated['waktu_transfusi']          = $this->parseDateTime($request->waktu_transfusi);
-        $validated['waktu_konfirmasi_dokter']  = $this->parseDateTime($request->waktu_konfirmasi_dokter);
-        $validated['tgl_kadaluarsa']           = $this->parseDate($request->tgl_kadaluarsa);
-        $validated['status']                   = $validated['status'] ?: 'Berjalan';
-        $validated['status_konfirmasi_dokter'] = $validated['status_konfirmasi_dokter'] ?: 'Belum Dikonfirmasi';
+        $validated['waktu_penyerahan'] = $this->parseDateTime($request->waktu_penyerahan);
+        $validated['waktu_transfusi']  = $this->parseDateTime($request->waktu_transfusi);
+        $validated['tgl_kadaluarsa']   = $this->parseDate($request->tgl_kadaluarsa);
+        $validated['status']           = $validated['status'] ?: 'Berjalan';
+
+        // Ambil data registrasi & pasien untuk golongan darah & DPJP default
+        $regPeriksa = RegPeriksa::with('pasien')->where('no_rawat', $validated['no_rawat'])->first();
+
+        // Jika golongan darah belum dipilih / '-', ambil dari data status pasien
+        if ((empty($validated['golongan_darah']) || $validated['golongan_darah'] === '-') && $regPeriksa?->pasien?->gol_darah) {
+            $golPasien = trim($regPeriksa->pasien->gol_darah);
+            if (in_array($golPasien, ['A', 'B', 'AB', 'O', '-'])) {
+                $validated['golongan_darah'] = $golPasien;
+            }
+        }
 
         // Default Petugas 1 dari session jika kosong
         if (empty($validated['petugas_1']) && session()->has('pegawai')) {
@@ -149,18 +157,25 @@ class RsiaMonitoringTransfusiDarahController extends Controller
         try {
             if (!empty($validated['id'])) {
                 $kantong = $this->transfusi->findOrFail($validated['id']);
+                // Pastikan kd_dokter_konfirmasi terisi jika sebelumnya kosong
+                if (empty($kantong->kd_dokter_konfirmasi) && $regPeriksa?->kd_dokter) {
+                    $validated['kd_dokter_konfirmasi'] = $regPeriksa->kd_dokter;
+                }
+                // Status validasi DPJP TIDAK diubah dari form perawat; hanya via konfirmasi DPJP
                 $kantong->update($validated);
                 $message = "Data Kantong Darah Transfusi ke-{$kantong->transfusi_ke} berhasil diperbarui.";
             } else {
                 unset($validated['id']);
+                $validated['status_konfirmasi_dokter'] = 'Belum Dikonfirmasi';
+                $validated['kd_dokter_konfirmasi']     = $regPeriksa?->kd_dokter;
                 $kantong = $this->transfusi->create($validated);
-                $message = "Kantong Darah Transfusi ke-{$kantong->transfusi_ke} berhasil didaftarkan.";
+                $message = "Kantong Darah Transfusi ke-{$kantong->transfusi_ke} berhasil didaftarkan & notifikasi dikirim ke DPJP.";
             }
 
             return response()->json([
                 'success' => true,
                 'message' => $message,
-                'data'    => $kantong->load(['details.petugas', 'petugas1', 'petugas2']),
+                'data'    => $kantong->load(['details.petugas', 'petugas1', 'petugas2', 'penerima', 'dokterKonfirmasi']),
             ]);
         } catch (QueryException $e) {
             return response()->json([
@@ -436,6 +451,7 @@ class RsiaMonitoringTransfusiDarahController extends Controller
             },
             'petugas1',
             'petugas2',
+            'penerima',
             'dokterKonfirmasi',
         ])->where('no_rawat', $cleanNoRawat);
 
@@ -461,5 +477,126 @@ class RsiaMonitoringTransfusiDarahController extends Controller
 
         $cleanFileName = str_replace('/', '_', $cleanNoRawat);
         return $pdf->stream('RM60_Monitoring_Transfusi_' . $cleanFileName . '.pdf');
+    }
+
+    /**
+     * Ambil Daftar Notifikasi Monitoring Transfusi Darah untuk Dokter DPJP
+     */
+    public function getNotifikasiDpjp(Request $request): JsonResponse
+    {
+        if (!session()->has('pegawai')) {
+            return response()->json(['message' => 'Sesi pegawai tidak ditemukan'], 401);
+        }
+
+        $nik    = session()->get('pegawai')->nik;
+        $status = $request->input('status', 'belum');
+        $bulan  = $request->input('bulan');
+
+        $query = $this->transfusi->with([
+            'details' => function ($q) {
+                $q->with('petugas')->orderBy('tgl_monitoring', 'asc');
+            },
+            'petugas1',
+            'petugas2',
+            'penerima',
+            'dokterKonfirmasi',
+            'regPeriksa.pasien',
+            'regPeriksa.dokter',
+            'regPeriksa.kamarInap' => function ($q) {
+                $q->orderBy('tgl_masuk', 'desc')->with('kamar.bangsal');
+            },
+        ])->where(function ($q) use ($nik) {
+            $q->where('kd_dokter_konfirmasi', $nik)
+              ->orWhere(function ($sub) use ($nik) {
+                  $sub->where(function ($empty) {
+                          $empty->whereNull('kd_dokter_konfirmasi')
+                                ->orWhere('kd_dokter_konfirmasi', '');
+                      })
+                      ->whereHas('regPeriksa', function ($reg) use ($nik) {
+                          $reg->where('kd_dokter', $nik);
+                      });
+              });
+        });
+
+        if ($status === 'belum') {
+            $query->where(function ($q) {
+                $q->whereNull('status_konfirmasi_dokter')
+                  ->orWhere('status_konfirmasi_dokter', '!=', 'Telah Dikonfirmasi Dokter');
+            });
+        } elseif ($status === 'sudah') {
+            $query->where('status_konfirmasi_dokter', 'Telah Dikonfirmasi Dokter');
+        }
+
+        // Terapkan filter bulan bila diminta secara eksplisit atau saat melihat arsip 'sudah'/'semua'
+        if (!empty($bulan) && ($status !== 'belum' || $request->boolean('filter_bulan'))) {
+            try {
+                $dt = Carbon::createFromFormat('Y-m', $bulan);
+                $query->whereYear('created_at', $dt->year)
+                      ->whereMonth('created_at', $dt->month);
+            } catch (\Exception $e) {
+                // Abaikan jika format bulan tidak valid
+            }
+        }
+
+        $data = $query->orderBy('created_at', 'desc')->get();
+
+        return response()->json([
+            'status' => true,
+            'data'   => $data,
+        ]);
+    }
+
+    /**
+     * Validasi & Konfirmasi Monitoring Transfusi Darah oleh Dokter DPJP
+     */
+    public function konfirmasiDpjp(Request $request, $id): JsonResponse
+    {
+        if (!session()->has('pegawai')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Sesi login pegawai tidak ditemukan.',
+            ], 401);
+        }
+
+        $request->validate([
+            'catatan_dokter' => 'nullable|string|max:1000',
+        ]);
+
+        $pegawai = session()->get('pegawai');
+        $nik     = $pegawai->nik;
+
+        try {
+            $kantong = $this->transfusi->with('regPeriksa')->findOrFail($id);
+            $dpjpNik = $kantong->kd_dokter_konfirmasi ?: $kantong->regPeriksa?->kd_dokter;
+
+            if ($dpjpNik && $nik !== $dpjpNik) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Hanya Dokter DPJP pasien terkait yang berwenang melakukan validasi konfirmasi ini.',
+                ], 403);
+            }
+
+            $kantong->update([
+                'status_konfirmasi_dokter' => 'Telah Dikonfirmasi Dokter',
+                'waktu_konfirmasi_dokter'  => Carbon::now()->format('Y-m-d H:i:s'),
+                'kd_dokter_konfirmasi'     => $nik,
+                'catatan_dokter'           => $request->input('catatan_dokter'),
+            ]);
+
+            $notifService = new NotificationService();
+            $newCount     = $notifService->getTransfusiDarahCount();
+
+            return response()->json([
+                'success'   => true,
+                'message'   => "Monitoring Transfusi Darah Kantong #{$kantong->no_kantong} (Ke-{$kantong->transfusi_ke}) berhasil dikonfirmasi oleh Dokter DPJP.",
+                'new_count' => $newCount,
+                'data'      => $kantong->load(['details.petugas', 'petugas1', 'petugas2', 'penerima', 'dokterKonfirmasi']),
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal memvalidasi konfirmasi DPJP: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 }
