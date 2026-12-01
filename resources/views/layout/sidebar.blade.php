@@ -576,6 +576,19 @@
                 <i class="bi bi-box-arrow-right"></i>
             </a>
         </div>
+        <button type="button" onclick="openChangelogModal()"
+            class="btn btn-light btn-sm w-100 mt-2 d-flex align-items-center justify-content-between px-2 py-1 border"
+            style="font-size: 11px; border-radius: 8px; color: #475569;"
+            title="Lihat Riwayat Pembaruan Sistem (Changelog)">
+            <span class="d-inline-flex align-items-center gap-1 fw-semibold">
+                <i class="bi bi-tag-fill text-primary"></i>
+                <span>ERM v{{ config('changelog.version', '1.0.0') }}</span>
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+                <span id="ermVersionNewBadge" class="badge rounded-pill text-bg-danger d-none" style="font-size: 9px;">Baru</span>
+                <span class="text-muted" style="font-size: 10.5px;">Changelog</span>
+            </span>
+        </button>
     </div>
 </nav>
 

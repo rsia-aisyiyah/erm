@@ -58,6 +58,7 @@
         </div>
     </div>
     @include('content.notifikasi')
+    @include('layout.modal_changelog')
     @include('content.ranap.modal.modal_riwayat_infeksi')
     @include('content.poliklinik.modal.modal_riwayat_persalinan')
     @include('content.poliklinik.modal.pemeriksaan.modal_satusehat_rme')
@@ -235,7 +236,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.2/jspdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="{{ asset('js/lab-export-jpg.js') }}?v=2"></script>
+    <script src="{{ asset('js/lab-export-jpg.js') }}?v={{ config('changelog.version', '1.0.0') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="{{ asset('/js/wacom/wgssSigCaptX.js') }}"></script>
     <script src="{{ asset('/js/wacom/base64.js') }}"></script>
