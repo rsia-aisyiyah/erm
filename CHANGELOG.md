@@ -2,6 +2,15 @@
 
 Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengikuti format [Semantic Versioning](https://semver.org/).
 
+## [v2.4.1] - 2026-12-02 (PATCH) — Akses Monitoring Transfusi di Kamar Operasi & Penyempurnaan UI Modal
+
+### Fitur Baru
+- Tombol Transfusi langsung pada kolom aksi tabel Jadwal Operasi di halaman Kamar Operasi (IBS) untuk membuka modal Monitoring Transfusi Darah (RM.60).
+- Tombol pintas Monitoring Transfusi pada header modal Laporan Operasi untuk akses cepat tanpa konflik z-index.
+
+### Perbaikan Bug
+- Perbaikan tata letak dan tampilan tombol tutup (X) pada header modal Riwayat Pembaruan (Changelog).
+
 ## [v2.4.0] - 2026-12-01 (MINOR) — Pembaruan CPPT UGD, Penunjang & Export JPG Laboratorium
 
 ### Fitur Baru
@@ -9,7 +18,7 @@ Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengiku
 - Fitur Export JPG instan untuk hasil laboratorium lengkap dengan identitas pasien dan diagnosis (tersedia di CPPT UGD, CPPT Rawat Inap, dan Modal Pemeriksaan Penunjang).
 - Pengelompokan dropdown aksi pasien UGD berdasarkan kategori pemeriksaan/input (serupa Rawat Inap).
 - Akses Modal Laporan Operasi langsung dari dropdown aksi Rawat Inap (kategori Tindakan Operasi & Anestesi).
-- Sistem Changelog & Versi Aplikasi di footer sidebar lengkap dengan Artisan command `app:release`.
+- Sistem Changelog & Versi Aplikasi di footer sidebar lengkap dengan Artisan command app:release.
 
 ### Peningkatan
 - Tampilan modal CPPT UGD diselaraskan dengan CPPT Rawat Inap (Sticky Patient Header, Detail Identitas collapsible, Left Navigation Rail, dan Form SOAP modern).
@@ -36,7 +45,7 @@ Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengiku
 
 ### Fitur Baru
 - Modul Kamar Operasi (Jadwal Operasi & Laporan Operasi).
-- Manajemen Menu & Hak Akses Dinamis (`rsia_erm_menu`) dengan mode pengaturan vertikal.
+- Manajemen Menu & Hak Akses Dinamis (rsia_erm_menu) dengan mode pengaturan vertikal.
 - Modul Monitoring Cairan dan panel floating kelengkapan berkas medis Rawat Inap.
 - Order Surat Kontrol BPJS otomatis pada Resume Rawat Inap lengkap dengan kalender libur nasional dan outbox notifikasi WhatsApp.
 - Master & bundling Paket Box Obat & BHP untuk Kamar Operasi dan ruangan.
@@ -65,8 +74,8 @@ Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengiku
 
 ### Fitur Baru
 - Integrasi penuh SATUSEHAT Rekam Medis Elektronik (SSRME V2.0) untuk mode Reguler (Consent 4-langkah sesuai juknis) dan mode Emergency khusus UGD.
-- Offcanvas side-panel Riwayat Kunjungan Pasien di tab SOAP lengkap dengan shortcut keyboard (`Alt+R`, `Alt+H`, `F2`, `Esc`) dan tombol Copy A.
-- Master 17 diagnosa keperawatan aktif UGD (`MasterAskepUgdSeeder`).
+- Offcanvas side-panel Riwayat Kunjungan Pasien di tab SOAP lengkap dengan shortcut keyboard (Alt+R, Alt+H, F2, Esc) dan tombol Copy A.
+- Master 17 diagnosa keperawatan aktif UGD (MasterAskepUgdSeeder).
 
 ### Peningkatan
 - Kelengkapan tanda vital (BB, TB, RR, GCS) pada ringkasan daftar SOAP.
