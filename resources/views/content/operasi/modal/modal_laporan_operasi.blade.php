@@ -19,6 +19,9 @@
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2 ms-auto">
+                    <button type="button" class="btn btn-danger btn-sm py-0.5 px-2" id="btnTransfusiDariLaporanModal" onclick="bukaTransfusiDariLaporanOperasi()" style="font-size: 11.5px;" title="Buka Monitoring Transfusi Darah (RM.60)">
+                        <i class="bi bi-droplet-half me-1"></i> Monitoring Transfusi
+                    </button>
                     <button type="button" class="btn btn-outline-light btn-sm py-0.5 px-2 d-none" id="btnCetakLaporanModal" onclick="cetakLaporanOperasiAktif()" style="font-size: 11.5px;">
                         <i class="bi bi-printer me-1"></i> Cetak PDF
                     </button>
@@ -494,6 +497,28 @@
                 });
             } else {
                 $('#laporan_narasi_operasi').val(tpl);
+            }
+        }
+
+        function bukaTransfusiDariLaporanOperasi() {
+            const noRawat = $('#laporan_no_rawat').val();
+            if (!noRawat) {
+                Swal.fire('Peringatan', 'No. Rawat pasien tidak ditemukan.', 'warning');
+                return;
+            }
+            if (typeof showModalMonitoringTransfusi !== 'function') {
+                Swal.fire('Informasi', 'Modal Monitoring Transfusi belum tersedia pada halaman ini.', 'info');
+                return;
+            }
+
+            const modalLaporanEl = document.getElementById('modalLaporanOperasi');
+            if (modalLaporanEl && $(modalLaporanEl).hasClass('show')) {
+                $(modalLaporanEl).one('hidden.bs.modal', function() {
+                    showModalMonitoringTransfusi(noRawat);
+                });
+                bootstrap.Modal.getOrCreateInstance(modalLaporanEl).hide();
+            } else {
+                showModalMonitoringTransfusi(noRawat);
             }
         }
     </script>
