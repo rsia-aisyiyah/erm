@@ -136,11 +136,13 @@
         </div>
     </div>
 
-    <!-- Sertakan Modal Booking, Laporan Operasi, Asesmen Pra Anestesi & Monitoring Transfusi Darah -->
+    <!-- Sertakan Modal Booking, Laporan Operasi, Asesmen Pra Anestesi, Laporan Tindakan Anestesi & Monitoring Transfusi Darah -->
     @include('content.operasi.modal.modal_booking_operasi')
     @include('content.operasi.modal.modal_laporan_operasi')
     @include('content.ranap.modal.modal_asesmen_pra_anestesi')
+    @include('content.ranap.modal.modal_laporan_tindakan_anestesi')
     @include('content.ranap.modal.modal_monitoring_transfusi_darah')
+    @include('content.ranap.modal.modal_audit_log')
 @endsection
 
 @push('script')
@@ -148,26 +150,26 @@
         // State aplikasi
         let timeoutSearchPasienBooking = null;
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             loadDataJadwalOperasi();
 
             // Event handler filter
-            $('#btnCariJadwal').on('click', function() {
+            $('#btnCariJadwal').on('click', function () {
                 loadDataJadwalOperasi();
             });
 
-            $('#fil_tgl_awal, #fil_tgl_akhir, #fil_status, #fil_dokter').on('change', function() {
+            $('#fil_tgl_awal, #fil_tgl_akhir, #fil_status, #fil_dokter').on('change', function () {
                 loadDataJadwalOperasi();
             });
 
-            $('#fil_keyword').on('keyup', function(e) {
+            $('#fil_keyword').on('keyup', function (e) {
                 if (e.key === 'Enter') {
                     loadDataJadwalOperasi();
                 }
             });
 
             // Live search autocomplete pasien di modal booking
-            $('#booking_cari_pasien').on('keyup', function() {
+            $('#booking_cari_pasien').on('keyup', function () {
                 const query = $(this).val().trim();
                 clearTimeout(timeoutSearchPasienBooking);
                 if (query.length < 2) {
@@ -175,10 +177,10 @@
                     return;
                 }
 
-                timeoutSearchPasienBooking = setTimeout(function() {
+                timeoutSearchPasienBooking = setTimeout(function () {
                     $.get("{{ route('operasi.pasien.cari') }}", {
                         keyword: query
-                    }).done(function(res) {
+                    }).done(function (res) {
                         const data = res?.data || [];
                         const $drop = $('#booking_dropdown_pasien');
                         $drop.empty();
@@ -186,32 +188,32 @@
                         if (data.length === 0) {
                             $drop.append(
                                 '<div class="list-group-item list-group-item-action text-muted p-2" style="font-size:11px;">Pasien tidak ditemukan.</div>'
-                                );
+                            );
                         } else {
-                            data.forEach(function(item) {
+                            data.forEach(function (item) {
                                 const nmPasien = item.pasien?.nm_pasien || '-';
                                 const noRm = item.no_rkm_medis || '-';
                                 const noRawat = item.no_rawat || '-';
                                 const kamar = item.kamar_inap && item.kamar_inap
                                     .length > 0 ? (item.kamar_inap[0]?.kamar
                                         ?.bangsal?.nm_bangsal || item.kamar_inap[0]
-                                        ?.kd_kamar || '-') : (item.poliklinik
-                                        ?.nm_poli || 'Ralan');
+                                            ?.kd_kamar || '-') : (item.poliklinik
+                                                ?.nm_poli || 'Ralan');
 
                                 const a = $(`
-                                <a href="javascript:void(0)" class="list-group-item list-group-item-action p-2" style="font-size:11.5px;">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <strong class="text-dark">${nmPasien}</strong>
-                                        <span class="badge bg-light text-dark border font-monospace">${noRm}</span>
-                                    </div>
-                                    <div class="d-flex justify-content-between text-muted" style="font-size:10.5px;">
-                                        <span>No. Rawat: ${noRawat}</span>
-                                        <span>${kamar}</span>
-                                    </div>
-                                </a>
-                            `);
+                                            <a href="javascript:void(0)" class="list-group-item list-group-item-action p-2" style="font-size:11.5px;">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <strong class="text-dark">${nmPasien}</strong>
+                                                    <span class="badge bg-light text-dark border font-monospace">${noRm}</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between text-muted" style="font-size:10.5px;">
+                                                    <span>No. Rawat: ${noRawat}</span>
+                                                    <span>${kamar}</span>
+                                                </div>
+                                            </a>
+                                        `);
 
-                                a.on('click', function() {
+                                a.on('click', function () {
                                     pilihPasienBooking(item, kamar);
                                 });
                                 $drop.append(a);
@@ -223,7 +225,7 @@
             });
 
             // Simpan Booking
-            $('#btnSimpanBookingOperasi').on('click', function() {
+            $('#btnSimpanBookingOperasi').on('click', function () {
                 const noRawat = $('#booking_no_rawat').val();
                 const paket = $('#booking_kode_paket').val();
                 const tanggal = $('#booking_tanggal').val();
@@ -258,7 +260,7 @@
                         kd_dokter: dokter,
                         status: status
                     },
-                    beforeSend: function() {
+                    beforeSend: function () {
                         Swal.fire({
                             title: 'Menyimpan Jadwal...',
                             allowOutsideClick: false,
@@ -267,13 +269,13 @@
                             }
                         });
                     },
-                    success: function(resp) {
+                    success: function (resp) {
                         Swal.fire('Berhasil!', resp.message ||
                             'Jadwal operasi berhasil disimpan.', 'success');
                         $('#modalBookingOperasi').modal('hide');
                         loadDataJadwalOperasi();
                     },
-                    error: function(xhr) {
+                    error: function (xhr) {
                         const msg = xhr.responseJSON?.message ||
                             'Gagal menyimpan jadwal operasi.';
                         Swal.fire('Gagal!', msg, 'error');
@@ -292,13 +294,13 @@
 
             const $tbody = $('#tbodyJadwalOperasi');
             $tbody.html(`
-            <tr>
-                <td colspan="8" class="text-center py-5 text-muted">
-                    <div class="spinner-border spinner-border-sm text-danger me-1" role="status"></div>
-                    <span>Memuat data jadwal operasi...</span>
-                </td>
-            </tr>
-        `);
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <div class="spinner-border spinner-border-sm text-danger me-1" role="status"></div>
+                                <span>Memuat data jadwal operasi...</span>
+                            </td>
+                        </tr>
+                    `);
 
             $.get("{{ route('operasi.jadwal') }}", {
                 tgl_awal: tglAwal,
@@ -306,7 +308,7 @@
                 status: status,
                 kd_dokter: kdDokter,
                 keyword: keyword
-            }).done(function(res) {
+            }).done(function (res) {
                 const list = res?.data || [];
                 $tbody.empty();
 
@@ -317,15 +319,15 @@
 
                 if (list.length === 0) {
                     $tbody.html(`
-                    <tr>
-                        <td colspan="8" class="text-center py-5 text-muted">
-                            <i class="bi bi-inbox fs-2 d-block mb-1 text-secondary"></i>
-                            Tidak ada jadwal operasi pada periode dan filter yang dipilih.
-                        </td>
-                    </tr>
-                `);
+                                <tr>
+                                    <td colspan="8" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-1 text-secondary"></i>
+                                        Tidak ada jadwal operasi pada periode dan filter yang dipilih.
+                                    </td>
+                                </tr>
+                            `);
                 } else {
-                    list.forEach(function(item, idx) {
+                    list.forEach(function (item, idx) {
                         if (item.status === 'Menunggu') countMenunggu++;
                         else if (item.status === 'Proses Operasi') countProses++;
                         else if (item.status === 'Selesai') countSelesai++;
@@ -366,63 +368,66 @@
                         const safeTanggal = (item.tanggal || '').replace(/'/g, "\\'");
 
                         const tr = `
-                        <tr>
-                            <td class="text-center font-monospace">${idx + 1}</td>
-                            <td>
-                                <strong class="d-block text-dark">${item.tanggal}</strong>
-                                <small class="text-muted"><i class="bi bi-clock me-0.5"></i>${item.jam_mulai} - ${item.jam_selesai}</small>
-                            </td>
-                            <td>
-                                <strong class="d-block text-primary">${nmPasien}</strong>
-                                <small class="text-muted" style="font-size: 11px;">
-                                    RM: <b class="text-dark">${noRm}</b> (${jk}) &bull; <span class="badge bg-light text-dark border">${kamar}</span>
-                                </small>
-                            </td>
-                            <td>
-                                <strong class="text-dark">${tindakan}</strong>
-                                <small class="d-block text-muted font-monospace">${item.kode_paket}</small>
-                            </td>
-                            <td>
-                                <span class="fw-semibold text-dark">${dokter}</span>
-                            </td>
-                            <td class="text-center">
-                                <div class="dropdown">
-                                    <button class="btn btn-sm p-0 border-0 shadow-none dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                                        ${statusBadge}
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size: 11.5px;">
-                                        <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Menunggu')"><i class="bi bi-hourglass-split text-warning me-1"></i> Set Menunggu</a></li>
-                                        <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Proses Operasi')"><i class="bi bi-gear-wide-connected text-primary me-1"></i> Set Proses OK</a></li>
-                                        <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Selesai')"><i class="bi bi-check-circle text-success me-1"></i> Set Selesai</a></li>
-                                    </ul>
-                                </div>
-                            </td>
-                            <td class="text-center">
-                                ${badgeLaporan}
-                            </td>
-                            <td class="text-center">
-                                <div class="d-inline-flex align-items-center gap-1">
-                                    <button type="button" class="btn btn-sm ${hasLaporan ? 'btn-outline-primary' : 'btn-primary'} py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="bukaModalLaporanOperasi('${safeNoRawat}')" title="${hasLaporan ? 'Lihat / Edit Laporan Operasi' : 'Isi Laporan Operasi'}">
-                                        <i class="bi ${hasLaporan ? 'bi-pencil-square' : 'bi-plus-circle'}"></i> Laporan
-                                    </button>
-                                    <button type="button" class="btn btn-outline-info btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalAsesmenPraAnestesi('${safeNoRawat}')" title="Asesmen Pra Anestesi &amp; Sedasi (RM 14c)">
-                                        <i class="bi bi-clipboard2-pulse"></i> Pra Anestesi
-                                    </button>
-                                    <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalMonitoringTransfusi('${safeNoRawat}')" title="Monitoring Transfusi Darah (RM.60)">
-                                        <i class="bi bi-droplet-half"></i> Transfusi
-                                    </button>
-                                    ${hasLaporan ? `
-                                                <a href="{{ url('/operasi/laporan/cetak') }}/${encodeURIComponent(safeNoRawat.replace(/\//g, '-'))}" target="_blank" class="btn btn-outline-secondary btn-sm py-1 px-2 shadow-none" style="font-size: 11px;" title="Cetak Laporan Operasi PDF">
-                                                    <i class="bi bi-printer"></i>
-                                                </a>
-                                            ` : ''}
-                                    <button type="button" class="btn btn-outline-danger btn-sm py-1 px-1.5 shadow-none" onclick="hapusBookingOperasi('${safeNoRawat}', '${safeTanggal}')" title="Hapus Jadwal Operasi">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    `;
+                                    <tr>
+                                        <td class="text-center font-monospace">${idx + 1}</td>
+                                        <td>
+                                            <strong class="d-block text-dark">${item.tanggal}</strong>
+                                            <small class="text-muted"><i class="bi bi-clock me-0.5"></i>${item.jam_mulai} - ${item.jam_selesai}</small>
+                                        </td>
+                                        <td>
+                                            <strong class="d-block text-primary">${nmPasien}</strong>
+                                            <small class="text-muted" style="font-size: 11px;">
+                                                RM: <b class="text-dark">${noRm}</b> (${jk}) &bull; <span class="badge bg-light text-dark border">${kamar}</span>
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <strong class="text-dark">${tindakan}</strong>
+                                            <small class="d-block text-muted font-monospace">${item.kode_paket}</small>
+                                        </td>
+                                        <td>
+                                            <span class="fw-semibold text-dark">${dokter}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm p-0 border-0 shadow-none dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                    ${statusBadge}
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size: 11.5px;">
+                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Menunggu')"><i class="bi bi-hourglass-split text-warning me-1"></i> Set Menunggu</a></li>
+                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Proses Operasi')"><i class="bi bi-gear-wide-connected text-primary me-1"></i> Set Proses OK</a></li>
+                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Selesai')"><i class="bi bi-check-circle text-success me-1"></i> Set Selesai</a></li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            ${badgeLaporan}
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex align-items-center gap-1">
+                                                <button type="button" class="btn btn-sm ${hasLaporan ? 'btn-outline-primary' : 'btn-primary'} py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="bukaModalLaporanOperasi('${safeNoRawat}')" title="${hasLaporan ? 'Lihat / Edit Laporan Operasi' : 'Isi Laporan Operasi'}">
+                                                    <i class="bi ${hasLaporan ? 'bi-pencil-square' : 'bi-plus-circle'}"></i> Laporan
+                                                </button>
+                                                <button type="button" class="btn btn-outline-info btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalAsesmenPraAnestesi('${safeNoRawat}')" title="Asesmen Pra Anestesi &amp; Sedasi (RM 14c)">
+                                                    <i class="bi bi-clipboard2-pulse"></i> Pra Anestesi
+                                                </button>
+                                                <button type="button" class="btn btn-outline-success btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalLaporanAnestesi('${safeNoRawat}')" title="Laporan Tindakan Anestesi [RM15]">
+                                                    <i class="bi bi-activity"></i> Lap. Anestesi
+                                                </button>
+                                                <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalMonitoringTransfusi('${safeNoRawat}')" title="Monitoring Transfusi Darah (RM.60)">
+                                                    <i class="bi bi-droplet-half"></i> Transfusi
+                                                </button>
+                                                ${hasLaporan ? `
+                                                            <a href="{{ url('/operasi/laporan/cetak') }}/${encodeURIComponent(safeNoRawat.replace(/\//g, '-'))}" target="_blank" class="btn btn-outline-secondary btn-sm py-1 px-2 shadow-none" style="font-size: 11px;" title="Cetak Laporan Operasi PDF">
+                                                                <i class="bi bi-printer"></i>
+                                                            </a>
+                                                        ` : ''}
+                                                <button type="button" class="btn btn-outline-danger btn-sm py-1 px-1.5 shadow-none" onclick="hapusBookingOperasi('${safeNoRawat}', '${safeTanggal}')" title="Hapus Jadwal Operasi">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `;
                         $tbody.append(tr);
                     });
                 }
@@ -466,9 +471,9 @@
                 no_rawat: noRawat,
                 tanggal: tanggal,
                 status: status
-            }).done(function(res) {
+            }).done(function (res) {
                 loadDataJadwalOperasi();
-            }).fail(function(xhr) {
+            }).fail(function (xhr) {
                 Swal.fire('Gagal!', xhr.responseJSON?.message || 'Gagal mengubah status operasi.', 'error');
             });
         }
@@ -493,12 +498,12 @@
                             no_rawat: noRawat,
                             tanggal: tanggal
                         },
-                        success: function(res) {
+                        success: function (res) {
                             Swal.fire('Terhapus!', res.message || 'Jadwal operasi berhasil dihapus.',
                                 'success');
                             loadDataJadwalOperasi();
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             Swal.fire('Gagal!', xhr.responseJSON?.message ||
                                 'Gagal menghapus jadwal operasi.', 'error');
                         }

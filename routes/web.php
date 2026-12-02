@@ -551,6 +551,14 @@ Route::middleware(['auth'])->group(function () {
 		Route::get('/print', [\App\Http\Controllers\RsiaAsesmenPraAnestesiController::class, 'print'])->name('asesmen-pra-anestesi.print');
 	});
 
+	Route::prefix('laporan-tindakan-anestesi')->group(function () {
+		Route::get('/get', [\App\Http\Controllers\RsiaLaporanTindakanAnestesiController::class, 'get'])->name('laporan-tindakan-anestesi.get');
+		Route::get('/tarik-data-awal', [\App\Http\Controllers\RsiaLaporanTindakanAnestesiController::class, 'tarikDataAwal'])->name('laporan-tindakan-anestesi.tarik-data');
+		Route::post('/simpan', [\App\Http\Controllers\RsiaLaporanTindakanAnestesiController::class, 'simpan'])->name('laporan-tindakan-anestesi.simpan');
+		Route::delete('/hapus', [\App\Http\Controllers\RsiaLaporanTindakanAnestesiController::class, 'hapus'])->name('laporan-tindakan-anestesi.hapus');
+		Route::get('/print', [\App\Http\Controllers\RsiaLaporanTindakanAnestesiController::class, 'print'])->name('laporan-tindakan-anestesi.print');
+	});
+
 	Route::prefix('transfusi-darah')->group(function () {
 		Route::get('/get', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'get'])->name('transfusi-darah.get');
 		Route::post('/kantong/simpan', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'simpanKantong'])->name('transfusi-darah.kantong.simpan');

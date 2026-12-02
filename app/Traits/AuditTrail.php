@@ -40,6 +40,19 @@ trait AuditTrail
                 'url' => request()->fullUrl(),
             ]);
 
+            $stringifyAuditVal = function ($val) {
+                if (is_null($val)) {
+                    return null;
+                }
+                if (is_bool($val)) {
+                    return $val ? '1' : '0';
+                }
+                if (is_array($val) || is_object($val)) {
+                    return json_encode($val, JSON_UNESCAPED_UNICODE);
+                }
+                return (string) $val;
+            };
+
             if ($action === 'DELETE') {
                 $attributes = !empty($this->getOriginal()) ? $this->getOriginal() : $this->getAttributes();
                 foreach ($attributes as $field => $oldValue) {
@@ -49,7 +62,7 @@ trait AuditTrail
 
                     $audit->details()->create([
                         'field_name' => $field,
-                        'old_value' => $oldValue,
+                        'old_value' => $stringifyAuditVal($oldValue),
                         'new_value' => null,
                     ]);
                 }
@@ -73,8 +86,8 @@ trait AuditTrail
 
                 $audit->details()->create([
                     'field_name' => $field,
-                    'old_value' => $this->getOriginal($field),
-                    'new_value' => $newValue,
+                    'old_value' => $stringifyAuditVal($this->getOriginal($field)),
+                    'new_value' => $stringifyAuditVal($newValue),
                 ]);
             }
         } catch (\Throwable $e) {

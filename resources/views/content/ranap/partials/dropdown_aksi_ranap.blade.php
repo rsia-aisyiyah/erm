@@ -437,6 +437,11 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     onclick: `showModalAsesmenPraAnestesi('${noRawat}')`,
                                 },
                                 {
+                                    label: 'Laporan Tindakan Anestesi (RM 15)',
+                                    icon: 'bi bi-activity text-success',
+                                    onclick: `showModalLaporanAnestesi('${noRawat}')`,
+                                },
+                                {
                                     label: 'Persetujuan Tindakan Anestesi',
                                     icon: 'bi bi-clipboard text-success',
                                     onclick: `showModalPersetujuanAnestesi('${noRawat}')`,
