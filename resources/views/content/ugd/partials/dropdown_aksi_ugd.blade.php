@@ -335,6 +335,11 @@ Cara mudah menambah item menu baru:
                                     checked: row.asesmen_geriatri,
                                 },
                                 {
+                                    label: 'Asesmen Pra Anestesi & Sedasi (RM 14c)',
+                                    icon: 'bi bi-clipboard2-pulse text-info',
+                                    onclick: `showModalAsesmenPraAnestesi('${noRawat}')`,
+                                },
+                                {
                                     label: 'Skoring & Skrining TB',
                                     icon: 'bi bi-lungs text-danger',
                                     onclick: `skoringTb('${noRawat}')`,

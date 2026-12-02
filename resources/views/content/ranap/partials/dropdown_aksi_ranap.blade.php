@@ -432,6 +432,11 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     checked: row.reg_periksa?.laporan_operasi,
                                 },
                                 {
+                                    label: 'Asesmen Pra Anestesi & Sedasi (RM 14c)',
+                                    icon: 'bi bi-clipboard2-pulse text-info',
+                                    onclick: `showModalAsesmenPraAnestesi('${noRawat}')`,
+                                },
+                                {
                                     label: 'Persetujuan Tindakan Anestesi',
                                     icon: 'bi bi-clipboard text-success',
                                     onclick: `showModalPersetujuanAnestesi('${noRawat}')`,

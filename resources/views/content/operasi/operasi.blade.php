@@ -119,7 +119,7 @@
                                 <th style="width: 180px;">Dokter Operator</th>
                                 <th class="text-center" style="width: 130px;">Status</th>
                                 <th class="text-center" style="width: 120px;">Laporan OK</th>
-                                <th class="text-center" style="width: 210px;">Aksi</th>
+                                <th class="text-center" style="width: 295px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="tbodyJadwalOperasi">
@@ -136,9 +136,10 @@
         </div>
     </div>
 
-    <!-- Sertakan Modal Booking, Laporan Operasi & Monitoring Transfusi Darah -->
+    <!-- Sertakan Modal Booking, Laporan Operasi, Asesmen Pra Anestesi & Monitoring Transfusi Darah -->
     @include('content.operasi.modal.modal_booking_operasi')
     @include('content.operasi.modal.modal_laporan_operasi')
+    @include('content.ranap.modal.modal_asesmen_pra_anestesi')
     @include('content.ranap.modal.modal_monitoring_transfusi_darah')
 @endsection
 
@@ -403,6 +404,9 @@
                                 <div class="d-inline-flex align-items-center gap-1">
                                     <button type="button" class="btn btn-sm ${hasLaporan ? 'btn-outline-primary' : 'btn-primary'} py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="bukaModalLaporanOperasi('${safeNoRawat}')" title="${hasLaporan ? 'Lihat / Edit Laporan Operasi' : 'Isi Laporan Operasi'}">
                                         <i class="bi ${hasLaporan ? 'bi-pencil-square' : 'bi-plus-circle'}"></i> Laporan
+                                    </button>
+                                    <button type="button" class="btn btn-outline-info btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalAsesmenPraAnestesi('${safeNoRawat}')" title="Asesmen Pra Anestesi &amp; Sedasi (RM 14c)">
+                                        <i class="bi bi-clipboard2-pulse"></i> Pra Anestesi
                                     </button>
                                     <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalMonitoringTransfusi('${safeNoRawat}')" title="Monitoring Transfusi Darah (RM.60)">
                                         <i class="bi bi-droplet-half"></i> Transfusi

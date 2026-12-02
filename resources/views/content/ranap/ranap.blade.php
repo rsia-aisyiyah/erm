@@ -355,6 +355,7 @@
     </table>
 
     @include('content.ranap.modal.modal_persetujuan_regional_anestesi')
+    @include('content.ranap.modal.modal_asesmen_pra_anestesi')
     @include('content.ranap.modal.modal_monitoring_transfusi_darah')
     @include('content.operasi.modal.modal_laporan_operasi')
     @include('content.ranap.modal.modal_audit_log')

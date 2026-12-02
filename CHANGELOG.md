@@ -2,9 +2,12 @@
 
 Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengikuti format [Semantic Versioning](https://semver.org/).
 
-## [v2.4.1] - 2026-12-02 (PATCH) — Akses Monitoring Transfusi di Kamar Operasi & Penyempurnaan UI Modal
+## [v2.4.1] - 2026-12-02 (PATCH) — Asesmen Pra Anestesi & Sedasi (RM 14c), Akses Transfusi OK & Penyempurnaan UI Modal
 
 ### Fitur Baru
+- Modul Asesmen Pra Anestesi dan Sedasi (RM 14c) lengkap dengan CRUD, Audit Log, dan cetak PDF RM 14c (akses dari Kamar Operasi, Rawat Inap, dan UGD).
+- Fitur tarik otomatis hasil Laboratorium (termasuk pilihan item & keterangan Low/High/Kritis), tarik bacaan Radiologi, serta tarik data CPPT pilihan (Keluhan dari Pemeriksaan Ranap, TTV, Kesadaran, Alergi, dan Diagnosa).
+- Select2 Dokter Anestesi dengan auto-select akun dokter yang sedang login, input Puasa numerik (Jam), serta opsi Perawatan Pasca Anestesi (Rawat Jalan, Rawat Inap, ICU, PICU, NICU).
 - Tombol Transfusi langsung pada kolom aksi tabel Jadwal Operasi di halaman Kamar Operasi (IBS) untuk membuka modal Monitoring Transfusi Darah (RM.60).
 - Tombol pintas Monitoring Transfusi pada header modal Laporan Operasi untuk akses cepat tanpa konflik z-index.
 

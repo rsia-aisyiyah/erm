@@ -74,6 +74,7 @@
     @include('content.ranap.modal.modal_asesmen_geriatri')
     @include('content.ranap.modal.modal_permintaan_stok_obat_pasien')
     @include('content.ranap.modal.modal_pemberian_obat_pasien')
+    @include('content.ranap.modal.modal_asesmen_pra_anestesi')
 @endsection
 
 

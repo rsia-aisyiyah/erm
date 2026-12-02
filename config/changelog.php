@@ -19,13 +19,16 @@ return [
         'version' => '2.4.1',
         'date' => '2026-12-02',
         'type' => 'patch',
-        'title' => 'Akses Monitoring Transfusi di Kamar Operasi & Penyempurnaan UI Modal',
+        'title' => 'Asesmen Pra Anestesi & Sedasi (RM 14c), Akses Transfusi OK & Penyempurnaan UI Modal',
         'changes' => 
         array (
           'added' => 
           array (
-            0 => 'Tombol Transfusi langsung pada kolom aksi tabel Jadwal Operasi di halaman Kamar Operasi (IBS) untuk membuka modal Monitoring Transfusi Darah (RM.60).',
-            1 => 'Tombol pintas Monitoring Transfusi pada header modal Laporan Operasi untuk akses cepat tanpa konflik z-index.',
+            0 => 'Modul Asesmen Pra Anestesi dan Sedasi (RM 14c) lengkap dengan CRUD, Audit Log, dan cetak PDF RM 14c (akses dari Kamar Operasi, Rawat Inap, dan UGD).',
+            1 => 'Fitur tarik otomatis hasil Laboratorium (termasuk pilihan item & keterangan Low/High/Kritis), tarik bacaan Radiologi, serta tarik data CPPT pilihan (Keluhan dari Pemeriksaan Ranap, TTV, Kesadaran, Alergi, dan Diagnosa).',
+            2 => 'Select2 Dokter Anestesi dengan auto-select akun dokter yang sedang login, input Puasa numerik (Jam), serta opsi Perawatan Pasca Anestesi (Rawat Jalan, Rawat Inap, ICU, PICU, NICU).',
+            3 => 'Tombol Transfusi langsung pada kolom aksi tabel Jadwal Operasi di halaman Kamar Operasi (IBS) untuk membuka modal Monitoring Transfusi Darah (RM.60).',
+            4 => 'Tombol pintas Monitoring Transfusi pada header modal Laporan Operasi untuk akses cepat tanpa konflik z-index.',
           ),
           'fixed' => 
           array (
