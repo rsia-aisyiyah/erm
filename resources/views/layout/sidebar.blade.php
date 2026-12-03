@@ -207,6 +207,7 @@
     .icon-menu-manage { background-color: #fce7f3; color: #be185d; }
     .icon-dms { background-color: #e0f2fe; color: #0284c7; }
     .icon-rsiap { background-color: #dcfce7; color: #15803d; }
+    .icon-audit { background-color: #fee2e2; color: #b91c1c; }
 
     /* Profil User Card di Footer Sidebar */
     .sidebar-user-footer {
@@ -553,6 +554,16 @@
                         <span>KYC SatuSehat</span>
                     </a>
                 </li>
+
+                <!-- Analisis Audit Log (Khusus IT & Rekam Medis / Dinamis) -->
+                @if (\App\Models\RsiaErmMenu::canAccessAudit($pegawai))
+                    <li class="nav-item">
+                        <a class="erm-nav-link {{ Request::is('audit-log*') ? 'active' : '' }}" href="{{ url('/audit-log') }}" title="Dashboard Analisis & Audit Log Sistem">
+                            <span class="erm-icon-box icon-audit"><i class="bi bi-shield-lock-fill"></i></span>
+                            <span>Analisis Audit Log</span>
+                        </a>
+                    </li>
+                @endif
 
                 <!-- Log Aktivitas -->
                 @if ($nik === 'direksi' || $dept === 'IT')

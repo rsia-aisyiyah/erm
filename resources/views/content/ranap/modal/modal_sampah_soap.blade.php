@@ -195,7 +195,7 @@
         }
 
         function updateCountSampahSoap(no_rawat) {
-            if (!no_rawat) return;
+            if (!window.ERM_CAN_ACCESS_AUDIT || !no_rawat) return;
             $.get(`${url}/soap/trash`, { no_rawat: no_rawat }).done(function(res) {
                 const count = res ? res.length : 0;
                 $('#badgeCountSampah').text(count);
@@ -210,6 +210,10 @@
         }
 
         function bukaModalSampahSoap() {
+            if (!window.ERM_CAN_ACCESS_AUDIT) {
+                Swal.fire('Akses Ditolak', 'Fitur Sampah Audit Log hanya dapat diakses oleh petugas yang memiliki hak akses Audit Log.', 'warning');
+                return;
+            }
             const no_rawat = (typeof formInfoPasien !== 'undefined' ? formInfoPasien.find('input[name=no_rawat]').val() : '') ||
                              $('#formSoapRanap input[name=no_rawat]').val() ||
                              (typeof no_rawat_soap !== 'undefined' ? no_rawat_soap : '');
@@ -347,6 +351,7 @@
         }
 
         function pulihkanSoap(auditId) {
+            if (!window.ERM_CAN_ACCESS_AUDIT) return;
             const containerTarget = document.getElementById('modalSampahSoap') || 'body';
             Swal.fire({
                 target: containerTarget,

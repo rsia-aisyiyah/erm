@@ -561,6 +561,12 @@
         }
 
         function showAuditLog(params, meta = {}) {
+            if (typeof window.ERM_CAN_ACCESS_AUDIT !== 'undefined' && !window.ERM_CAN_ACCESS_AUDIT) {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire('Akses Dibatasi', 'Fitur Audit Log hanya dapat diakses oleh unit IT, Rekam Medis, atau akun yang diberi hak akses.', 'warning');
+                }
+                return;
+            }
             $('#auditMetaNoRawat').text(meta.no_rawat || '-');
             $('#auditMetaTglJam').text(meta.title || meta.pemeriksaan || 'Log Perubahan');
             $('#auditCountBadge').text('Memuat...');

@@ -503,11 +503,13 @@
                         </button>
                     </div>
 
+                    @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
                     <button type="button" class="btn btn-outline-light btn-sm fw-semibold px-2.5"
                         style="min-height: 36px;" onclick="ltaBukaAuditLog()"
                         title="Lihat Riwayat Audit Log Perubahan (Semua Bagian RM 15)">
                         <i class="bi bi-clock-history me-1"></i>Log Audit
                     </button>
+                    @endif
                     <button type="button" class="btn btn-success btn-sm fw-bold px-3 lta-touch-btn"
                         style="min-height: 36px;" onclick="simpanLaporanTindakanAnestesi(false)">
                         <i class="bi bi-save me-1"></i>Simpan

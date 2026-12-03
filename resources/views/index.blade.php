@@ -67,6 +67,7 @@
     <script>
         // Dynamic Base URL agar ERM berjalan di subfolder/path apapun (misal /erm, /erm-dev, atau /)
         window.ERM_BASE_URL = "{{ rtrim(url('/'), '/') }}";
+        window.ERM_CAN_ACCESS_AUDIT = {{ \App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')) ? 'true' : 'false' }};
         window.ermUrl = function(path) {
             if (!path) return window.ERM_BASE_URL || '/';
             var str = String(path);

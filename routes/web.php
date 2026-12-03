@@ -186,8 +186,8 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/soap/ubah', [PemeriksaanRanapController::class, 'ubah']);
 	Route::post('/soap/simpan', [PemeriksaanRanapController::class, 'simpan']);
 	Route::delete('/soap/hapus', [PemeriksaanRanapController::class, 'hapus']);
-	Route::get('/soap/trash', [PemeriksaanRanapController::class, 'getTrash']);
-	Route::post('/soap/restore', [PemeriksaanRanapController::class, 'restoreTrash']);
+	Route::get('/soap/trash', [PemeriksaanRanapController::class, 'getTrash'])->middleware('erm.menu:audit-log');
+	Route::post('/soap/restore', [PemeriksaanRanapController::class, 'restoreTrash'])->middleware('erm.menu:audit-log');
 	Route::post('/soap/verifikasi', [RsiaVerifPemeriksaanRanapController::class, 'create']);
 	Route::post('/soap/aso/simpan', [\App\Http\Controllers\RsiaAsoPemeriksaanRanapController::class, 'create'])->middleware('erm.role:superadmin,farmasi');
 	Route::post('/soap/aso/hapus', [\App\Http\Controllers\RsiaAsoPemeriksaanRanapController::class, 'delete'])->middleware('erm.role:superadmin,farmasi');
@@ -491,7 +491,7 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('resume/ranap/insert', [ResumePasienRanapController::class, 'insert']);
 	Route::post('resume/ranap/edit', [ResumePasienRanapController::class, 'edit']);
 	Route::post('resume/ranap/delete', [ResumePasienRanapController::class, 'delete']);
-	Route::get('resume/ranap/audit', [ResumePasienRanapController::class, 'getAuditLog']);
+	Route::get('resume/ranap/audit', [ResumePasienRanapController::class, 'getAuditLog'])->middleware('erm.menu:audit-log');
 
 	Route::get('asesmen/kebutuhan/edukasi', [\App\Http\Controllers\AsesmenKebutuhanEdukasiController::class, 'get']);
 	Route::post('asesmen/kebutuhan/edukasi', [\App\Http\Controllers\AsesmenKebutuhanEdukasiController::class, 'create']);
@@ -571,7 +571,14 @@ Route::middleware(['auth'])->group(function () {
 		Route::post('/konfirmasi-dpjp/{id}', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'konfirmasiDpjp'])->name('transfusi-darah.konfirmasi-dpjp');
 	});
 
-	Route::get('audit-logs', [AuditLogController::class, 'get'])->name('audit-logs.get');
+	Route::get('audit-logs', [AuditLogController::class, 'get'])->middleware('erm.menu:audit-log')->name('audit-logs.get');
+	Route::prefix('audit-log')->middleware('erm.menu:audit-log')->group(function () {
+		Route::get('/', [AuditLogController::class, 'dashboard'])->name('audit-log.index');
+		Route::get('/analytics', [AuditLogController::class, 'analytics'])->name('audit-log.analytics');
+		Route::get('/table', [AuditLogController::class, 'table'])->name('audit-log.table');
+		Route::get('/detail/{id}', [AuditLogController::class, 'detail'])->name('audit-log.detail');
+		Route::get('/export', [AuditLogController::class, 'exportCsv'])->name('audit-log.export');
+	});
 	Route::get('/nosurat/{poli}', [SuratKontrolUlangController::class, 'setNoSurat']);
 	Route::get('/noreg/{tanggal}/{poli}/{dokter}', [BookingRegistrasiController::class, 'setNoReg']);
 	Route::get('/norawat/{tanggal}', [RegPeriksaController::class, 'setNoRawat']);

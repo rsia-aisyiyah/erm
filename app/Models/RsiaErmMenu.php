@@ -49,6 +49,34 @@ class RsiaErmMenu extends Model
     }
 
     /**
+     * Pengecekan khusus unit IT (tidak termasuk Direksi).
+     */
+    public static function isItAdmin($pegawai): bool
+    {
+        if (!$pegawai) {
+            return false;
+        }
+
+        return strtoupper((string) ($pegawai->departemen ?? '')) === 'IT';
+    }
+
+    /**
+     * Path menu/fitur Audit Log yang dibatasi ketat (tidak di-bypass oleh Direksi).
+     */
+    public static function isAuditMenuPath(string $normalizedPath): bool
+    {
+        return in_array($normalizedPath, ['audit-log', 'audit-logs'], true);
+    }
+
+    /**
+     * Single source of truth untuk mengecek apakah pegawai berhak melihat Audit Log & Dashboard Analisis Audit.
+     */
+    public static function canAccessAudit($pegawai): bool
+    {
+        return self::canUserAccess($pegawai, 'audit-log');
+    }
+
+    /**
      * Ubah URL menu dari DB (yang mungkin masih berawalan /erm/...) agar mengikuti base path aktif.
      */
     public static function toAppUrl(?string $url): string
@@ -125,7 +153,13 @@ class RsiaErmMenu extends Model
      */
     public static function evaluateMenuForUser(self $menu, $pegawai): bool
     {
-        if (self::isSuperAdmin($pegawai)) {
+        $normalizedMenuPath = self::normalizePath($menu->url);
+
+        if (self::isAuditMenuPath($normalizedMenuPath)) {
+            if (self::isItAdmin($pegawai)) {
+                return true;
+            }
+        } elseif (self::isSuperAdmin($pegawai)) {
             return true;
         }
 
@@ -144,8 +178,6 @@ class RsiaErmMenu extends Model
         if ($menu->akses->contains('tipe_akses', 'all')) {
             return true;
         }
-
-        $normalizedMenuPath = self::normalizePath($menu->url);
 
         // 3. Pengecualian khusus dokter spesialis radiologi (tidak buka poli/obat umum)
         if ($jbtn === 'Dokter Spesialis Radiologi' && in_array($normalizedMenuPath, ['poliklinik', 'obat', 'resep/racik'], true)) {
@@ -179,12 +211,18 @@ class RsiaErmMenu extends Model
             return false;
         }
 
-        if (self::isSuperAdmin($pegawai)) {
+        $targetPath = self::normalizePath($menuPath);
+        if ($targetPath === '') {
             return true;
         }
 
-        $targetPath = self::normalizePath($menuPath);
-        if ($targetPath === '') {
+        $isAuditPath = self::isAuditMenuPath($targetPath);
+        if ($isAuditPath) {
+            if (self::isItAdmin($pegawai)) {
+                return true;
+            }
+            $targetPath = 'audit-log';
+        } elseif (self::isSuperAdmin($pegawai)) {
             return true;
         }
 
@@ -199,9 +237,9 @@ class RsiaErmMenu extends Model
             return self::normalizePath($menu->url) === $targetPath;
         });
 
-        // Jika menu tidak ditemukan di master menu aktif (nonaktif / belum didaftarkan), tolak akses non-superadmin
+        // Jika menu audit-log belum didaftarkan di DB, fallback aman ke unit IT & Rekam Medis (DNM2)
         if (!$matchedMenu) {
-            return false;
+            return $isAuditPath ? self::fallbackLegacyAccess($pegawai, 'audit-log') : false;
         }
 
         return self::evaluateMenuForUser($matchedMenu, $pegawai);
@@ -241,6 +279,9 @@ class RsiaErmMenu extends Model
                 return $dept === 'DNM6';
             case 'sep':
                 return in_array($dept, ['DNM6', 'DM6'], true);
+            case 'audit-log':
+            case 'audit-logs':
+                return in_array(strtoupper($dept), ['IT', 'DNM2'], true);
             case 'pengaturan/menu':
             case 'logs':
                 return false;
@@ -262,10 +303,6 @@ class RsiaErmMenu extends Model
         $allMenus = self::getCachedMenus();
         if ($allMenus->isEmpty()) {
             return collect();
-        }
-
-        if (self::isSuperAdmin($pegawai)) {
-            return $allMenus->groupBy('kategori');
         }
 
         $filteredMenus = $allMenus->filter(function (self $menu) use ($pegawai) {

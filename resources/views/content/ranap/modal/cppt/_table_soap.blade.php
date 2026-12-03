@@ -312,9 +312,11 @@
             </button>
         </div>
         <div class="col-6 col-md-12 col-lg-3 text-lg-end">
+            @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
             <button type="button" class="btn btn-outline-danger btn-sm" id="btnLihatTrashSoap" onclick="bukaModalSampahSoap()" title="Lihat pemeriksaan ranap yang telah dihapus (Audit Log)">
                 <i class="bi bi-trash3 me-1"></i> Data Sampah <span class="badge bg-danger ms-1" id="badgeCountSampah">0</span>
             </button>
+            @endif
         </div>
     </div>
 </div>
@@ -575,9 +577,11 @@
                                     const totalEdit = matchingLogs.length;
                                     const countBadge = totalEdit > 1 ? `<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size:9.5px;">${totalEdit}x</span>` : '';
 
-                                    html += `<div class="erm-cppt-log-pill mt-1" data-no_rawat="${lastLog.no_rawat}" data-tgl_perawatan="${lastLog.tgl_perawatan}" data-jam_rawat="${lastLog.jam_rawat}" onclick="getTrackerLog('pemeriksaan_ranap',this)" role="button" title="Terakhir diubah oleh ${lastLog.pegawai?.nama ?? '-'}. Klik untuk melihat ${totalEdit} riwayat perubahan">
-                                        <i class="bi bi-clock-history me-1"></i>Terakhir diubah oleh <strong>${lastLog.pegawai?.nama ?? '-'}</strong> &bull; ${formatTanggal(lastLog.waktu)}${countBadge}
-                                    </div>`;
+                                    if (window.ERM_CAN_ACCESS_AUDIT) {
+                                        html += `<div class="erm-cppt-log-pill mt-1" data-no_rawat="${lastLog.no_rawat}" data-tgl_perawatan="${lastLog.tgl_perawatan}" data-jam_rawat="${lastLog.jam_rawat}" onclick="getTrackerLog('pemeriksaan_ranap',this)" role="button" title="Terakhir diubah oleh ${lastLog.pegawai?.nama ?? '-'}. Klik untuk melihat ${totalEdit} riwayat perubahan">
+                                            <i class="bi bi-clock-history me-1"></i>Terakhir diubah oleh <strong>${lastLog.pegawai?.nama ?? '-'}</strong> &bull; ${formatTanggal(lastLog.waktu)}${countBadge}
+                                        </div>`;
+                                    }
                                 }
                             }
 

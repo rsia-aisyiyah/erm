@@ -48,9 +48,11 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2">
+                                @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
                                 <button type="button" class="btn btn-outline-secondary btn-sm px-2.5 py-1" onclick="lihatAuditLogResume()" title="Lihat riwayat perubahan resume ini">
                                     <i class="bi bi-clock-history me-1"></i>Log Perubahan
                                 </button>
+                                @endif
                                 <span class="badge bg-light text-secondary border py-1.5 px-2" style="font-size: 11px;">
                                     <i class="bi bi-shield-check text-success me-1"></i>Resume Medis Ranap
                                 </span>

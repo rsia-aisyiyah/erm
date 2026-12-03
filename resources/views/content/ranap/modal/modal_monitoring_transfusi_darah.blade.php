@@ -360,9 +360,11 @@
                         <button type="button" class="btn btn-outline-danger btn-sm" onclick="cetakPdfTransfusi()" title="Cetak Lembar Monitoring Transfusi Darah (RM.60) ke PDF">
                             <i class="bi bi-printer me-1"></i> Cetak PDF
                         </button>
+                        @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
                         <button type="button" class="btn btn-outline-secondary btn-sm" onclick="lihatAuditLogTransfusi()" title="Lihat Rekam Jejak / Log Perubahan Transfusi Pasien Ini">
                             <i class="bi bi-clock-history me-1"></i> Log Perubahan
                         </button>
+                        @endif
                         <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadRiwayatTransfusi($('#info_transfusi_no_rawat').text())">
                             <i class="bi bi-arrow-clockwise me-1"></i> Refresh
                         </button>
@@ -1239,9 +1241,9 @@
                                 <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2" onclick="cetakPdfTransfusi(${kantong.id})" title="Cetak PDF Kantong Transfusi Ini">
                                     <i class="bi bi-printer"></i>
                                 </button>
-                                <button type="button" class="btn btn-outline-info btn-sm py-1 px-2" onclick="lihatAuditLogTransfusi(${kantong.id})" title="Log Perubahan Kantong Ini">
+                                ${window.ERM_CAN_ACCESS_AUDIT ? `<button type="button" class="btn btn-outline-info btn-sm py-1 px-2" onclick="lihatAuditLogTransfusi(${kantong.id})" title="Log Perubahan Kantong Ini">
                                     <i class="bi bi-clock-history"></i>
-                                </button>
+                                </button>` : ''}
                                 <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2" onclick="konfirmasiHapusKantong(${kantong.id})" title="Hapus Kantong">
                                     <i class="bi bi-trash"></i>
                                 </button>
