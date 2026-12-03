@@ -75,6 +75,8 @@
     @include('content.ranap.modal.modal_permintaan_stok_obat_pasien')
     @include('content.ranap.modal.modal_pemberian_obat_pasien')
     @include('content.ranap.modal.modal_asesmen_pra_anestesi')
+    @include('content.ranap.modal.modal_kriteria_masuk_icu')
+    @include('content.ranap.modal.modal_audit_log')
 @endsection
 
 

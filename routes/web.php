@@ -560,6 +560,15 @@ Route::middleware(['auth'])->group(function () {
 		Route::get('/print', [\App\Http\Controllers\RsiaLaporanTindakanAnestesiController::class, 'print'])->name('laporan-tindakan-anestesi.print');
 	});
 
+	Route::prefix('kriteria-masuk-icu')->group(function () {
+		Route::get('/get', [\App\Http\Controllers\RsiaKriteriaMasukIcuController::class, 'get'])->name('kriteria-masuk-icu.get');
+		Route::get('/tarik-data-awal', [\App\Http\Controllers\RsiaKriteriaMasukIcuController::class, 'tarikDataAwal'])->name('kriteria-masuk-icu.tarik-data');
+		Route::post('/simpan', [\App\Http\Controllers\RsiaKriteriaMasukIcuController::class, 'simpan'])->name('kriteria-masuk-icu.simpan');
+		Route::post('/setting-pj', [\App\Http\Controllers\RsiaKriteriaMasukIcuController::class, 'simpanSettingPj'])->name('kriteria-masuk-icu.setting-pj');
+		Route::delete('/hapus', [\App\Http\Controllers\RsiaKriteriaMasukIcuController::class, 'hapus'])->name('kriteria-masuk-icu.hapus');
+		Route::get('/print', [\App\Http\Controllers\RsiaKriteriaMasukIcuController::class, 'print'])->name('kriteria-masuk-icu.print');
+	});
+
 	Route::prefix('transfusi-darah')->group(function () {
 		Route::get('/get', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'get'])->name('transfusi-darah.get');
 		Route::post('/kantong/simpan', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'simpanKantong'])->name('transfusi-darah.kantong.simpan');

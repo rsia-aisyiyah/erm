@@ -407,6 +407,11 @@ Cara mudah menambah item menu baru:
                                     onclick: `showModalTransferPasien('${noRawat}')`,
                                 },
                                 {
+                                    label: 'Kriteria Masuk ICU (RM 4P1)',
+                                    icon: 'bi bi-hospital-fill text-danger',
+                                    onclick: `showModalKriteriaMasukIcu('${noRawat}')`,
+                                },
+                                {
                                     label: 'Lepas Tautan Triase Pre-Reg',
                                     icon: 'bi bi-link-45deg text-danger',
                                     className: 'text-danger',

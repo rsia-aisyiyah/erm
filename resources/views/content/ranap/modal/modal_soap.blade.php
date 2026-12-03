@@ -9,33 +9,43 @@
     #modalSoapRanap .erm-modal-header {
         background: #ffffff;
         border-bottom: 1px solid #e2e8f0;
-        padding: 10px 16px;
-        gap: 10px;
-        flex-wrap: wrap;
+        padding: 9px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
         position: sticky;
         top: 0;
         z-index: 30;
     }
 
+    #modalSoapRanap .erm-header-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+    }
+
     #modalSoapRanap .erm-patient-strip {
         display: flex;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 6px 12px;
+        gap: 10px;
         min-width: 0;
         flex: 1 1 auto;
     }
 
     #modalSoapRanap .erm-patient-avatar {
-        width: 38px;
-        height: 38px;
-        border-radius: 10px;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
         background: #eff6ff;
         color: #2563eb;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 18px;
+        font-size: 16px;
         flex-shrink: 0;
     }
 
@@ -46,6 +56,12 @@
         line-height: 1.2;
     }
 
+    #modalSoapRanap .erm-header-row-meta {
+        width: 100%;
+        padding-top: 6px;
+        border-top: 1px dashed #e2e8f0;
+    }
+
     #modalSoapRanap .erm-patient-meta {
         display: flex;
         align-items: center;
@@ -53,7 +69,7 @@
         gap: 5px 6px;
         font-size: 11.5px;
         color: #475569;
-        margin-top: 3px;
+        margin-top: 0;
     }
 
     #modalSoapRanap .erm-meta-chip {
@@ -83,11 +99,13 @@
     }
 
     #modalSoapRanap .erm-header-actions {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        flex-wrap: wrap;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
         gap: 6px;
         flex-shrink: 0;
+        margin-left: auto;
     }
 
     #modalSoapRanap .erm-detail-dot {
@@ -671,9 +689,14 @@
             font-size: 13px;
         }
 
+        #modalSoapRanap .erm-header-row-top {
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
         #modalSoapRanap .erm-header-actions {
-            width: 100%;
-            justify-content: flex-start;
+            margin-left: auto;
+            justify-content: flex-end;
         }
     }
 </style>
@@ -683,84 +706,86 @@
     aria-hidden="true">
     <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
-            {{-- Sticky Patient Identity Header Card (Read-only display spans - zero DOM ID collision) --}}
+            {{-- Sticky Patient Identity Header Card (2 Baris: Baris 1 Identitas + Aksi Kanan, Baris 2 Meta Pasien) --}}
             <div class="modal-header erm-modal-header">
-                <div class="erm-patient-strip">
-                    <div class="erm-patient-avatar">
-                        <i class="bi bi-hospital"></i>
+                {{-- Baris 1: Nama & Status Pasien (Kiri) + Data Siap, Detail Pasien & Close X (Kanan) --}}
+                <div class="erm-header-row-top">
+                    <div class="erm-patient-strip">
+                        <div class="erm-patient-avatar">
+                            <i class="bi bi-hospital"></i>
+                        </div>
+                        <div class="min-w-0 flex-grow-1">
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <span class="erm-patient-name text-truncate" id="ermRanapHdrNmPasien">PEMERIKSAAN RAWAT
+                                    INAP</span>
+                                <span class="badge rounded-pill text-bg-secondary d-none" id="ermRanapHdrPenjab"
+                                    role="button" onclick="cekStatusBpjsRanapHeader()"
+                                    title="Klik untuk cek status kepesertaan BPJS Kesehatan"
+                                    style="font-size: 10.5px; cursor: pointer;"></span>
+                                <button type="button" class="erm-bpjs-check-pill d-none" id="btnErmRanapCekBpjs"
+                                    onclick="cekStatusBpjsRanapHeader()"
+                                    title="Cek status kepesertaan BPJS Kesehatan (via No. Kartu / NIK)">
+                                    <i class="bi bi-shield-check" id="ermRanapCekBpjsIcon"></i>
+                                    <span id="ermRanapCekBpjsText">Cek Status BPJS</span>
+                                </button>
+                                <span class="badge rounded-pill d-none" id="ermRanapHdrBpjsStatusBadge" role="button"
+                                    onclick="cekStatusBpjsRanapHeader()"
+                                    title="Klik untuk refresh / lihat detail kepesertaan BPJS"
+                                    style="font-size: 10.5px; cursor: pointer;"></span>
+                                <span class="badge rounded-pill text-bg-danger d-none" id="ermRanapHdrAlergiBadge"
+                                    style="font-size: 10.5px;">
+                                    <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span
+                                        id="ermRanapHdrAlergiText"></span>
+                                </span>
+                                <span class="badge rounded-pill d-none" id="ermRanapHdrEwsBadge" role="button"
+                                    onclick="$('#tab-ews').trigger('click')" title="Klik untuk melihat tab EWS"
+                                    style="font-size: 10.5px; cursor: pointer;"></span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="min-w-0">
-                        <div class="d-flex align-items-center flex-wrap gap-2">
-                            <span class="erm-patient-name text-truncate" id="ermRanapHdrNmPasien">PEMERIKSAAN RAWAT
-                                INAP</span>
-                            <span class="badge rounded-pill text-bg-secondary d-none" id="ermRanapHdrPenjab"
-                                role="button" onclick="cekStatusBpjsRanapHeader()"
-                                title="Klik untuk cek status kepesertaan BPJS Kesehatan"
-                                style="font-size: 10.5px; cursor: pointer;"></span>
-                            <button type="button" class="erm-bpjs-check-pill d-none" id="btnErmRanapCekBpjs"
-                                onclick="cekStatusBpjsRanapHeader()"
-                                title="Cek status kepesertaan BPJS Kesehatan (via No. Kartu / NIK)">
-                                <i class="bi bi-shield-check" id="ermRanapCekBpjsIcon"></i>
-                                <span id="ermRanapCekBpjsText">Cek Status BPJS</span>
-                            </button>
-                            <span class="badge rounded-pill d-none" id="ermRanapHdrBpjsStatusBadge" role="button"
-                                onclick="cekStatusBpjsRanapHeader()"
-                                title="Klik untuk refresh / lihat detail kepesertaan BPJS"
-                                style="font-size: 10.5px; cursor: pointer;"></span>
-                            <span class="badge rounded-pill text-bg-danger d-none" id="ermRanapHdrAlergiBadge"
-                                style="font-size: 10.5px;">
-                                <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span
-                                    id="ermRanapHdrAlergiText"></span>
-                            </span>
-                            <span class="badge rounded-pill d-none" id="ermRanapHdrEwsBadge" role="button"
-                                onclick="$('#tab-ews').trigger('click')" title="Klik untuk melihat tab EWS"
-                                style="font-size: 10.5px; cursor: pointer;"></span>
-                        </div>
-                        <div class="erm-patient-meta">
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrNoRmWrap" title="Nomor Rekam Medis"><i
-                                    class="bi bi-folder2-open text-primary"></i>RM: <span
-                                    id="ermRanapHdrNoRm">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrNoRawatWrap" title="Nomor Rawat"><i
-                                    class="bi bi-hash text-secondary"></i><span id="ermRanapHdrNoRawat">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Umur / Tanggal Lahir"><i
-                                    class="bi bi-cake2 text-info"></i><span id="ermRanapHdrUmur">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrAlamatWrap" title="Alamat Pasien"
-                                style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span
-                                    id="ermRanapHdrAlamat" class="erm-meta-alamat-text">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrPjawabWrap"
-                                title="Penanggung Jawab / Keluarga"><i class="bi bi-people-fill text-warning"></i>PJ:
-                                <span id="ermRanapHdrPjawab">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrKamarWrap" title="Bangsal / Lama Rawat"><i
-                                    class="bi bi-door-open text-primary"></i><span id="ermRanapHdrKamar">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrDokterWrap" title="Dokter DPJP"><i
-                                    class="bi bi-person-badge text-success"></i><span
-                                    id="ermRanapHdrDokter">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrDiagAwalWrap" title="Diagnosa Awal"><i
-                                    class="bi bi-clipboard2-pulse text-danger"></i>Dx: <span
-                                    id="ermRanapHdrDiagAwal">-</span></span>
-                        </div>
+
+                    <div class="erm-header-actions">
+                        <span data-erm-loader-status class="erm-loader-pill is-idle"></span>
+                        <button type="button" id="btnToggleDetailPasienRanapHdr"
+                            class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-1"
+                            onclick="toggleDetailPasienRanap()" aria-expanded="false"
+                            aria-controls="collapseRanapIdentitas"
+                            title="Tampilkan / sembunyikan kartu detail lengkap identitas pasien">
+                            <span class="erm-detail-dot" id="ermRanapDetailStatusDot"></span>
+                            <i class="bi bi-person-lines-fill"></i>
+                            <span id="ermRanapDetailStatusText">Detail Pasien</span>
+                            <i class="bi bi-chevron-down ms-1" id="ermRanapDetailChevron" style="font-size: 10px;"></i>
+                        </button>
+                        <button type="button" class="btn-close ms-1" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
                     </div>
                 </div>
-                <div class="erm-header-actions">
-                    <span data-erm-loader-status class="erm-loader-pill is-idle"></span>
-                    <button type="button" id="btnErmRanapBerkasPill"
-                        class="btn btn-sm btn-outline-primary d-none d-inline-flex align-items-center gap-1 fw-semibold"
-                        onclick="toggleModalBerkasFloatPanel()" title="Buka / tutup panel floating kelengkapan berkas">
-                        <i class="bi bi-folder-check"></i>
-                        <span id="ermRanapBerkasPillText">Berkas 0%</span>
-                    </button>
-                    <button type="button" id="btnToggleDetailPasienRanapHdr"
-                        class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-1"
-                        onclick="toggleDetailPasienRanap()" aria-expanded="false"
-                        aria-controls="collapseRanapIdentitas"
-                        title="Tampilkan / sembunyikan kartu detail lengkap identitas pasien">
-                        <span class="erm-detail-dot" id="ermRanapDetailStatusDot"></span>
-                        <i class="bi bi-person-lines-fill"></i>
-                        <span id="ermRanapDetailStatusText">Detail Pasien</span>
-                        <i class="bi bi-chevron-down ms-1" id="ermRanapDetailChevron" style="font-size: 10px;"></i>
-                    </button>
-                    <button type="button" class="btn-close ms-1" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+
+                {{-- Baris 2: Meta Chips Pasien Full-Width (RM, No. Rawat, Umur, Alamat, PJ, Kamar, DPJP, Dx) --}}
+                <div class="erm-header-row-meta">
+                    <div class="erm-patient-meta">
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrNoRmWrap" title="Nomor Rekam Medis"><i
+                                class="bi bi-folder2-open text-primary"></i>RM: <span
+                                id="ermRanapHdrNoRm">-</span></span>
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrNoRawatWrap" title="Nomor Rawat"><i
+                                class="bi bi-hash text-secondary"></i><span id="ermRanapHdrNoRawat">-</span></span>
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Umur / Tanggal Lahir"><i
+                                class="bi bi-cake2 text-info"></i><span id="ermRanapHdrUmur">-</span></span>
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrAlamatWrap" title="Alamat Pasien"
+                            style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span
+                                id="ermRanapHdrAlamat" class="erm-meta-alamat-text">-</span></span>
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrPjawabWrap"
+                            title="Penanggung Jawab / Keluarga"><i class="bi bi-people-fill text-warning"></i>PJ:
+                            <span id="ermRanapHdrPjawab">-</span></span>
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrKamarWrap" title="Bangsal / Lama Rawat"><i
+                                class="bi bi-door-open text-primary"></i><span id="ermRanapHdrKamar">-</span></span>
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrDokterWrap" title="Dokter DPJP"><i
+                                class="bi bi-person-badge text-success"></i><span
+                                id="ermRanapHdrDokter">-</span></span>
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrDiagAwalWrap" title="Diagnosa Awal"><i
+                                class="bi bi-clipboard2-pulse text-danger"></i>Dx: <span
+                                id="ermRanapHdrDiagAwal">-</span></span>
+                    </div>
                 </div>
             </div>
 

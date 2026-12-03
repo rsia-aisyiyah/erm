@@ -53,6 +53,27 @@ trait AuditTrail
                 return (string) $val;
             };
 
+            if ($action === 'INSERT') {
+                $attributes = $this->getAttributes();
+                foreach ($attributes as $field => $newValue) {
+                    if (in_array($field, ['updated_at', 'created_at'], true)) {
+                        continue;
+                    }
+
+                    $formatted = $stringifyAuditVal($newValue);
+                    if ($formatted === null || trim($formatted) === '' || $formatted === '[]' || $formatted === '{}') {
+                        continue;
+                    }
+
+                    $audit->details()->create([
+                        'field_name' => $field,
+                        'old_value' => null,
+                        'new_value' => $formatted,
+                    ]);
+                }
+                return;
+            }
+
             if ($action === 'DELETE') {
                 $attributes = !empty($this->getOriginal()) ? $this->getOriginal() : $this->getAttributes();
                 foreach ($attributes as $field => $oldValue) {
@@ -60,9 +81,14 @@ trait AuditTrail
                         continue;
                     }
 
+                    $formatted = $stringifyAuditVal($oldValue);
+                    if ($formatted === null || trim($formatted) === '' || $formatted === '[]' || $formatted === '{}') {
+                        continue;
+                    }
+
                     $audit->details()->create([
                         'field_name' => $field,
-                        'old_value' => $stringifyAuditVal($oldValue),
+                        'old_value' => $formatted,
                         'new_value' => null,
                     ]);
                 }

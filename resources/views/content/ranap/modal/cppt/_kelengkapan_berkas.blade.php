@@ -396,18 +396,12 @@
                         : ` &bull; <span class="text-success fw-semibold">Semua berkas wajib lengkap</span>`)
                 );
 
-                // 3. Update badge pada tab rail & sticky header pill
+                // 3. Update badge pada tab rail
                 const tabBadge = $('#ranapBerkasTabBadge');
-                const hdrPill = $('#btnErmRanapBerkasPill');
-                const hdrText = $('#ermRanapBerkasPillText');
 
                 tabBadge.text(`${reqDone}/${reqTotal}`)
                     .removeClass('d-none text-bg-success text-bg-warning text-bg-danger text-dark')
                     .addClass(reqMissing === 0 ? 'text-bg-success' : (pct >= 60 ? 'text-bg-warning text-dark' : 'text-bg-danger'));
-
-                hdrText.text(`Berkas ${pct}%`);
-                hdrPill.removeClass('d-none btn-outline-success btn-outline-warning btn-outline-danger text-dark')
-                    .addClass(reqMissing === 0 ? 'btn-outline-success' : (pct >= 60 ? 'btn-outline-warning text-dark' : 'btn-outline-danger'));
 
                 // Counter filter buttons
                 const cntAll = items.length;

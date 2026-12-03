@@ -513,6 +513,11 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     onclick: `showModalTransferPasien('${noRawat}')`,
                                 },
                                 {
+                                    label: 'Kriteria Masuk ICU (RM 4P1)',
+                                    icon: 'bi bi-hospital-fill text-danger',
+                                    onclick: `showModalKriteriaMasukIcu('${noRawat}')`,
+                                },
+                                {
                                     label: 'Permintaan Resep Pulang',
                                     icon: 'bi bi-prescription2 text-primary',
                                     onclick: `bukaModalPermintaanResepPulang('${noRawat}')`,

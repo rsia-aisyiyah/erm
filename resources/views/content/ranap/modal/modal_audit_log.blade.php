@@ -356,7 +356,24 @@
                 kd_dokter: 'Kode Dokter DPJP',
                 nip: 'NIP Petugas',
                 tgl_perawatan: 'Tanggal Perawatan',
-                jam_rawat: 'Jam Rawat'
+                jam_rawat: 'Jam Rawat',
+                td_sistolik: 'TD Sistolik (mmHg)',
+                td_diastolik: 'TD Diastolik (mmHg)',
+                gas_o2: 'Gas O₂ (L/mnt)',
+                gas_n2o: 'Gas N₂O (L/mnt)',
+                gas_f: 'Gas F / Inhalasi (%)',
+                gas_e: 'Gas E',
+                anestesi_x: 'Marker Anestesi (X)',
+                intubasi_ekstubasi_t: 'Marker Intubasi/Ekstubasi (T)',
+                operasi_o: 'Marker Operasi (◀O▶)',
+                pra_td: 'Pratindakan TD',
+                pra_hr: 'Pratindakan HR',
+                pra_rr: 'Pratindakan RR',
+                pra_suhu: 'Pratindakan Suhu',
+                pra_asa: 'Pratindakan ASA',
+                aldrete_score: 'Skor Aldrete (Dewasa)',
+                steward_score: 'Skor Steward (Anak)',
+                bromage_score: 'Skor Bromage',
             };
 
             if (labels[field]) {
@@ -471,6 +488,7 @@
                         <div class="erm-diff-list">
                     `;
 
+                    const actUpper = (log.audit_action || '').toUpperCase();
                     log.details.forEach(function(detail) {
                         const fieldLabel = formatAuditFieldName(detail.field_name);
                         const oldVal = detail.old_value !== null && detail.old_value !== undefined && detail.old_value !== ''
@@ -480,13 +498,31 @@
                             ? escapeAuditHtml(detail.new_value)
                             : '<span class="text-muted fst-italic">(dikosongkan)</span>';
 
-                        html += `
-                            <div class="erm-diff-item">
-                                <div class="erm-diff-field">
-                                    <i class="bi bi-pencil-square text-primary"></i>
-                                    <span>${fieldLabel}</span>
-                                    <span class="text-muted small fw-normal">(${escapeAuditHtml(detail.field_name)})</span>
+                        let compareHtml = '';
+                        if (actUpper === 'INSERT') {
+                            compareHtml = `
+                                <div class="erm-diff-compare">
+                                    <div class="erm-diff-box is-new">
+                                        <div class="erm-diff-box-label text-success">
+                                            <i class="bi bi-plus-circle"></i>Nilai Diinput
+                                        </div>
+                                        <div class="erm-diff-box-val">${newVal}</div>
+                                    </div>
                                 </div>
+                            `;
+                        } else if (actUpper === 'DELETE') {
+                            compareHtml = `
+                                <div class="erm-diff-compare">
+                                    <div class="erm-diff-box is-old">
+                                        <div class="erm-diff-box-label text-danger">
+                                            <i class="bi bi-trash3"></i>Nilai Dihapus
+                                        </div>
+                                        <div class="erm-diff-box-val">${oldVal}</div>
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            compareHtml = `
                                 <div class="erm-diff-compare">
                                     <div class="erm-diff-box is-old">
                                         <div class="erm-diff-box-label text-danger">
@@ -504,6 +540,17 @@
                                         <div class="erm-diff-box-val">${newVal}</div>
                                     </div>
                                 </div>
+                            `;
+                        }
+
+                        html += `
+                            <div class="erm-diff-item">
+                                <div class="erm-diff-field">
+                                    <i class="bi ${actUpper === 'INSERT' ? 'bi-plus-square text-success' : (actUpper === 'DELETE' ? 'bi-trash3 text-danger' : 'bi-pencil-square text-primary')}"></i>
+                                    <span>${fieldLabel}</span>
+                                    <span class="text-muted small fw-normal">(${escapeAuditHtml(detail.field_name)})</span>
+                                </div>
+                                ${compareHtml}
                             </div>
                         `;
                     });

@@ -141,6 +141,7 @@
     @include('content.operasi.modal.modal_laporan_operasi')
     @include('content.ranap.modal.modal_asesmen_pra_anestesi')
     @include('content.ranap.modal.modal_laporan_tindakan_anestesi')
+    @include('content.ranap.modal.modal_kriteria_masuk_icu')
     @include('content.ranap.modal.modal_monitoring_transfusi_darah')
     @include('content.ranap.modal.modal_audit_log')
 @endsection
@@ -415,6 +416,9 @@
                                                 </button>
                                                 <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalMonitoringTransfusi('${safeNoRawat}')" title="Monitoring Transfusi Darah (RM.60)">
                                                     <i class="bi bi-droplet-half"></i> Transfusi
+                                                </button>
+                                                <button type="button" class="btn btn-outline-warning text-dark btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalKriteriaMasukIcu('${safeNoRawat}')" title="Kriteria Pasien Masuk ICU (RM 4P1)">
+                                                    <i class="bi bi-hospital-fill"></i> Kriteria ICU
                                                 </button>
                                                 ${hasLaporan ? `
                                                             <a href="{{ url('/operasi/laporan/cetak') }}/${encodeURIComponent(safeNoRawat.replace(/\//g, '-'))}" target="_blank" class="btn btn-outline-secondary btn-sm py-1 px-2 shadow-none" style="font-size: 11px;" title="Cetak Laporan Operasi PDF">
