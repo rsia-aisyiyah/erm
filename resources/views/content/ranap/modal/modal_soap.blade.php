@@ -193,9 +193,17 @@
     }
 
     @keyframes ermMbFabPulse {
-        0% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.8); }
-        70% { box-shadow: 0 0 0 8px rgba(254, 240, 138, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0); }
+        0% {
+            box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.8);
+        }
+
+        70% {
+            box-shadow: 0 0 0 8px rgba(254, 240, 138, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(254, 240, 138, 0);
+        }
     }
 
     .erm-mbfab-track {
@@ -207,7 +215,7 @@
         display: inline-block;
     }
 
-    .erm-mbfab-track > span {
+    .erm-mbfab-track>span {
         display: block;
         height: 100%;
         width: 0%;
@@ -230,8 +238,15 @@
     }
 
     @keyframes ermMbSlideUp {
-        from { opacity: 0; transform: translateY(10px) scale(0.98); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
+        from {
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
     }
 
     .erm-mbpanel-hdr {
@@ -296,6 +311,7 @@
             right: 10px;
             bottom: 54px;
         }
+
         #ermModalBerkasFloatPanel {
             width: calc(100vw - 20px);
         }
@@ -408,7 +424,7 @@
         padding-top: 2px;
     }
 
-    #modalSoapRanap #tab-soap-ranap > .nav-item {
+    #modalSoapRanap #tab-soap-ranap>.nav-item {
         flex: 0 0 auto;
         width: 100%;
     }
@@ -431,7 +447,7 @@
     }
 
     /* Pastikan e.target pada click handler tab selalu menunjuk ke <button class="nav-link"> */
-    #modalSoapRanap #tab-soap-ranap .nav-link > * {
+    #modalSoapRanap #tab-soap-ranap .nav-link>* {
         pointer-events: none;
     }
 
@@ -558,7 +574,7 @@
         font-size: 14px;
     }
 
-    #modalSoapRanap #myTabContent > .tab-pane {
+    #modalSoapRanap #myTabContent>.tab-pane {
         padding: 0 !important;
         margin: 0 !important;
     }
@@ -610,7 +626,7 @@
             gap: 4px;
         }
 
-        #modalSoapRanap #tab-soap-ranap > .nav-item {
+        #modalSoapRanap #tab-soap-ranap>.nav-item {
             width: auto;
         }
 
@@ -646,12 +662,15 @@
         #modalSoapRanap .erm-modal-header {
             padding: 8px 12px;
         }
+
         #modalSoapRanap .erm-patient-avatar {
             display: none;
         }
+
         #modalSoapRanap .erm-patient-name {
             font-size: 13px;
         }
+
         #modalSoapRanap .erm-header-actions {
             width: 100%;
             justify-content: flex-start;
@@ -659,7 +678,9 @@
     }
 </style>
 
-<div class="modal fade" id="modalSoapRanap" data-bs-focus="false" data-erm-loader="true" data-erm-loading-text="Memuat data pemeriksaan ranap..." tabindex="-1" aria-labelledby="modalSoapRanapLabel" aria-hidden="true">
+<div class="modal fade" id="modalSoapRanap" data-bs-focus="false" data-erm-loader="true"
+    data-erm-loading-text="Memuat data pemeriksaan ranap..." tabindex="-1" aria-labelledby="modalSoapRanapLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
             {{-- Sticky Patient Identity Header Card (Read-only display spans - zero DOM ID collision) --}}
@@ -670,43 +691,76 @@
                     </div>
                     <div class="min-w-0">
                         <div class="d-flex align-items-center flex-wrap gap-2">
-                            <span class="erm-patient-name text-truncate" id="ermRanapHdrNmPasien">PEMERIKSAAN RAWAT INAP</span>
-                            <span class="badge rounded-pill text-bg-secondary d-none" id="ermRanapHdrPenjab" role="button" onclick="cekStatusBpjsRanapHeader()" title="Klik untuk cek status kepesertaan BPJS Kesehatan" style="font-size: 10.5px; cursor: pointer;"></span>
-                            <button type="button" class="erm-bpjs-check-pill d-none" id="btnErmRanapCekBpjs" onclick="cekStatusBpjsRanapHeader()" title="Cek status kepesertaan BPJS Kesehatan (via No. Kartu / NIK)">
+                            <span class="erm-patient-name text-truncate" id="ermRanapHdrNmPasien">PEMERIKSAAN RAWAT
+                                INAP</span>
+                            <span class="badge rounded-pill text-bg-secondary d-none" id="ermRanapHdrPenjab"
+                                role="button" onclick="cekStatusBpjsRanapHeader()"
+                                title="Klik untuk cek status kepesertaan BPJS Kesehatan"
+                                style="font-size: 10.5px; cursor: pointer;"></span>
+                            <button type="button" class="erm-bpjs-check-pill d-none" id="btnErmRanapCekBpjs"
+                                onclick="cekStatusBpjsRanapHeader()"
+                                title="Cek status kepesertaan BPJS Kesehatan (via No. Kartu / NIK)">
                                 <i class="bi bi-shield-check" id="ermRanapCekBpjsIcon"></i>
                                 <span id="ermRanapCekBpjsText">Cek Status BPJS</span>
                             </button>
-                            <span class="badge rounded-pill d-none" id="ermRanapHdrBpjsStatusBadge" role="button" onclick="cekStatusBpjsRanapHeader()" title="Klik untuk refresh / lihat detail kepesertaan BPJS" style="font-size: 10.5px; cursor: pointer;"></span>
-                            <span class="badge rounded-pill text-bg-danger d-none" id="ermRanapHdrAlergiBadge" style="font-size: 10.5px;">
-                                <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span id="ermRanapHdrAlergiText"></span>
+                            <span class="badge rounded-pill d-none" id="ermRanapHdrBpjsStatusBadge" role="button"
+                                onclick="cekStatusBpjsRanapHeader()"
+                                title="Klik untuk refresh / lihat detail kepesertaan BPJS"
+                                style="font-size: 10.5px; cursor: pointer;"></span>
+                            <span class="badge rounded-pill text-bg-danger d-none" id="ermRanapHdrAlergiBadge"
+                                style="font-size: 10.5px;">
+                                <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span
+                                    id="ermRanapHdrAlergiText"></span>
                             </span>
-                            <span class="badge rounded-pill d-none" id="ermRanapHdrEwsBadge" role="button" onclick="$('#tab-ews').trigger('click')" title="Klik untuk melihat tab EWS" style="font-size: 10.5px; cursor: pointer;"></span>
+                            <span class="badge rounded-pill d-none" id="ermRanapHdrEwsBadge" role="button"
+                                onclick="$('#tab-ews').trigger('click')" title="Klik untuk melihat tab EWS"
+                                style="font-size: 10.5px; cursor: pointer;"></span>
                         </div>
                         <div class="erm-patient-meta">
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrNoRmWrap" title="Nomor Rekam Medis"><i class="bi bi-folder2-open text-primary"></i>RM: <span id="ermRanapHdrNoRm">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrNoRawatWrap" title="Nomor Rawat"><i class="bi bi-hash text-secondary"></i><span id="ermRanapHdrNoRawat">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Umur / Tanggal Lahir"><i class="bi bi-cake2 text-info"></i><span id="ermRanapHdrUmur">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrAlamatWrap" title="Alamat Pasien" style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span id="ermRanapHdrAlamat" class="erm-meta-alamat-text">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrPjawabWrap" title="Penanggung Jawab / Keluarga"><i class="bi bi-people-fill text-warning"></i>PJ: <span id="ermRanapHdrPjawab">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrKamarWrap" title="Bangsal / Lama Rawat"><i class="bi bi-door-open text-primary"></i><span id="ermRanapHdrKamar">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrDokterWrap" title="Dokter DPJP"><i class="bi bi-person-badge text-success"></i><span id="ermRanapHdrDokter">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrDiagAwalWrap" title="Diagnosa Awal"><i class="bi bi-clipboard2-pulse text-danger"></i>Dx: <span id="ermRanapHdrDiagAwal">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrNoRmWrap" title="Nomor Rekam Medis"><i
+                                    class="bi bi-folder2-open text-primary"></i>RM: <span
+                                    id="ermRanapHdrNoRm">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrNoRawatWrap" title="Nomor Rawat"><i
+                                    class="bi bi-hash text-secondary"></i><span id="ermRanapHdrNoRawat">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Umur / Tanggal Lahir"><i
+                                    class="bi bi-cake2 text-info"></i><span id="ermRanapHdrUmur">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrAlamatWrap" title="Alamat Pasien"
+                                style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span
+                                    id="ermRanapHdrAlamat" class="erm-meta-alamat-text">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrPjawabWrap"
+                                title="Penanggung Jawab / Keluarga"><i class="bi bi-people-fill text-warning"></i>PJ:
+                                <span id="ermRanapHdrPjawab">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrKamarWrap" title="Bangsal / Lama Rawat"><i
+                                    class="bi bi-door-open text-primary"></i><span id="ermRanapHdrKamar">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrDokterWrap" title="Dokter DPJP"><i
+                                    class="bi bi-person-badge text-success"></i><span
+                                    id="ermRanapHdrDokter">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrDiagAwalWrap" title="Diagnosa Awal"><i
+                                    class="bi bi-clipboard2-pulse text-danger"></i>Dx: <span
+                                    id="ermRanapHdrDiagAwal">-</span></span>
                         </div>
                     </div>
                 </div>
                 <div class="erm-header-actions">
                     <span data-erm-loader-status class="erm-loader-pill is-idle"></span>
-                    <button type="button" id="btnErmRanapBerkasPill" class="btn btn-sm btn-outline-primary d-none d-inline-flex align-items-center gap-1 fw-semibold" onclick="toggleModalBerkasFloatPanel()" title="Buka / tutup panel floating kelengkapan berkas">
+                    <button type="button" id="btnErmRanapBerkasPill"
+                        class="btn btn-sm btn-outline-primary d-none d-inline-flex align-items-center gap-1 fw-semibold"
+                        onclick="toggleModalBerkasFloatPanel()" title="Buka / tutup panel floating kelengkapan berkas">
                         <i class="bi bi-folder-check"></i>
                         <span id="ermRanapBerkasPillText">Berkas 0%</span>
                     </button>
-                    <button type="button" id="btnToggleDetailPasienRanapHdr" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-1" onclick="toggleDetailPasienRanap()" aria-expanded="false" aria-controls="collapseRanapIdentitas" title="Tampilkan / sembunyikan kartu detail lengkap identitas pasien">
+                    <button type="button" id="btnToggleDetailPasienRanapHdr"
+                        class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-1"
+                        onclick="toggleDetailPasienRanap()" aria-expanded="false"
+                        aria-controls="collapseRanapIdentitas"
+                        title="Tampilkan / sembunyikan kartu detail lengkap identitas pasien">
                         <span class="erm-detail-dot" id="ermRanapDetailStatusDot"></span>
                         <i class="bi bi-person-lines-fill"></i>
                         <span id="ermRanapDetailStatusText">Detail Pasien</span>
                         <i class="bi bi-chevron-down ms-1" id="ermRanapDetailChevron" style="font-size: 10px;"></i>
                     </button>
-                    <button type="button" class="btn-close ms-1" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close ms-1" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
             </div>
 
@@ -715,7 +769,8 @@
                 <div class="erm-tab-bar-wrap">
                     <div class="erm-rail-header">
                         <span class="erm-rail-title"><i class="bi bi-grid-1x2 me-1 text-primary"></i>Menu CPPT</span>
-                        <button type="button" class="erm-rail-toggle-btn" id="btnToggleErmRanapRail" onclick="toggleErmRanapRail()" title="Perkecil / Perlebar Menu Samping">
+                        <button type="button" class="erm-rail-toggle-btn" id="btnToggleErmRanapRail"
+                            onclick="toggleErmRanapRail()" title="Perkecil / Perlebar Menu Samping">
                             <i class="bi bi-layout-sidebar-inset" id="iconToggleErmRanapRail"></i>
                         </button>
                     </div>
@@ -723,74 +778,95 @@
                         <li class="erm-rail-group-label">Catatan Klinis</li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link active" id="tab-soap" data-bs-toggle="tab"
-                                data-bs-target="#tab-soap-pane" type="button" role="tab" aria-controls="tab-soap-pane"
-                                aria-selected="true" title="SOAP"><i class="bi bi-clipboard2-pulse"></i><span class="erm-tab-label">SOAP</span>
+                                data-bs-target="#tab-soap-pane" type="button" role="tab"
+                                aria-controls="tab-soap-pane" aria-selected="true" title="SOAP"><i
+                                    class="bi bi-clipboard2-pulse"></i><span class="erm-tab-label">SOAP</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tabKelengkapanBerkas" data-bs-toggle="tab"
                                 data-bs-target="#tabKelengkapanBerkas-pane" type="button" role="tab"
-                                aria-controls="tabKelengkapanBerkas-pane" aria-selected="false" title="Kelengkapan Berkas">
-                                <i class="bi bi-folder-check"></i><span class="erm-tab-label">Kelengkapan Berkas</span><span class="badge rounded-pill erm-tab-badge d-none" id="ranapBerkasTabBadge">0/0</span>
+                                aria-controls="tabKelengkapanBerkas-pane" aria-selected="false"
+                                title="Kelengkapan Berkas">
+                                <i class="bi bi-folder-check"></i><span class="erm-tab-label">Kelengkapan
+                                    Berkas</span><span class="badge rounded-pill erm-tab-badge d-none"
+                                    id="ranapBerkasTabBadge">0/0</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tabSbar" data-bs-toggle="tab" data-bs-target="#tabSbar-pane"
-                                type="button" role="tab" aria-controls="tabSbar-pane" aria-selected="false" title="SBAR"><i class="bi bi-chat-left-text"></i><span class="erm-tab-label">SBAR</span>
+                            <button class="nav-link" id="tabSbar" data-bs-toggle="tab"
+                                data-bs-target="#tabSbar-pane" type="button" role="tab"
+                                aria-controls="tabSbar-pane" aria-selected="false" title="SBAR"><i
+                                    class="bi bi-chat-left-text"></i><span class="erm-tab-label">SBAR</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tab-tabel" data-bs-toggle="tab" data-bs-target="#tab-tabel-pane"
-                                type="button" role="tab" aria-controls="tab-tabel-pane" aria-selected="false" title="CPPT Ranap"><i class="bi bi-journal-medical"></i><span class="erm-tab-label">CPPT Ranap</span>
+                            <button class="nav-link" id="tab-tabel" data-bs-toggle="tab"
+                                data-bs-target="#tab-tabel-pane" type="button" role="tab"
+                                aria-controls="tab-tabel-pane" aria-selected="false" title="CPPT Ranap"><i
+                                    class="bi bi-journal-medical"></i><span class="erm-tab-label">CPPT Ranap</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tabPemeriksaanUgd-tabel" data-bs-toggle="tab"
                                 data-bs-target="#tabPemeriksaanUgd-pane" type="button" role="tab"
-                                aria-controls="tabPemeriksaanUgd-pane" aria-selected="false" title="Pemeriksaan UGD"><i class="bi bi-truck-front"></i><span class="erm-tab-label">Pemeriksaan UGD</span>
+                                aria-controls="tabPemeriksaanUgd-pane" aria-selected="false"
+                                title="Pemeriksaan UGD"><i class="bi bi-truck-front"></i><span
+                                    class="erm-tab-label">Pemeriksaan UGD</span>
                             </button>
                         </li>
 
                         <li class="erm-rail-group-label">Terapi &amp; Tindakan</li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tab-resep" data-bs-toggle="tab" data-bs-target="#tab-resep-pane"
-                                type="button" role="tab" aria-controls="tab-resep-pane" aria-selected="false" title="Resep"><i class="bi bi-capsule"></i><span class="erm-tab-label">Resep</span>
+                            <button class="nav-link" id="tab-resep" data-bs-toggle="tab"
+                                data-bs-target="#tab-resep-pane" type="button" role="tab"
+                                aria-controls="tab-resep-pane" aria-selected="false" title="Resep"><i
+                                    class="bi bi-capsule"></i><span class="erm-tab-label">Resep</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tab-diagnosa" data-bs-toggle="tab"
                                 data-bs-target="#tab-diagnosa-pane" type="button" role="tab"
-                                aria-controls="tab-diagnosa-pane" aria-selected="false" title="Diagnosa"><i class="bi bi-file-medical"></i><span class="erm-tab-label">Diagnosa</span>
+                                aria-controls="tab-diagnosa-pane" aria-selected="false" title="Diagnosa"><i
+                                    class="bi bi-file-medical"></i><span class="erm-tab-label">Diagnosa</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tabTindakan" data-bs-toggle="tab"
-                                data-bs-target="#tabTindakan-pane" type="button" role="tab" aria-controls="tabTindakan-pane"
-                                aria-selected="false" title="Tindakan Ranap"><i class="bi bi-bandaid"></i><span class="erm-tab-label">Tindakan Ranap</span>
+                                data-bs-target="#tabTindakan-pane" type="button" role="tab"
+                                aria-controls="tabTindakan-pane" aria-selected="false" title="Tindakan Ranap"><i
+                                    class="bi bi-bandaid"></i><span class="erm-tab-label">Tindakan Ranap</span>
                             </button>
                         </li>
 
                         <li class="erm-rail-group-label">Monitoring &amp; Penunjang</li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tab-grafik" data-bs-toggle="tab" data-bs-target="#tab-grafik-pane"
-                                type="button" role="tab" aria-controls="tab-grafik-pane" aria-selected="false" title="Grafik Pasien"><i class="bi bi-graph-up"></i><span class="erm-tab-label">Grafik Pasien</span>
+                            <button class="nav-link" id="tab-grafik" data-bs-toggle="tab"
+                                data-bs-target="#tab-grafik-pane" type="button" role="tab"
+                                aria-controls="tab-grafik-pane" aria-selected="false" title="Grafik Pasien"><i
+                                    class="bi bi-graph-up"></i><span class="erm-tab-label">Grafik Pasien</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tab-ews" data-bs-toggle="tab" data-bs-target="#tab-ews-pane"
-                                type="button" role="tab" aria-controls="tab-ews-pane" aria-selected="false" title="EWS"><i class="bi bi-activity"></i><span class="erm-tab-label">EWS</span><span class="badge rounded-pill erm-tab-badge d-none" id="ranapEwsTabBadge"></span>
+                            <button class="nav-link" id="tab-ews" data-bs-toggle="tab"
+                                data-bs-target="#tab-ews-pane" type="button" role="tab"
+                                aria-controls="tab-ews-pane" aria-selected="false" title="EWS"><i
+                                    class="bi bi-activity"></i><span class="erm-tab-label">EWS</span><span
+                                    class="badge rounded-pill erm-tab-badge d-none" id="ranapEwsTabBadge"></span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tab-laboratorium" data-bs-toggle="tab"
                                 data-bs-target="#tab-laboratorium-pane" type="button" role="tab"
-                                aria-controls="tab-laboratorium-pane" aria-selected="false" title="Laboratorium"><i class="bi bi-eyedropper"></i><span class="erm-tab-label">Laboratorium</span>
+                                aria-controls="tab-laboratorium-pane" aria-selected="false" title="Laboratorium"><i
+                                    class="bi bi-eyedropper"></i><span class="erm-tab-label">Laboratorium</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tab-radiologi" data-bs-toggle="tab"
                                 data-bs-target="#tab-radiologi-pane" type="button" role="tab"
-                                aria-controls="tab-radiologi-pane" aria-selected="false" title="Radiologi"><i class="bi bi-radioactive"></i><span class="erm-tab-label">Radiologi</span>
+                                aria-controls="tab-radiologi-pane" aria-selected="false" title="Radiologi"><i
+                                    class="bi bi-radioactive"></i><span class="erm-tab-label">Radiologi</span>
                             </button>
                         </li>
 
@@ -798,19 +874,24 @@
                         <li class="nav-item d-none" role="presentation">
                             <button class="nav-link" id="tabAsuhanGiziDewasa" data-bs-toggle="tab"
                                 data-bs-target="#tabAsuhanGiziDewasa-pane" type="button" role="tab"
-                                aria-controls="tabAsuhanGiziDewasa-pane" aria-selected="false" title="Asuhan Gizi Dewasa"><i class="bi bi-egg-fried"></i><span class="erm-tab-label">Asuhan Gizi Dewasa</span>
+                                aria-controls="tabAsuhanGiziDewasa-pane" aria-selected="false"
+                                title="Asuhan Gizi Dewasa"><i class="bi bi-egg-fried"></i><span
+                                    class="erm-tab-label">Asuhan Gizi Dewasa</span>
                             </button>
                         </li>
                         <li class="nav-item d-none" role="presentation">
                             <button class="nav-link" id="tabAsuhanGiziAnak" data-bs-toggle="tab"
                                 data-bs-target="#tabAsuhanGiziAnak-pane" type="button" role="tab"
-                                aria-controls="tabAsuhanGiziAnak-pane" aria-selected="false" title="Asuhan Gizi Anak"><i class="bi bi-emoji-smile"></i><span class="erm-tab-label">Asuhan Gizi Anak</span>
+                                aria-controls="tabAsuhanGiziAnak-pane" aria-selected="false"
+                                title="Asuhan Gizi Anak"><i class="bi bi-emoji-smile"></i><span
+                                    class="erm-tab-label">Asuhan Gizi Anak</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tabAdimeGizi" data-bs-toggle="tab"
                                 data-bs-target="#tabAdimeGizi-pane" type="button" role="tab"
-                                aria-controls="tabAdimeGizi-pane" aria-selected="false" title="ADIME Gizi"><i class="bi bi-clipboard2-check"></i><span class="erm-tab-label">ADIME Gizi</span>
+                                aria-controls="tabAdimeGizi-pane" aria-selected="false" title="ADIME Gizi"><i
+                                    class="bi bi-clipboard2-check"></i><span class="erm-tab-label">ADIME Gizi</span>
                             </button>
                         </li>
                     </ul>
@@ -822,30 +903,32 @@
                     <div class="collapse" id="collapseRanapIdentitas">
                         <div class="erm-section-card border-primary-subtle">
                             <div class="erm-section-title">
-                                <span><i class="bi bi-person-vcard me-1"></i>Identitas &amp; Detail Perawatan Pasien</span>
-                                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none p-0" style="font-size: 11px;" onclick="toggleDetailPasienRanap()">
+                                <span><i class="bi bi-person-vcard me-1"></i>Identitas &amp; Detail Perawatan
+                                    Pasien</span>
+                                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none p-0"
+                                    style="font-size: 11px;" onclick="toggleDetailPasienRanap()">
                                     <i class="bi bi-chevron-up me-1"></i>Sembunyikan
                                 </button>
                             </div>
                             <div class="row g-2" id="formInfoPasien">
                                 <div class="col-6 col-md-4 col-lg-2">
                                     <label for="no_rawat" class="form-label mb-1">No. Rawat</label>
-                                    <input type="text" class="form-control form-control-sm" id="no_rawat" name="no_rawat"
-                                        placeholder="" readonly>
+                                    <input type="text" class="form-control form-control-sm" id="no_rawat"
+                                        name="no_rawat" placeholder="" readonly>
                                 </div>
                                 <div class="col-12 col-md-8 col-lg-4">
                                     <label for="pasien" class="form-label mb-1">Pasien (No. RM &amp; Nama)</label>
                                     <div class="input-group input-group-sm">
                                         <input type="text" class="form-control" id="no_rkm_medis"
                                             name="no_rkm_medis" placeholder="" readonly>
-                                        <input type="text" class="form-control w-50" id="pasien" name="pasien"
-                                            placeholder="" readonly>
+                                        <input type="text" class="form-control w-50" id="pasien"
+                                            name="pasien" placeholder="" readonly>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-4 col-lg-2">
                                     <label for="tgl_lahir" class="form-label mb-1">Tgl. Lahir / Umur</label>
-                                    <input type="text" class="form-control form-control-sm" id="tgl_lahir" name="tgl_lahir"
-                                        placeholder="" readonly>
+                                    <input type="text" class="form-control form-control-sm" id="tgl_lahir"
+                                        name="tgl_lahir" placeholder="" readonly>
                                 </div>
                                 <div class="col-6 col-md-4 col-lg-2">
                                     <label for="p_jawab" class="form-label mb-1">Keluarga / PJ</label>
@@ -871,8 +954,8 @@
                                 </div>
                                 <div class="col-6 col-md-3 col-lg-4">
                                     <label for="dokter_dpjp" class="form-label mb-1">Dokter DPJP</label>
-                                    <input type="text" class="form-control form-control-sm" id="dokter_dpjp" name="dokter_dpjp"
-                                        placeholder="" readonly>
+                                    <input type="text" class="form-control form-control-sm" id="dokter_dpjp"
+                                        name="dokter_dpjp" placeholder="" readonly>
                                     <input type="hidden" id="kd_dokter_dpjp" name="kd_dokter_dpjp">
                                     <input type="hidden" id="kd_sps_dokter" name="kd_sps_dokter">
                                     <input type="hidden" id="status_lanjut" name="status_lanjut">
@@ -912,8 +995,8 @@
                                 @include('content.ranap.modal.cppt._table_soap')
                             </div>
                         </div>
-                        <div class="tab-pane fade" id="tab-diagnosa-pane" role="tabpanel" aria-labelledby="tab-diagnosa"
-                            tabindex="0">
+                        <div class="tab-pane fade" id="tab-diagnosa-pane" role="tabpanel"
+                            aria-labelledby="tab-diagnosa" tabindex="0">
                             <div class="erm-section-card">
                                 @include('content.ranap.modal.cppt._form_diagnosa')
                             </div>
@@ -925,39 +1008,47 @@
                                     <div class="col-lg-7 col-xl-6 col-md-12 col-sm-12">
                                         <ul class="nav nav-tabs nav-tabs-expand" id="groupTindakan" role="tablist">
                                             <li class="nav-item" role="presentation" id="tabTindakanDokter">
-                                                <button class="nav-link" id="btnTabTindakanDokterRanap" data-bs-toggle="tab"
-                                                    data-bs-target="#targetTindakanDokterRanap" type="button" role="tab"
-                                                    aria-controls="targetTindakanDokter" aria-selected="false">Tindakan
+                                                <button class="nav-link" id="btnTabTindakanDokterRanap"
+                                                    data-bs-toggle="tab" data-bs-target="#targetTindakanDokterRanap"
+                                                    type="button" role="tab"
+                                                    aria-controls="targetTindakanDokter"
+                                                    aria-selected="false">Tindakan
                                                     Dokter
                                                 </button>
                                             </li>
                                             <li class="nav-item" role="presentation" id="tabTindakanPerawatRanap">
-                                                <button class="nav-link" id="btnTabTindakanPerawatRanap" data-bs-toggle="tab"
-                                                    data-bs-target="#targetTindakanPerawatRanap" type="button" role="tab"
-                                                    aria-controls="targetTindakanPerawat" aria-selected="false">Tindakan
+                                                <button class="nav-link" id="btnTabTindakanPerawatRanap"
+                                                    data-bs-toggle="tab" data-bs-target="#targetTindakanPerawatRanap"
+                                                    type="button" role="tab"
+                                                    aria-controls="targetTindakanPerawat"
+                                                    aria-selected="false">Tindakan
                                                     Perawat
                                                 </button>
                                             </li>
                                             <li class="nav-item" role="presentation" id="tabTindakanDokterPerawat">
                                                 <button class="nav-link" id="btnTabTindakanDokterPerawatRanap"
-                                                    data-bs-toggle="tab" data-bs-target="#targetTindakanDokterPerawatRanap"
-                                                    type="button" role="tab" aria-controls="targetTindakanDokterPerawat"
+                                                    data-bs-toggle="tab"
+                                                    data-bs-target="#targetTindakanDokterPerawatRanap" type="button"
+                                                    role="tab" aria-controls="targetTindakanDokterPerawat"
                                                     aria-selected="false">Tindakan
                                                     Dokter &amp; Perawat
                                                 </button>
                                             </li>
                                         </ul>
                                         <div class="tab-content" id="contentTabTindakan">
-                                            <div class="tab-pane fade p-2" id="targetTindakanDokterRanap" role="tabpanel"
-                                                aria-labelledby="tabTindakanDokterRanap" tabindex="0">
+                                            <div class="tab-pane fade p-2" id="targetTindakanDokterRanap"
+                                                role="tabpanel" aria-labelledby="tabTindakanDokterRanap"
+                                                tabindex="0">
                                                 @include('content.ranap.modal.tindakan.tindakan_ranap_dr')
                                             </div>
-                                            <div class="tab-pane fade p-2" id="targetTindakanPerawatRanap" role="tabpanel"
-                                                aria-labelledby="tabTindakanPerawatRanapRanap" tabindex="0">
+                                            <div class="tab-pane fade p-2" id="targetTindakanPerawatRanap"
+                                                role="tabpanel" aria-labelledby="tabTindakanPerawatRanapRanap"
+                                                tabindex="0">
                                                 @include('content.ranap.modal.tindakan.tindakan_ranap_pr')
                                             </div>
-                                            <div class="tab-pane fade p-2" id="targetTindakanDokterPerawatRanap" role="tabpanel"
-                                                aria-labelledby="tabTindakanDokterPerawatRanap" tabindex="0">
+                                            <div class="tab-pane fade p-2" id="targetTindakanDokterPerawatRanap"
+                                                role="tabpanel" aria-labelledby="tabTindakanDokterPerawatRanap"
+                                                tabindex="0">
                                                 @include('content.ranap.modal.tindakan.tindakan_ranap_drpr')
                                             </div>
                                         </div>
@@ -988,7 +1079,8 @@
                                         </div>
                                         <div class="card-body">
                                             <div class="table-responsive">
-                                                <table class="table table-hover table-striped table-bordered tbResepRawatInap">
+                                                <table
+                                                    class="table table-hover table-striped table-bordered tbResepRawatInap">
                                                     <thead>
                                                         <tr>
                                                             <th>Tgl. &amp; Jam Resep</th>
@@ -1035,8 +1127,8 @@
                                 @include('content.ranap.modal.cppt._formAsuhanGiziAnak')
                             </div>
                         </div>
-                        <div class="tab-pane fade" id="tabAdimeGizi-pane" role="tabpanel" aria-labelledby="tabAdimeGizi"
-                            tabindex="0">
+                        <div class="tab-pane fade" id="tabAdimeGizi-pane" role="tabpanel"
+                            aria-labelledby="tabAdimeGizi" tabindex="0">
                             <div class="erm-section-card">
                                 @include('content.ranap.modal.cppt._adimeGizi')
                             </div>
@@ -1049,8 +1141,8 @@
                     <i class="bi bi-layers text-primary"></i>
                     <span>Tab aktif: <strong class="text-dark" id="ermRanapFooterTabLabel">SOAP</strong></span>
                 </div>
-                <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal" style="font-size: 12px"><i
-                        class="bi bi-x-circle"></i> Keluar
+                <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal"
+                    style="font-size: 12px"><i class="bi bi-x-circle"></i> Keluar
                 </button>
             </div>
         </div>
@@ -1059,23 +1151,28 @@
 
 {{-- Floating Kelengkapan Berkas di Kanan Bawah Melayang di Atas #modalSoapRanap (z-index: 1065) --}}
 <div id="ermModalBerkasFloatWrap" class="d-none">
-    <div id="ermModalBerkasFloatPanel" class="d-none" role="region" aria-label="Floating Checklist Kelengkapan Berkas">
+    <div id="ermModalBerkasFloatPanel" class="d-none" role="region"
+        aria-label="Floating Checklist Kelengkapan Berkas">
         <div class="erm-mbpanel-hdr">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div class="min-w-0">
                     <div class="fw-bold d-flex align-items-center gap-1" style="font-size: 12.5px;">
                         <i class="bi bi-folder-check text-warning"></i>
                         <span>Kelengkapan Berkas</span>
-                        <span class="badge bg-white bg-opacity-25 text-white" id="ermModalBerkasTipe" style="font-size: 9.5px;">-</span>
+                        <span class="badge bg-white bg-opacity-25 text-white" id="ermModalBerkasTipe"
+                            style="font-size: 9.5px;">-</span>
                     </div>
-                    <div class="text-white-50" style="font-size: 10.5px;" id="ermModalBerkasRatio">Memeriksa berkas...</div>
+                    <div class="text-white-50" style="font-size: 10.5px;" id="ermModalBerkasRatio">Memeriksa
+                        berkas...</div>
                 </div>
                 <div class="d-flex align-items-center gap-1 flex-shrink-0">
                     <span class="fw-bold me-1" id="ermModalBerkasPct" style="font-size: 14px;">0%</span>
-                    <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="loadKelengkapanBerkasRanap()" title="Muat Ulang">
+                    <button type="button" class="btn btn-sm btn-outline-light py-0 px-2"
+                        onclick="loadKelengkapanBerkasRanap()" title="Muat Ulang">
                         <i class="bi bi-arrow-clockwise" id="ermModalBerkasRefreshIco"></i>
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="toggleModalBerkasFloatPanel(false)" title="Perkecil">
+                    <button type="button" class="btn btn-sm btn-outline-light py-0 px-2"
+                        onclick="toggleModalBerkasFloatPanel(false)" title="Perkecil">
                         <i class="bi bi-dash-lg"></i>
                     </button>
                 </div>
@@ -1087,11 +1184,17 @@
 
         <div class="p-2 bg-light border-bottom d-flex align-items-center justify-content-between gap-2 flex-wrap">
             <div class="btn-group btn-group-sm" role="group">
-                <button type="button" class="btn btn-primary py-0 px-2 erm-mbflt-btn" data-flt="all" onclick="setModalBerkasFloatFilter('all', this)" style="font-size: 10.5px;">Semua</button>
-                <button type="button" class="btn btn-outline-secondary py-0 px-2 erm-mbflt-btn" data-flt="missing" onclick="setModalBerkasFloatFilter('missing', this)" style="font-size: 10.5px;">Belum Diisi</button>
-                <button type="button" class="btn btn-outline-secondary py-0 px-2 erm-mbflt-btn" data-flt="done" onclick="setModalBerkasFloatFilter('done', this)" style="font-size: 10.5px;">Lengkap</button>
+                <button type="button" class="btn btn-primary py-0 px-2 erm-mbflt-btn" data-flt="all"
+                    onclick="setModalBerkasFloatFilter('all', this)" style="font-size: 10.5px;">Semua</button>
+                <button type="button" class="btn btn-outline-secondary py-0 px-2 erm-mbflt-btn" data-flt="missing"
+                    onclick="setModalBerkasFloatFilter('missing', this)" style="font-size: 10.5px;">Belum
+                    Diisi</button>
+                <button type="button" class="btn btn-outline-secondary py-0 px-2 erm-mbflt-btn" data-flt="done"
+                    onclick="setModalBerkasFloatFilter('done', this)" style="font-size: 10.5px;">Lengkap</button>
             </div>
-            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold" style="font-size: 10.5px;" onclick="toggleModalBerkasFloatPanel(false); bootstrap.Tab.getOrCreateInstance(document.getElementById('tabKelengkapanBerkas')).show();">
+            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold"
+                style="font-size: 10.5px;"
+                onclick="toggleModalBerkasFloatPanel(false); bootstrap.Tab.getOrCreateInstance(document.getElementById('tabKelengkapanBerkas')).show();">
                 <i class="bi bi-arrows-fullscreen me-1"></i>Tab Penuh
             </button>
         </div>
@@ -1103,7 +1206,8 @@
         </div>
     </div>
 
-    <button type="button" id="btnErmModalBerkasFab" onclick="toggleModalBerkasFloatPanel()" title="Cek Kelengkapan Berkas Pasien">
+    <button type="button" id="btnErmModalBerkasFab" onclick="toggleModalBerkasFloatPanel()"
+        title="Cek Kelengkapan Berkas Pasien">
         <span class="erm-mbfab-dot"></span>
         <i class="bi bi-folder-check"></i>
         <span>Berkas</span>
@@ -1165,10 +1269,14 @@
         function toggleDetailPasienRanap() {
             const collapseEl = document.getElementById('collapseRanapIdentitas');
             if (!collapseEl) return;
-            const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
+            const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapseEl, {
+                toggle: false
+            });
             bsCollapse.toggle();
             if (!collapseEl.classList.contains('show')) {
-                $('#ermRanapWorkspace').animate({ scrollTop: 0 }, 200);
+                $('#ermRanapWorkspace').animate({
+                    scrollTop: 0
+                }, 200);
             }
         }
 
@@ -1209,7 +1317,8 @@
         function syncModalSoapRanapHeader(response, no_rawat) {
             if (!response) return;
             const pasien = response.pasien || {};
-            const nmPasien = pasien.nm_pasien ? `${pasien.nm_pasien}${pasien.jk ? ' (' + pasien.jk + ')' : ''}` : 'PEMERIKSAAN RAWAT INAP';
+            const nmPasien = pasien.nm_pasien ? `${pasien.nm_pasien}${pasien.jk ? ' (' + pasien.jk + ')' : ''}` :
+                'PEMERIKSAAN RAWAT INAP';
             $('#ermRanapHdrNmPasien').text(nmPasien);
 
             if (response.no_rkm_medis) {
@@ -1222,16 +1331,20 @@
             }
             if (pasien.tgl_lahir) {
                 const umurStr = hitungUmur(pasien.tgl_lahir);
-                const tglLahirStr = typeof formatTanggal === 'function' ? formatTanggal(pasien.tgl_lahir) : pasien.tgl_lahir;
+                const tglLahirStr = typeof formatTanggal === 'function' ? formatTanggal(pasien.tgl_lahir) : pasien
+                    .tgl_lahir;
                 $('#ermRanapHdrUmur').text(`${umurStr} • ${tglLahirStr}`);
-                $('#ermRanapHdrUmurWrap').attr('title', `Umur: ${umurStr} | Tgl. Lahir: ${tglLahirStr}`).removeClass('d-none');
+                $('#ermRanapHdrUmurWrap').attr('title', `Umur: ${umurStr} | Tgl. Lahir: ${tglLahirStr}`).removeClass(
+                    'd-none');
             } else {
                 $('#ermRanapHdrUmurWrap').addClass('d-none');
             }
 
-            const alamatInfo = typeof formatAlamatHeaderPasien === 'function'
-                ? formatAlamatHeaderPasien(pasien)
-                : { shortText: (pasien.alamat || '').toString().trim(), fullText: (pasien.alamat || '').toString().trim() };
+            const alamatInfo = typeof formatAlamatHeaderPasien === 'function' ?
+                formatAlamatHeaderPasien(pasien) : {
+                    shortText: (pasien.alamat || '').toString().trim(),
+                    fullText: (pasien.alamat || '').toString().trim()
+                };
             if (alamatInfo.shortText) {
                 $('#ermRanapHdrAlamat').text(alamatInfo.shortText);
                 $('#ermRanapHdrAlamatWrap').attr('title', `Alamat Lengkap: ${alamatInfo.fullText}`).removeClass('d-none');
@@ -1322,7 +1435,8 @@
             };
 
             const handleBpjsResult = (res, sourceLabel) => {
-                const p = res?.response?.peserta || (res?.response && typeof res.response === 'object' ? Object.values(res.response)[0] : null);
+                const p = res?.response?.peserta || (res?.response && typeof res.response === 'object' ? Object.values(
+                    res.response)[0] : null);
                 if (res?.metaData?.code == 200 && p) {
                     const isAktif = String(p.statusPeserta?.kode) === '0';
                     const statusKet = p.statusPeserta?.keterangan || (isAktif ? 'AKTIF' : 'NON AKTIF');
@@ -1334,7 +1448,9 @@
                     if (isAktif) {
                         badge.addClass('text-bg-success');
                         if (info.is_umum) {
-                            badge.html(`<i class="bi bi-check-circle-fill me-1"></i>BPJS: ${statusKet}${kelas} &bull; Bisa Disarankan Pakai BPJS`);
+                            badge.html(
+                                `<i class="bi bi-check-circle-fill me-1"></i>BPJS: ${statusKet}${kelas} &bull; Bisa Disarankan Pakai BPJS`
+                            );
                         } else {
                             badge.html(`<i class="bi bi-check-circle-fill me-1"></i>BPJS: ${statusKet}${kelas}`);
                         }
@@ -1344,9 +1460,9 @@
                     }
 
                     const statusColor = isAktif ? '#16a34a' : '#dc2626';
-                    const infoUmumBanner = (isAktif && info.is_umum)
-                        ? `<div class="alert alert-info py-2 px-3 small text-start mb-2"><i class="bi bi-info-circle-fill me-1"></i>Pasien terdaftar <strong>UMUM</strong>, namun kepesertaan BPJS Kesehatan <strong>AKTIF</strong> (dicek via ${sourceLabel}).</div>`
-                        : '';
+                    const infoUmumBanner = (isAktif && info.is_umum) ?
+                        `<div class="alert alert-info py-2 px-3 small text-start mb-2"><i class="bi bi-info-circle-fill me-1"></i>Pasien terdaftar <strong>UMUM</strong>, namun kepesertaan BPJS Kesehatan <strong>AKTIF</strong> (dicek via ${sourceLabel}).</div>` :
+                        '';
 
                     Swal.fire({
                         title: 'Status Kepesertaan BPJS Kesehatan',
@@ -1377,7 +1493,8 @@
                         .removeClass('d-none text-bg-success text-bg-warning text-bg-danger')
                         .addClass('text-bg-secondary')
                         .html('<i class="bi bi-dash-circle me-1"></i>BPJS: Tidak Terdaftar');
-                    Swal.fire('Peserta Tidak Ditemukan', 'Pasien tidak terdaftar sebagai peserta BPJS Kesehatan berdasarkan No. Kartu.', 'info');
+                    Swal.fire('Peserta Tidak Ditemukan',
+                        'Pasien tidak terdaftar sebagai peserta BPJS Kesehatan berdasarkan No. Kartu.', 'info');
                     return;
                 }
 
@@ -1392,7 +1509,8 @@
                             .removeClass('d-none text-bg-success text-bg-warning text-bg-danger')
                             .addClass('text-bg-secondary')
                             .html('<i class="bi bi-dash-circle me-1"></i>BPJS: Tidak Terdaftar');
-                        Swal.fire('Tidak Ditemukan di BPJS', res?.metaData?.message || 'Pasien tidak terdaftar sebagai peserta BPJS Kesehatan (via NIK).', 'info');
+                        Swal.fire('Tidak Ditemukan di BPJS', res?.metaData?.message ||
+                            'Pasien tidak terdaftar sebagai peserta BPJS Kesehatan (via NIK).', 'info');
                     }
                 }).fail((request) => {
                     finishLoading();
@@ -1417,7 +1535,8 @@
                             .removeClass('d-none text-bg-success text-bg-warning text-bg-danger')
                             .addClass('text-bg-secondary')
                             .html('<i class="bi bi-dash-circle me-1"></i>BPJS: Tidak Terdaftar');
-                        Swal.fire('Tidak Ditemukan di BPJS', res?.metaData?.message || 'Pasien tidak terdaftar sebagai peserta BPJS Kesehatan.', 'info');
+                        Swal.fire('Tidak Ditemukan di BPJS', res?.metaData?.message ||
+                            'Pasien tidak terdaftar sebagai peserta BPJS Kesehatan.', 'info');
                     }
                 }).fail((request) => {
                     if (request.status === 401) {
@@ -1435,25 +1554,29 @@
             }
         }
 
-        $(document).on('show.bs.collapse', '#collapseRanapIdentitas', function () {
+        $(document).on('show.bs.collapse', '#collapseRanapIdentitas', function() {
             setDetailPasienRanapButtonState(true);
         });
-        $(document).on('hide.bs.collapse', '#collapseRanapIdentitas', function () {
+        $(document).on('hide.bs.collapse', '#collapseRanapIdentitas', function() {
             setDetailPasienRanapButtonState(false);
         });
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             try {
                 applyErmRanapRailState(localStorage.getItem('erm_ranap_soap_rail_collapsed') === '1');
             } catch (err) {}
         });
 
-        $('#tab-soap-ranap button[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
+        $('#tab-soap-ranap button[data-bs-toggle="tab"]').on('shown.bs.tab', function() {
             const label = $(this).find('.erm-tab-label').text().trim() || $(this).text().trim();
             $('#ermRanapFooterTabLabel').text(label);
             $('#ermRanapWorkspace').scrollTop(0);
             if (typeof this.scrollIntoView === 'function') {
-                this.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                this.scrollIntoView({
+                    behavior: 'smooth',
+                    inline: 'center',
+                    block: 'nearest'
+                });
             }
         });
 
@@ -1467,7 +1590,9 @@
             }
             const collapseEl = document.getElementById('collapseRanapIdentitas');
             if (collapseEl && collapseEl.classList.contains('show')) {
-                bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).hide();
+                bootstrap.Collapse.getOrCreateInstance(collapseEl, {
+                    toggle: false
+                }).hide();
             }
             setDetailPasienRanapButtonState(false);
             $('#ermRanapHdrBpjsStatusBadge').addClass('d-none').text('');
@@ -1505,7 +1630,8 @@
                 let table = '';
 
                 response.forEach((item) => {
-                    table += `
+                    table +=
+                        `
                                                                                                                                 <div class="d-flex flex-wrap align-items-center justify-content-between bg-warning p-1 gap-1" style="font-size:12px">
                                                                                                                                     <div class="p-2 bd-highlight fw-bold">No. Order : ${item.noorder}</div>
                                                                                                                                     <div class="p-2 bd-highlight fw-bold">Diagnosa Klinis : ${item.diagnosa_klinis}</div>
@@ -1582,235 +1708,143 @@
 
                 let html = '';
 
-                response.forEach((item) => {
+                data.forEach((item) => {
+                    const jenisHtml = (item.permintaan_pemeriksaan || []).map((p) => `
+                        <span class="badge bg-primary me-1 mb-1 px-2.5 py-1.5" style="font-size: 12.5px; font-weight: 500;">
+                            ${p.jns_pemeriksaan?.nm_perawatan || '-'}
+                        </span>
+                    `).join('') || '<span class="text-muted">-</span>';
 
-                    html += `
-                                                                                            <div class="card shadow-sm border-0 mb-4">
-
-                                                                                                <div class="card-header bg-primary text-white">
-
-                                                                                                    <div class="d-flex justify-content-between">
-
-                                                                                                        <div>
-                                                                                                            <h6 class="mb-1">
-                                                                                                                <i class="bi bi-calendar-event"></i>
-                                                                                                                ${formatTanggal(item.tgl_permintaan)}
-                                                                                                                ${item.jam_permintaan}
-                                                                                                            </h6>
-
-                                                                                                            <small>
-                                                                                                                No. Order :
-                                                                                                                <strong>${item.noorder}</strong>
-                                                                                                            </small>
-                                                                                                        </div>
-
-                                                                                                        <span class="badge bg-light text-dark align-self-start">
-                                                                                                            ${item.status.toUpperCase()}
-                                                                                                        </span>
-
-                                                                                                    </div>
-
-                                                                                                </div>
-
-                                                                                                <div class="card-body">
-
-                                                                                                    <div class="row">
-
-                                                                                                        <div class="col-md-6 mb-3">
-
-                                                                                                            <div class="border rounded p-3 h-100">
-
-                                                                                                                <small class="text-muted">
-                                                                                                                    Dokter Perujuk
-                                                                                                                </small>
-
-                                                                                                                <div class="fw-semibold">
-                                                                                                                    ${item.dokter_rujuk?.nm_dokter ?? '-'}
-                                                                                                                </div>
-
-                                                                                                            </div>
-
-                                                                                                        </div>
-
-                                                                                                        <div class="col-md-6 mb-3">
-
-                                                                                                            <div class="border rounded p-3 h-100">
-
-                                                                                                                <small class="text-muted">
-                                                                                                                    Diagnosa Klinis
-                                                                                                                </small>
-
-                                                                                                                <div class="fw-semibold">
-                                                                                                                    ${item.diagnosa_klinis || '-'}
-                                                                                                                </div>
-
-                                                                                                            </div>
-
-                                                                                                        </div>
-
-                                                                                                        <div class="col-12 mb-3">
-
-                                                                                                            <div class="border rounded p-3">
-
-                                                                                                                <small class="text-muted">
-                                                                                                                    Informasi Medis
-                                                                                                                </small>
-
-                                                                                                                <div class="fw-semibold">
-                                                                                                                    ${item.informasi_tambahan || '-'}
-                                                                                                                </div>
-
-                                                                                                            </div>
-
-                                                                                                        </div>
-
-                                                                                                        <div class="col-12 mb-3">
-
-                                                                                                            <label class="fw-bold text-primary mb-2">
-
-                                                                                                                <i class="bi bi-radioactive"></i>
-
-                                                                                                                Jenis Pemeriksaan
-
-                                                                                                            </label>
-
-                                                                                                            <div>
-                                                                                            `;
-
-                    item.permintaan_pemeriksaan.forEach((p) => {
-
-                        html += `
-                                                                                                    <span class="badge bg-primary me-2 mb-2 p-2">
-                                                                                                        ${p.jns_pemeriksaan.nm_perawatan}
-                                                                                                    </span>
-                                                                                                `;
-
-                    });
-
-                    html += `
-                                                                                                            </div>
-
-                                                                                                        </div>
-
-                                                                                                        <div class="col-12 mb-3">
-
-                                                                                                            <label class="fw-bold text-success mb-2">
-
-                                                                                                                <i class="bi bi-file-earmark-medical"></i>
-
-                                                                                                                Hasil Radiologi
-
-                                                                                                            </label>
-                                                                                            `;
-
-                    if (item.hasil_radiologi.length) {
-
-                        item.hasil_radiologi.forEach((hasil) => {
-
-                            html += `
-                                                                                                        <div class="alert alert-light border mb-2">
-
-                                                                                                            <pre class="mb-0" style="white-space:pre-wrap;font-family:inherit;">
-                                                                                        ${hasil.hasil}
-                                                                                                            </pre>
-
-                                                                                                        </div>
-                                                                                                    `;
-
-                        });
-
+                    let hasilHtml = '';
+                    if (item.hasil_radiologi && item.hasil_radiologi.length) {
+                        hasilHtml = item.hasil_radiologi.map((hasil) => `
+                            <div class="p-3 rounded-3 border mb-2" style="background: #f8fafc; border-color: #cbd5e1 !important;">
+                                <div class="text-dark mb-0" style="white-space: pre-wrap; font-family: inherit; font-size: 12.5px; line-height: 1.72; color: #0f172a;">${$('<div>').text((hasil.hasil || '-').trim()).html()}</div>
+                            </div>
+                        `).join('');
                     } else {
+                        hasilHtml = `
+                            <div class="alert alert-warning mb-0" style="font-size: 14px;">
+                                <i class="bi bi-hourglass-split me-1"></i>Belum ada hasil bacaan radiologi.
+                            </div>
+                        `;
+                    }
 
-                        html += `
-                                                                                                    <div class="alert alert-warning">
-                                                                                                        Belum ada hasil radiologi.
-                                                                                                    </div>
-                                                                                                `;
+                    const judulCaption =
+                        `${formatTanggal(item.tgl_permintaan)} ${item.jam_permintaan || ''} — No. Order ${item.noorder || '-'}`;
+                    const captionEsc = judulCaption.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
+                    let gambarHtml = '';
+                    if (item.gambar_radiologi && item.gambar_radiologi.length) {
+                        gambarHtml = item.gambar_radiologi.map((gambar, gIdx) => {
+                            const url = getBaseUrl(
+                                `/webapps/radiologi/${gambar.lokasi_gambar}`);
+                            const urlEsc = url.replace(/'/g, "\\'");
+                            return `
+                                <div class="mb-3 rounded-3 overflow-hidden border shadow-sm" style="background: #0f172a; border-color: #1e293b !important;">
+                                    <div class="position-relative d-flex align-items-center justify-content-center p-2" style="min-height: 260px;">
+                                        <img src="${url}"
+                                             alt="Gambar Radiologi ${gIdx + 1}"
+                                             class="img-fluid rounded"
+                                             style="width: 100%; height: auto; max-height: 560px; object-fit: contain; cursor: zoom-in;"
+                                             onclick="openRadiologiFullscreen('${urlEsc}', '${captionEsc}')"
+                                             title="Klik untuk tampilan layar penuh (Full Screen)">
+                                        <button type="button"
+                                                class="btn btn-dark btn-sm position-absolute top-0 end-0 m-2 d-inline-flex align-items-center gap-1 shadow"
+                                                style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.25);"
+                                                onclick="openRadiologiFullscreen('${urlEsc}', '${captionEsc}')"
+                                                title="Buka Layar Penuh">
+                                            <i class="bi bi-arrows-fullscreen"></i> Full Screen
+                                        </button>
+                                    </div>
+                                    <div class="px-3 py-2 d-flex align-items-center justify-content-between gap-2" style="background: #1e293b;">
+                                        <span class="text-light small opacity-75">
+                                            <i class="bi bi-image me-1"></i>Gambar ${gIdx + 1} (Klik gambar untuk Full Screen)
+                                        </span>
+                                        <button type="button"
+                                                class="btn btn-success btn-sm fw-semibold d-inline-flex align-items-center gap-1"
+                                                onclick="openRadiologiFullscreen('${urlEsc}', '${captionEsc}')">
+                                            <i class="bi bi-arrows-fullscreen"></i> Full Screen
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    } else {
+                        gambarHtml = `
+                            <div class="alert alert-secondary text-center py-5 mb-0" style="font-size: 14px;">
+                                <i class="bi bi-image fs-2 d-block mb-2 text-muted"></i>
+                                Tidak ada gambar radiologi.
+                            </div>
+                        `;
                     }
 
                     html += `
-                                                                                                        </div>
-
-                                                                                                        <div class="col-12">
-
-                                                                                                            <label class="fw-bold text-danger mb-2">
-
-                                                                                                                <i class="bi bi-images"></i>
-
-                                                                                                                Gambar Radiologi
-
-                                                                                                            </label>
-
-                                                                                                            <div class="row">
-                                                                                            `;
-
-                    if (item.gambar_radiologi.length) {
-
-                        item.gambar_radiologi.forEach((gambar) => {
-
-                            const url = getBaseUrl(`/webapps/radiologi/${gambar.lokasi_gambar}`);
-
-                            html += `
-                                                                                                        <div class="col-md-3 col-6 mb-3">
-
-                                                                                                            <div class="card">
-
-                                                                                                                <img
-                                                                                                                    src="${url}"
-                                                                                                                    class="card-img-top"
-                                                                                                                    style="height:180px;object-fit:cover">
-
-                                                                                                                <div class="card-body p-2">
-
-                                                                                                                    <a
-                                                                                                                        class="btn btn-success btn-sm w-100"
-                                                                                                                        data-magnify="gallery"
-                                                                                                                        data-src="${url}">
-
-                                                                                                                        <i class="bi bi-eye"></i>
-
-                                                                                                                        Lihat Gambar
-
-                                                                                                                    </a>
-
-                                                                                                                </div>
-
-                                                                                                            </div>
-
-                                                                                                        </div>
-                                                                                                    `;
-
-                        });
-
-                    } else {
-
-                        html += `
-                                                                                                    <div class="col-12">
-
-                                                                                                        <div class="alert alert-danger">
-
-                                                                                                            Tidak ada gambar radiologi.
-
-                                                                                                        </div>
-
-                                                                                                    </div>
-                                                                                                `;
-
-                    }
-
-                    html += `
-                                                                                                            </div>
-
-                                                                                                        </div>
-
-                                                                                                    </div>
-
-                                                                                                </div>
-
-                                                                                            </div>
-                                                                                            `;
-
+                        <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+                            <div class="card-header bg-primary text-white py-2.5 px-3">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div>
+                                        <h6 class="mb-0.5 text-white fw-bold" style="font-size: 15px;">
+                                            <i class="bi bi-calendar-event me-1"></i>
+                                            ${formatTanggal(item.tgl_permintaan)} ${item.jam_permintaan || ''}
+                                        </h6>
+                                        <small class="opacity-90" style="font-size: 12.5px;">
+                                            No. Order : <strong>${item.noorder || '-'}</strong>
+                                        </small>
+                                    </div>
+                                    <span class="badge bg-light text-dark px-2.5 py-1.5" style="font-size: 11.5px;">
+                                        ${(item.status || '-').toUpperCase()}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body p-3">
+                                <div class="row g-3 align-items-start">
+                                    <div class="col-12 col-lg-6">
+                                        <label class="fw-bold text-primary mb-2 d-block" style="font-size: 14px;">
+                                            <i class="bi bi-images me-1"></i>Gambar Radiologi
+                                        </label>
+                                        ${gambarHtml}
+                                    </div>
+                                    <div class="col-12 col-lg-6">
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-md-6">
+                                                <div class="border rounded-3 p-3 h-100 bg-white">
+                                                    <div class="text-muted small mb-0.5" style="font-size: 12px;">Dokter Perujuk</div>
+                                                    <div class="fw-semibold text-dark" style="font-size: 14px;">${item.dokter_rujuk?.nm_dokter ?? '-'}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="border rounded-3 p-3 h-100 bg-white">
+                                                    <div class="text-muted small mb-0.5" style="font-size: 12px;">Diagnosa Klinis</div>
+                                                    <div class="fw-semibold text-dark" style="font-size: 14px;">${item.diagnosa_klinis || '-'}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="border rounded-3 p-3 bg-white">
+                                                    <div class="text-muted small mb-0.5" style="font-size: 12px;">Informasi Medis</div>
+                                                    <div class="fw-semibold text-dark" style="font-size: 14px;">${item.informasi_tambahan || '-'}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="border rounded-3 p-3 bg-white">
+                                                    <div class="text-muted small mb-1" style="font-size: 12px;">
+                                                        <i class="bi bi-radioactive text-primary me-1"></i>Jenis Pemeriksaan
+                                                    </div>
+                                                    <div>${jenisHtml}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="fw-bold text-success mb-2 d-block" style="font-size: 14.5px;">
+                                                <i class="bi bi-file-earmark-medical me-1"></i>Keterangan / Hasil Bacaan Radiologi
+                                            </label>
+                                            ${hasilHtml}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
                 });
 
 
@@ -1877,10 +1911,12 @@
 
             getRegPeriksa(no_rawat).done((response) => {
                 formInfoPasien.find('input[name="no_rawat"]').val(no_rawat);
-                formInfoPasien.find('input[name="tgl_lahir"]').val(`${formatTanggal(response.pasien.tgl_lahir)} / ${hitungUmur(response.pasien.tgl_lahir)}`);
+                formInfoPasien.find('input[name="tgl_lahir"]').val(
+                    `${formatTanggal(response.pasien.tgl_lahir)} / ${hitungUmur(response.pasien.tgl_lahir)}`);
                 formInfoPasien.find('input[name="no_rkm_medis"]').val(response.no_rkm_medis);
                 formInfoPasien.find('input[name="p_jawab"]').val(response.p_jawab);
-                formInfoPasien.find('input[name="pasien"]').val(`${response.pasien.nm_pasien} (${response.pasien.jk})`);
+                formInfoPasien.find('input[name="pasien"]').val(
+                    `${response.pasien.nm_pasien} (${response.pasien.jk})`);
                 formInfoPasien.find('input[name="penjab"]').val(`${response.penjab.png_jawab}`);
                 formInfoPasien.find('input[name="no_kartu"]').val(`${response.pasien.no_peserta}`);
                 formInfoPasien.find('input[name="umur"]').val(`${response.umurdaftar} ${response.sttsumur}`);
@@ -1898,7 +1934,8 @@
                     formInfoPasien.find('input[name="kamar"]').val(`${item.kamar.bangsal.nm_bangsal}`);
                     formInfoPasien.find('input[name="lama"]').val(`${hitungLamaHari(item.tgl_masuk)} Hari`)
                     formInfoPasien.find('input[name="diagnosa_awal"]').val(item.diagnosa_awal);
-                    formInfoPasienResep.find('input[name=kelasHarga]').val(item.kamar?.kelas?.toLowerCase().replace(/\s/g, ''));
+                    formInfoPasienResep.find('input[name=kelasHarga]').val(item.kamar?.kelas?.toLowerCase()
+                        .replace(/\s/g, ''));
 
                     if (item.kamar.kelas === 'Kelas Utama') {
                         formInfoPasien.find('input[name="kelasHarga"]').val('kelas3');
@@ -1953,7 +1990,8 @@
                         $('.btn-tambah-grafik-harin').css('display', 'inline')
                     }
                 })
-                $('.btn-tambah-grafik-harin').attr('onclick', 'modalGrafikHarian("' + response.no_rawat + '","' + response.pasien.nm_pasien + ' (' + hitungUmur(response.pasien.tgl_lahir) + ')")');
+                $('.btn-tambah-grafik-harin').attr('onclick', 'modalGrafikHarian("' + response.no_rawat + '","' +
+                    response.pasien.nm_pasien + ' (' + hitungUmur(response.pasien.tgl_lahir) + ')")');
 
 
                 $('#formSoapRanap .btn-simpan').attr('data-kd-dokter', response.dokter.kd_dokter);
@@ -1961,7 +1999,8 @@
                 $('#formSoapRanap .btn-simpan').attr('data-nm-pasien', response.pasien.nm_pasien);
 
                 $('#formSaveGrafikHarian #kdDokter').attr('data-kd-dokter', response.dokter.kd_dokter);
-                $('#formSaveGrafikHarian #spesialisDokter').attr('data-spesialis', response.dokter.spesialis.nm_sps);
+                $('#formSaveGrafikHarian #spesialisDokter').attr('data-spesialis', response.dokter.spesialis
+                    .nm_sps);
                 $('#formSaveGrafikHarian #nmPasien').attr('data-nm-pasien', response.pasien.nm_pasien);
             })
 
@@ -2003,7 +2042,8 @@
             formAdimeGizi.find('input[name=nip]').val("{{ session()->get('pegawai')->nik }}")
             formAdimeGizi.find('input[name=nm_petugas]').val("{{ session()->get('pegawai')->nama }}")
             formAdimeGizi.find('input[name=tanggal]').val(moment().format('DD-MM-YYYY HH:mm:ss'))
-            formAdimeGizi.find('#btnPrintAdime').prop('href', `/erm/ranap/gizi/catatan-adime/print?no_rawat=${no_rawat}`)
+            formAdimeGizi.find('#btnPrintAdime').prop('href',
+                `/erm/ranap/gizi/catatan-adime/print?no_rawat=${no_rawat}`)
             getCatatanAdimeGizi(no_rawat)
 
         })

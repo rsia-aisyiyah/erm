@@ -199,6 +199,7 @@ Route::middleware(['auth'])->group(function () {
 
 	Route::get('/soap/chart', [PemeriksaanRanapController::class, 'getTTV']);
 	Route::get('/soap/grafik/data', [PemeriksaanRanapController::class, 'getTTVData']);
+	Route::get('/soap/grafik/print', [PemeriksaanRanapController::class, 'printTTV'])->name('soap.grafik.print');
 	Route::post('/soap/grafik/store', [RsiaGrafikHarianController::class, 'store']);
 	Route::delete('/soap/grafik/delete', [RsiaGrafikHarianController::class, 'delete']);
 

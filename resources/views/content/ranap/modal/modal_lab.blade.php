@@ -123,11 +123,11 @@
                     <div class="tab-pane fade h-100" id="radiologi-tab-pane" role="tabpanel"
                         aria-labelledby="radiologi-tab" tabindex="0">
                         <div class="row gy-2">
-                            <div class="col-lg-8 col-md-12 col-sm-12">
+                            <div class="col-lg-9 col-md-12 col-sm-12">
                                 <div class="row" id="viewHasilRadiologi" style="">
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-md-12 col-sm-12">
+                            <div class="col-lg-3 col-md-12 col-sm-12">
                                 <ul class="list-group text-sm" id='listRiwayatRadiologiPasien'>
 
                                 </ul>
@@ -483,77 +483,109 @@
                 permintaan.forEach((prm) => {
                     let jenisPemeriksaan = '';
                     let hasilPemeriksaan = '';
-                    let tombolGambar = '';
+                    let gambarHtml = '';
+                    let adaGambar = false;
 
                     // --- Jenis Pemeriksaan ---
-                    prm.periksa_radiologi.forEach((periksa) => {
+                    (prm.periksa_radiologi || []).forEach((periksa) => {
                         if (periksa.tgl_periksa === prm.tgl_hasil && periksa.jam === prm.jam_hasil) {
-                            jenisPemeriksaan += `${periksa.jns_perawatan.nm_perawatan}<br>`;
+                            jenisPemeriksaan += `<span class="badge bg-primary me-1 mb-1 px-2 py-1" style="font-size: 12px; font-weight: 500;">${periksa.jns_perawatan?.nm_perawatan || '-'}</span>`;
                         }
                     });
 
                     // --- Hasil Pemeriksaan ---
-                    prm.hasil_radiologi.forEach((hasil) => {
+                    (prm.hasil_radiologi || []).forEach((hasil) => {
                         if (hasil.tgl_periksa === prm.tgl_hasil && hasil.jam === prm.jam_hasil) {
-                            hasilPemeriksaan += `${stringPemeriksaan(hasil.hasil)}`;
+                            hasilPemeriksaan += `<div class="p-3 rounded-3 border mb-2" style="background: #f8fafc; border-color: #cbd5e1 !important; font-size: 15px; line-height: 1.7; color: #0f172a; white-space: pre-wrap;">${stringPemeriksaan(hasil.hasil)}</div>`;
                         }
                     });
 
-                    // --- Gambar Radiologi ---
-                    if (prm.gambar_radiologi.length) {
-                        prm.gambar_radiologi.forEach((gambar) => {
+                    const judulCaption = `${splitTanggal(prm.tgl_hasil)} ${prm.jam_hasil || ''} — Radiologi`;
+                    const captionEsc = judulCaption.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+                    // --- Gambar Radiologi (Full Rasio di Kiri + Full Screen) ---
+                    if (prm.gambar_radiologi && prm.gambar_radiologi.length) {
+                        prm.gambar_radiologi.forEach((gambar, gIdx) => {
                             if (gambar.tgl_periksa === prm.tgl_hasil && gambar.jam === prm.jam_hasil) {
+                                adaGambar = true;
                                 const gbr = getBaseUrl(`/webapps/radiologi/${gambar.lokasi_gambar}`);
-                                tombolGambar += `
-                                    <a class="btn btn-success btn-sm mb-2"
-                                       data-magnify="gallery"
-                                       data-src="${gbr}">
-                                       <i class="bi bi-eye me-1"></i> BUKA GAMBAR
-                                    </a><br>`;
+                                const gbrEsc = gbr.replace(/'/g, "\\'");
+                                gambarHtml += `
+                                    <div class="mb-2 rounded-3 overflow-hidden border shadow-sm" style="background: #0f172a; border-color: #1e293b !important;">
+                                        <div class="position-relative d-flex align-items-center justify-content-center p-2" style="min-height: 220px;">
+                                            <img src="${gbr}"
+                                                 alt="Gambar Radiologi ${gIdx + 1}"
+                                                 class="img-fluid rounded"
+                                                 style="width: 100%; height: auto; max-height: 480px; object-fit: contain; cursor: zoom-in;"
+                                                 onclick="openRadiologiFullscreen('${gbrEsc}', '${captionEsc}')"
+                                                 title="Klik untuk tampilan layar penuh (Full Screen)">
+                                            <button type="button"
+                                                    class="btn btn-dark btn-sm position-absolute top-0 end-0 m-2 d-inline-flex align-items-center gap-1 shadow"
+                                                    style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.25);"
+                                                    onclick="openRadiologiFullscreen('${gbrEsc}', '${captionEsc}')">
+                                                <i class="bi bi-arrows-fullscreen"></i> Full Screen
+                                            </button>
+                                        </div>
+                                        <div class="px-2.5 py-1.5 d-flex align-items-center justify-content-between gap-2" style="background: #1e293b;">
+                                            <span class="text-light small opacity-75">Gambar ${gIdx + 1}</span>
+                                            <button type="button"
+                                                    class="btn btn-success btn-sm fw-semibold d-inline-flex align-items-center gap-1"
+                                                    onclick="openRadiologiFullscreen('${gbrEsc}', '${captionEsc}')">
+                                                <i class="bi bi-arrows-fullscreen"></i> Full Screen
+                                            </button>
+                                        </div>
+                                    </div>`;
                             }
                         });
-                    } else {
-                        tombolGambar = `
-                            <button class="btn btn-danger btn-sm ms-auto" disabled>
-                                <i class="bi bi-eye-slash me-1"></i> GAMBAR KOSONG
-                            </button>`;
                     }
 
-                    // --- Card Template ---
+                    if (!adaGambar) {
+                        gambarHtml = `
+                            <div class="alert alert-secondary text-center py-4 mb-0" style="font-size: 13.5px;">
+                                <i class="bi bi-eye-slash fs-4 d-block mb-1 text-muted"></i>
+                                Gambar radiologi kosong
+                            </div>`;
+                    }
+
+                    // --- Card Template (Gambar Kiri Full Rasio + Keterangan/Hasil Kanan Font Besar) ---
                     const card = `
-                        <div class="col">
-                            <div class="card text-sm">
-                                <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title m-0">
-                <strong><i class="bi bi-calendar-event me-1"></i> ${splitTanggal(prm.tgl_hasil)} ${prm.jam_hasil}</strong>
-            </h5>
-            <div class="ms-auto">
-                ${tombolGambar}
-            </div>
-        </div>
-                                <div class="card-body" style="font-size: 13.5px; line-height: 1.6;">
-                                   <div class="d-flex gap-2 justify-content-between">
-                                        <div class="mb-2">
-                                            <span class="fw-semibold text-secondary">Diagnosa Klinis:</span>
-                                            <span>${prm.diagnosa_klinis || '-'}</span>
+                        <div class="col-12 mb-3">
+                            <div class="card shadow-sm border">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
+                                    <h6 class="card-title m-0 fw-bold text-dark" style="font-size: 14.5px;">
+                                        <i class="bi bi-calendar-event text-primary me-1"></i> ${splitTanggal(prm.tgl_hasil)} ${prm.jam_hasil || ''}
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3">
+                                    <div class="row g-3 align-items-start">
+                                        <div class="col-12 col-lg-6">
+                                            <div class="fw-bold text-primary mb-2" style="font-size: 13.5px;">
+                                                <i class="bi bi-images me-1"></i>Gambar Radiologi
+                                            </div>
+                                            ${gambarHtml}
                                         </div>
-                                        <div class="mb-2">
-                                            <span class="fw-semibold text-secondary">Informasi Medis:</span>
-                                            <span>${prm.informasi_tambahan || '-'}</span>
+                                        <div class="col-12 col-lg-6">
+                                            <div class="border rounded-3 p-2.5 mb-3 bg-white" style="font-size: 13.5px; line-height: 1.55;">
+                                                <div class="mb-1.5">
+                                                    <span class="fw-semibold text-secondary">Diagnosa Klinis:</span>
+                                                    <span class="text-dark fw-semibold">${prm.diagnosa_klinis || '-'}</span>
+                                                </div>
+                                                <div class="mb-1.5">
+                                                    <span class="fw-semibold text-secondary">Informasi Medis:</span>
+                                                    <span class="text-dark">${prm.informasi_tambahan || '-'}</span>
+                                                </div>
+                                                <div>
+                                                    <span class="fw-semibold text-secondary d-block mb-1">Jenis Pemeriksaan:</span>
+                                                    <div>${jenisPemeriksaan || '-'}</div>
+                                                </div>
+                                            </div>
+                                            <div class="hasil-pemeriksaan">
+                                                <p class="fw-bold text-success mb-2" style="font-size: 14px;">
+                                                    <i class="bi bi-file-earmark-medical me-1"></i>Keterangan / Hasil Pemeriksaan:
+                                                </p>
+                                                ${hasilPemeriksaan || '<div class="alert alert-warning mb-0" style="font-size: 14px;">Belum ada hasil pemeriksaan.</div>'}
+                                            </div>
                                         </div>
-                                        <div class="mb-2">
-                                            <span class="fw-semibold text-secondary">Jenis Pemeriksaan:</span>
-                                            <span>${jenisPemeriksaan || '-'}</span>
-                                        </div>
-                                        <div class="mb-2">
-
-                                        </div>
-                                    </div>
-                                    <hr>
-                                    <div class="hasil-pemeriksaan"  >
-                                        <p class="fw-semibold mb-1">Hasil Pemeriksaan:</p>
-                                        <p class="mb-0">${hasilPemeriksaan || '-'}</p>
-
                                     </div>
                                 </div>
                             </div>

@@ -21,6 +21,17 @@
 
     // Ambil menu dinamis dari database rsia_erm_menu
     $groupedMenus = \App\Models\RsiaErmMenu::getMenusForUser($pegawai);
+
+    // Base origin dinamis mengikuti URL aktif (misal http://192.168.100.31)
+    $portalOrigin = rtrim(request()->getSchemeAndHttpHost(), '/');
+    $portalDmsUrl = $portalOrigin . '/dms';
+    $portalRsiapV2Url = $portalOrigin . '/rsiap-v2';
+
+    $existingMenuPaths = $groupedMenus->flatten()->map(function ($item) {
+        return strtolower(trim((string) (parse_url($item->url ?? '', PHP_URL_PATH) ?? ''), '/'));
+    })->all();
+    $showStaticDms = !in_array('dms', $existingMenuPaths, true);
+    $showStaticRsiapV2 = !in_array('rsiap-v2', $existingMenuPaths, true);
 @endphp
 
 <style>
@@ -194,6 +205,8 @@
     .icon-kyc { background-color: #fef3c7; color: #b45309; }
     .icon-log { background-color: #f1f5f9; color: #64748b; }
     .icon-menu-manage { background-color: #fce7f3; color: #be185d; }
+    .icon-dms { background-color: #e0f2fe; color: #0284c7; }
+    .icon-rsiap { background-color: #dcfce7; color: #15803d; }
 
     /* Profil User Card di Footer Sidebar */
     .sidebar-user-footer {
@@ -554,6 +567,30 @@
                         <a class="erm-nav-link {{ Request::is('pengaturan/menu*') ? 'active' : '' }}" href="{{ url('/') }}/pengaturan/menu" title="Manajemen Menu & Hak Akses">
                             <span class="erm-icon-box icon-menu-manage"><i class="bi bi-sliders"></i></span>
                             <span>Manajemen Menu</span>
+                        </a>
+                    </li>
+                @endif
+            @endif
+
+            @if ($showStaticDms || $showStaticRsiapV2)
+                <div class="sidebar-cat-title mt-2">
+                    <span>Aplikasi Terkait</span>
+                </div>
+                @if ($showStaticDms)
+                    <li class="nav-item">
+                        <a class="erm-nav-link" target="_blank" rel="noopener" href="{{ $portalDmsUrl }}" title="Buka DMS ({{ $portalDmsUrl }})">
+                            <span class="erm-icon-box icon-dms"><i class="bi bi-folder2-open"></i></span>
+                            <span class="flex-grow-1">DMS</span>
+                            <i class="bi bi-box-arrow-up-right text-muted" style="font-size: 10.5px;"></i>
+                        </a>
+                    </li>
+                @endif
+                @if ($showStaticRsiapV2)
+                    <li class="nav-item">
+                        <a class="erm-nav-link" target="_blank" rel="noopener" href="{{ $portalRsiapV2Url }}" title="Buka RSIAP V2 ({{ $portalRsiapV2Url }})">
+                            <span class="erm-icon-box icon-rsiap"><i class="bi bi-grid-1x2-fill"></i></span>
+                            <span class="flex-grow-1">RSIAP V2</span>
+                            <i class="bi bi-box-arrow-up-right text-muted" style="font-size: 10.5px;"></i>
                         </a>
                     </li>
                 @endif

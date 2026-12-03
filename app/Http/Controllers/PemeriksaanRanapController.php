@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Action\LogSoapRanapAction;
 use Carbon\Carbon;
+use App\Models\RegPeriksa;
 use App\Models\RsiaLogSoap;
 use App\Models\GrafikHarian;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use App\Models\PemeriksaanRanap;
 use App\Models\RsiaGrafikHarian;
@@ -582,11 +584,15 @@ class PemeriksaanRanapController extends Controller
 	{
 		$id = str_replace('-', '/', $request->no_rawat);
 		$data = $this->grafikharian->where(['no_rawat' => $id,])
+			->with('pegawai:nik,nama')
 			->where('sumber', '!=', 'SBAR')
 			->whereHas('pegawai', function ($q) {
 				return $q->where('jbtn', 'not like', '%direktur%')
 					->where('jbtn', 'not like', '%spesialis%');
-			})->get();
+			})
+			->orderBy('tgl_perawatan', 'ASC')
+			->orderBy('jam_rawat', 'ASC')
+			->get();
 		return $data;
 	}
 
@@ -609,5 +615,275 @@ class PemeriksaanRanapController extends Controller
 		$pemeriksaan = $this->pemeriksaan->where('no_rawat', $noRawat)->select($param)->get();
 
 		return $pemeriksaan;
+	}
+
+	private function parseTtvNumericVal($raw, float $minValid, float $maxValid): ?float
+	{
+		if ($raw === null) {
+			return null;
+		}
+		$cleaned = preg_replace('/[^0-9.\-]/', '', str_replace(',', '.', trim((string) $raw)));
+		if ($cleaned === '' || $cleaned === '-' || $cleaned === '.' || !is_numeric($cleaned)) {
+			return null;
+		}
+		$num = (float) $cleaned;
+		if ($num <= 0 || $num < $minValid || $num > $maxValid) {
+			return null;
+		}
+		return $num;
+	}
+
+	private function buildTtvChartSvgDataUri(array $rows): string
+	{
+		$colCount = max(1, count($rows));
+		$leftN = 46;
+		$leftS = 44;
+		$leftW = $leftN + $leftS; // 90px total untuk dual axis N & S
+		$rightPad = 14;
+		$topHeaderH = 38; // 20px Tanggal + 18px Jam
+		$gridH = 245;     // 7 interval * 35px (5 sub-grid * 7px)
+		$botPad = 16;
+
+		$minGridW = 760;
+		$colW = max(46, (int) floor($minGridW / max(1, $colCount)));
+		$gridW = $colCount * $colW;
+		$totalW = $leftW + $gridW + $rightPad;
+		$totalH = $topHeaderH + $gridH + $botPad;
+
+		$suhuToY = function (float $val) use ($topHeaderH, $gridH): float {
+			$clamped = max(35.0, min(42.0, $val));
+			return $topHeaderH + $gridH - (($clamped - 35.0) / 7.0) * $gridH;
+		};
+
+		$nadiToY = function (float $val) use ($topHeaderH, $gridH): float {
+			$clamped = max(40.0, min(180.0, $val));
+			return $topHeaderH + $gridH - (($clamped - 40.0) / 140.0) * $gridH;
+		};
+
+		$esc = fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+
+		$svg = [];
+		$svg[] = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{$totalW}\" height=\"{$totalH}\" viewBox=\"0 0 {$totalW} {$totalH}\">";
+		$svg[] = "<rect x=\"0\" y=\"0\" width=\"{$totalW}\" height=\"{$totalH}\" fill=\"#ffffff\"/>";
+
+		// Header kolom Tanggal & Jam (persis seperti lembar Grafik Tanda Vital)
+		$svg[] = "<rect x=\"0\" y=\"0\" width=\"{$leftW}\" height=\"20\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1\"/>";
+		$svg[] = "<text x=\"" . ($leftW / 2) . "\" y=\"13\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#0f172a\">Tanggal</text>";
+
+		$svg[] = "<rect x=\"0\" y=\"20\" width=\"{$leftN}\" height=\"18\" fill=\"#fee2e2\" stroke=\"#334155\" stroke-width=\"1\"/>";
+		$svg[] = "<text x=\"" . ($leftN / 2) . "\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#b91c1c\">N</text>";
+
+		$svg[] = "<rect x=\"{$leftN}\" y=\"20\" width=\"{$leftS}\" height=\"18\" fill=\"#dbeafe\" stroke=\"#334155\" stroke-width=\"1\"/>";
+		$svg[] = "<text x=\"" . ($leftN + $leftS / 2) . "\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#1d4ed8\">S</text>";
+
+		// Kelompokkan header Tanggal
+		$dateGroups = [];
+		foreach ($rows as $idx => $r) {
+			$tglKey = substr((string) ($r['tgl_perawatan'] ?? '-'), 0, 10);
+			$lastIdx = count($dateGroups) - 1;
+			if ($lastIdx >= 0 && $dateGroups[$lastIdx]['tgl'] === $tglKey) {
+				$dateGroups[$lastIdx]['count']++;
+			} else {
+				$dateGroups[] = ['tgl' => $tglKey, 'start' => $idx, 'count' => 1];
+			}
+		}
+
+		foreach ($dateGroups as $gIdx => $g) {
+			$gx = $leftW + ($g['start'] * $colW);
+			$gw = $g['count'] * $colW;
+			$fill = ($gIdx % 2 === 0) ? '#eff6ff' : '#f8fafc';
+			$parts = explode('-', $g['tgl']);
+			$tglLbl = count($parts) === 3 ? "{$parts[2]}-{$parts[1]}-{$parts[0]}" : $g['tgl'];
+			$svg[] = "<rect x=\"{$gx}\" y=\"0\" width=\"{$gw}\" height=\"20\" fill=\"{$fill}\" stroke=\"#334155\" stroke-width=\"1\"/>";
+			$svg[] = "<text x=\"" . ($gx + $gw / 2) . "\" y=\"13\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#0f172a\">" . $esc($tglLbl) . "</text>";
+		}
+
+		// Sub-header Jam per kolom
+		foreach ($rows as $idx => $r) {
+			$cx = $leftW + ($idx * $colW);
+			$jamLbl = substr((string) ($r['jam_rawat'] ?? '-'), 0, 5);
+			$svg[] = "<rect x=\"{$cx}\" y=\"20\" width=\"{$colW}\" height=\"18\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"0.9\"/>";
+			$svg[] = "<text x=\"" . ($cx + $colW / 2) . "\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#1e293b\">" . $esc($jamLbl) . "</text>";
+		}
+
+		// Kotak skala kiri N & S
+		$svg[] = "<rect x=\"0\" y=\"{$topHeaderH}\" width=\"{$leftN}\" height=\"{$gridH}\" fill=\"#fff5f5\" stroke=\"#334155\" stroke-width=\"1\"/>";
+		$svg[] = "<rect x=\"{$leftN}\" y=\"{$topHeaderH}\" width=\"{$leftS}\" height=\"{$gridH}\" fill=\"#eff6ff\" stroke=\"#334155\" stroke-width=\"1\"/>";
+
+		// Grid horizontal (7 interval utama x 5 sub-interval = 35 baris halus)
+		$totalSubSteps = 35;
+		for ($step = 0; $step <= $totalSubSteps; $step++) {
+			$y = $topHeaderH + ($step / $totalSubSteps) * $gridH;
+			$isMajor = ($step % 5 === 0);
+			$stroke = $isMajor ? '#475569' : '#cbd5e1';
+			$sw = $isMajor ? '0.9' : '0.5';
+			$svg[] = "<line x1=\"{$leftW}\" y1=\"{$y}\" x2=\"" . ($leftW + $gridW) . "\" y2=\"{$y}\" stroke=\"{$stroke}\" stroke-width=\"{$sw}\"/>";
+
+			if ($isMajor) {
+				$majorIdx = (int) ($step / 5); // 0 = atas (180 / 42), 7 = bawah (40 / 35)
+				$nVal = 180 - ($majorIdx * 20);
+				$sVal = 42 - $majorIdx;
+				$yTxt = $y + ($majorIdx === 0 ? 9 : ($majorIdx === 7 ? -2 : 3));
+				$svg[] = "<line x1=\"0\" y1=\"{$y}\" x2=\"{$leftW}\" y2=\"{$y}\" stroke=\"#64748b\" stroke-width=\"0.7\"/>";
+				$svg[] = "<text x=\"" . ($leftN / 2) . "\" y=\"{$yTxt}\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#b91c1c\">{$nVal}</text>";
+				$svg[] = "<text x=\"" . ($leftN + $leftS / 2) . "\" y=\"{$yTxt}\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#1d4ed8\">{$sVal}</text>";
+			}
+		}
+
+		// Garis vertikal grid per kolom waktu
+		for ($i = 0; $i <= $colCount; $i++) {
+			$x = $leftW + ($i * $colW);
+			$svg[] = "<line x1=\"{$x}\" y1=\"{$topHeaderH}\" x2=\"{$x}\" y2=\"" . ($topHeaderH + $gridH) . "\" stroke=\"#64748b\" stroke-width=\"0.75\"/>";
+		}
+
+		// Plot garis Nadi (merah) & Suhu (biru) — saling terhubung melewati titik kosong
+		$suhuPoints = [];
+		$nadiPoints = [];
+		foreach ($rows as $idx => $r) {
+			$cx = $leftW + ($idx * $colW) + ($colW / 2);
+			$sVal = $this->parseTtvNumericVal($r['suhu_tubuh'] ?? null, 30, 45);
+			$nVal = $this->parseTtvNumericVal($r['nadi'] ?? null, 20, 250);
+
+			if ($sVal !== null) {
+				$suhuPoints[] = ['x' => $cx, 'y' => $suhuToY($sVal), 'val' => $sVal];
+			}
+			if ($nVal !== null) {
+				$nadiPoints[] = ['x' => $cx, 'y' => $nadiToY($nVal), 'val' => $nVal];
+			}
+		}
+
+		// Garis Nadi (merah)
+		if (count($nadiPoints) >= 2) {
+			$pts = implode(' ', array_map(fn ($p) => round($p['x'], 1) . ',' . round($p['y'], 1), $nadiPoints));
+			$svg[] = "<polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\" points=\"{$pts}\"/>";
+		}
+		// Garis Suhu (biru)
+		if (count($suhuPoints) >= 2) {
+			$pts = implode(' ', array_map(fn ($p) => round($p['x'], 1) . ',' . round($p['y'], 1), $suhuPoints));
+			$svg[] = "<polyline fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" points=\"{$pts}\"/>";
+		}
+
+		// Titik & label nilai Nadi (merah)
+		foreach ($nadiPoints as $p) {
+			$px = round($p['x'], 1);
+			$py = round($p['y'], 1);
+			$lblY = ($py > $topHeaderH + 14) ? ($py - 6) : ($py + 12);
+			$svg[] = "<circle cx=\"{$px}\" cy=\"{$py}\" r=\"3.6\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"1\"/>";
+			$svg[] = "<text x=\"{$px}\" y=\"{$lblY}\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"7.8\" font-weight=\"bold\" fill=\"#b91c1c\">" . $esc($p['val']) . "</text>";
+		}
+
+		// Titik & label nilai Suhu (biru)
+		foreach ($suhuPoints as $p) {
+			$px = round($p['x'], 1);
+			$py = round($p['y'], 1);
+			$lblY = ($py < $topHeaderH + $gridH - 12) ? ($py + 12) : ($py - 6);
+			$svg[] = "<circle cx=\"{$px}\" cy=\"{$py}\" r=\"3.6\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/>";
+			$svg[] = "<text x=\"{$px}\" y=\"{$lblY}\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"7.8\" font-weight=\"bold\" fill=\"#1d4ed8\">" . $esc($p['val']) . "</text>";
+		}
+
+		// Border luar grafik
+		$svg[] = "<rect x=\"{$leftW}\" y=\"{$topHeaderH}\" width=\"{$gridW}\" height=\"{$gridH}\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>";
+		$svg[] = "</svg>";
+
+		return 'data:image/svg+xml;base64,' . base64_encode(implode('', $svg));
+	}
+
+	public function printTTV(Request $request)
+	{
+		$noRawat = str_replace('-', '/', trim((string) $request->get('no_rawat', '')));
+		if ($noRawat === '') {
+			abort(400, 'Parameter no_rawat wajib diisi.');
+		}
+
+		$regPeriksa = RegPeriksa::with([
+			'pasien',
+			'dokter',
+			'kamarInap' => function ($q) {
+				$q->orderBy('tgl_masuk', 'desc')->with('kamar.bangsal');
+			},
+			'diagnosaPasien' => function ($q) {
+				$q->with('penyakit')->orderBy('prioritas', 'asc');
+			},
+		])->where('no_rawat', $noRawat)->first();
+
+		if (!$regPeriksa) {
+			abort(404, 'Data registrasi pasien tidak ditemukan.');
+		}
+
+		$records = $this->grafikharian->where(['no_rawat' => $noRawat])
+			->where('sumber', '!=', 'SBAR')
+			->whereHas('pegawai', function ($q) {
+				return $q->where('jbtn', 'not like', '%direktur%')
+					->where('jbtn', 'not like', '%spesialis%');
+			})
+			->orderBy('tgl_perawatan', 'ASC')
+			->orderBy('jam_rawat', 'ASC')
+			->get();
+
+		$allRows = $records->map(function ($r) {
+			return [
+				'tgl_perawatan' => $r->tgl_perawatan,
+				'jam_rawat' => $r->jam_rawat,
+				'suhu_tubuh' => $r->suhu_tubuh,
+				'tensi' => $r->tensi,
+				'nadi' => $r->nadi,
+				'respirasi' => $r->respirasi,
+				'spo2' => $r->spo2,
+				'o2' => $r->o2,
+				'gcs' => $r->gcs,
+				'kesadaran' => $r->kesadaran,
+			];
+		})->values()->all();
+
+		$chunks = count($allRows) > 0 ? array_chunk($allRows, 18) : [[]];
+		$pages = [];
+		foreach ($chunks as $chunkRows) {
+			$dateGroups = [];
+			foreach ($chunkRows as $row) {
+				$tglKey = substr((string) ($row['tgl_perawatan'] ?? '-'), 0, 10);
+				$lastIdx = count($dateGroups) - 1;
+				if ($lastIdx >= 0 && $dateGroups[$lastIdx]['tgl'] === $tglKey) {
+					$dateGroups[$lastIdx]['count']++;
+				} else {
+					$dateGroups[] = ['tgl' => $tglKey, 'count' => 1];
+				}
+			}
+
+			$pages[] = [
+				'rows' => $chunkRows,
+				'dateGroups' => $dateGroups,
+				'chartSvg' => count($chunkRows) > 0 ? $this->buildTtvChartSvgDataUri($chunkRows) : null,
+			];
+		}
+
+		$latestKamar = $regPeriksa->kamarInap->first();
+		$diagnosaMedis = '-';
+		if ($latestKamar && !empty($latestKamar->diagnosa_awal) && $latestKamar->diagnosa_awal !== '-') {
+			$diagnosaMedis = $latestKamar->diagnosa_awal;
+		} elseif ($regPeriksa->diagnosaPasien->isNotEmpty()) {
+			$dx1 = $regPeriksa->diagnosaPasien->first();
+			$diagnosaMedis = trim(($dx1->kd_penyakit ?? '') . ' - ' . ($dx1->penyakit->nm_penyakit ?? ''), ' -');
+		}
+
+		$kamarNama = $latestKamar && $latestKamar->kamar && $latestKamar->kamar->bangsal
+			? $latestKamar->kamar->bangsal->nm_bangsal
+			: '-';
+
+		Carbon::setLocale('id');
+		$tanggalCetak = Carbon::now()->translatedFormat('d F Y');
+
+		$pdf = Pdf::loadView('content.print.grafik_tanda_vital', [
+			'regPeriksa' => $regPeriksa,
+			'pasien' => $regPeriksa->pasien,
+			'dokterDpjp' => $regPeriksa->dokter->nm_dokter ?? '-',
+			'kamarNama' => $kamarNama,
+			'diagnosaMedis' => $diagnosaMedis,
+			'pages' => $pages,
+			'totalRows' => count($allRows),
+			'tanggalCetak' => $tanggalCetak,
+		])->setPaper('a4', 'landscape');
+
+		$safeNoRawat = str_replace('/', '-', $noRawat);
+		return $pdf->stream("grafik-tanda-vital-{$safeNoRawat}.pdf");
 	}
 }

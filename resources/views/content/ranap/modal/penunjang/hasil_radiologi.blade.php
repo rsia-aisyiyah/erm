@@ -175,49 +175,16 @@
                                                                                                             </div>
                                                                                                         </div>
 
-                                                                                                        <div class="col-12 col-lg-7">
-                                                                                                            <div class="border rounded p-3">
-
-                                                                                                                <div class="fw-bold text-warning mb-2" style="font-size: 13.5px;">
-                                                                                                                    <i class="bi bi-file-earmark-medical"></i>
-                                                                                                                    Hasil Radiologi
-                                                                                                                </div>
-                                                                                            `;
-
-                        prm.hasil_radiologi.forEach((hasil) => {
-
-                            if (
-                                hasil.tgl_periksa == prm.tgl_hasil &&
-                                hasil.jam == prm.jam_hasil
-                            ) {
-
-                                html += `
-                                                                                                                <div class="alert alert-light border mb-2 text-dark" style="font-size: 14px; line-height: 1.65; white-space: pre-wrap;">
-                                                                                                                    ${stringPemeriksaan(hasil.hasil)}
-                                                                                                                </div>
-                                                                                                            `;
-
-                            }
-
-                        });
-
-                        html += `
+                                                                                                        <div class="col-12 col-lg-6">
+                                                                                                            <div class="fw-bold text-primary mb-2" style="font-size: 14px;">
+                                                                                                                <i class="bi bi-images me-1"></i>Gambar Radiologi
                                                                                                             </div>
-                                                                                                        </div>
-
-                                                                                                        <div class="col-12 col-lg-5">
-
-                                                                                                            <div class="fw-bold text-success mb-3">
-                                                                                                                <i class="bi bi-images"></i>
-                                                                                                                Gambar Radiologi
-                                                                                                            </div>
-
-                                                                                                            <div class="row">
-                                                                                            `;
+                                                                                             `;
 
                         let adaGambar = false;
+                        const radCap = `${splitTanggal(prm.tgl_hasil)} ${prm.jam_hasil || ''} — Radiologi`.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
-                        prm.gambar_radiologi.forEach((gambar) => {
+                        prm.gambar_radiologi.forEach((gambar, gIdx) => {
 
                             if (
                                 gambar.tgl_periksa == prm.tgl_hasil &&
@@ -227,32 +194,34 @@
                                 adaGambar = true;
 
                                 const gbr = getBaseUrl(`/webapps/radiologi/${gambar.lokasi_gambar}`);
+                                const gbrEsc = gbr.replace(/'/g, "\\'");
 
                                 html += `
-
-
-                                                                                                            <div class="card border-0">
-
-
-
-                                                                                                                <div class="card-body text-center">
-                                                                                                                <img
-                                                                                                                    src="${gbr}"
-                                                                                                                    class="card-img-top"
-                                                                                                                    style="height:180px;object-fit:cover">
-                                                                                                                    <a
-                                                                                                                        class="btn btn-success btn-sm w-100"
-                                                                                                                        data-magnify="gallery"
-                                                                                                                        data-src="${gbr}">
-                                                                                                                        <i class="bi bi-eye"></i>
-                                                                                                                        Lihat Gambar
-                                                                                                                    </a>
-
+                                                                                                            <div class="mb-3 rounded-3 overflow-hidden border shadow-sm" style="background: #0f172a; border-color: #1e293b !important;">
+                                                                                                                <div class="position-relative d-flex align-items-center justify-content-center p-2" style="min-height: 220px;">
+                                                                                                                    <img
+                                                                                                                        src="${gbr}"
+                                                                                                                        alt="Gambar Radiologi ${gIdx + 1}"
+                                                                                                                        class="img-fluid rounded"
+                                                                                                                        style="width: 100%; height: auto; max-height: 480px; object-fit: contain; cursor: zoom-in;"
+                                                                                                                        onclick="openRadiologiFullscreen('${gbrEsc}', '${radCap}')"
+                                                                                                                        title="Klik untuk tampilan layar penuh (Full Screen)">
+                                                                                                                    <button type="button"
+                                                                                                                        class="btn btn-dark btn-sm position-absolute top-0 end-0 m-2 d-inline-flex align-items-center gap-1 shadow"
+                                                                                                                        style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.25);"
+                                                                                                                        onclick="openRadiologiFullscreen('${gbrEsc}', '${radCap}')">
+                                                                                                                        <i class="bi bi-arrows-fullscreen"></i> Full Screen
+                                                                                                                    </button>
                                                                                                                 </div>
-
+                                                                                                                <div class="px-2.5 py-1.5 d-flex align-items-center justify-content-between gap-2" style="background: #1e293b;">
+                                                                                                                    <span class="text-light small opacity-75">Gambar ${gIdx + 1}</span>
+                                                                                                                    <button type="button"
+                                                                                                                        class="btn btn-success btn-sm fw-semibold d-inline-flex align-items-center gap-1"
+                                                                                                                        onclick="openRadiologiFullscreen('${gbrEsc}', '${radCap}')">
+                                                                                                                        <i class="bi bi-arrows-fullscreen"></i> Full Screen
+                                                                                                                    </button>
+                                                                                                                </div>
                                                                                                             </div>
-
-
                                                                                                     `;
 
                             }
@@ -262,24 +231,52 @@
                         if (!adaGambar) {
 
                             html += `
-                                                                                                        <div class="col-12">
-
-                                                                                                            <div class="alert alert-danger mb-0">
-
-                                                                                                                <i class="bi bi-image"></i>
-
-                                                                                                                Tidak ada gambar radiologi.
-
-                                                                                                            </div>
-
+                                                                                                        <div class="alert alert-secondary text-center py-4 mb-0" style="font-size: 13.5px;">
+                                                                                                            <i class="bi bi-image fs-4 d-block mb-1 text-muted"></i>
+                                                                                                            Tidak ada gambar radiologi.
                                                                                                         </div>
                                                                                                     `;
 
                         }
 
                         html += `
-                                                                                                            </div>
+                                                                                                        </div>
 
+                                                                                                        <div class="col-12 col-lg-6">
+                                                                                                            <div class="border rounded-3 p-3 h-100 bg-white">
+                                                                                                                <div class="fw-bold text-success mb-2" style="font-size: 14.5px;">
+                                                                                                                    <i class="bi bi-file-earmark-medical me-1"></i>Keterangan / Hasil Radiologi
+                                                                                                                </div>
+                                                                                            `;
+
+                        let adaHasilRad = false;
+                        prm.hasil_radiologi.forEach((hasil) => {
+
+                            if (
+                                hasil.tgl_periksa == prm.tgl_hasil &&
+                                hasil.jam == prm.jam_hasil
+                            ) {
+                                adaHasilRad = true;
+                                html += `
+                                                                                                                <div class="p-3 rounded-3 border mb-2 text-dark" style="background: #f8fafc; border-color: #cbd5e1 !important; font-size: 15px; line-height: 1.7; color: #0f172a; white-space: pre-wrap;">
+                                                                                                                    ${stringPemeriksaan(hasil.hasil)}
+                                                                                                                </div>
+                                                                                                            `;
+
+                            }
+
+                        });
+
+                        if (!adaHasilRad) {
+                            html += `
+                                                                                                                <div class="alert alert-warning mb-0" style="font-size: 14px;">
+                                                                                                                    Belum ada hasil bacaan radiologi.
+                                                                                                                </div>
+                                                                                                            `;
+                        }
+
+                        html += `
+                                                                                                            </div>
                                                                                                         </div>
 
                                                                                                     </div>

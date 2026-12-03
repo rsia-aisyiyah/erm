@@ -258,6 +258,18 @@
 
                 // 2. ESCAPE -> Tutup popup/notifikasi/modal dari lapisan paling atas
                 if (isEsc) {
+                    // 2.0. Fullscreen Viewer Gambar Radiologi
+                    const radViewer = document.getElementById('ermRadiologiFullscreenViewer');
+                    if (radViewer && radViewer.classList.contains('is-open')) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        if (typeof closeRadiologiFullscreen === 'function') {
+                            closeRadiologiFullscreen();
+                        }
+                        return false;
+                    }
+
                     // 2a. SweetAlert2 (dialog maupun toast)
                     const swalPopupAny = document.querySelector('.swal2-container .swal2-popup');
                     const isSwalVisible = (typeof Swal !== 'undefined' && typeof Swal.isVisible === 'function' && Swal.isVisible()) ||
@@ -1795,6 +1807,216 @@
 
             return peserta;
         }
+
+        // Global Fullscreen Image Viewer untuk Gambar Radiologi (full ratio, zoom, rotate, drag, native fullscreen)
+        (function() {
+            let radScale = 1;
+            let radRotate = 0;
+            let radTx = 0;
+            let radTy = 0;
+            let isDragging = false;
+            let dragStartX = 0;
+            let dragStartY = 0;
+
+            function ensureRadiologiViewerDom() {
+                let viewer = document.getElementById('ermRadiologiFullscreenViewer');
+                if (viewer) return viewer;
+
+                const style = document.createElement('style');
+                style.textContent = `
+                    #ermRadiologiFullscreenViewer {
+                        display: none;
+                        position: fixed;
+                        inset: 0;
+                        z-index: 20100;
+                        background: rgba(2, 6, 23, 0.96);
+                        flex-direction: column;
+                        user-select: none;
+                    }
+                    #ermRadiologiFullscreenViewer.is-open {
+                        display: flex;
+                    }
+                    #ermRadiologiFullscreenViewer .rad-fs-toolbar {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 10px;
+                        padding: 10px 16px;
+                        background: rgba(15, 23, 42, 0.92);
+                        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+                        color: #f8fafc;
+                        flex-wrap: wrap;
+                    }
+                    #ermRadiologiFullscreenViewer .rad-fs-title {
+                        font-size: 13.5px;
+                        font-weight: 600;
+                        color: #f8fafc;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        max-width: 45vw;
+                    }
+                    #ermRadiologiFullscreenViewer .rad-fs-stage {
+                        flex: 1;
+                        min-height: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        overflow: hidden;
+                        position: relative;
+                        cursor: grab;
+                    }
+                    #ermRadiologiFullscreenViewer .rad-fs-stage.is-dragging {
+                        cursor: grabbing;
+                    }
+                    #ermRadiologiFullscreenViewer .rad-fs-img {
+                        max-width: 96%;
+                        max-height: 94%;
+                        width: auto;
+                        height: auto;
+                        object-fit: contain;
+                        transition: transform 0.12s ease-out;
+                        transform-origin: center center;
+                        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+                    }
+                    #ermRadiologiFullscreenViewer .rad-fs-stage.is-dragging .rad-fs-img {
+                        transition: none;
+                    }
+                `;
+                document.head.appendChild(style);
+
+                viewer = document.createElement('div');
+                viewer.id = 'ermRadiologiFullscreenViewer';
+                viewer.innerHTML = `
+                    <div class="rad-fs-toolbar">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <i class="bi bi-radioactive text-info"></i>
+                            <span class="rad-fs-title" id="radFsTitle">Gambar Radiologi</span>
+                            <span class="badge bg-secondary" id="radFsZoomBadge">100%</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1 flex-wrap">
+                            <button type="button" class="btn btn-sm btn-outline-light" id="radFsZoomOut" title="Perkecil"><i class="bi bi-zoom-out"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-light" id="radFsZoomIn" title="Perbesar"><i class="bi bi-zoom-in"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-light" id="radFsRotateLeft" title="Putar Kiri"><i class="bi bi-arrow-counterclockwise"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-light" id="radFsRotateRight" title="Putar Kanan"><i class="bi bi-arrow-clockwise"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-light" id="radFsReset" title="Reset Tampilan"><i class="bi bi-aspect-ratio"></i> Reset</button>
+                            <button type="button" class="btn btn-sm btn-outline-info" id="radFsNativeToggle" title="Layar Penuh Browser"><i class="bi bi-arrows-fullscreen"></i> Fullscreen</button>
+                            <a href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light" id="radFsOpenTab" title="Buka di Tab Baru"><i class="bi bi-box-arrow-up-right"></i></a>
+                            <button type="button" class="btn btn-sm btn-danger ms-1" id="radFsClose" title="Tutup (Esc)"><i class="bi bi-x-lg"></i> Tutup</button>
+                        </div>
+                    </div>
+                    <div class="rad-fs-stage" id="radFsStage">
+                        <img src="" alt="Gambar Radiologi" class="rad-fs-img" id="radFsImg" draggable="false">
+                    </div>
+                `;
+                document.body.appendChild(viewer);
+
+                const applyTransform = () => {
+                    const img = document.getElementById('radFsImg');
+                    const badge = document.getElementById('radFsZoomBadge');
+                    if (img) {
+                        img.style.transform = `translate(${radTx}px, ${radTy}px) scale(${radScale}) rotate(${radRotate}deg)`;
+                    }
+                    if (badge) {
+                        badge.textContent = `${Math.round(radScale * 100)}%`;
+                    }
+                };
+
+                const resetTransform = () => {
+                    radScale = 1;
+                    radRotate = 0;
+                    radTx = 0;
+                    radTy = 0;
+                    applyTransform();
+                };
+
+                viewer._applyTransform = applyTransform;
+                viewer._resetTransform = resetTransform;
+
+                document.getElementById('radFsZoomIn').addEventListener('click', () => {
+                    radScale = Math.min(5, +(radScale + 0.25).toFixed(2));
+                    applyTransform();
+                });
+                document.getElementById('radFsZoomOut').addEventListener('click', () => {
+                    radScale = Math.max(0.5, +(radScale - 0.25).toFixed(2));
+                    applyTransform();
+                });
+                document.getElementById('radFsRotateLeft').addEventListener('click', () => {
+                    radRotate = (radRotate - 90) % 360;
+                    applyTransform();
+                });
+                document.getElementById('radFsRotateRight').addEventListener('click', () => {
+                    radRotate = (radRotate + 90) % 360;
+                    applyTransform();
+                });
+                document.getElementById('radFsReset').addEventListener('click', resetTransform);
+                document.getElementById('radFsClose').addEventListener('click', () => window.closeRadiologiFullscreen());
+
+                document.getElementById('radFsNativeToggle').addEventListener('click', () => {
+                    if (!document.fullscreenElement) {
+                        if (viewer.requestFullscreen) viewer.requestFullscreen().catch(() => {});
+                    } else if (document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => {});
+                    }
+                });
+
+                const stage = document.getElementById('radFsStage');
+                stage.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const delta = e.deltaY < 0 ? 0.15 : -0.15;
+                    radScale = Math.max(0.5, Math.min(5, +(radScale + delta).toFixed(2)));
+                    applyTransform();
+                }, { passive: false });
+
+                stage.addEventListener('mousedown', (e) => {
+                    if (e.target === stage) {
+                        window.closeRadiologiFullscreen();
+                        return;
+                    }
+                    isDragging = true;
+                    dragStartX = e.clientX - radTx;
+                    dragStartY = e.clientY - radTy;
+                    stage.classList.add('is-dragging');
+                });
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    radTx = e.clientX - dragStartX;
+                    radTy = e.clientY - dragStartY;
+                    applyTransform();
+                });
+                window.addEventListener('mouseup', () => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    stage.classList.remove('is-dragging');
+                });
+
+                return viewer;
+            }
+
+            window.openRadiologiFullscreen = function(url, title = 'Gambar Radiologi') {
+                if (!url) return;
+                const viewer = ensureRadiologiViewerDom();
+                const img = document.getElementById('radFsImg');
+                const titleEl = document.getElementById('radFsTitle');
+                const openTab = document.getElementById('radFsOpenTab');
+
+                if (img) img.src = url;
+                if (titleEl) titleEl.textContent = title || 'Gambar Radiologi';
+                if (openTab) openTab.href = url;
+                if (typeof viewer._resetTransform === 'function') viewer._resetTransform();
+
+                viewer.classList.add('is-open');
+            };
+
+            window.closeRadiologiFullscreen = function() {
+                const viewer = document.getElementById('ermRadiologiFullscreenViewer');
+                if (!viewer) return;
+                if (document.fullscreenElement === viewer && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                viewer.classList.remove('is-open');
+            };
+        })();
 
         function formatAlamatHeaderPasien(pasien) {
             if (!pasien || typeof pasien !== 'object') {
