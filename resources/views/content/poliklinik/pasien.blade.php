@@ -3,8 +3,8 @@
 @section('contents')
     <style>
         /* ======================================
-                           QUEUE SUMMARY - MODERN DASHBOARD
-                        ====================================== */
+                               QUEUE SUMMARY - MODERN DASHBOARD
+                            ====================================== */
 
         .queue-summary {
             width: 100%;
@@ -199,9 +199,9 @@
         }
 
         /* ==========================================
-               MODERN QUEUE MANAGEMENT
-               Bootstrap 5 | Tailwind Inspired
-            ========================================== */
+                   MODERN QUEUE MANAGEMENT
+                   Bootstrap 5 | Tailwind Inspired
+                ========================================== */
 
         :root {
             --queue-primary: #2563eb;
@@ -226,8 +226,8 @@
         }
 
         /* ==========================================
-               HEADER
-            ========================================== */
+                   HEADER
+                ========================================== */
 
         .queue-page-header {
             display: flex;
@@ -285,8 +285,8 @@
         }
 
         /* ==========================================
-               SECTION HEADING
-            ========================================== */
+                   SECTION HEADING
+                ========================================== */
 
         .queue-section-heading {
             display: flex;
@@ -317,8 +317,8 @@
         }
 
         /* ==========================================
-               FILTER SECTION
-            ========================================== */
+                   FILTER SECTION
+                ========================================== */
 
         .queue-filter-section {
             padding: 16px;
@@ -371,8 +371,8 @@
         }
 
         /* ==========================================
-               PATIENT TABLE
-            ========================================== */
+                   PATIENT TABLE
+                ========================================== */
 
         .queue-table-section {
             width: 100%;
@@ -450,8 +450,8 @@
         }
 
         /* ==========================================
-               RESPONSIVE
-            ========================================== */
+                   RESPONSIVE
+                ========================================== */
 
         @media (max-width: 767.98px) {
 
@@ -630,11 +630,8 @@
                                         <i class="bi bi-calendar3"></i>
                                         Tanggal Registrasi
                                     </label>
-                                    <input type="text"
-                                        class="form-control form-control-sm"
-                                        id="tgl_registrasi"
-                                        placeholder="Pilih tanggal"
-                                        autocomplete="off">
+                                    <input type="text" class="form-control form-control-sm" id="tgl_registrasi"
+                                        placeholder="Pilih tanggal" autocomplete="off">
                                 </div>
                             </div>
 
@@ -644,11 +641,8 @@
                                         <i class="bi bi-search"></i>
                                         Nama Pasien
                                     </label>
-                                    <input type="search"
-                                        class="form-control form-control-sm"
-                                        id="pasien-cari"
-                                        placeholder="Cari nama pasien..."
-                                        autocomplete="off">
+                                    <input type="search" class="form-control form-control-sm" id="pasien-cari"
+                                        placeholder="Cari nama pasien..." autocomplete="off">
                                 </div>
                             </div>
 
@@ -658,9 +652,7 @@
                                         <i class="bi bi-wallet2"></i>
                                         Pembiayaan
                                     </label>
-                                    <select name="pembiayaan"
-                                        id="pembiayaan"
-                                        class="form-select form-select-sm">
+                                    <select name="pembiayaan" id="pembiayaan" class="form-select form-select-sm">
                                         <option value="" disabled selected>
                                             Pilih Pembiayaan
                                         </option>
@@ -677,9 +669,7 @@
                                         <i class="bi bi-clipboard-check"></i>
                                         Status Periksa
                                     </label>
-                                    <select name="status_periksa"
-                                        id="status_periksa"
-                                        class="form-select form-select-sm">
+                                    <select name="status_periksa" id="status_periksa" class="form-select form-select-sm">
                                         <option value="" disabled selected>
                                             Pilih Status Periksa
                                         </option>
@@ -706,9 +696,7 @@
                         </div>
 
                         <div class="table-responsive">
-                            <table class="table table-hover table-sm queue-patient-table"
-                                id="tb_pasien"
-                                width="100%">
+                            <table class="table table-hover table-sm queue-patient-table" id="tb_pasien" width="100%">
                                 <thead>
                                     <tr>
                                         <th style="width: 80px;">Aksi</th>
@@ -799,14 +787,17 @@
                 autoclose: true,
                 todayHighlight: true,
             }).on('changeDate', (e) => {
-                selectTgl = splitTanggal($('#tgl_registrasi').datepicker('getFormattedDate')) ? splitTanggal($('#tgl_registrasi').datepicker('getFormattedDate')) : "{{ date('Y-m-d') }}";
+                selectTgl = splitTanggal($('#tgl_registrasi').datepicker('getFormattedDate')) ?
+                    splitTanggal($('#tgl_registrasi').datepicker('getFormattedDate')) :
+                    "{{ date('Y-m-d') }}";
                 localStorage.setItem('tanggal', selectTgl);
                 $('#tb_pasien').DataTable().destroy();
                 tb_pasien(selectTgl, nmpasien);
                 hitungPanggilan();
                 tgl_registrasi = localStorage.getItem('tanggal');
             });
-            tgl_registrasi = localStorage.getItem('tanggal') ? localStorage.getItem('tanggal') : "{{ date('Y-m-d') }}";
+            tgl_registrasi = localStorage.getItem('tanggal') ? localStorage.getItem('tanggal') :
+                "{{ date('Y-m-d') }}";
             $('#tb_pasien').DataTable().destroy();
             $('#pasien-cari').val(nmpasien)
             tb_pasien(tgl_registrasi, $('#pasien-cari').val());
@@ -918,48 +909,94 @@
                     let sudah = 0;
                     let periksa = 0;
                     $.map(response, function(val, index) {
+                        const jml = parseInt(val.jumlah, 10) || 0;
                         if (val.stts == 'Belum') {
-                            tunggu = val.jumlah;
+                            tunggu += jml;
                         } else if (val.stts == 'Sudah') {
-                            sudah = val.jumlah;
+                            sudah += jml;
                         } else if (val.stts == 'Batal') {
-                            batal = val.jumlah;
+                            batal += jml;
                         } else if (val.stts == 'Berkas Diterima' || val.stts == 'Periksa') {
-                            periksa = val.jumlah;
-                            $('#hitung-panggil').val(periksa);
+                            periksa += jml;
                         }
-                        jumlah = jumlah + parseInt(val.jumlah)
-
-                    })
-                    $('#count-pasien').text(jumlah)
-                    $('#count-tunggu').text(tunggu)
-                    $('#count-selesai').text(sudah)
-                    $('#count-batal').text(batal)
+                        jumlah += jml;
+                    });
+                    $('#hitung-panggil').val(periksa);
+                    $('#count-pasien').text(jumlah);
+                    $('#count-tunggu').text(tunggu);
+                    $('#count-selesai').text(sudah);
+                    $('#count-batal').text(batal);
                 },
             });
         }
 
-        function panggil(urut) {
+        function applyButtonStateTerpanggil(urut) {
+            if (!urut) return;
+            $('.panggil-' + urut)
+                .prop('disabled', false)
+                .attr('class', 'btn btn-primary btn-sm mb-2 fw-semibold panggil-' + urut)
+                .attr('title', 'Panggil ulang pasien (Re-Call)')
+                .css({
+                    'width': '80px',
+                    'background-color': '#9800af',
+                    'border-color': '#8e06a3',
+                    'color': '#ffffff'
+                })
+                .text('RE-CALL');
 
-            id = $('.panggil-' + urut).data('id');
-            if (!$('.panggil-' + urut)) {
-                return false
-            }
-            hitung_panggilan = $('#hitung-panggil').val();
-            text_recall = $('.panggil-' + urut).text()
-            if (hitung_panggilan < 2 || text_recall == 'CALL') {
-                $('.selesai-' + urut).prop('disabled', false);
-                $('.selesai-' + urut).prop('class', 'btn btn-warning btn-sm mb-2 selesai-' + urut + '');
-
-                $('.batal-' + urut).prop('disabled', false);
-                $('.batal-' + urut).prop('class', 'btn btn-danger btn-sm mb-2 batal-' + urut + '');
-
-                $('.panggil-' + urut).prop('class', 'btn btn-primary btn-sm mb-2 panggil-' + urut + '');
-                $('.panggil-' + urut).css({
-                    'background-color': 'rgb(152 0 175)',
-                    'border-color': 'rgb(142 6 163)'
+            $('.selesai-' + urut)
+                .prop('disabled', false)
+                .attr('class', 'btn btn-warning text-dark fw-semibold btn-sm mb-2 selesai-' + urut)
+                .attr('title', 'Selesaikan pemeriksaan')
+                .css({
+                    'width': '80px'
                 });
-                $('.panggil-' + urut).text('RE-CALL');
+
+            $('.batal-' + urut)
+                .prop('disabled', false)
+                .attr('class', 'btn btn-danger btn-sm mb-2 batal-' + urut)
+                .attr('title', 'Batalkan panggilan')
+                .css({
+                    'width': '80px'
+                });
+        }
+
+        function applyButtonStateBelum(urut, hasSoap = true) {
+            if (!urut) return;
+            const $btnPanggil = $('.panggil-' + urut);
+            $btnPanggil
+                .removeAttr('style')
+                .css({ 'width': '80px' })
+                .prop('disabled', !hasSoap)
+                .attr('class', (hasSoap ? 'btn btn-success' : 'btn btn-secondary') + ' btn-sm mb-2 fw-semibold panggil-' + urut)
+                .attr('title', hasSoap ? 'Panggil pasien' : 'Menunggu pemeriksaan awal / SOAP')
+                .text('PANGGIL');
+
+            $('.selesai-' + urut)
+                .prop('disabled', true)
+                .attr('class', 'btn btn-secondary btn-sm mb-2 selesai-' + urut)
+                .css({ 'width': '80px' });
+
+            $('.batal-' + urut)
+                .prop('disabled', true)
+                .attr('class', 'btn btn-secondary btn-sm mb-2 batal-' + urut)
+                .css({ 'width': '80px' });
+        }
+
+        function panggil(urut, noRawatFallback = '', options = {}) {
+            const $btnPanggil = $('.panggil-' + urut);
+            id = ($btnPanggil.length ? $btnPanggil.data('id') : '') || noRawatFallback;
+            if (!id) {
+                return false;
+            }
+            const hitung_panggilan = parseInt($('#hitung-panggil').val(), 10) || 0;
+            const text_recall = $btnPanggil.length ? $btnPanggil.text().trim().toUpperCase() : '';
+            const isRecall = (text_recall === 'RE-CALL' || text_recall === 'CALL');
+            const isAutoSoap = !!(options && options.fromAutoSoap);
+
+            if (hitung_panggilan < 2 || isRecall || isAutoSoap) {
+                applyButtonStateTerpanggil(urut);
+
                 $.ajax({
                     url: '/erm/poliklinik/panggil',
                     data: {
@@ -968,17 +1005,21 @@
                     },
                     method: "POST",
                     success: function(data) {
+                        applyButtonStateTerpanggil(urut);
                         $.toast({
-                            text: 'Memangil : ' + data.no_rawat + '<br/> Jam Periksa : ' + data
-                                .jam_periksa,
+                            text: (isRecall ? 'Memanggil Ulang : ' : 'Memanggil : ') + data.no_rawat +
+                                '<br/> Jam Periksa : ' + data.jam_periksa,
                             position: 'bottom-center',
                             bgColor: '#0067dd',
                             loader: false,
                             stack: false,
-                        })
+                        });
+                        hitungPanggilan();
+                    },
+                    error: function() {
                         hitungPanggilan();
                     }
-                })
+                });
             } else {
                 $.toast({
                     text: 'Sedang ada pasien',
@@ -987,58 +1028,76 @@
                     textColor: 'black',
                     stack: false,
                     loader: false,
-                })
-                $.toast().reset();
+                });
                 hitungPanggilan();
             }
-
         }
 
         function selesai(urut) {
-            id = $('.panggil-' + urut).data('id');
-            reloadTabelPoli();
-            Swal.fire({
-                title: 'Yakin pemeriksaan selesai ?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                cancelButtonText: 'Belum',
-                confirmButtonText: 'Ya, Selesai !'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: '/erm/poliklinik/selesai',
-                        data: {
-                            '_token': '{{ csrf_token() }}',
-                            'no_rawat': id,
-                        },
-                        method: 'POST',
-                        success: function(response) {
-                            $.toast({
-                                text: 'Periksa : ' + response.no_rawat +
-                                    ' Selesai <br/> Jam Periksa : ' +
-                                    response.jam_periksa,
-                                position: 'bottom-center',
-                                bgColor: '#198754',
-                                loader: false,
-                                stack: false,
-                            });
-                            $('#aksi-' + urut).empty();
-                            $('#aksi-' + urut).append(
-                                '<h3 class="text-success" align="center"><i class="bi bi-check-circle-fill"></i></h3>'
-                            );
-                            hitungPanggilan();
-                        }
+            const $btnSelesai = $('.selesai-' + urut);
+            const id = $('.panggil-' + urut).data('id') || $btnSelesai.data('id');
+            if (!id) return;
 
-                    });
-                }
-            })
+            const nmPasien = ($btnSelesai.attr('data-pasien') || '').trim();
+            const pasienInfo = nmPasien
+                ? `<strong>${$('<div>').text(nmPasien).html()}</strong><br><small class="text-muted">No. Rawat: ${id}</small>`
+                : `No. Rawat: <strong>${id}</strong>`;
+
+            Swal.fire({
+                icon: 'question',
+                title: 'Selesaikan Pemeriksaan?',
+                html: `Apakah pemeriksaan pasien ini sudah selesai?<br><div class="mt-2">${pasienInfo}</div><div class="mt-2 small text-muted"><kbd>Enter</kbd> Ya &nbsp;&bull;&nbsp; <kbd>Esc</kbd> Tidak</div>`,
+                showCancelButton: true,
+                confirmButtonText: 'Ya',
+                cancelButtonText: 'Tidak',
+                confirmButtonColor: '#198754',
+                cancelButtonColor: '#6c757d',
+                focusConfirm: true,
+                allowEscapeKey: true,
+                didOpen: () => {
+                    const confirmBtn = Swal.getConfirmButton();
+                    if (confirmBtn) confirmBtn.focus();
+                },
+            }).then((result) => {
+                if (!result.isConfirmed) return;
+
+                $.ajax({
+                    url: '/erm/poliklinik/selesai',
+                    data: {
+                        '_token': '{{ csrf_token() }}',
+                        'no_rawat': id,
+                    },
+                    method: 'POST',
+                    success: function(response) {
+                        $.toast({
+                            text: 'Periksa : ' + response.no_rawat +
+                                ' Selesai <br/> Jam Periksa : ' +
+                                response.jam_periksa,
+                            position: 'bottom-center',
+                            bgColor: '#198754',
+                            loader: false,
+                            stack: false,
+                        });
+                        $('#aksi-' + urut).empty().append(
+                            '<h3 class="text-success" align="center"><i class="bi bi-check-circle-fill"></i></h3>'
+                        );
+                        hitungPanggilan();
+                        reloadTabelPoli();
+                    },
+                    error: function(request) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: request.responseJSON?.message || 'Gagal menyelesaikan pemeriksaan pasien.',
+                        });
+                    }
+                });
+            });
         }
 
         function batal(urut) {
-
-            id = $('.batal-' + urut).data('id');
+            id = $('.batal-' + urut).data('id') || $('.panggil-' + urut).data('id');
+            if (!id) return;
 
             $.ajax({
                 url: '/erm/poliklinik/batal',
@@ -1056,31 +1115,21 @@
                     stack: false,
                 });
 
-                $('.panggil-' + urut).prop('class', 'btn btn-success btn-sm mb-2 panggil-' + urut + '');
-                $('.panggil-' + urut).removeAttr('style');
-                $('.panggil-' + urut).css({
-                    'width': '80px'
-                });
+                const $btnPanggil = $('.panggil-' + urut);
+                const hasSoapAttr = $btnPanggil.attr('data-has-soap');
+                const hasSoap = hasSoapAttr !== undefined
+                    ? hasSoapAttr === '1'
+                    : $('#btn-periksa-' + urut).hasClass('btn-success');
 
-                $('.batal-' + urut).prop('disabled', true);
-                $('.batal-' + urut).prop('class', 'btn btn-secondary btn-sm mb-2 batal-' + urut + '');
-
-                $('.selesai-' + urut).prop('disabled', true);
-                $('.selesai-' + urut).prop('class', 'btn btn-secondary btn-sm mb-2 selesai-' + urut + '');
-
-                $('.panggil-' + urut).text('PANGGIL');
-
+                applyButtonStateBelum(urut, hasSoap);
                 hitungPanggilan();
             }).fail((request, error) => {
-                // console.log(, error);
                 Swal.fire({
                     icon: 'error',
                     title: 'Oops...',
-                    text: request.responseJSON,
-                })
+                    text: request.responseJSON || 'Gagal membatalkan panggilan',
+                });
             });
-
-
         }
 
         function getListRencanaKontrol(bulan, tahun, noka, filter) {
@@ -1160,7 +1209,8 @@
                     if (window.labAlertCache[noRkmMedis] !== undefined) {
                         if (window.labAlertCache[noRkmMedis] === 'HIGH') {
                             $(`.pasien-${data.no_reg}`)
-                                .addClass('text-danger fw-bold').attr('onclick', `showLabInfectionAlert('${noRkmMedis}')`);
+                                .addClass('text-danger fw-bold').attr('onclick',
+                                    `showLabInfectionAlert('${noRkmMedis}')`);
                         }
                     } else {
                         $.get(`/erm/lab/riwayat-hasil/${data.no_rkm_medis}`)
@@ -1169,7 +1219,8 @@
                                 window.labAlertCache[noRkmMedis] = risk;
                                 if (risk === 'HIGH') {
                                     $(`.pasien-${data.no_reg}`)
-                                        .addClass('text-danger fw-bold').attr('onclick', `showLabInfectionAlert('${noRkmMedis}')`);
+                                        .addClass('text-danger fw-bold').attr('onclick',
+                                            `showLabInfectionAlert('${noRkmMedis}')`);
                                 }
                             });
                     }
@@ -1178,7 +1229,7 @@
                         data: null,
                         render: function(data, type, row, meta) {
                             let html = '';
-                            norawat = textRawat(row.no_rawat)
+                            const norawat = textRawat(row.no_rawat);
                             if (row.stts == 'Batal') {
                                 html =
                                     '<h3 class="text-danger" align="center"><i class="bi bi-x-circle-fill"></i></h3>';
@@ -1186,26 +1237,51 @@
                                 html =
                                     '<h3 class="text-success" align="center"><i class="bi bi-check-circle-fill"></i></h3>';
                             } else {
+                                const isDipanggil = (row.stts == 'Berkas Diterima' || row.stts == 'Periksa');
+                                const hasSoap = Array.isArray(row.pemeriksaan_ralan) && row.pemeriksaan_ralan.length > 0;
 
-                                if (row.stts == 'Berkas Diterima' || row.stts == 'Periksa') {
-                                    $('.panggil-' + norawat).text('RE-CALL');
-                                    $('.selesai-' + norawat).addClass('btn-warning');
-                                    $('.panggil-' + norawat).prop('style',
-                                        'width:80px;background-color:#9800af;border-color:#8e06a3;color:white'
-                                    );
-                                    $('.batal-' + norawat).addClass('btn-danger');
-                                } else {
-                                    $('.panggil-' + norawat).addClass('btn-success');
-                                    $('.batal-' + norawat).addClass('btn-secondary');
-                                    $('.selesai-' + norawat).addClass('btn-secondary');
-                                    $('.panggil-' + norawat).text('PANGGIL')
-                                    $('.batal-' + norawat).prop('disabled', true);
-                                    $('.selesai-' + norawat).prop('disabled', true);
-                                }
+                                const panggilClass = isDipanggil
+                                    ? 'btn btn-primary btn-sm mb-2 fw-semibold panggil-' + norawat
+                                    : (hasSoap
+                                        ? 'btn btn-success btn-sm mb-2 fw-semibold panggil-' + norawat
+                                        : 'btn btn-secondary btn-sm mb-2 fw-semibold panggil-' + norawat);
+                                const panggilStyle = isDipanggil
+                                    ? 'width:80px;background-color:#9800af;border-color:#8e06a3;color:#ffffff;'
+                                    : 'width:80px;';
+                                const panggilText = isDipanggil ? 'RE-CALL' : 'PANGGIL';
+                                const panggilDisabled = (!isDipanggil && !hasSoap) ? 'disabled' : '';
+
+                                const selesaiClass = isDipanggil
+                                    ? 'btn btn-warning text-dark fw-semibold btn-sm mb-2 selesai-' + norawat
+                                    : 'btn btn-secondary btn-sm mb-2 selesai-' + norawat;
+                                const selesaiDisabled = isDipanggil ? '' : 'disabled';
+
+                                const batalClass = isDipanggil
+                                    ? 'btn btn-danger btn-sm mb-2 batal-' + norawat
+                                    : 'btn btn-secondary btn-sm mb-2 batal-' + norawat;
+                                const batalDisabled = isDipanggil ? '' : 'disabled';
+
+                                const panggilTitle = isDipanggil
+                                    ? 'Panggil ulang pasien (Re-Call)'
+                                    : (hasSoap ? 'Panggil pasien' : 'Menunggu pemeriksaan awal / SOAP');
+
+                                const nmPasienAttr = String(row.pasien?.nm_pasien || '').replace(/"/g, '&quot;');
+
                                 html = '<div id="aksi-' + norawat + '">';
-                                html += ' <button onclick="panggil(\'' + norawat + '\')" class="btn btn-sm mb-2 panggil-' + norawat + '" type="button" style="width:80px;" data-id="' + row.no_rawat + '"></button><br/>';
-                                html += ' <button onclick="selesai(\'' + norawat + '\')" class="btn btn-sm mb-2 selesai-' + norawat + '" type="button" style="width:80px;" data-id="' + row.no_rawat + '">SELESAI</button><br/>';
-                                html += ' <button onclick="batal(\'' + norawat + '\')" class="btn btn-sm mb-2 batal-' + norawat + '" type="button" style="width:80px;" data-id="' + row.no_rawat + '">BATAL</button><br/>';
+                                html += ' <button onclick="panggil(\'' + norawat +
+                                    '\')" class="' + panggilClass +
+                                    '" type="button" style="' + panggilStyle + '" data-id="' + row.no_rawat +
+                                    '" data-has-soap="' + (hasSoap ? '1' : '0') +
+                                    '" title="' + panggilTitle + '" ' + panggilDisabled + '>' + panggilText + '</button><br/>';
+                                html += ' <button onclick="selesai(\'' + norawat +
+                                    '\')" class="' + selesaiClass +
+                                    '" type="button" style="width:80px;" data-id="' + row.no_rawat +
+                                    '" data-pasien="' + nmPasienAttr +
+                                    '" title="Selesaikan pemeriksaan" ' + selesaiDisabled + '>SELESAI</button><br/>';
+                                html += ' <button onclick="batal(\'' + norawat +
+                                    '\')" class="' + batalClass +
+                                    '" type="button" style="width:80px;" data-id="' + row.no_rawat +
+                                    '" title="Batalkan panggilan" ' + batalDisabled + '>BATAL</button><br/>';
                                 html += '</div>';
                             }
                             return html
@@ -1224,58 +1300,99 @@
                             pasien = data.pasien.nm_pasien;
                             no_rawat = textRawat(row.no_rawat);
                             badgeKontrol = '';
-                            btnSep = '<div class="dropdown mb-1 mt-1" id="dropdown-sep-' + no_rawat + '"> <button id="btn-rujuk-' + no_rawat + '" class="btn-sm" style="font-size:10px;width:112px" type="button" data-bs-toggle="dropdown" aria-expanded="false" ><ul class="dropdown-menu" style="font-size:12px"></button></div>';
+                            btnSep = '<div class="dropdown mb-1 mt-1" id="dropdown-sep-' + no_rawat +
+                                '"> <button id="btn-rujuk-' + no_rawat +
+                                '" class="btn-sm" style="font-size:10px;width:112px" type="button" data-bs-toggle="dropdown" aria-expanded="false" ><ul class="dropdown-menu" style="font-size:12px"></button></div>';
                             if (row.sep && row.kd_pj != "A03") {
                                 $('#btn-rujuk-' + no_rawat).addClass('btn btn-success dropdown-toggle');
                                 $('#btn-rujuk-' + no_rawat).text('SEP Sudah Terbit');
                                 html = '<ul class="dropdown-menu" style="font-size:12px">'
-                                html += '<li><a class="dropdown-item" href="javascript:void(0)" onclick="kontrolUlang(\'' + row.sep.no_sep + '\')">Kontrol Ulang / SKRJ</a></li>'
-                                html += '<li><a class="dropdown-item" href="javascript:void(0)" onclick="rawatInap(\'' + row.no_rawat + '\')">Perintah Rawat Inap / SPRI</a></li>'
-                                html += '<li><a class="dropdown-item" href="javascript:void(0)" onclick="rujukanKeluar(\'' + row.sep.no_sep + '\')">Rujukan Keluar</a></li>'
-                                html += '<li><a class="dropdown-item" href="javascript:void(0)" onclick="riwayatIcare(\'' + row.pasien.no_peserta + '\', ' + row.dokter.mapping_dokter.kd_dokter_bpjs + ')">Riwayat Perawatan ICare</a></li>'
+                                html +=
+                                    '<li><a class="dropdown-item" href="javascript:void(0)" onclick="kontrolUlang(\'' +
+                                    row.sep.no_sep + '\')">Kontrol Ulang / SKRJ</a></li>'
+                                html +=
+                                    '<li><a class="dropdown-item" href="javascript:void(0)" onclick="rawatInap(\'' +
+                                    row.no_rawat + '\')">Perintah Rawat Inap / SPRI</a></li>'
+                                html +=
+                                    '<li><a class="dropdown-item" href="javascript:void(0)" onclick="rujukanKeluar(\'' +
+                                    row.sep.no_sep + '\')">Rujukan Keluar</a></li>'
+                                html +=
+                                    '<li><a class="dropdown-item" href="javascript:void(0)" onclick="riwayatIcare(\'' +
+                                    row.pasien.no_peserta + '\', ' + row.dokter.mapping_dokter
+                                    .kd_dokter_bpjs + ')">Riwayat Perawatan ICare</a></li>'
                                 html += '</ul>'
                                 $('#dropdown-sep-' + no_rawat).append(html)
                                 if (row.sep?.surat_kontrol) {
-                                    badgeKontrol = '<a target="_blank" href="{{ url('/') }}/rencanaKontrol/print/' + row.sep?.surat_kontrol?.no_surat + '"><span id="kontrol-' + no_rawat + '" class="badge text-bg-warning" >Kontrol : ' + splitTanggal(row.sep.surat_kontrol.tgl_rencana) + '</span></a>';
+                                    badgeKontrol =
+                                        '<a target="_blank" href="{{ url('/') }}/rencanaKontrol/print/' +
+                                        row.sep?.surat_kontrol?.no_surat + '"><span id="kontrol-' +
+                                        no_rawat + '" class="badge text-bg-warning" >Kontrol : ' +
+                                        splitTanggal(row.sep.surat_kontrol.tgl_rencana) + '</span></a>';
                                 } else if (row.sep?.rujukan_keluar) {
                                     textRujukan = row.sep.rujukan_keluar?.nm_ppkDirujuk?.split(' - ')[0];
-                                    rujukan = textRujukan.length > 10 ? textRujukan.substring(0, 10) + '...' : textRujukan
-                                    badgeKontrol = '<a target="_blank" href="{{ url('/') }}/rujukan/print/' + row.sep?.rujukan_keluar?.no_rujukan + '"><span id="kontrol-' + no_rawat + '" class="badge text-bg-warning" >Rujuk : ' + rujukan + '</span></a>';
+                                    rujukan = textRujukan.length > 10 ? textRujukan.substring(0, 10) +
+                                        '...' : textRujukan
+                                    badgeKontrol =
+                                        '<a target="_blank" href="{{ url('/') }}/rujukan/print/' + row
+                                        .sep?.rujukan_keluar?.no_rujukan + '"><span id="kontrol-' +
+                                        no_rawat + '" class="badge text-bg-warning" >Rujuk : ' + rujukan +
+                                        '</span></a>';
                                 }
 
                                 if (row.pasien.spri?.tgl_surat == row.tgl_registrasi) {
-                                    badgeKontrol = '<a target="_blank" href="{{ url('/') }}/spri/print/' + row.pasien?.spri?.no_surat + '"><span id="kontrol-' + no_rawat + '" class="badge text-bg-warning" >SPRI : ' + splitTanggal(row.pasien.spri.tgl_rencana) + '</span></a>';
+                                    badgeKontrol =
+                                        '<a target="_blank" href="{{ url('/') }}/spri/print/' + row
+                                        .pasien?.spri?.no_surat + '"><span id="kontrol-' + no_rawat +
+                                        '" class="badge text-bg-warning" >SPRI : ' + splitTanggal(row.pasien
+                                            .spri.tgl_rencana) + '</span></a>';
                                 }
                             } else if (!row.sep && row.kd_pj != "A03") {
                                 $('#btn-rujuk-' + no_rawat).addClass('btn btn-danger dropdown-toggle');
                                 html = '<ul class="dropdown-menu" style="font-size:12px">'
-                                html += '<li><a class="dropdown-item" href="javascript:void(0)" onclick="rawatInap(\'' + row.no_rawat + '\')">Perintah Rawat Inap / SPRI</a></li>'
-                                html += '<li><a class="dropdown-item" href="javascript:void(0)" onclick="riwayatIcare(\'' + row.pasien.no_peserta + '\', ' + row.dokter.mapping_dokter.kd_dokter_bpjs + ')">Riwayat Perawatan ICare</a></li>'
+                                html +=
+                                    '<li><a class="dropdown-item" href="javascript:void(0)" onclick="rawatInap(\'' +
+                                    row.no_rawat + '\')">Perintah Rawat Inap / SPRI</a></li>'
+                                html +=
+                                    '<li><a class="dropdown-item" href="javascript:void(0)" onclick="riwayatIcare(\'' +
+                                    row.pasien.no_peserta + '\', ' + row.dokter.mapping_dokter
+                                    .kd_dokter_bpjs + ')">Riwayat Perawatan ICare</a></li>'
                                 html += '</ul>'
                                 $('#dropdown-sep-' + no_rawat).append(html)
                                 $('#btn-rujuk-' + no_rawat).text('Belum Terbit SEP');
                                 if (row.pasien.spri?.tgl_surat == row.tgl_registrasi) {
-                                    badgeKontrol = '<a target="_blank" href="{{ url('/') }}/spri/print/' + row.pasien.spri.no_surat + '"><span id="kontrol-' + no_rawat + '" class="badge text-bg-warning" >SPRI : ' + splitTanggal(row.pasien.spri.tgl_rencana) + '</span></a>';
+                                    badgeKontrol =
+                                        '<a target="_blank" href="{{ url('/') }}/spri/print/' + row
+                                        .pasien.spri.no_surat + '"><span id="kontrol-' + no_rawat +
+                                        '" class="badge text-bg-warning" >SPRI : ' + splitTanggal(row.pasien
+                                            .spri.tgl_rencana) + '</span></a>';
                                 }
                             } else {
                                 if (row.surat_kontrol) {
-                                    badgeKontrol = '<a href="javascript:void(0)"><span id="kontrol-' + no_rawat + '" class="badge text-bg-warning" >Kontrol : ' + splitTanggal(row.surat_kontrol.tanggal) + '</span></a>';
+                                    badgeKontrol = '<a href="javascript:void(0)"><span id="kontrol-' +
+                                        no_rawat + '" class="badge text-bg-warning" >Kontrol : ' +
+                                        splitTanggal(row.surat_kontrol.tanggal) + '</span></a>';
                                 }
                                 $('#dropdown-sep-' + no_rawat).css('display', 'none')
                             }
 
 
                             if (row.penjab?.png_jawab == 'UMUM') {
-                                textPenjab = '<a href="javascript:void(0)" onclick="kontrolUmum(\'' + row.no_rawat + '\')" style="text-decoration:none;color:red">' + row.penjab.png_jawab + '</a>'
+                                textPenjab = '<a href="javascript:void(0)" onclick="kontrolUmum(\'' + row
+                                    .no_rawat + '\')" style="text-decoration:none;color:red">' + row.penjab
+                                    .png_jawab + '</a>'
                             } else {
-                                textPenjab = '<a href="javascript:void(0)" onclick="" style="text-decoration:none;color:green">' + row.penjab.png_jawab + '</a>'
+                                textPenjab =
+                                    '<a href="javascript:void(0)" onclick="" style="text-decoration:none;color:green">' +
+                                    row.penjab.png_jawab + '</a>'
                             }
 
                             html = '<h5 class="mb-1 h3">' + row.no_reg + '</h5>';
-                            html += '<p style="margin:0px"><span class="pasien-' + row.no_reg + '">' + pasien + cekList(row.skrining_tb) +
+                            html += '<p style="margin:0px"><span class="pasien-' + row.no_reg + '">' +
+                                pasien + cekList(row.skrining_tb) +
                                 '</span></br>' +
                                 row.no_rawat +
-                                '</br><i><strong class="' + classTeksPenjab + '">' + textPenjab + '</strong></i></p>' + btnSep + ' ' + badgeKontrol;
+                                '</br><i><strong class="' + classTeksPenjab + '">' + textPenjab +
+                                '</strong></i></p>' + btnSep + ' ' + badgeKontrol;
 
                             return html;
                         },
@@ -1295,67 +1412,43 @@
                                     ambilAskep = 'ambilAskepAnak(\'' + no_rkm_medis + '\')';
                                 }
                             }
+                            const nrClean = textRawat(row.no_rawat);
+                            const hasUpload = Array.isArray(row.upload) && row.upload.length > 0;
+                            const hasSoap = Array.isArray(row.pemeriksaan_ralan) && row.pemeriksaan_ralan.length > 0;
+                            const hasAskepKebidanan = (row.askep_ralan_kebidanan && row
+                                    .askep_ralan_kebidanan.length > 0) ||
+                                (row.pasien?.askep_ralan_kebidanan && row.pasien.askep_ralan_kebidanan
+                                    .length > 0);
+                            const hasAskepAnak = (row.askep_ralan_anak && row.askep_ralan_anak.length >
+                                0) ||
+                                (row.pasien?.askep_ralan_anak && row.pasien.askep_ralan_anak.length > 0);
+                            const isAskepFilled = ((row.kd_poli == 'P001' || row.kd_poli == 'P007' || row.kd_poli == 'P009') && hasAskepKebidanan) ||
+                                ((row.kd_poli == 'P008' || row.kd_poli == 'P003') && hasAskepAnak);
+
                             html =
-                                '<a href="#form-upload" class="btn btn-primary btn-sm mb-2 mr-1 btn-width-poliklinik" style="" onclick = "detailPeriksa(\'' +
+                                '<a href="#form-upload" class="btn ' + (hasUpload ? 'btn-success' : 'btn-primary') + ' btn-sm mb-2 mr-1 btn-width-poliklinik" style="" onclick = "detailPeriksa(\'' +
                                 row.no_rawat + '\',\'' + row.status_lanjut + '\')" id="btn-upload-' +
-                                textRawat(row.no_rawat) +
+                                nrClean +
                                 '"><i id="upload-' +
-                                textRawat(row.no_rawat) +
-                                '" class="bi bi-cloud-upload-fill"></i> UPLOAD</a>';
-                            html += `<button id="btn-periksa-${textRawat(row.no_rawat)}" style="" onclick="showSoapRalan('${row.no_rawat}')" class="btn btn-primary btn-sm mb-2 mr-1 btn-width-poliklinik">
-                                            <i class="bi bi-pencil-square" id="icon-periksa-${textRawat(row.no_rawat)}"></i>
+                                nrClean +
+                                '" class="bi ' + (hasUpload ? 'bi-check2-circle' : 'bi-cloud-upload-fill') + '"></i> UPLOAD</a>';
+                            html += `<button id="btn-periksa-${nrClean}" style="" onclick="showSoapRalan('${row.no_rawat}')" class="btn ${hasSoap ? 'btn-success' : 'btn-primary'} btn-sm mb-2 mr-1 btn-width-poliklinik">
+                                            <i class="bi ${hasSoap ? 'bi-check2-circle' : 'bi-pencil-square'}" id="icon-periksa-${nrClean}"></i>
                                             SOAP
                                         </button>`
 
-                            html += '<button id="btn-askep-' + textRawat(row.no_rawat) + '" onclick="' + ambilAskep + '" class="btn btn-primary btn-sm mb-2 mr-1 btn-width-poliklinik" data-id="' +
+                            html += '<button id="btn-askep-' + nrClean + '" onclick="' +
+                                ambilAskep +
+                                '" class="btn ' + (isAskepFilled ? 'btn-success' : 'btn-primary') + ' btn-sm mb-2 mr-1 btn-width-poliklinik" data-id="' +
                                 row.no_rkm_medis +
                                 '"><i id="icon-askep-' +
-                                textRawat(row.no_rawat) +
+                                nrClean +
                                 '" class="bi bi-file-bar-graph-fill"></i> ASKEP</button>';
                             html +=
-                                '<button class="btn btn-primary btn-sm mb-2 mr-1 btn-width-poliklinik" onclick="confirmUpdateRiwayat(\'' + row.no_rkm_medis + '\')" data-id="' +
-                                row.no_rkm_medis + '"  style="width:100px;font-size:11px;text-align:left"><i class="bi bi-search"></i>RIWAYAT</button>';
-
-                            if (row.upload.length > 0) {
-                                $('#upload-' + textRawat(row.no_rawat)).removeClass(
-                                    'bi bi-cloud-upload-fill')
-                                $('#btn-upload-' + textRawat(row.no_rawat)).removeClass('btn-primary')
-                                $('#upload-' + textRawat(row.no_rawat)).addClass(
-                                    'bi bi-check2-circle')
-                                $('#btn-upload-' + textRawat(row.no_rawat)).addClass('btn-success')
-                            }
-
-
-                            if (row.pemeriksaan_ralan.length) {
-                                $('#icon-periksa-' + textRawat(row.no_rawat)).removeClass(
-                                    'bi bi-pencil-square')
-                                $('#btn-periksa-' + textRawat(row.no_rawat)).removeClass('btn-primary')
-                                $('#icon-periksa-' + textRawat(row.no_rawat)).addClass(
-                                    'bi bi-check2-circle')
-                                $('#btn-periksa-' + textRawat(row.no_rawat)).addClass('btn-success')
-                                $('.panggil-' + textRawat(row.no_rawat)).addClass('btn-success');
-                                $('.panggil-' + textRawat(row.no_rawat)).removeClass('btn-secondary');
-                                $('.panggil-' + textRawat(row.no_rawat)).attr('disabled', false);
-                            } else {
-                                $('.panggil-' + textRawat(row.no_rawat)).removeClass('btn-success');
-                                $('.panggil-' + textRawat(row.no_rawat)).addClass('btn-secondary');
-                                $('.panggil-' + textRawat(row.no_rawat)).attr('disabled', true);
-                            }
-
-                            const hasAskepKebidanan = (row.askep_ralan_kebidanan && row.askep_ralan_kebidanan.length > 0) ||
-                                (row.pasien?.askep_ralan_kebidanan && row.pasien.askep_ralan_kebidanan.length > 0);
-                            const hasAskepAnak = (row.askep_ralan_anak && row.askep_ralan_anak.length > 0) ||
-                                (row.pasien?.askep_ralan_anak && row.pasien.askep_ralan_anak.length > 0);
-
-                            if (row.kd_poli == 'P001' || row.kd_poli == 'P007' || row.kd_poli == 'P009') {
-                                if (hasAskepKebidanan) {
-                                    $('#btn-askep-' + textRawat(row.no_rawat)).prop('class', 'btn btn-success mb-2 btn-sm mr-1 btn-width-poliklinik')
-                                }
-                            } else if (row.kd_poli == 'P008' || row.kd_poli == 'P003') {
-                                if (hasAskepAnak) {
-                                    $('#btn-askep-' + textRawat(row.no_rawat)).prop('class', 'btn btn-success btn-sm mr-1 btn-width-poliklinik')
-                                }
-                            }
+                                '<button class="btn btn-primary btn-sm mb-2 mr-1 btn-width-poliklinik" onclick="confirmUpdateRiwayat(\'' +
+                                row.no_rkm_medis + '\')" data-id="' +
+                                row.no_rkm_medis +
+                                '"  style="width:100px;font-size:11px;text-align:left"><i class="bi bi-search"></i>RIWAYAT</button>';
 
                             return `<div class="d-flex flex-column">${html}</div>`;
                         },
@@ -1413,10 +1506,12 @@
                         $('.no_surat').val('')
                         $('.btn-buat-kontrol-umum').css('display', 'inline')
                     }
-                    $('.btn-cari-peserta').attr('onclick', 'getPesertaDetail(\'' + response.pasien.no_peserta + '\')');
+                    $('.btn-cari-peserta').attr('onclick', 'getPesertaDetail(\'' + response.pasien.no_peserta +
+                        '\')');
                     $('.no_rawat').val(response.no_rawat)
                     $('.no_rkm_medis').val(response.no_rkm_medis)
-                    $('.pasien').val(response.pasien.no_rkm_medis + ' - ' + response.pasien.nm_pasien + ' (' + response.umurdaftar + ' ' + response.sttsumur + ')')
+                    $('.pasien').val(response.pasien.no_rkm_medis + ' - ' + response.pasien.nm_pasien + ' (' +
+                        response.umurdaftar + ' ' + response.sttsumur + ')')
                     $('.umurdaftar').val(response.umurdaftar)
                     $('.sttsumur').val(response.sttsumur)
                     $('.kode_dokter').val(response.kd_dokter)
@@ -1475,7 +1570,8 @@
                             'no_rkm_medis': val.response.no_rkm_medis,
                             'kd_poli': val.response.kd_poli,
                             'p_jawab': val.response.pasien.namakeluarga,
-                            'almt_pj': val.response.pasien.alamatpj + ', ' + val.response.pasien.kecamatanpj + ', ' + val.response.pasien.kabupatenpj,
+                            'almt_pj': val.response.pasien.alamatpj + ', ' + val.response.pasien
+                                .kecamatanpj + ', ' + val.response.pasien.kabupatenpj,
                             'hubungan': val.response.pasien.keluarga,
                             'status_lanjut': 'Ralan',
                             'kd_pj': val.response.kd_pj,
@@ -1529,7 +1625,8 @@
                     $('.registrasi').val('true');
                     Swal.fire(
                         'Berhasil',
-                        'Data registrasi telah dibuat dengan nomor registrasi ' + response.response.no_rawat,
+                        'Data registrasi telah dibuat dengan nomor registrasi ' + response.response
+                        .no_rawat,
                         'success'
                     );
                     reloadTabelPoli();
@@ -1558,7 +1655,9 @@
                         $('#opt-rawat').append(
                             '<option value="" disabled selected>PILIH TANGGAL ASESMEN</option>')
                         $.map(response, function(data) {
-                            $('#opt-rawat').append('<option class="opt-asesmen-anak" value=' + data.no_rawat + '>' + formatTanggal(data.tanggal) + ' - ' + data.no_rawat + '</option>')
+                            $('#opt-rawat').append('<option class="opt-asesmen-anak" value=' + data
+                                .no_rawat + '>' + formatTanggal(data.tanggal) + ' - ' + data
+                                .no_rawat + '</option>')
                             $('.no_rkm_medis').html(': ' + data.reg_periksa.no_rkm_medis);
                             $('.jk').html(data.reg_periksa.pasien.jk == 'L' ? ': Laki-laki' :
                                 ': Perempuan')
@@ -1736,10 +1835,13 @@
                 success: function(response) {
                     let option = '';
                     response?.data?.map((data) => {
-                        $('#select-askep-bidan').append('<option class="opt-askep-bidan" value=' + textRawat(data.no_rawat, '-') + '>' + formatTanggal(data.tanggal) + ' - ' + data.no_rawat + '</option>')
+                        $('#select-askep-bidan').append('<option class="opt-askep-bidan" value=' +
+                            textRawat(data.no_rawat, '-') + '>' + formatTanggal(data.tanggal) +
+                            ' - ' + data.no_rawat + '</option>')
                         $('.no_rkm_medis').html(': ' + data.reg_periksa.no_rkm_medis);
                         $('.jk').html(data.reg_periksa.pasien.jk == 'L' ? ': Laki-laki' : ': Perempuan')
-                        $('.tgl_registrasi').html(': ' + formatTanggal(data.reg_periksa.tgl_registrasi));
+                        $('.tgl_registrasi').html(': ' + formatTanggal(data.reg_periksa
+                        .tgl_registrasi));
                         $('.nm_pasien').html(': ' + data.reg_periksa.pasien.nm_pasien);
                         $('.tgl_lahir').html(': ' + formatTanggal(data.reg_periksa.pasien.tgl_lahir) +
                             ' / ' +
@@ -1825,7 +1927,8 @@
                                 riwayat
                                 .penyulit +
                                 '</td>'
-                            html += '<td> JK : ' + riwayat.jk + '<br/> BB/PB : ' + riwayat.bbpb +
+                            html += '<td> JK : ' + riwayat.jk + '<br/> BB/PB : ' + riwayat
+                                .bbpb +
                                 '<br/> Keadaaan : ' + riwayat.keadaan + '</td>'
                             html += '</tr>';
                             no++;

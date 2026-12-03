@@ -534,54 +534,87 @@
             contentLaporan.empty()
             getLaporanOperasi(no_rawat).done((result) => {
                 let laporan = '';
-                if (Object.keys(result).length) {
+                if (result && Object.keys(result).length) {
+                    const op = result.operasi || {};
+                    const jenisOperasi = op.paket_operasi?.nm_perawatan || op.kode_paket || '-';
+                    const operator = op.operator_satu?.nm_dokter || op.op1?.nm_dokter || '-';
+                    const asisten1 = op.asisten_operator_satu?.nama || op.asistenop1?.nama || '-';
+                    const asisten2 = op.asisten_operator_dua?.nama || op.asistenop2?.nama || '-';
+                    const dokterAnestesi = op.dokter_anestesi?.nm_dokter || '-';
+                    const dokterAnak = op.dokter_anak?.nm_dokter || '-';
 
                     laporanOperasi.show()
-                    laporan += `<table class="table table-responsive">
+                    laporan += `<table class="table table-sm table-responsive mb-0">
                         <tr>
-                            <th>Jenis Operasi</th>
+                            <th width="22%">Jenis Operasi</th>
+                            <td width="1%">:</td>
+                            <td>${jenisOperasi}</td>
+                        </tr>
+                        <tr>
+                            <th>Kategori</th>
                             <td>:</td>
-                            <td>${result.operasi.paket_operasi.nm_perawatan}</td>
+                            <td>${result.kategori || op.kategori || '-'}</td>
+                        </tr>
+                        <tr>
+                            <th>Jenis Anestesi</th>
+                            <td>:</td>
+                            <td>${result.jenis_anestesi || op.jenis_anestesi || '-'}</td>
                         </tr>
                         <tr>
                             <th>Operator</th>
                             <td>:</td>
-                            <td>${result.operasi.op1.nm_dokter}</td>
+                            <td>${operator}</td>
                         </tr>
                         <tr>
                             <th>Asisten 1</th>
                             <td>:</td>
-                            <td>${result.operasi.asistenop1.nama}</td>
+                            <td>${asisten1}</td>
                         </tr>
                         <tr>
                             <th>Asisten 2</th>
                             <td>:</td>
-                            <td>${result.operasi.asistenop2.nama}</td>
+                            <td>${asisten2}</td>
                         </tr>
                         <tr>
-                            <th>Tanggal Operasi</th>
+                            <th>Dokter Anestesi</th>
                             <td>:</td>
-                            <td>${result.tanggal}</td>
+                            <td>${dokterAnestesi}</td>
+                        </tr>
+                        ${dokterAnak !== '-' ? `<tr><th>Dokter Anak</th><td>:</td><td>${dokterAnak}</td></tr>` : ''}
+                        <tr>
+                            <th>Tgl & Jam Mulai</th>
+                            <td>:</td>
+                            <td>${result.tanggal || '-'}</td>
+                        </tr>
+                        <tr>
+                            <th>Tgl & Jam Selesai</th>
+                            <td>:</td>
+                            <td>${result.selesaioperasi || '-'}</td>
                         </tr>
                         <tr>
                             <th>Diagnosa Pre OP</th>
                             <td>:</td>
-                            <td>${result.diagnosa_preop}</td>
+                            <td>${result.diagnosa_preop || '-'}</td>
                         </tr>
                         <tr>
                             <th>Diagnosa Post OP</th>
                             <td>:</td>
-                            <td>${result.diagnosa_postop}</td>
+                            <td>${result.diagnosa_postop || '-'}</td>
                         </tr>
                         <tr>
                             <th>Jaringan Dieksekusi</th>
                             <td>:</td>
-                            <td>${result.jaringan_dieksekusi}</td>
+                            <td>${result.jaringan_dieksekusi || result.jaringan_insisi || '-'}</td>
+                        </tr>
+                        <tr>
+                            <th>Permintaan PA</th>
+                            <td>:</td>
+                            <td>${result.permintaan_pa || result.pemeriksaan_pa || '-'}</td>
                         </tr>
                         <tr>
                             <th>Laporan</th>
                             <td>:</td>
-                            <td>${result.laporan_operasi}</td>
+                            <td>${result.laporan_operasi || '-'}</td>
                         </tr>
                     </table>`
                 }

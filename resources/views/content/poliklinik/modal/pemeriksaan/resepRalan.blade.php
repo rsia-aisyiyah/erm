@@ -1,5 +1,10 @@
 @php
-    $isUserDokter = session()->get('role') === 'dokter' || !empty(session()->get('pegawai')->dokter) || session()->get('pegawai')->bidang === 'Spesialis' || str_contains(session()->get('pegawai')->jbtn ?? '', 'Dokter') || str_contains(session()->get('pegawai')->jnj_jabatan ?? '', 'Dokter');
+    $isUserDokter =
+        session()->get('role') === 'dokter' ||
+        !empty(session()->get('pegawai')->dokter) ||
+        session()->get('pegawai')->bidang === 'Spesialis' ||
+        str_contains(session()->get('pegawai')->jbtn ?? '', 'Dokter') ||
+        str_contains(session()->get('pegawai')->jnj_jabatan ?? '', 'Dokter');
 @endphp
 <div id="formInfoPasienResep">
     <input type="hidden" class="no_resep form-control form-control-sm" name="no_resep" />
@@ -14,16 +19,19 @@
 </div>
 <div class="erm-section-card mt-2 mb-0">
     @if (!$isUserDokter)
-        <div class="alert alert-info py-2 px-3 mb-2 rounded-3 border-info-subtle bg-info-subtle text-dark shadow-2xs" style="font-size: 11.5px;">
+        <div class="alert alert-info py-2 px-3 mb-2 rounded-3 border-info-subtle bg-info-subtle text-dark shadow-2xs"
+            style="font-size: 11.5px;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-shield-lock-fill text-primary fs-5"></i>
                     <div>
                         <strong>Mode Lihat Resep (Non-Dokter):</strong>
-                        <span class="text-secondary">Anda dapat meninjau resep dokter &amp; riwayat obat pasien. Pembuatan dan perubahan resep obat merupakan kewenangan DPJP/Dokter.</span>
+                        <span class="text-secondary">Anda dapat meninjau resep dokter &amp; riwayat obat pasien.
+                            Pembuatan dan perubahan resep obat merupakan kewenangan DPJP/Dokter.</span>
                     </div>
                 </div>
-                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1"><i class="bi bi-eye me-1"></i>Read-Only</span>
+                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1"><i
+                        class="bi bi-eye me-1"></i>Read-Only</span>
             </div>
         </div>
         <style>
@@ -40,16 +48,36 @@
         <label for="no_resep" class="fw-semibold mb-0">No. Resep :
             <span class="noResepText text-primary"></span>
             @if ($isUserDokter)
-                <a href="javascript:void(0)" class="actionResep ms-1" onclick="deleteResep()"><i class="bi bi-trash text-danger"></i></a>
+                <a href="javascript:void(0)" class="actionResep ms-1" onclick="deleteResep()"><i
+                        class="bi bi-trash text-danger"></i></a>
             @endif
         </label>
         <div class="d-flex align-items-center flex-wrap gap-2">
             <span class="badge bg-light text-dark border shadow-2xs labelDepoResep" style="font-size:10.5px;">
-                <i class="bi bi-shop me-1 text-primary"></i>Depo: <strong class="namaDepoText text-primary">Apotek Rajal</strong>
+                <i class="bi bi-shop me-1 text-primary"></i>Depo: <strong class="namaDepoText text-primary">Apotek
+                    Rajal</strong>
             </span>
             <small class="text-muted" style="font-size:11px">Tgl. Resep : <span class="labelTglResep"></span></small>
         </div>
     </div>
+
+    {{-- Bar Alergi Pasien di Area Resep (Tersinkron Dua Arah dengan SOAP & Header Identitas) --}}
+    <div id="resepAlergiBar"
+        class="d-flex align-items-center gap-2 px-2 py-2 mb-2 rounded-2 border bg-light border-secondary-subtle">
+        <label for="resep_alergi_input" id="resepAlergiLabel"
+            class="mb-0 fw-bold text-secondary text-nowrap d-inline-flex align-items-center gap-1"
+            style="font-size: 11.5px;">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span>Alergi:</span>
+        </label>
+        <input type="text" id="resep_alergi_input"
+            class="form-control form-control-sm border-0 bg-white py-0.5 px-2 fw-semibold" value="-"
+            placeholder="Tidak ada alergi / tuliskan alergi obat atau makanan..." style="font-size: 11.5px;"
+            onfocus="if (typeof removeZero === 'function') removeZero(this);"
+            onblur="if (typeof cekKosong === 'function') cekKosong(this); syncAlergiDariResep(this.value);"
+            oninput="syncAlergiDariResep(this.value)" />
+    </div>
+
     <ul class="nav nav-tabs flex-nowrap overflow-auto" id="myTab">
         <li class="nav-item">
             <a href="#umum" class="nav-link active text-nowrap" data-bs-toggle="tab">NON RACIKAN</a>
@@ -65,7 +93,8 @@
 
         <div class="tab-pane fade show active mt-2" id="umum">
             <div class="table-responsive">
-                <table class="table table-bordered table-sm mb-2" id="tb-resep" width="100%" style="min-width: 520px;">
+                <table class="table table-bordered table-sm mb-2" id="tb-resep" width="100%"
+                    style="min-width: 520px;">
                     <thead>
                         <tr>
                             <th width="30%">Nama Obat</th>
@@ -82,13 +111,16 @@
                 </table>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <button class="btn btn-primary btn-sm tambah_umum" type="button" onclick="tambahUmum()"><i class="bi bi-plus-circle me-1"></i>Tambah Obat</button>
-                <button class="btn btn-success btn-sm btn_simpan_resep" type="button" style="visibility: hidden"><i class="bi bi-save me-1"></i>Simpan Resep</button>
+                <button class="btn btn-primary btn-sm tambah_umum" type="button" onclick="tambahUmum()"><i
+                        class="bi bi-plus-circle me-1"></i>Tambah Obat</button>
+                <button class="btn btn-success btn-sm btn_simpan_resep" type="button" style="visibility: hidden"><i
+                        class="bi bi-save me-1"></i>Simpan Resep</button>
             </div>
         </div>
         <div class="tab-pane fade mt-2" id="racikan">
             <div class="table-responsive">
-                <table class="table table-bordered table-sm mb-2" id="tb-resep-racikan" width="100%" style="min-width: 540px;">
+                <table class="table table-bordered table-sm mb-2" id="tb-resep-racikan" width="100%"
+                    style="min-width: 540px;">
                     <thead>
                         <tr>
                             <th width="30%">Nama Racikan</th>
@@ -104,11 +136,13 @@
                     </tbody>
                 </table>
             </div>
-            <button class="btn btn-primary btn-sm tambah_racik" type="button" onclick="tambahRacikan()"><i class="bi bi-plus-circle me-1"></i>Tambah Racikan</button>
+            <button class="btn btn-primary btn-sm tambah_racik" type="button" onclick="tambahRacikan()"><i
+                    class="bi bi-plus-circle me-1"></i>Tambah Racikan</button>
         </div>
         <div class="tab-pane fade mt-2" id="riwayat" style="max-height: 50vh; overflow-y: auto;">
             <div class="table-responsive">
-                <table class="table table-bordered table-sm tb-resep-riwayat mb-0" width="100%" style="min-width: 540px;">
+                <table class="table table-bordered table-sm tb-resep-riwayat mb-0" width="100%"
+                    style="min-width: 540px;">
                     <thead>
                         <tr>
                             <th>Tanggal</th>
@@ -134,6 +168,22 @@
         const btnTambahObatUmum = $('.tambah_umum')
         const bodyResepRacikan = $('#body_racikan')
         const bodyResepObatUmum = $('#tb-resep').find('tbody')
+
+        function syncAlergiDariResep(val) {
+            const clean = (val === null || val === undefined) ? '' : String(val);
+            if ($('#formSoapPoli').length) {
+                $('#formSoapPoli input[name="alergi"]').val(clean);
+            }
+            if ($('#formSoapUgd').length) {
+                $('#formSoapUgd [name="alergi"]').val(clean);
+                if (typeof syncModalSoapUgdAlergi === 'function') {
+                    syncModalSoapUgdAlergi(clean);
+                }
+            }
+            if (typeof syncModalSoapAlergi === 'function') {
+                syncModalSoapAlergi(clean);
+            }
+        }
 
         function getResepObat(no_rawat) {
             const status = $('#formInfoPasienResep').find('#status_lanjut').val();
@@ -188,15 +238,18 @@
                     let teksRr = '';
                     $.map(response, function(res) {
                         $.map(res.resep_dokter, function(rd) {
-                            teksRd += `${rd.data_barang.nama_brng}, jml : ${rd.jml} ${rd.data_barang.kode_satuan.satuan} aturan pakai ${rd.aturan_pakai} \n`;
+                            teksRd +=
+                                `${rd.data_barang.nama_brng}, jml : ${rd.jml} ${rd.data_barang.kode_satuan.satuan} aturan pakai ${rd.aturan_pakai} \n`;
                         })
 
                         $.map(res.resep_racikan, function(rr) {
-                            teksRr += `${rr.metode.nm_racik} ${rr.nama_racik}, jml : ${rr.jml_dr} aturan pakai ${rr.aturan_pakai}, isian :  \n`
+                            teksRr +=
+                                `${rr.metode.nm_racik} ${rr.nama_racik}, jml : ${rr.jml_dr} aturan pakai ${rr.aturan_pakai}, isian :  \n`
                             let no = 1
                             $.map(rr.detail_racikan, function(dr) {
                                 if (rr.no_racik == dr.no_racik) {
-                                    teksRr += `   - ${dr.databarang.nama_brng} dosis ${dr.kandungan} mg, jml : ${dr.jml} \n`
+                                    teksRr +=
+                                        `   - ${dr.databarang.nama_brng} dosis ${dr.kandungan} mg, jml : ${dr.jml} \n`
                                     no++;
                                 }
                             })
@@ -225,7 +278,8 @@
                     if (isUserDokter) {
                         Swal.fire(
                             'Gagal !',
-                            'Tidak tertulis di PLAN<br/>' + (request.responseJSON ? request.responseJSON.message : ''),
+                            'Tidak tertulis di PLAN<br/>' + (request.responseJSON ? request.responseJSON
+                                .message : ''),
                             'error',
                         );
                     }
@@ -275,7 +329,8 @@
                 const content = response.map((val) => {
                     const details = Array.isArray(val.detail) ? val.detail : [];
                     const subtotal = details.reduce((sum, item) => {
-                        return sum + ((parseInt(item.databarang?.ralan) || 0) * (parseInt(item.jml) || 0));
+                        return sum + ((parseInt(item.databarang?.ralan) || 0) * (parseInt(item
+                            .jml) || 0));
                     }, 0);
 
 
@@ -376,7 +431,8 @@
                         swalToast('Berhasil Hapus Obat')
                         getResepObat(no_rawat)
                     }).fail(function(request) {
-                        Swal.fire('Gagal !', 'Tidak menghapus obat<br/>' + (request.responseJSON?.message || request.statusText || 'Terjadi kesalahan'), 'error', )
+                        Swal.fire('Gagal !', 'Tidak menghapus obat<br/>' + (request.responseJSON?.message ||
+                            request.statusText || 'Terjadi kesalahan'), 'error', )
                     })
                 }
             })
@@ -414,7 +470,8 @@
                             tulisPlan()
                         }
                     }).fail((request) => {
-                        const msg = request.responseJSON?.message || request.statusText || 'Terjadi kesalahan';
+                        const msg = request.responseJSON?.message || request.statusText ||
+                            'Terjadi kesalahan';
                         Swal.fire('Gagal !', 'Tidak bisa menghapus racikan<br/>' + msg, 'error')
                     })
                 }
@@ -534,8 +591,10 @@
                             modalDetailPpra.find('input[name="kode_brng"]').val(kode_brng);
                             modalDetailPpra.find('input[name="jumlah"]').val(jumlah);
                             modalDetailPpra.find('input[name="aturan_pakai"]').val(aturanPakai);
-                            modalDetailPpra.find('input[name="nama_obat"]').val($(`.obatUmum-${kode_brng}`).find('td:eq(0)').text());
-                            modalDetailPpra.find('#btnRiwayatLabPpra').attr('onclick', `hasilKritis('${no_rawat}')`)
+                            modalDetailPpra.find('input[name="nama_obat"]').val($(
+                                `.obatUmum-${kode_brng}`).find('td:eq(0)').text());
+                            modalDetailPpra.find('#btnRiwayatLabPpra').attr('onclick',
+                                `hasilKritis('${no_rawat}')`)
                             modalDetailPpra.modal('show')
                         }
                     })
@@ -622,7 +681,8 @@
                 tulisPlan()
                 $('.no_resep').val(response?.data?.no_resep)
                 $('.noResepText').text(response?.data?.no_resep)
-                $('.labelTglResep').text(`${formatTanggal(response?.data?.tgl_peresepan)} ${response?.data?.jam_peresepan}`);
+                $('.labelTglResep').text(
+                    `${formatTanggal(response?.data?.tgl_peresepan)} ${response?.data?.jam_peresepan}`);
             })
         }
 
@@ -734,6 +794,8 @@
             $('#harga').val(harga);
             $('.labelHarga').text(toRupiah(harga));
             $('.jml_umum ').val(1).trigger('change');
+            item.closest('.list_obat').hide();
+            window._activeResepDropdown = null;
         }
 
         function tambahRacikan() {
@@ -892,7 +954,8 @@
                                 modalDetailPpra.find('input[name="nama_obat"]').val(nm_obat);
                                 modalDetailPpra.find('input[name="jumlah"]').val(jml);
                                 modalDetailPpra.find('input[name="aturan_pakai"]').val(aturan_pakai);
-                                modalDetailPpra.find('#btnRiwayatLabPpra').attr('onclick', `hasilKritis('${no_rawat}')`)
+                                modalDetailPpra.find('#btnRiwayatLabPpra').attr('onclick',
+                                    `hasilKritis('${no_rawat}')`)
                                 modalDetailPpra.modal('show')
                             }
                         })
@@ -1050,15 +1113,24 @@
                 },
                 dataType: 'JSON',
                 success: function(response) {
+                    const $listRacik = $(racik).siblings('.list_racik');
                     if (Object.keys(response).length > 0) {
                         html =
-                            '<ul class="dropdown-menu show" style="width:auto;display:block;position:absolute;font-size:12px;max-height:200px;overflow-y:auto">';
+                            '<ul class="dropdown-menu show" style="font-size:12px;">';
                         $.map(response, function(data) {
                             html +=
-                                '<li onclick="setNamaRacik(this)" data-nama="' + data.nm_racik + '" data-id="' + data.id + '"><a class="dropdown-item" href="#" style="overflow:hidden">' + data.nm_racik + '</a></li>'
+                                '<li onclick="setNamaRacik(this)" data-nama="' + data.nm_racik +
+                                '" data-id="' + data.id +
+                                '"><a class="dropdown-item" href="javascript:void(0)" style="overflow:hidden">' +
+                                data.nm_racik + '</a></li>'
                         })
                         html += '</ul>';
-                        $('.list_racik').fadeIn().html(html);
+                        $listRacik.html(html).show();
+                        if (typeof window.positionResepDropdown === 'function') {
+                            window.positionResepDropdown(racik, $listRacik);
+                        }
+                    } else {
+                        $listRacik.hide();
                     }
 
                 }
@@ -1092,7 +1164,8 @@
             const status = $('#formInfoPasienResep').find('input[name="status_lanjut"]').val();
             const kdBangsal = $('#formInfoPasienResep').find('input[name="kd_bangsal"]').val();
             const gudang = kdBangsal || (status === 'ranap' ? 'RM' : 'RM7');
-            const cariKandungan = $('#formInfoPasienResep').find('input[name="cari_kandungan"]').val() || ($('#modalSoapUgd').hasClass('show') ? 1 : 0);
+            const cariKandungan = $('#formInfoPasienResep').find('input[name="cari_kandungan"]').val() || ($(
+                '#modalSoapUgd').hasClass('show') ? 1 : 0);
             // Navigasi keyboard
             let $list = $(".list_obat ul li");
             if (e.key === "ArrowDown") {
@@ -1125,13 +1198,15 @@
                     'cari_kandungan': cariKandungan
                 },
                 success: function(response) {
-
+                    const $listObat = $(obat).siblings('.list_obat');
                     let html =
-                        '<ul class="dropdown-menu show" style="width:auto;display:block;position:absolute;font-size:12px;max-height:200px;overflow-y:auto">';
+                        '<ul class="dropdown-menu show" style="font-size:12px;">';
+                    let itemCount = 0;
                     $.map(response.data, function(data) {
                         $.map(data.gudang_barang, function(item) {
                             const hargaKelas = data[kelas] ? data[kelas] : data.ralan;
                             if (data && data.status != "0") {
+                                itemCount++;
                                 if (item.stok) {
                                     html += `<li data-id="${data.kode_brng}"
                                                 data-stok="${item.stok}"
@@ -1140,7 +1215,7 @@
                                                 data-harga="${hargaKelas}"
                                                 data-notif-ppra="${data.status_notif}"
                                                 onclick="ambilObat(this)">
-                                                <a class="dropdown-item" href="#">
+                                                <a class="dropdown-item" href="javascript:void(0)">
                                                     ${data.nama_brng}
                                                     <span class="text-primary">
                                                         - Rp. ${toRupiah(hargaKelas)} -
@@ -1156,7 +1231,7 @@
                                         <li class="disable"
                                             data-id="${data.kode_brng}"
                                             data-stok="${item.stok}">
-                                            <a class="dropdown-item text-danger" href="#">
+                                            <a class="dropdown-item text-danger" href="javascript:void(0)">
                                                 ${data.nama_brng} - Rp. ${toRupiah(hargaKelas)} - <b>Stok Kosong</b>
                                                 <br/><span class="text-disable" style="font-size:9px;color:#8b8b8b">
                                                         Kandungan : ${data.letak_barang}
@@ -1170,7 +1245,14 @@
                         });
                     });
                     html += '</ul>';
-                    $('.list_obat').fadeIn().html(html);
+                    if (itemCount > 0) {
+                        $listObat.html(html).show();
+                        if (typeof window.positionResepDropdown === 'function') {
+                            window.positionResepDropdown(obat, $listObat);
+                        }
+                    } else {
+                        $listObat.hide();
+                    }
                     selectedIndex = -1; // reset setiap kali pencarian baru
                 }
             });
@@ -1270,21 +1352,28 @@
                     'aturan_pakai': aturan.value
                 },
                 success: function(response) {
-                    if (response) {
+                    const $listAturan = $(aturan).siblings('.list_aturan');
+                    if (response && response.length) {
                         let html = `
                     <ul class="dropdown-menu show"
-                        style="width:auto;display:block;position:absolute;font-size:12px;max-height:200px;overflow-y:auto">
+                        style="font-size:12px;">
                 `;
 
                         $.map(response, function(data) {
-                            html += `
-                        <li onclick="ambilAturan(this)" class="dropdown-item">${data.aturan_pakai}</li>`;
+                            html +=
+                                `
+                        <li onclick="ambilAturan(this)" class="dropdown-item" style="cursor:pointer;">${data.aturan_pakai}</li>`;
                         });
 
                         html += `</ul>`;
-                        $(aturan).siblings('.list_aturan').fadeIn().html(html);
+                        $listAturan.html(html).show();
+                        if (typeof window.positionResepDropdown === 'function') {
+                            window.positionResepDropdown(aturan, $listAturan);
+                        }
 
                         aturanIndex = -1; // reset index setiap kali pencarian baru
+                    } else {
+                        $listAturan.hide();
                     }
                 }
             });
@@ -1322,8 +1411,15 @@
         });
 
         function ambilAturan(param) {
-            // console.log('PARAM ===', $(param), 'VALUE PARAM', param);
-            $('.aturan_pakai').val($(param).text());
+            const $item = $(param);
+            const $targetInput = $item.closest('.list_aturan').siblings('.aturan_pakai');
+            if ($targetInput.length) {
+                $targetInput.val($item.text());
+            } else {
+                $('.aturan_pakai').val($item.text());
+            }
+            $item.closest('.list_aturan').hide();
+            window._activeResepDropdown = null;
         }
 
         $('.list_aturan').on('click', 'li', function() {
@@ -1333,11 +1429,13 @@
 
         $(document).click(function() {
             $('.list_obat').fadeOut();
+            $('[class^="list_obat_"]').fadeOut();
             $('.list_aturan').fadeOut();
             $('.list_racik').fadeOut();
             $('.list-diagnosa').fadeOut();
             $('.list-prosedur').fadeOut();
             $('.list-dokter').fadeOut();
+            window._activeResepDropdown = null;
 
         });
 
@@ -1394,17 +1492,27 @@
                                     html += '<td>' + resep.data_barang.nama_brng +
                                         '</td>'
                                     html += '<td class="jml_' + no + '">' + resep.jml + '</td>'
-                                    html += '<td class="aturan_pakai_' + no + '">' + resep.aturan_pakai + '</td>'
+                                    html += '<td class="aturan_pakai_' + no + '">' + resep
+                                        .aturan_pakai + '</td>'
                                     if (res.tgl_perawatan != "0000-00-00") {
                                         $('.tambah_racik').css('visibility', 'hidden')
                                         $('.tambah_umum').css('visibility', 'hidden')
-                                        html += '<td class="aksi"><button type="button" class="btn btn-success btn-sm" style="font-size:12px"><i class="bi bi-check"></i></button></td>';
+                                        html +=
+                                            '<td class="aksi"><button type="button" class="btn btn-success btn-sm" style="font-size:12px"><i class="bi bi-check"></i></button></td>';
                                     } else {
                                         $('.tambah_racik').css('visibility', 'visible')
                                         $('.tambah_umum').css('visibility', 'visible')
-                                        html += '<td class="aksi"><button type="button" class="btn btn-danger btn-sm remove" style="font-size:12px" data-resep="' + resep.no_resep + '" data-obat="' + resep.kode_brng + '"><i class="bi bi-trash-fill"></i></button><button style="font-size:12px" type="button" class="btn btn-warning btn-sm ubah-obat" data-id="' + no +
-                                            '"><i class="bi bi-pencil"></i></button><button type="button" class="btn btn-primary simpan-obat-' + no +
-                                            ' btn-sm" style="font-size:12;visibility:hidden" onclick="ubahObatDokter(' + resep.no_resep + ', \'' + resep.kode_brng + '\', ' + no + ')"><i class="bi bi-plus-circle"></i></button></td>';
+                                        html +=
+                                            '<td class="aksi"><button type="button" class="btn btn-danger btn-sm remove" style="font-size:12px" data-resep="' +
+                                            resep.no_resep + '" data-obat="' + resep.kode_brng +
+                                            '"><i class="bi bi-trash-fill"></i></button><button style="font-size:12px" type="button" class="btn btn-warning btn-sm ubah-obat" data-id="' +
+                                            no +
+                                            '"><i class="bi bi-pencil"></i></button><button type="button" class="btn btn-primary simpan-obat-' +
+                                            no +
+                                            ' btn-sm" style="font-size:12;visibility:hidden" onclick="ubahObatDokter(' +
+                                            resep.no_resep + ', \'' + resep.kode_brng + '\', ' +
+                                            no +
+                                            ')"><i class="bi bi-plus-circle"></i></button></td>';
                                     }
                                     html += '</tr>';
                                     $('#body_umum').append(html);
@@ -1422,8 +1530,10 @@
                                     html += '<td>' + resep.no_resep + '</td>'
                                     html += '<td>' + resep.nama_racik + '</td>'
                                     html += '<td>' + resep.metode.nm_racik + '</td>'
-                                    html += '<td class="jml_dr_' + no + '">' + resep.jml_dr + '</td>'
-                                    html += '<td class="aturan_pakai_dr_' + no + '">' + resep.aturan_pakai + '</td>'
+                                    html += '<td class="jml_dr_' + no + '">' + resep.jml_dr +
+                                        '</td>'
+                                    html += '<td class="aturan_pakai_dr_' + no + '">' + resep
+                                        .aturan_pakai + '</td>'
                                     html +=
                                         '<td class="' + resep.no_resep + resep
                                         .no_racik +
@@ -1457,7 +1567,8 @@
                                                     <i class="bi bi-check"></i>
                                             </button>`
 
-                                        $('.' + resep.no_resep + resep.no_racik).html(btnLihatDetail)
+                                        $('.' + resep.no_resep + resep.no_racik).html(
+                                            btnLihatDetail)
                                     } else {
                                         $('.tambah_racik').css('visibility',
                                             'visible')
@@ -1465,7 +1576,8 @@
                                             'visible')
                                         $('.' + resep.no_resep + resep.no_racik)
                                             .html(
-                                                '<button type="button" class="btn btn-danger btn-sm remove rm-dr-' + no + '" style="font-size:12px" data-resep="' +
+                                                '<button type="button" class="btn btn-danger btn-sm remove rm-dr-' +
+                                                no + '" style="font-size:12px" data-resep="' +
                                                 resep.no_resep + '" data-racik="' +
                                                 resep.no_racik +
                                                 '"><i class="bi bi-trash-fill"></i></button><button type="button" class="btn btn-warning btn-sm edit" style="font-size:12px" data-resep="' +
@@ -1485,7 +1597,8 @@
 
                         setNoResep().done((response) => {
                             if (Object.keys(response).length > 0) {
-                                if (response.tgl_perawatan == '0000-00-00' && response.no_rawat == $('#nomor_rawat').val()) {
+                                if (response.tgl_perawatan == '0000-00-00' && response.no_rawat == $(
+                                        '#nomor_rawat').val()) {
                                     nomor = response.no_resep;
                                 } else {
                                     nomor = parseInt(response.no_resep) + 1
@@ -1512,16 +1625,21 @@
 
         function riwayatResep(no_rm) {
             if (!no_rm) return;
-            $('.tb-resep-riwayat tbody').html('<tr><td colspan="4" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Memuat riwayat resep...</td></tr>');
+            $('.tb-resep-riwayat tbody').html(
+                '<tr><td colspan="4" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Memuat riwayat resep...</td></tr>'
+            );
 
-            const currentNoResep = $('#formInfoPasienResep').find('input[name=no_resep]').val() || $('.noResepText').text().trim();
+            const currentNoResep = $('#formInfoPasienResep').find('input[name=no_resep]').val() || $('.noResepText').text()
+                .trim();
 
             $.ajax({
                 url: `/erm/resep/riwayat/${no_rm}`,
                 method: 'GET',
             }).done((response) => {
                 if (!response || response.length === 0) {
-                    $('.tb-resep-riwayat tbody').html('<tr><td colspan="4" class="text-center text-muted py-3"><i class="bi bi-info-circle me-1"></i> Tidak ada riwayat resep sebelumnya untuk pasien ini.</td></tr>');
+                    $('.tb-resep-riwayat tbody').html(
+                        '<tr><td colspan="4" class="text-center text-muted py-3"><i class="bi bi-info-circle me-1"></i> Tidak ada riwayat resep sebelumnya untuk pasien ini.</td></tr>'
+                    );
                     return;
                 }
 
@@ -1536,21 +1654,29 @@
                     let resepRacikan = '';
                     if (item.resep_dokter && item.resep_dokter.length > 0) {
                         resepDokter = item.resep_dokter.map((items) => {
-                            const satuan = items.data_barang?.kode_satuan?.satuan || items.data_barang?.kode_sat || '';
-                            const aturan = items.aturan_pakai ? `<span class="badge bg-light text-dark border ms-1">${items.aturan_pakai}</span>` : '';
+                            const satuan = items.data_barang?.kode_satuan?.satuan || items
+                                .data_barang?.kode_sat || '';
+                            const aturan = items.aturan_pakai ?
+                                `<span class="badge bg-light text-dark border ms-1">${items.aturan_pakai}</span>` :
+                                '';
                             return `<li class="mb-1">${items.data_barang?.nama_brng || items.kode_brng} <strong class="text-primary">@${items.jml} ${satuan}</strong> ${aturan}</li>`;
                         }).join('');
                     }
                     if (item.resep_racikan && item.resep_racikan.length > 0) {
                         resepRacikan = item.resep_racikan.map((items) => {
-                            const obat = (items.detail || items.detail_racikan || []).map((itemsObat) => {
-                                const nmBrng = itemsObat.databarang?.nama_brng || itemsObat.kode_brng || '';
-                                const dosis = itemsObat.kandungan ? `(${itemsObat.kandungan} mg)` : '';
+                            const obat = (items.detail || items.detail_racikan || []).map((
+                                itemsObat) => {
+                                const nmBrng = itemsObat.databarang?.nama_brng || itemsObat
+                                    .kode_brng || '';
+                                const dosis = itemsObat.kandungan ?
+                                    `(${itemsObat.kandungan} mg)` : '';
                                 return `<span class="badge text-bg-success mb-1">${nmBrng} ${dosis}</span>`;
                             }).join(' ');
 
                             const metode = items.metode?.nm_racik || 'Racikan';
-                            const aturan = items.aturan_pakai ? `<span class="badge bg-light text-dark border ms-1">${items.aturan_pakai}</span>` : '';
+                            const aturan = items.aturan_pakai ?
+                                `<span class="badge bg-light text-dark border ms-1">${items.aturan_pakai}</span>` :
+                                '';
                             return `<li class="mb-2">
                                         <strong>${items.nama_racik}</strong> @${items.jml_dr} ${metode} ${aturan}<br/>
                                         <div class="mt-1">${obat}</div>
@@ -1597,12 +1723,16 @@
                 });
 
                 if (rows.length === 0) {
-                    $('.tb-resep-riwayat tbody').html('<tr><td colspan="4" class="text-center text-muted py-3"><i class="bi bi-info-circle me-1"></i> Tidak ada riwayat resep sebelumnya untuk pasien ini.</td></tr>');
+                    $('.tb-resep-riwayat tbody').html(
+                        '<tr><td colspan="4" class="text-center text-muted py-3"><i class="bi bi-info-circle me-1"></i> Tidak ada riwayat resep sebelumnya untuk pasien ini.</td></tr>'
+                    );
                 } else {
                     $('.tb-resep-riwayat tbody').html(rows.join(''));
                 }
             }).fail(() => {
-                $('.tb-resep-riwayat tbody').html('<tr><td colspan="4" class="text-center text-danger py-3"><i class="bi bi-exclamation-triangle me-1"></i> Gagal memuat riwayat resep.</td></tr>');
+                $('.tb-resep-riwayat tbody').html(
+                    '<tr><td colspan="4" class="text-center text-danger py-3"><i class="bi bi-exclamation-triangle me-1"></i> Gagal memuat riwayat resep.</td></tr>'
+                );
             });
         }
 
@@ -1654,7 +1784,8 @@
                             if (typeof alertErrorAjax === 'function') {
                                 alertErrorAjax(error);
                             } else {
-                                Swal.fire('Gagal!', error.responseJSON?.message || 'Gagal copy resep', 'error');
+                                Swal.fire('Gagal!', error.responseJSON?.message || 'Gagal copy resep',
+                                    'error');
                             }
                         });
                     }
@@ -1682,7 +1813,8 @@
                     })
 
                     const resepRacikan = item.resep_racikan.map((rr, index) => {
-                        const racikan = `${rr.metode.nm_racik} ${rr.nama_racik}, jml : ${rr.jml_dr} aturan pakai ${rr.aturan_pakai}, isian :  </br>`
+                        const racikan =
+                            `${rr.metode.nm_racik} ${rr.nama_racik}, jml : ${rr.jml_dr} aturan pakai ${rr.aturan_pakai}, isian :  </br>`
                         const detailRacikan = rr.detail_racikan.map((dr, index) => {
                             if (rr.no_racik == dr.no_racik) {
                                 return `<span class="badge text-bg-success">${dr.databarang.nama_brng} dosis ${dr.kandungan} mg, jml : ${dr.jml} </span></br>`

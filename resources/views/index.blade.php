@@ -202,6 +202,176 @@
                 }
             });
         }
+
+        // Global Keyboard Shortcuts untuk Popup, Konfirmasi, Notifikasi & Modal:
+        // - Enter : Trigger OK / Konfirmasi pada popup dialog (SweetAlert2)
+        // - Esc   : Tutup popup / notifikasi toast / dropdown / offcanvas / modal teratas
+        (function() {
+            const styleEl = document.createElement('style');
+            styleEl.textContent = '.swal2-container { z-index: 20050 !important; } .jq-toast-wrap { z-index: 20060 !important; }';
+            document.head.appendChild(styleEl);
+
+            function isElementVisible(el) {
+                if (!el) return false;
+                const style = window.getComputedStyle(el);
+                return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
+            }
+
+            window.addEventListener('keydown', function(e) {
+                const isEsc = (e.key === 'Escape' || e.keyCode === 27);
+                const isEnter = (e.key === 'Enter' || e.keyCode === 13) && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey;
+
+                if (!isEsc && !isEnter) return;
+
+                // 1. ENTER -> Trigger OK / Confirm pada SweetAlert2 dialog (bukan toast)
+                if (isEnter) {
+                    const swalPopup = document.querySelector('.swal2-container .swal2-popup:not(.swal2-toast)');
+                    const isSwalDialogOpen = swalPopup && isElementVisible(swalPopup) &&
+                        (typeof Swal === 'undefined' || typeof Swal.isVisible !== 'function' || Swal.isVisible());
+
+                    if (isSwalDialogOpen) {
+                        if (typeof Swal !== 'undefined' && typeof Swal.isLoading === 'function' && Swal.isLoading()) {
+                            return;
+                        }
+
+                        const activeEl = document.activeElement;
+                        if (activeEl && swalPopup.contains(activeEl)) {
+                            if (activeEl.tagName === 'TEXTAREA') {
+                                return;
+                            }
+                            if (activeEl.classList.contains('swal2-cancel') || activeEl.classList.contains('swal2-deny')) {
+                                return;
+                            }
+                        }
+
+                        const confirmBtn = swalPopup.querySelector('.swal2-confirm');
+                        if (confirmBtn && isElementVisible(confirmBtn) && !confirmBtn.disabled) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.stopImmediatePropagation();
+                            confirmBtn.click();
+                            return false;
+                        }
+                    }
+                    return;
+                }
+
+                // 2. ESCAPE -> Tutup popup/notifikasi/modal dari lapisan paling atas
+                if (isEsc) {
+                    // 2a. SweetAlert2 (dialog maupun toast)
+                    const swalPopupAny = document.querySelector('.swal2-container .swal2-popup');
+                    const isSwalVisible = (typeof Swal !== 'undefined' && typeof Swal.isVisible === 'function' && Swal.isVisible()) ||
+                        (swalPopupAny && isElementVisible(swalPopupAny));
+
+                    if (isSwalVisible) {
+                        if (typeof Swal !== 'undefined' && typeof Swal.isLoading === 'function' && Swal.isLoading()) {
+                            return;
+                        }
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        if (typeof Swal !== 'undefined' && typeof Swal.close === 'function') {
+                            Swal.close();
+                        } else {
+                            document.querySelectorAll('.swal2-container').forEach(el => el.remove());
+                        }
+                        return false;
+                    }
+
+                    // 2b. jQuery Toast notifications (.jq-toast-single)
+                    const visibleJqToasts = Array.from(document.querySelectorAll('.jq-toast-single')).filter(isElementVisible);
+                    if (visibleJqToasts.length > 0) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        if (typeof jQuery !== 'undefined' && typeof jQuery.toast === 'function') {
+                            try {
+                                jQuery.toast().reset('all');
+                            } catch (err) {}
+                        }
+                        visibleJqToasts.forEach(el => el.remove());
+                        document.querySelectorAll('.jq-toast-wrap').forEach(el => {
+                            if (!el.querySelector('.jq-toast-single')) {
+                                el.style.display = 'none';
+                            }
+                        });
+                        return false;
+                    }
+
+                    // 2c. Bootstrap Toasts (.toast.show)
+                    const visibleBsToasts = Array.from(document.querySelectorAll('.toast.show')).filter(isElementVisible);
+                    if (visibleBsToasts.length > 0) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        visibleBsToasts.forEach(el => {
+                            if (typeof bootstrap !== 'undefined' && bootstrap.Toast) {
+                                bootstrap.Toast.getOrCreateInstance(el).hide();
+                            } else {
+                                el.classList.remove('show');
+                            }
+                        });
+                        return false;
+                    }
+
+                    // 2d. Jika Select2 dropdown sedang terbuka, biarkan Select2 menutup dropdown-nya saja
+                    if (document.querySelector('.select2-container--open')) {
+                        return;
+                    }
+
+                    // 2e. Dropdown pencarian obat/aturan resep
+                    if (typeof jQuery !== 'undefined') {
+                        const $openResepDd = jQuery('.list_obat:visible, .list_aturan:visible, .list_racik:visible, [class^="list_obat_"]:visible');
+                        if ($openResepDd.length > 0) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.stopImmediatePropagation();
+                            $openResepDd.hide();
+                            return false;
+                        }
+                    }
+
+                    // 2f. Offcanvas yang sedang terbuka (misal drawer Riwayat SOAP)
+                    const openOffcanvases = Array.from(document.querySelectorAll('.offcanvas.show'));
+                    if (openOffcanvases.length > 0) {
+                        const topOffcanvas = openOffcanvases[openOffcanvases.length - 1];
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        if (topOffcanvas.id === 'offcanvasRiwayatSoap' && typeof closeSideRiwayatSoap === 'function') {
+                            closeSideRiwayatSoap();
+                        } else if (typeof bootstrap !== 'undefined' && bootstrap.Offcanvas) {
+                            bootstrap.Offcanvas.getOrCreateInstance(topOffcanvas).hide();
+                        }
+                        return false;
+                    }
+
+                    // 2g. Bootstrap Modal teratas (.modal.show)
+                    const openModals = Array.from(document.querySelectorAll('.modal.show')).filter(isElementVisible);
+                    if (openModals.length > 0) {
+                        let topModal = openModals[openModals.length - 1];
+                        let maxZ = -1;
+                        openModals.forEach(m => {
+                            const z = parseInt(window.getComputedStyle(m).zIndex, 10) || 0;
+                            if (z >= maxZ) {
+                                maxZ = z;
+                                topModal = m;
+                            }
+                        });
+
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                            bootstrap.Modal.getOrCreateInstance(topModal).hide();
+                        } else if (typeof jQuery !== 'undefined') {
+                            jQuery(topModal).modal('hide');
+                        }
+                        return false;
+                    }
+                }
+            }, true);
+        })();
     </script>
     {{--
     <script src="{{ asset('js/select2/select2.full.min.js') }}"></script> --}}
@@ -1275,6 +1445,100 @@
         //     })
         // }
 
+        window._activeResepDropdown = null;
+
+        window.positionResepDropdown = function (inputEl, $listContainer) {
+            if (!inputEl || !$listContainer || !$listContainer.length) return;
+            const $menu = $listContainer.find('ul.dropdown-menu').first();
+            if (!$menu.length) return;
+
+            const rect = inputEl.getBoundingClientRect();
+            const vw = window.innerWidth || document.documentElement.clientWidth;
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+
+            // Jika input tidak terlihat di layar (misal ter-scroll keluar modal), tutup dropdown
+            if (rect.width === 0 && rect.height === 0) {
+                $listContainer.hide();
+                return;
+            }
+            if (rect.bottom < 0 || rect.top > vh) {
+                $listContainer.hide();
+                return;
+            }
+
+            const spaceBelow = vh - rect.bottom - 12;
+            const spaceAbove = rect.top - 12;
+            const openAbove = spaceBelow < 180 && spaceAbove > spaceBelow;
+            const maxH = Math.max(120, Math.min(260, openAbove ? spaceAbove : spaceBelow));
+            const maxW = Math.min(520, vw - 24);
+            const minW = Math.min(Math.max(rect.width, 280), maxW);
+
+            $menu.css({
+                position: 'fixed',
+                display: 'block',
+                margin: '0',
+                zIndex: 2050,
+                minWidth: minW + 'px',
+                maxWidth: maxW + 'px',
+                width: 'auto',
+                maxHeight: maxH + 'px',
+                overflowY: 'auto',
+                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.16)',
+                borderColor: '#cbd5e1',
+                left: '0px',
+                top: '0px',
+                bottom: 'auto',
+                right: 'auto',
+                transform: 'none'
+            });
+
+            const menuWidth = $menu.outerWidth() || minW;
+            let leftPos = rect.left;
+            if (leftPos + menuWidth > vw - 12) {
+                leftPos = Math.max(12, vw - menuWidth - 12);
+            }
+            if (leftPos < 12) leftPos = 12;
+
+            if (openAbove) {
+                $menu.css({
+                    left: leftPos + 'px',
+                    top: 'auto',
+                    bottom: (vh - rect.top + 2) + 'px'
+                });
+            } else {
+                $menu.css({
+                    left: leftPos + 'px',
+                    top: (rect.bottom + 2) + 'px',
+                    bottom: 'auto'
+                });
+            }
+
+            window._activeResepDropdown = {
+                inputEl: inputEl,
+                $listContainer: $listContainer
+            };
+        };
+
+        (function bindResepDropdownReposition() {
+            if (window._resepDropdownRepositionBound) return;
+            window._resepDropdownRepositionBound = true;
+
+            const reposition = function (ev) {
+                const active = window._activeResepDropdown;
+                if (!active || !active.inputEl || !active.$listContainer || !active.$listContainer.is(':visible')) {
+                    return;
+                }
+                // Jangan reposisikan ulang ketika user sedang scroll di dalam menu dropdown itu sendiri
+                if (ev && ev.target && active.$listContainer[0] && active.$listContainer[0].contains(ev.target)) {
+                    return;
+                }
+                window.positionResepDropdown(active.inputEl, active.$listContainer);
+            };
+
+            window.addEventListener('scroll', reposition, true);
+            window.addEventListener('resize', reposition, false);
+        })();
+
         function cariObatRacikan(obat, no, event) {
             let $list = $('.list_obat_' + no);
             const kdBangsal = $('#formInfoPasienResep').find('input[name="kd_bangsal"]').val();
@@ -1326,7 +1590,7 @@
                 },
                 success: function (response) {
                     let html = `
-                            <ul class="dropdown-menu show" style="width:auto;position:absolute;font-size:12px">
+                            <ul class="dropdown-menu show" style="font-size:12px;">
                             `;
 
                     response.data.forEach(data => {
@@ -1341,7 +1605,7 @@
                         data-nama="${data.nama_brng}"
                         data-harga="${data.ralan}"
                         onclick="setObat(this, ${no})">
-                        <a class="dropdown-item" href="#" style="overflow:hidden">
+                        <a class="dropdown-item" href="javascript:void(0)" style="overflow:hidden">
                             ${data.nama_brng} -
                             <span class="text-primary">
                                 Rp. ${toRupiah(data.ralan)}
@@ -1361,7 +1625,7 @@
                         data-nama="${data.nama_brng}"
                         data-harga="${data.ralan}"
                         onclick="setObat(this, ${no})">
-                        <a class="dropdown-item" href="#" style="overflow:hidden;color:red">
+                        <a class="dropdown-item" href="javascript:void(0)" style="overflow:hidden;color:red">
                             ${data.nama_brng} - Rp. ${toRupiah(data.ralan)} -
                             <b>Stok Kosong</b>
                             <br/>
@@ -1377,7 +1641,10 @@
                     });
 
                     html += `</ul>`;
-                    $list.fadeIn().html(html);
+                    $list.html(html).show();
+                    if (typeof window.positionResepDropdown === 'function') {
+                        window.positionResepDropdown(obat, $list);
+                    }
 
                 }
             });
@@ -1529,29 +1796,82 @@
             return peserta;
         }
 
+        function formatAlamatHeaderPasien(pasien) {
+            if (!pasien || typeof pasien !== 'object') {
+                return { shortText: '', fullText: '' };
+            }
+            const cleanPart = (val) => {
+                const s = (val === null || val === undefined) ? '' : String(val).trim();
+                if (!s || s === '-' || s === '--') return '';
+                return s;
+            };
+
+            const jalan = cleanPart(pasien.alamat);
+            const kel = cleanPart(pasien.kel?.nm_kel || pasien.kelurahan?.nm_kel);
+            const kec = cleanPart(pasien.kec?.nm_kec || pasien.kecamatan?.nm_kec);
+            const kab = cleanPart(pasien.kab?.nm_kab || pasien.kabupaten?.nm_kab);
+
+            const shortParts = [];
+            if (kel) shortParts.push(kel);
+            if (kec && (!kel || kec.toLowerCase() !== kel.toLowerCase())) {
+                shortParts.push(kec);
+            }
+            const shortText = shortParts.length > 0 ? shortParts.join(', ') : jalan;
+
+            const fullParts = [];
+            if (jalan) fullParts.push(jalan);
+            const jalanLower = jalan.toLowerCase();
+            if (kel && !jalanLower.includes(kel.toLowerCase())) {
+                fullParts.push('Ds/Kel. ' + kel);
+            }
+            if (kec && !jalanLower.includes(kec.toLowerCase())) {
+                fullParts.push('Kec. ' + kec);
+            }
+            if (kab && !jalanLower.includes(kab.toLowerCase())) {
+                fullParts.push(kab);
+            }
+            const fullText = fullParts.length > 0 ? fullParts.join(', ') : shortText;
+
+            return { shortText, fullText };
+        }
+
+        function showModalStatusBpjs(p, options = {}) {
+            if (!p) return;
+            const isAktif = String(p.statusPeserta?.kode) === '0';
+            const statusKet = p.statusPeserta?.keterangan || (isAktif ? 'AKTIF' : 'NON AKTIF');
+            const statusColor = isAktif ? '#16a34a' : '#dc2626';
+            const isUmum = !!options.is_umum;
+            const sourceLabel = options.sourceLabel || 'No. Kartu';
+            const infoUmumBanner = (isAktif && isUmum)
+                ? `<div class="alert alert-info py-2 px-3 small text-start mb-2"><i class="bi bi-info-circle-fill me-1"></i>Pasien terdaftar <strong>UMUM</strong>, namun kepesertaan BPJS Kesehatan <strong>AKTIF</strong> (dicek via ${sourceLabel}).</div>`
+                : '';
+
+            Swal.fire({
+                title: 'Status Kepesertaan BPJS Kesehatan',
+                width: 540,
+                html: `
+                    ${infoUmumBanner}
+                    <table class="table table-sm table-bordered text-start small mb-0">
+                        <tr><th width="38%">Nama Peserta</th><td>${p.nama || '-'} (${p.sex === 'L' ? 'Laki-laki' : 'Perempuan'})</td></tr>
+                        <tr><th>Status</th><td><strong style="color:${statusColor}">${statusKet}</strong></td></tr>
+                        <tr><th>No. Kartu / NIK</th><td>${p.noKartu || '-'} / ${p.nik || '-'}</td></tr>
+                        <tr><th>Hak Kelas</th><td>${p.hakKelas ? `${p.hakKelas.kode}. ${p.hakKelas.keterangan}` : '-'}</td></tr>
+                        <tr><th>Jenis Peserta</th><td>${p.jenisPeserta ? `${p.jenisPeserta.kode}. ${p.jenisPeserta.keterangan}` : '-'}</td></tr>
+                        <tr><th>Faskes Tingkat 1</th><td>${p.provUmum ? `${p.provUmum.kdProvider}. ${p.provUmum.nmProvider}` : '-'}</td></tr>
+                        <tr><th>TMT / TAT</th><td>${p.tglTMT ? formatTanggal(p.tglTMT) : '-'} s/d ${p.tglTAT ? formatTanggal(p.tglTAT) : '-'}</td></tr>
+                    </table>
+                `,
+                confirmButtonText: 'Tutup',
+            });
+        }
+
         function getPesertaDetail(noka, tglSep) {
             getPeserta(noka, tglSep).done(function (response) {
-                if (response.metaData.code == 200 && response.metaData.message == 'OK') {
-                    $.map(response.response, function (p) {
-                        jkel = p.sex == 'L' ? 'LAKI-LAKI' : 'PEREMPUAN';
-                        p.statusPeserta.kode == 0 ? $('.statusPeserta').css('color', 'green') : $('.statusPeserta').css('color', 'red');
-                        $('.namaPeserta').text(p.nama + ' ( ' + jkel + ' )');
-                        $('.nikPeserta').text(p.nik);
-                        $('.tglLahirPeserta').text(formatTanggal(p.tglLahir));
-                        $('.nokaPeserta').text(p.noKartu);
-                        $('.statusPeserta').text(p.statusPeserta.keterangan);
-                        $('.pisaPeserta').text(p.pisa);
-                        $('.teleponPeserta').text(p.mr.noTelepon);
-                        $('.kelasPeserta').text(p.hakKelas.kode + '. ' + p.hakKelas.keterangan);
-                        $('.jenisPeserta').text(p.jenisPeserta.kode + '. ' + p.jenisPeserta.keterangan);
-                        $('.fktpPeserta').text(p.provUmum.kdProvider + '. ' + p.provUmum.nmProvider);
-                        $('.tglKartuPeserta').text(formatTanggal(p.tglCetakKartu));
-                        $('.tglTMTpeserta').text(formatTanggal(p.tglTMT));
-                        $('.tglTATpeserta').text(formatTanggal(p.tglTAT));
-                        $('.umurSekarangPeserta').text(p.umur.umurSekarang);
-                        $('.umurPelayananPeserta').text(p.umur.umurSaatPelayanan);
-                    })
-                    $('#modalPesertaBpjs').modal('show');
+                const p = response?.response?.peserta || (response?.response && typeof response.response === 'object' ? Object.values(response.response)[0] : null);
+                if (response?.metaData?.code == 200 && p) {
+                    showModalStatusBpjs(p);
+                } else {
+                    Swal.fire('Tidak Ditemukan di BPJS', response?.metaData?.message || 'Data kepesertaan BPJS tidak ditemukan.', 'info');
                 }
             })
         }

@@ -531,7 +531,7 @@
                 ${tombolGambar}
             </div>
         </div>
-                                <div class="card-body" style="font-size: 0.7rem">
+                                <div class="card-body" style="font-size: 13.5px; line-height: 1.6;">
                                    <div class="d-flex gap-2 justify-content-between">
                                         <div class="mb-2">
                                             <span class="fw-semibold text-secondary">Diagnosa Klinis:</span>

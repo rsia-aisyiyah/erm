@@ -21,6 +21,7 @@ use App\Models\AskepRanapAnak;
 use App\Models\DiagnosaPasien;
 use App\Models\HasilRadiologi;
 use App\Models\LaporanOperasi;
+use App\Models\RsiaOperasiSafe;
 use App\Models\ProsedurPasien;
 use App\Models\AsesmenMedisIgd;
 use App\Models\GambarRadiologi;
@@ -164,6 +165,10 @@ class RegPeriksa extends Model
     public function operasi()
     {
         return $this->hasOne(Operasi::class, 'no_rawat', 'no_rawat');
+    }
+    public function operasiSafe()
+    {
+        return $this->hasOne(RsiaOperasiSafe::class, 'no_rawat', 'no_rawat');
     }
     function laporanOperasi()
     {

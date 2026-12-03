@@ -63,7 +63,7 @@ class OperasiController extends Controller
             'laporanOperasiKhanza',
             'operasiKhanza',
         ])
-        ->whereBetween('tanggal', [$tglAwal, $tglAkhir]);
+            ->whereBetween('tanggal', [$tglAwal, $tglAkhir]);
 
         if ($request->filled('status') && $request->status !== 'Semua') {
             $query->where('status', $request->status);
@@ -232,8 +232,8 @@ class OperasiController extends Controller
             'onloopPetugas',
             'bookingOperasi',
         ])
-        ->where('no_rawat', $noRawat)
-        ->first();
+            ->where('no_rawat', $noRawat)
+            ->first();
 
         // Fallback jika belum ada di rsia_operasi_safe, cek rsia_operasi legacy
         if (!$laporan) {
@@ -249,8 +249,8 @@ class OperasiController extends Controller
                 'onloopPetugas',
                 'bookingOperasi',
             ])
-            ->where('no_rawat', $noRawat)
-            ->first();
+                ->where('no_rawat', $noRawat)
+                ->first();
         }
 
         // Fallback jika belum ada di rsia_operasi_safe/rsia_operasi, cek laporan_operasi Khanza atau booking
@@ -367,7 +367,8 @@ class OperasiController extends Controller
                     ['no_rawat' => $noRawat],
                     $dataPayload
                 );
-            } catch (\Throwable $e) {}
+            } catch (\Throwable $e) {
+            }
 
             // Sinkronkan juga ke tabel standar Khanza laporan_operasi
             DB::table('laporan_operasi')->updateOrInsert(
@@ -452,8 +453,8 @@ class OperasiController extends Controller
             'asistenAnestesiPetugas',
             'onloopPetugas',
         ])
-        ->where('no_rawat', $noRawat)
-        ->first();
+            ->where('no_rawat', $noRawat)
+            ->first();
 
         if (!$laporan) {
             $laporan = RsiaOperasi::with([
@@ -470,8 +471,8 @@ class OperasiController extends Controller
                 'asistenAnestesiPetugas',
                 'onloopPetugas',
             ])
-            ->where('no_rawat', $noRawat)
-            ->first();
+                ->where('no_rawat', $noRawat)
+                ->first();
         }
 
         if (!$laporan) {
@@ -511,9 +512,13 @@ class OperasiController extends Controller
         }
 
         $kw = "%{$keyword}%";
-        $data = RegPeriksa::with(['pasien', 'poliklinik', 'kamarInap' => function ($q) {
+        $data = RegPeriksa::with([
+            'pasien',
+            'poliklinik',
+            'kamarInap' => function ($q) {
                 $q->where('stts_pulang', '-')->with('kamar.bangsal');
-            }])
+            }
+        ])
             ->where(function ($q) use ($kw) {
                 $q->where('no_rawat', 'like', $kw)
                     ->orWhere('no_rkm_medis', 'like', $kw)

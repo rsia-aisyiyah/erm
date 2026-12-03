@@ -195,7 +195,7 @@
                     <div class="card-body">${catatan}</div>
                 </div>
                 <div>${pemeriksaanRanap}</div>
-                <div>${renderHasilOperasi(i.operasi)}</div>
+                <div>${renderHasilOperasi(i.operasi_safe)}</div>
                 <div>${renderResumeMedis(i.resume_medis)}</div>
                 <div>${pemberianObat(i.detail_pemberian_obat)}</div>
                 <div>${pemeriksaanLab(i.periksa_lab)}</div>
@@ -261,75 +261,105 @@
         }
 
         function renderHasilOperasi(operasi) {
-            if (operasi === null) {
+            if (!operasi) {
                 return '';
             }
-            const start = operasi.laporan.tanggal.split(' ')[1];
-            const end = operasi.laporan.selesaioperasi.split(' ')[1];
-            const hasil = operasi.laporan.laporan_operasi.replace(/\n/g, '<br>')
+            const tglMulaiRaw = (operasi.tgl_operasi || '').toString().trim();
+            const tglSelesaiRaw = (operasi.tgl_selesai || '').toString().trim();
+            const start = tglMulaiRaw.includes(' ') ? tglMulaiRaw.split(' ')[1] : '';
+            const end = tglSelesaiRaw.includes(' ') ? tglSelesaiRaw.split(' ')[1] : '';
+            const lamaOp = (start && end) ? getLamaWaktu(start, end) : '-';
+
+            const formatDateTimeOp = (raw) => {
+                if (!raw || raw === '-' || raw.startsWith('0000-00-00')) return '-';
+                const parts = raw.split(' ');
+                const tgl = typeof formatTanggal === 'function' ? formatTanggal(parts[0]) : parts[0];
+                return parts[1] ? `${tgl} ${parts[1]}` : tgl;
+            };
+
+            const safeText = (val) => {
+                const s = (val === null || val === undefined) ? '' : String(val).trim();
+                return s !== '' ? s : '-';
+            };
+
+            const hasil = $('<div>').text(safeText(operasi.laporan_operasi)).html().replace(/\n/g, '<br>');
+            const jenisOperasi = safeText(operasi.paket_operasi?.nm_perawatan || operasi.kode_paket);
+            const operator = safeText(operasi.operator_satu?.nm_dokter || operasi.operator1);
+            const asisten1 = safeText(operasi.asisten_operator_satu?.nama || operasi.asisten_operator1);
+            const asisten2 = safeText(operasi.asisten_operator_dua?.nama || operasi.asisten_operator2);
+            const drAnestesi = safeText(operasi.dokter_anestesi?.nm_dokter || operasi.dokter_anestesi);
+            const drAnak = safeText(operasi.dokter_anak?.nm_dokter || operasi.dokter_anak);
 
             const content = `<div class="card my-2">
                 <div class="card-header">Laporan Operasi</div>
                     <div class="card-body">
                         <table class="table table-sm text-sm">
                             <tr>
-                                <th width="15%">Tgl & Jam Mulai</th>
-                                <td>: ${formatTanggal(operasi.laporan.tanggal)}</td>
+                                <th width="18%">Tgl & Jam Mulai</th>
+                                <td>: ${formatDateTimeOp(tglMulaiRaw)}</td>
                             </tr>
                             <tr>
                                 <th>Tgl & Jam Selesai</th>
-                                <td>: ${formatTanggal(operasi.laporan.selesaioperasi)}</td>
+                                <td>: ${formatDateTimeOp(tglSelesaiRaw)}</td>
                             </tr>
                             <tr>
                                 <th>Lama Operasi</th>
-                                <td>: ${getLamaWaktu(start, end)}</td>
+                                <td>: ${lamaOp}</td>
                             </tr>
                             <tr>
                                 <th>Jenis Operasi</th>
-                                <td>: ${operasi.paket_operasi.nm_perawatan}</td>
+                                <td>: ${jenisOperasi}</td>
                             </tr>
                             <tr>
                                 <th>Kategori</th>
-                                <td>: ${operasi.kategori}</td>
+                                <td>: ${safeText(operasi.kategori)}</td>
+                            </tr>
+                            <tr>
+                                <th>Jenis Anestesi</th>
+                                <td>: ${safeText(operasi.jenis_anestesi)}</td>
                             </tr>
                             <tr>
                                 <th>Operator</th>
-                                <td>: ${operasi.op1.nm_dokter}</td>
+                                <td>: ${operator}</td>
                             </tr>
                             <tr>
                                 <th>Asisten 1</th>
-                                <td>: ${operasi.asisten_op1.nama}</td>
+                                <td>: ${asisten1}</td>
                             </tr>
                             <tr>
                                 <th>Asisten 2</th>
-                                <td>: ${operasi.asisten_op2.nama}</td>
+                                <td>: ${asisten2}</td>
                             </tr>
                             <tr>
+                                <th>Dokter Anestesi</th>
+                                <td>: ${drAnestesi}</td>
+                            </tr>
+                            ${drAnak !== '-' ? `<tr><th>Dokter Anak</th><td>: ${drAnak}</td></tr>` : ''}
+                            <tr>
                                 <th>Diagnosa Pre-Operasi</th>
-                                <td>: ${operasi.laporan.diagnosa_preop}</td>
+                                <td>: ${safeText(operasi.diagnosa_preop)}</td>
                             </tr>
                             <tr>
                                 <th>Diagnosa Post-Operasi</th>
-                                <td>: ${operasi.laporan.diagnosa_postop}</td>
+                                <td>: ${safeText(operasi.diagnosa_postop)}</td>
                             </tr>
                             <tr>
                                 <th>Jaringan Dieksekusi</th>
-                                <td>: ${operasi.laporan.jaringan_dieksekusi}</td>
+                                <td>: ${safeText(operasi.jaringan_insisi)}</td>
                             </tr>
                             <tr>
                                 <th>Permintaan PA</th>
-                                <td>: ${operasi.laporan.permintaan_pa}</td>
+                                <td>: ${safeText(operasi.pemeriksaan_pa)}</td>
                             </tr>
                             <tr>
-                                <th>Hasil Laporan</th>    
-                                <td>: ${hasil}</td>    
+                                <th>Hasil Laporan</th>
+                                <td>: ${hasil}</td>
                             </tr>
                         </table>
                     </div>
-                
                 </div>`;
 
-            return content
+            return content;
         }
 
         function pemeriksaanRadiologi(radiologi) {
@@ -1337,89 +1367,86 @@
         }
 
         function hasilOperasi(operasi, no_rawat) {
-            if (operasi.length > 0) {
+            if (operasi) {
                 $.ajax({
                     url: '/erm/operasi/laporan/' + textRawat(no_rawat, '-'),
                     dataType: 'JSON',
                     success: function(response) {
+                        if (!response || !Object.keys(response).length) return;
+                        const op = response.operasi || {};
                         var html = '<table class="table borderless mb-0" style="background-color:#e1ffe3">';
 
                         html += '<tr>'
-                        html += '<td width="30%"><strong>Jenis Operasi<strong></td>'
+                        html += '<td width="30%"><strong>Jenis Operasi</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + operasi.paket_operasi.nm_perawatan + '</td>'
+                        html += '<td>' + (op.paket_operasi?.nm_perawatan || operasi.paket_operasi?.nm_perawatan || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="30%"><strong>Operator<strong></td>'
+                        html += '<td width="30%"><strong>Operator</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + operasi.op1.nm_dokter + '</td>'
+                        html += '<td>' + (op.operator_satu?.nm_dokter || op.op1?.nm_dokter || operasi.operator_satu?.nm_dokter || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="30%"><strong>Asisten 1<strong></td>'
+                        html += '<td width="30%"><strong>Asisten 1</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + operasi.asisten_op1.nama + '</td>'
+                        html += '<td>' + (op.asisten_operator_satu?.nama || op.asistenop1?.nama || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="30%"><strong>Asisten 2<strong></td>'
+                        html += '<td width="30%"><strong>Asisten 2</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + operasi.asisten_op2.nama + '</td>'
+                        html += '<td>' + (op.asisten_operator_dua?.nama || op.asistenop2?.nama || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="30%"><strong>Jam Mulai<strong></td>'
+                        html += '<td width="30%"><strong>Jam Mulai</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + response.tanggal + '</td>'
-                        html += '</tr>'
-
-                        // html += '<tr>'
-                        // html += '<td width="30%"><strong>Jam Selesai<strong></td>'
-                        // html += '<td>:</td>'
-                        // html += '<td>' + response.selesaioperasi + '</td>'
-                        // html += '</tr>'
-
-                        html += '<tr>'
-                        html += '<td width="20%"><strong>Diagnosa Pre-Operasi<strong></td>'
-                        html += '<td>:</td>'
-                        html += '<td>' + response.diagnosa_preop + '</td>'
+                        html += '<td>' + (response.tanggal || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="20%"><strong>Diagnosa Post-Operasi<strong></td>'
+                        html += '<td width="30%"><strong>Jam Selesai</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + response.diagnosa_postop + '</td>'
+                        html += '<td>' + (response.selesaioperasi || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="20%"><strong>Jaringan Dieksekusi<strong></td>'
+                        html += '<td width="20%"><strong>Diagnosa Pre-Operasi</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + response.jaringan_dieksekusi + '</td>'
+                        html += '<td>' + (response.diagnosa_preop || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="20%"><strong>Permintaan PA.<strong></td>'
+                        html += '<td width="20%"><strong>Diagnosa Post-Operasi</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + response.permintaan_pa + '</td>'
+                        html += '<td>' + (response.diagnosa_postop || '-') + '</td>'
                         html += '</tr>'
 
                         html += '<tr>'
-                        html += '<td width="20%"><strong>Laporan<strong></td>'
+                        html += '<td width="20%"><strong>Jaringan Dieksekusi</strong></td>'
                         html += '<td>:</td>'
-                        html += '<td>' + response.laporan_operasi + '</td>'
+                        html += '<td>' + (response.jaringan_dieksekusi || response.jaringan_insisi || '-') + '</td>'
+                        html += '</tr>'
+
+                        html += '<tr>'
+                        html += '<td width="20%"><strong>Permintaan PA</strong></td>'
+                        html += '<td>:</td>'
+                        html += '<td>' + (response.permintaan_pa || response.pemeriksaan_pa || '-') + '</td>'
+                        html += '</tr>'
+
+                        html += '<tr>'
+                        html += '<td width="20%"><strong>Laporan</strong></td>'
+                        html += '<td>:</td>'
+                        html += '<td>' + (response.laporan_operasi || '-') + '</td>'
                         html += '</tr>'
                         html += '</table>'
                         $('.operasi-' + textRawat(no_rawat)).removeAttr('style');
                         $('.laporan-op-' + textRawat(no_rawat)).append(html);
                     }
                 })
-            } else {
-                // $('.operasi').css('display', 'hidden');
-                // $('.laporan-op').empty();
             }
-
-
         }
 
         function petugasLab(no_rawat, lab) {

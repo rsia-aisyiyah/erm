@@ -11,10 +11,41 @@ return [
     |
     | Gunakan perintah: php artisan app:release [patch|minor|major]
     */
-    'version' => '2.4.1',
+    'version' => '2.4.2',
 
     'releases' => array (
       0 => 
+      array (
+        'version' => '2.4.2',
+        'date' => '2026-12-03',
+        'type' => 'patch',
+        'title' => 'Laporan Tindakan Anestesi (RM 15), Penyempurnaan SOAP Poliklinik/Ranap, Riwayat Operasi & Shortcut Keyboard',
+        'changes' => 
+        array (
+          'added' => 
+          array (
+            0 => 'Modul Laporan Tindakan Anestesi (RM 15) dengan grafik pemantauan 5 menit intra-operatif & ruang pemulihan, skor pemulihan (Aldrete/Steward/Bromage), serta kartu identitas pasien tetap di semua tab.',
+            1 => 'Auto-panggil pasien otomatis saat dokter poliklinik yang sesuai membuka SOAP (jika SOAP awal perawat sudah terisi) beserta konfirmasi Ya/Tidak pada tombol Selesai (Enter untuk Ya, Esc untuk Tidak).',
+            2 => 'Info Tanggal Lahir dan Alamat (Desa & Kecamatan dengan ellipsis serta detail alamat lengkap saat disorot) di sebelah umur pasien pada header SOAP Poliklinik dan Rawat Inap.',
+            3 => 'Shortcut keyboard global: Enter untuk OK/Konfirmasi pada popup dialog dan Esc untuk menutup popup, notifikasi toast, dropdown, drawer riwayat, serta modal teratas.',
+          ),
+          'improved' => 
+          array (
+            0 => 'Indikator Alergi pada SOAP Poliklinik dipindahkan ke header identitas paling atas dan area Resep (sinkron 2 arah) agar selalu tampak saat scroll.',
+            1 => 'Drawer Riwayat Kunjungan (Alt+R) menampilkan seluruh kunjungan lintas DPJP secara default dengan opsi filter DPJP Ini serta ukuran teks diperbesar agar lebih mudah dibaca.',
+            2 => 'Modal Cek Status Kepesertaan BPJS di Poliklinik disamakan tampilannya dengan modal BPJS di Rawat Inap.',
+            3 => 'Input Perawat Ruang Pemulihan, Dokter Ruang Pemulihan, dan Perawat Ruangan pada Laporan Tindakan Anestesi menggunakan Select2 dengan pencarian.',
+            4 => 'Ukuran font hasil bacaan Radiologi diperbesar agar lebih padan dan mudah dibaca.',
+          ),
+          'fixed' => 
+          array (
+            0 => 'Data operasi pada Riwayat Pasien (tampilan lama maupun tampilan baru) diperbaiki agar menggunakan model RsiaOperasiSafe.',
+            1 => 'Perbaikan posisi dropdown pencarian obat resep Rawat Jalan & UGD agar menempel presisi pada kolom input.',
+            2 => 'Perbaikan sinkronisasi tombol PANGGIL / RE-CALL, SELESAI, dan BATAL serta counter panggilan pasien poliklinik.',
+          ),
+        ),
+      ),
+      1 => 
       array (
         'version' => '2.4.1',
         'date' => '2026-12-02',
@@ -36,7 +67,7 @@ return [
           ),
         ),
       ),
-      1 => 
+      2 => 
       array (
         'version' => '2.4.0',
         'date' => '2026-12-01',
@@ -63,7 +94,7 @@ return [
           ),
         ),
       ),
-      2 => 
+      3 => 
       array (
         'version' => '2.3.0',
         'date' => '2026-11-30',
@@ -88,7 +119,7 @@ return [
           ),
         ),
       ),
-      3 => 
+      4 => 
       array (
         'version' => '2.2.0',
         'date' => '2026-11-28',
@@ -116,7 +147,7 @@ return [
           ),
         ),
       ),
-      4 => 
+      5 => 
       array (
         'version' => '2.1.0',
         'date' => '2026-10-30',
@@ -138,7 +169,7 @@ return [
           ),
         ),
       ),
-      5 => 
+      6 => 
       array (
         'version' => '2.0.0',
         'date' => '2026-10-02',
@@ -159,7 +190,7 @@ return [
           ),
         ),
       ),
-      6 => 
+      7 => 
       array (
         'version' => '1.9.0',
         'date' => '2026-08-28',
@@ -181,7 +212,7 @@ return [
           ),
         ),
       ),
-      7 => 
+      8 => 
       array (
         'version' => '1.8.0',
         'date' => '2026-07-24',
@@ -200,7 +231,7 @@ return [
           ),
         ),
       ),
-      8 => 
+      9 => 
       array (
         'version' => '1.5.0',
         'date' => '2025-12-30',
@@ -220,7 +251,7 @@ return [
           ),
         ),
       ),
-      9 => 
+      10 => 
       array (
         'version' => '1.2.0',
         'date' => '2024-12-07',
@@ -239,7 +270,7 @@ return [
           ),
         ),
       ),
-      10 => 
+      11 => 
       array (
         'version' => '1.0.0',
         'date' => '2023-01-05',

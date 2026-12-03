@@ -44,13 +44,20 @@
                     <x-input id="alamat" name="alamat" readonly />
                 </div>
                 <div class="col-6 col-md-6 col-xl-2 d-flex align-items-end">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold w-100 shadow-sm d-flex align-items-center justify-content-center" id="btnToggleSideRiwayat" onclick="toggleSideRiwayatSoap()" style="height: 31px;" title="Buka / Tutup Riwayat Kunjungan Pasien (Alt + R / F2)">
+                    <button type="button"
+                        class="btn btn-sm btn-outline-primary fw-bold w-100 shadow-sm d-flex align-items-center justify-content-center"
+                        id="btnToggleSideRiwayat" onclick="toggleSideRiwayatSoap()" style="height: 31px;"
+                        title="Buka / Tutup Riwayat Kunjungan Pasien (Alt + R / F2)">
                         <i class="bi bi-clock-history me-1"></i>
                         <span>Riwayat Pasien</span>
                     </button>
                 </div>
                 <div class="col-6 col-md-6 col-xl-2 d-flex align-items-end">
-                    <button type="button" class="btn btn-sm btn-outline-success fw-bold w-100 shadow-sm d-flex align-items-center justify-content-center" id="btnSatuSehatRme" onclick="openSatuSehatRme()" style="height: 31px; border-color: #00877a; color: #007a6c;" title="Akses Rekam Medis Nasional SATUSEHAT (SSRME)">
+                    <button type="button"
+                        class="btn btn-sm btn-outline-success fw-bold w-100 shadow-sm d-flex align-items-center justify-content-center"
+                        id="btnSatuSehatRme" onclick="openSatuSehatRme()"
+                        style="height: 31px; border-color: #00877a; color: #007a6c;"
+                        title="Akses Rekam Medis Nasional SATUSEHAT (SSRME)">
                         <i class="bi bi-shield-check me-1" style="color: #00877a;"></i>
                         <span>RME SATUSEHAT</span>
                     </button>
@@ -71,21 +78,24 @@
             <x-input type="hidden" id="role" name="role" value="{{ session()->get('role') }}" />
 
             <div class="col-12 col-md-4">
-                <label for="kd_dokter" class="form-label mb-1 fw-semibold"><i class="bi bi-person-badge text-primary me-1"></i>Dokter (DPJP)</label>
+                <label for="kd_dokter" class="form-label mb-1 fw-semibold"><i
+                        class="bi bi-person-badge text-primary me-1"></i>Dokter (DPJP)</label>
                 <div class="d-flex gap-2">
                     <select id="kd_dokter" name="kd_dokter" data-dropdown-parent="#formSoapPoli"
                         style="width: 100%"></select>
                 </div>
             </div>
             <div class="col-12 col-md-4">
-                <label for="nip_pegawai" class="form-label mb-1 fw-semibold"><i class="bi bi-person-check text-success me-1"></i>Perawat / Bidan</label>
+                <label for="nip_pegawai" class="form-label mb-1 fw-semibold"><i
+                        class="bi bi-person-check text-success me-1"></i>Perawat / Bidan</label>
                 <div class="d-flex gap-2">
                     <select id="nip_pegawai" name="nip" data-dropdown-parent="#formSoapPoli" style="width: 100%"
                         class="selectNip"></select>
                 </div>
             </div>
             <div class="col-12 col-md-4">
-                <label for="ket_pasien" class="form-label mb-1 fw-semibold"><i class="bi bi-sticky text-warning me-1"></i>Keterangan Pasien</label>
+                <label for="ket_pasien" class="form-label mb-1 fw-semibold"><i
+                        class="bi bi-sticky text-warning me-1"></i>Keterangan Pasien</label>
                 <x-input id="ket_pasien" name="ket_pasien" placeholder="Catatan penting pasien (opsional)..." />
             </div>
         </div>
@@ -188,87 +198,129 @@
             <!-- Rencana Tindak Lanjut / Disposisi Pasien (Kepatuhan SKU BPJS & EWS) -->
             <div class="col-12">
                 <div class="card border border-primary-subtle shadow-xs rounded-3 overflow-hidden bg-white mb-2">
-                    <div class="card-header bg-primary bg-opacity-10 py-1.5 px-3 d-flex align-items-center justify-content-between border-bottom border-primary-subtle">
+                    <div
+                        class="card-header bg-primary bg-opacity-10 py-1.5 px-3 d-flex align-items-center justify-content-between border-bottom border-primary-subtle">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-signpost-split text-primary fs-6"></i>
-                            <span class="fw-bold text-dark small" style="font-size: 12.5px;">Rencana Tindak Lanjut &amp; Disposisi</span>
+                            <span class="fw-bold text-dark small" style="font-size: 12.5px;">Rencana Tindak Lanjut
+                                &amp; Disposisi</span>
                         </div>
-                        <span id="badge_status_disposisi" class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle small fw-semibold" style="font-size: 10px;">
+                        <span id="badge_status_disposisi"
+                            class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle small fw-semibold"
+                            style="font-size: 10px;">
                             <i class="bi bi-dash-circle me-1"></i>Belum Dipilih
                         </span>
                     </div>
                     <div class="card-body p-3">
                         <!-- Pilihan Radio Disposisi -->
-                        <div class="d-flex flex-wrap align-items-center" style="gap: 6px 8px; row-gap: 8px; column-gap: 6px; margin-bottom: 14px;">
+                        <div class="d-flex flex-wrap align-items-center"
+                            style="gap: 6px 8px; row-gap: 8px; column-gap: 6px; margin-bottom: 14px;">
                             <div class="m-0">
-                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_kontrol" value="KONTROL" onchange="onChangeStatusTindakLanjut('KONTROL')">
-                                <label class="btn btn-sm btn-outline-primary rounded-pill px-2 py-1 text-nowrap" for="tl_kontrol" style="font-size: 11px;">
+                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_kontrol"
+                                    value="KONTROL" onchange="onChangeStatusTindakLanjut('KONTROL')">
+                                <label class="btn btn-sm btn-outline-primary rounded-pill px-2 py-1 text-nowrap"
+                                    for="tl_kontrol" style="font-size: 11px;">
                                     <i class="bi bi-calendar-check me-1"></i>Kontrol Ulang
                                 </label>
                             </div>
                             <div class="m-0">
-                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_sembuh" value="SEMBUH" onchange="onChangeStatusTindakLanjut('SEMBUH')">
-                                <label class="btn btn-sm btn-outline-success rounded-pill px-2 py-1 text-nowrap" for="tl_sembuh" style="font-size: 11px;">
+                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_sembuh"
+                                    value="SEMBUH" onchange="onChangeStatusTindakLanjut('SEMBUH')">
+                                <label class="btn btn-sm btn-outline-success rounded-pill px-2 py-1 text-nowrap"
+                                    for="tl_sembuh" style="font-size: 11px;">
                                     <i class="bi bi-heart-pulse me-1"></i>Sembuh / Selesai
                                 </label>
                             </div>
                             <div class="m-0">
-                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_fktp" value="RUJUK_BALIK" onchange="onChangeStatusTindakLanjut('RUJUK_BALIK')">
-                                <label class="btn btn-sm btn-outline-info rounded-pill px-2 py-1 text-nowrap" for="tl_fktp" style="font-size: 11px;">
+                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_fktp"
+                                    value="RUJUK_BALIK" onchange="onChangeStatusTindakLanjut('RUJUK_BALIK')">
+                                <label class="btn btn-sm btn-outline-info rounded-pill px-2 py-1 text-nowrap"
+                                    for="tl_fktp" style="font-size: 11px;">
                                     <i class="bi bi-arrow-return-left me-1"></i>Kembali ke FKTP
                                 </label>
                             </div>
                             <div class="m-0">
-                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_rujuk_lanjut" value="RUJUK_LANJUT" onchange="onChangeStatusTindakLanjut('RUJUK_LANJUT')">
-                                <label class="btn btn-sm btn-outline-purple rounded-pill px-2 py-1 text-nowrap" for="tl_rujuk_lanjut" style="font-size: 11px;">
+                                <input class="btn-check" type="radio" name="status_tindak_lanjut"
+                                    id="tl_rujuk_lanjut" value="RUJUK_LANJUT"
+                                    onchange="onChangeStatusTindakLanjut('RUJUK_LANJUT')">
+                                <label class="btn btn-sm btn-outline-purple rounded-pill px-2 py-1 text-nowrap"
+                                    for="tl_rujuk_lanjut" style="font-size: 11px;">
                                     <i class="bi bi-hospital me-1"></i>Rujuk RS Lain
                                 </label>
                             </div>
                             <div class="m-0">
-                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_ranap" value="RAWAT_INAP" onchange="onChangeStatusTindakLanjut('RAWAT_INAP')">
-                                <label class="btn btn-sm btn-outline-danger rounded-pill px-2 py-1 text-nowrap" for="tl_ranap" style="font-size: 11px;">
+                                <input class="btn-check" type="radio" name="status_tindak_lanjut" id="tl_ranap"
+                                    value="RAWAT_INAP" onchange="onChangeStatusTindakLanjut('RAWAT_INAP')">
+                                <label class="btn btn-sm btn-outline-danger rounded-pill px-2 py-1 text-nowrap"
+                                    for="tl_ranap" style="font-size: 11px;">
                                     <i class="bi bi-door-open me-1"></i>Rawat Inap
                                 </label>
                             </div>
                         </div>
 
                         <!-- Panel Detail KONTROL -->
-                        <div id="panel_tindak_lanjut_kontrol" class="border rounded-3 p-3 bg-light-subtle mb-2.5 d-none" style="background-color: #f8fafc; border-color: #e2e8f0 !important;">
+                        <div id="panel_tindak_lanjut_kontrol"
+                            class="border rounded-3 p-3 bg-light-subtle mb-2.5 d-none"
+                            style="background-color: #f8fafc; border-color: #e2e8f0 !important;">
                             <div class="row g-2 align-items-center">
                                 <div class="col-sm-5 col-12">
-                                    <label class="form-label mb-1 text-secondary small fw-semibold" style="font-size: 11px;">
+                                    <label class="form-label mb-1 text-secondary small fw-semibold"
+                                        style="font-size: 11px;">
                                         <i class="bi bi-calendar-event me-1 text-primary"></i>Tgl. Rencana Kontrol:
                                     </label>
-                                    <input type="date" class="form-control form-control-sm bg-white" id="tgl_rencana_kontrol" name="tgl_rencana_kontrol">
+                                    <input type="date" class="form-control form-control-sm bg-white"
+                                        id="tgl_rencana_kontrol" name="tgl_rencana_kontrol">
                                 </div>
                                 <div class="col-sm-7 col-12">
-                                    <label class="form-label mb-1 text-secondary small fw-semibold" style="font-size: 11px;">Shortcut Pilihan Hari:</label>
+                                    <label class="form-label mb-1 text-secondary small fw-semibold"
+                                        style="font-size: 11px;">Shortcut Pilihan Hari:</label>
                                     <div class="d-flex flex-wrap gap-1">
-                                        <button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5" onclick="setShortcutTglKontrol(3)" style="font-size: 10.5px;">+3 Hari</button>
-                                        <button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5" onclick="setShortcutTglKontrol(7)" style="font-size: 10.5px;">+1 Mgg</button>
-                                        <button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5" onclick="setShortcutTglKontrol(14)" style="font-size: 10.5px;">+2 Mgg</button>
-                                        <button type="button" class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5" onclick="setShortcutTglKontrol(30)" style="font-size: 10.5px;">+1 Bln</button>
+                                        <button type="button"
+                                            class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5"
+                                            onclick="setShortcutTglKontrol(3)" style="font-size: 10.5px;">+3
+                                            Hari</button>
+                                        <button type="button"
+                                            class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5"
+                                            onclick="setShortcutTglKontrol(7)" style="font-size: 10.5px;">+1
+                                            Mgg</button>
+                                        <button type="button"
+                                            class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5"
+                                            onclick="setShortcutTglKontrol(14)" style="font-size: 10.5px;">+2
+                                            Mgg</button>
+                                        <button type="button"
+                                            class="btn btn-xs btn-outline-primary rounded-pill px-2 py-0.5"
+                                            onclick="setShortcutTglKontrol(30)" style="font-size: 10.5px;">+1
+                                            Bln</button>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Box Integrasi SKU BPJS (Hanya muncul untuk peserta BPJS) -->
-                            <div id="box_sku_bpjs_info" class="border rounded-2 d-none" style="margin-top: 12px; padding: 10px 14px;">
+                            <div id="box_sku_bpjs_info" class="border rounded-2 d-none"
+                                style="margin-top: 12px; padding: 10px 14px;">
                                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                                     <div class="d-flex align-items-center gap-2" id="sku_status_content">
                                         <i class="bi bi-shield-exclamation text-warning fs-5"></i>
                                         <div>
-                                            <div class="small fw-bold text-dark" style="font-size: 11.5px;" id="sku_status_title">Wajib Terbit Surat Kontrol (SKU) BPJS</div>
-                                            <div class="text-muted" style="font-size: 10.5px;" id="sku_status_desc">Pasien berhak kontrol ulang dengan SKU BPJS resmi.</div>
+                                            <div class="small fw-bold text-dark" style="font-size: 11.5px;"
+                                                id="sku_status_title">Wajib Terbit Surat Kontrol (SKU) BPJS</div>
+                                            <div class="text-muted" style="font-size: 10.5px;" id="sku_status_desc">
+                                                Pasien berhak kontrol ulang dengan SKU BPJS resmi.</div>
                                         </div>
                                     </div>
                                     <div id="sku_action_buttons">
                                         <div class="d-flex align-items-center gap-1">
-                                            <button type="button" class="btn btn-xs btn-warning rounded-pill px-3 py-1 fw-bold shadow-2xs d-inline-flex align-items-center gap-1" id="btn_buat_sku_quick" onclick="terbitkanSkrjFastTrack()" style="font-size: 11px;">
+                                            <button type="button"
+                                                class="btn btn-xs btn-warning rounded-pill px-3 py-1 fw-bold shadow-2xs d-inline-flex align-items-center gap-1"
+                                                id="btn_buat_sku_quick" onclick="terbitkanSkrjFastTrack()"
+                                                style="font-size: 11px;">
                                                 <i class="bi bi-lightning-charge-fill"></i>
                                                 <span>Buat SKRJ (Fast Track)</span>
                                             </button>
-                                            <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-2 py-1 shadow-2xs d-inline-flex align-items-center gap-1" onclick="bukaModalSkrjLengkap()" title="Buka Form Modal Lengkap" style="font-size: 11px;">
+                                            <button type="button"
+                                                class="btn btn-xs btn-outline-secondary rounded-pill px-2 py-1 shadow-2xs d-inline-flex align-items-center gap-1"
+                                                onclick="bukaModalSkrjLengkap()" title="Buka Form Modal Lengkap"
+                                                style="font-size: 11px;">
                                                 <i class="bi bi-pencil-square"></i>
                                                 <span>Form</span>
                                             </button>
@@ -279,29 +331,34 @@
                         </div>
 
                         <!-- Panel Status Selesai / Sembuh / FKTP (PATUH EXCLUDED) -->
-                        <div id="panel_tindak_lanjut_selesai" class="alert alert-success py-2 px-3 mb-2 rounded-2 d-none" style="font-size: 11.5px;">
+                        <div id="panel_tindak_lanjut_selesai"
+                            class="alert alert-success py-2 px-3 mb-2 rounded-2 d-none" style="font-size: 11.5px;">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bi bi-check-circle-fill text-success fs-5"></i>
                                 <div>
                                     <span class="fw-bold">Pengobatan Selesai / Rujuk Balik:</span>
-                                    <span>Pasien tidak memerlukan kontrol ulang. EWS Kepatuhan SKU: <strong class="badge bg-success">PATUH (TIDAK PERLU SKU)</strong>.</span>
+                                    <span>Pasien tidak memerlukan kontrol ulang. EWS Kepatuhan SKU: <strong
+                                            class="badge bg-success">PATUH (TIDAK PERLU SKU)</strong>.</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Panel Status Rawat Inap / MRS -->
-                        <div id="panel_tindak_lanjut_ranap" class="alert alert-danger py-2 px-3 mb-2 rounded-2 d-none" style="font-size: 11.5px;">
+                        <div id="panel_tindak_lanjut_ranap" class="alert alert-danger py-2 px-3 mb-2 rounded-2 d-none"
+                            style="font-size: 11.5px;">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bi bi-hospital-fill text-danger fs-5"></i>
                                 <div>
                                     <span class="fw-bold">Dialihkan ke Rawat Inap (MRS):</span>
-                                    <span>Pelayanan rawat jalan selesai, instruksi dan perawatan selanjutnya dilanjutkan di Rawat Inap.</span>
+                                    <span>Pelayanan rawat jalan selesai, instruksi dan perawatan selanjutnya dilanjutkan
+                                        di Rawat Inap.</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Panel Status Rujuk RS Lain -->
-                        <div id="panel_tindak_lanjut_rujuk_lanjut" class="alert alert-purple py-2 px-3 mb-2 rounded-2 d-none" style="font-size: 11.5px;">
+                        <div id="panel_tindak_lanjut_rujuk_lanjut"
+                            class="alert alert-purple py-2 px-3 mb-2 rounded-2 d-none" style="font-size: 11.5px;">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bi bi-box-arrow-up-right text-purple fs-5"></i>
                                 <div>
@@ -313,7 +370,10 @@
 
                         <!-- Input Catatan Ringkas Disposisi -->
                         <div class="mt-2.5" style="margin-top: 10px;">
-                            <input type="text" class="form-control form-control-sm bg-white" id="catatan_disposisi" name="catatan_disposisi" placeholder="Catatan tindak lanjut / alasan klinis (opsional)..." style="font-size: 11.5px;">
+                            <input type="text" class="form-control form-control-sm bg-white"
+                                id="catatan_disposisi" name="catatan_disposisi"
+                                placeholder="Catatan tindak lanjut / alasan klinis (opsional)..."
+                                style="font-size: 11.5px;">
                         </div>
                     </div>
                 </div>
@@ -324,18 +384,15 @@
         <div class="col-12 col-xl-6">
             <div class="erm-section-card">
                 <div class="erm-section-title justify-content-between">
-                    <span><i class="bi bi-shield-exclamation"></i> Alergi, Plan (P) &amp; Diagnosa</span>
+                    <span><i class="bi bi-journal-check"></i> Plan (P) &amp; Diagnosa</span>
                     <button class="btn btn-warning btn-sm py-0 px-2" type="button" style="font-size: 11.5px"
                         onclick="catatanPasien()"><i class="bi bi-pen me-1"></i>Diagnosa &amp; Catatan</button>
                 </div>
+                <input type="hidden" id="alergi" name="alergi" value="-" />
                 <div class="row g-2">
                     <div class="col-12">
-                        <label for="alergi" class="form-label mb-1 fw-semibold">Alergi</label>
-                        <x-input id="alergi" name="alergi" />
-                    </div>
-                    <div class="col-12">
                         <label for="rtl" class="form-label mb-1 fw-semibold">Plan (Terapi / Rencana)</label>
-                        <x-textarea rows="4" name="rtl" id="rtl"></x-textarea>
+                        <x-textarea rows="6" name="rtl" id="rtl"></x-textarea>
                     </div>
                 </div>
             </div>
@@ -402,19 +459,24 @@
         user-select: none !important;
     }
 </style>
-<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRiwayatSoap" data-bs-scroll="true" data-bs-backdrop="false" data-bs-keyboard="false" style="width: min(440px, 95vw); z-index: 1065; box-shadow: -6px 0 20px rgba(0,0,0,0.18); border-left: 2px solid #0d6efd; user-select: text !important; -webkit-user-select: text !important;">
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRiwayatSoap" data-bs-scroll="true"
+    data-bs-backdrop="false" data-bs-keyboard="false"
+    style="width: min(500px, 95vw); z-index: 1065; box-shadow: -6px 0 20px rgba(0,0,0,0.18); border-left: 2px solid #0d6efd; user-select: text !important; -webkit-user-select: text !important;">
     <div class="offcanvas-header bg-primary text-white py-2 px-3 align-items-center">
         <h6 class="offcanvas-title fw-bold mb-0 text-white" id="offcanvasRiwayatSoapLabel">
             <i class="bi bi-clock-history me-1"></i> Riwayat Kunjungan Pasien
         </h6>
-        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas" aria-label="Close" onclick="closeSideRiwayatSoap()"></button>
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas"
+            aria-label="Close" onclick="closeSideRiwayatSoap()"></button>
     </div>
-    <div class="offcanvas-body p-2 bg-light" id="bodyOffcanvasRiwayatSoap" style="overflow-y: auto; user-select: text !important; -webkit-user-select: text !important;">
+    <div class="offcanvas-body p-2 bg-light" id="bodyOffcanvasRiwayatSoap"
+        style="overflow-y: auto; user-select: text !important; -webkit-user-select: text !important;">
         <div class="text-center py-5" id="loadingRiwayatSoap">
             <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
             <div class="small text-muted mt-2">Memuat riwayat kunjungan...</div>
         </div>
-        <div id="contentRiwayatSoap" class="d-none" style="user-select: text !important; -webkit-user-select: text !important;"></div>
+        <div id="contentRiwayatSoap" class="d-none"
+            style="user-select: text !important; -webkit-user-select: text !important;"></div>
     </div>
 </div>
 
@@ -422,6 +484,9 @@
     <script>
         const modalSoapRalan = $('#modalSoapRalan');
         const formSoapPoli = $('#formSoapPoli');
+        const _soapPoliIsDokterLogin =
+            {{ !empty(session()->get('pegawai')->dokter) || session()->get('role') === 'dokter' ? 'true' : 'false' }};
+        const _soapPoliKdDokterLogin = @json(session()->get('pegawai')->dokter->kd_dokter ?? (session()->get('pegawai')->nik ?? ''));
 
         $(document).on('mousedown selectstart pointerdown', '#offcanvasRiwayatSoap', function(e) {
             e.stopPropagation();
@@ -473,12 +538,14 @@
                 }
                 const dokter = new Option(response.dokter.nm_dokter, response.kd_dokter, true, true)
                 formSoapPoli.find('select[name=kd_dokter]').append(dokter).trigger('change').prop('disabled', true)
-                const pegawai = new Option("{{ session()->get('pegawai')->nama }}", "{{ session()->get('pegawai')->nik }}", true, true)
+                const pegawai = new Option("{{ session()->get('pegawai')->nama }}",
+                    "{{ session()->get('pegawai')->nik }}", true, true)
                 formSoapPoli.find('select[name=nip]').append(pegawai).trigger('change')
 
                 formSoapPoli.find('input[name=no_rkm_medis]').val(response.no_rkm_medis)
                 formSoapPoli.find('input[name=no_peserta]').val(response.pasien.no_peserta)
-                formSoapPoli.find('input[name=nm_pasien]').val(`${response.pasien.nm_pasien} (${response.pasien.jk})`)
+                formSoapPoli.find('input[name=nm_pasien]').val(
+                    `${response.pasien.nm_pasien} (${response.pasien.jk})`)
                 formSoapPoli.find('input[name=tgl_lahir]').val(`${formatTanggal(response.pasien.tgl_lahir)}`)
                 const objUmur = hitungUmurDaftar(response.pasien.tgl_lahir, response.tgl_registrasi)
                 const umurdaftar = `${objUmur.tahun} Th ${objUmur.bulan} Bln ${objUmur.hari} Hr`
@@ -507,12 +574,16 @@
                 riwayatResep(response.no_rkm_medis)
 
                 if (response.penjab?.png_jawab?.includes('BPJS')) {
-                    formSoapPoli.find('input[name=no_peserta]').removeClass('text-bg-danger').addClass('text-bg-success')
-                    formSoapPoli.find('input[name=png_jawab]').removeClass('text-bg-danger').addClass('text-bg-success')
+                    formSoapPoli.find('input[name=no_peserta]').removeClass('text-bg-danger').addClass(
+                        'text-bg-success')
+                    formSoapPoli.find('input[name=png_jawab]').removeClass('text-bg-danger').addClass(
+                        'text-bg-success')
                     $('#btnInfoPeserta').removeClass('btn-danger').addClass('btn-success')
                 } else {
-                    formSoapPoli.find('input[name=no_peserta]').addClass('text-bg-danger').removeClass('text-bg-success')
-                    formSoapPoli.find('input[name=png_jawab]').addClass('text-bg-danger').removeClass('text-bg-success')
+                    formSoapPoli.find('input[name=no_peserta]').addClass('text-bg-danger').removeClass(
+                        'text-bg-success')
+                    formSoapPoli.find('input[name=png_jawab]').addClass('text-bg-danger').removeClass(
+                        'text-bg-success')
                     $('#btnInfoPeserta').addClass('btn-danger').removeClass('btn-success')
                 }
 
@@ -521,31 +592,39 @@
 
                 // set identitas asmed rajal anak
                 formAsmedAnak.find('input[name=no_rawat]').val(no_rawat);
-                formAsmedAnak.find('input[name=pasien]').val(`${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
-                formAsmedAnak.find('input[name=tgl_lahir]').val(`${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
+                formAsmedAnak.find('input[name=pasien]').val(
+                    `${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
+                formAsmedAnak.find('input[name=tgl_lahir]').val(
+                    `${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
                 formAsmedAnak.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedAnak.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedAnak.find('input[name=nm_dokter]').val(`${response.dokter.nm_dokter}`);
 
                 //set identitas asmed ranap rajal anak
                 formAsmedRanapAnak.find('input[name=no_rawat]').val(no_rawat);
-                formAsmedRanapAnak.find('input[name=pasien]').val(`${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
-                formAsmedRanapAnak.find('input[name=tgl_lahir]').val(`${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
+                formAsmedRanapAnak.find('input[name=pasien]').val(
+                    `${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
+                formAsmedRanapAnak.find('input[name=tgl_lahir]').val(
+                    `${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
                 formAsmedRanapAnak.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedRanapAnak.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedRanapAnak.find('input[name=nm_dokter]').val(`${response.dokter.nm_dokter}`);
 
                 // set identitas asmed rajal kandungan
                 formAsmedRajalKandungan.find('input[name=no_rawat]').val(no_rawat);
-                formAsmedRajalKandungan.find('input[name=pasien]').val(`${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
-                formAsmedRajalKandungan.find('input[name=tgl_lahir]').val(`${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
+                formAsmedRajalKandungan.find('input[name=pasien]').val(
+                    `${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
+                formAsmedRajalKandungan.find('input[name=tgl_lahir]').val(
+                    `${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
                 formAsmedRajalKandungan.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedRajalKandungan.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedRajalKandungan.find('input[name=nm_dokter]').val(`${response.dokter.nm_dokter}`);
                 //    set identitas asmed ranap kandungan
                 formAsmedRanapKandungan.find('input[name=no_rawat]').val(no_rawat);
-                formAsmedRanapKandungan.find('input[name=pasien]').val(`${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
-                formAsmedRanapKandungan.find('input[name=tgl_lahir]').val(`${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
+                formAsmedRanapKandungan.find('input[name=pasien]').val(
+                    `${response.no_rkm_medis} - ${response.pasien.nm_pasien}`);
+                formAsmedRanapKandungan.find('input[name=tgl_lahir]').val(
+                    `${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
                 formAsmedRanapKandungan.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedRanapKandungan.find('input[name=kd_dokter]').val(`${response.kd_dokter}`);
                 formAsmedRanapKandungan.find('input[name=nm_dokter]').val(`${response.dokter.nm_dokter}`);
@@ -557,6 +636,30 @@
                 setRencanaKontrolRalan(response);
                 if (typeof syncModalSoapHeader === 'function') {
                     syncModalSoapHeader(response);
+                }
+
+                // Auto-panggil pasien saat buka SOAP jika user login cocok dengan dokter poliklinik pasien
+                // DAN perawat sudah mengisi SOAP awal (pemeriksaan_ralan sudah ada),
+                // serta sinkronkan status tombol PANGGIL (RE-CALL), SELESAI (aktif), dan BATAL (aktif)
+                const urutSoap = typeof textRawat === 'function' ? textRawat(no_rawat) : '';
+                const kdDokterPasien = String(response.kd_dokter || '').trim();
+                const sttsPasien = String(response.stts || '').trim();
+                const hasSoapAwal = Array.isArray(response.pemeriksaan_ralan) && response.pemeriksaan_ralan.length >
+                    0;
+                const isDokterPoliCocok = _soapPoliIsDokterLogin &&
+                    _soapPoliKdDokterLogin &&
+                    kdDokterPasien &&
+                    (String(_soapPoliKdDokterLogin).trim() === kdDokterPasien);
+
+                if (sttsPasien === 'Berkas Diterima' || sttsPasien === 'Periksa') {
+                    if (typeof applyButtonStateTerpanggil === 'function' && urutSoap) {
+                        applyButtonStateTerpanggil(urutSoap);
+                    }
+                } else if (isDokterPoliCocok && sttsPasien === 'Belum' && hasSoapAwal && typeof panggil ===
+                    'function' && urutSoap) {
+                    panggil(urutSoap, no_rawat, {
+                        fromAutoSoap: true
+                    });
                 }
 
                 $('button[data-bs-target="#tab-soap-pane"]').tab('show')
@@ -648,7 +751,8 @@
         }
 
         function updateSkuBpjsInfo(response) {
-            const isBpjs = (response?.penjab && response?.penjab?.png_jawab && response.penjab.png_jawab.includes('BPJS')) || response?.kd_pj === 'BPJ';
+            const isBpjs = (response?.penjab && response?.penjab?.png_jawab && response.penjab.png_jawab.includes(
+                'BPJS')) || response?.kd_pj === 'BPJ';
             const sep = response?.sep;
             const suratKontrol = sep?.surat_kontrol || sep?.suratKontrol;
 
@@ -659,7 +763,8 @@
 
             $('#box_sku_bpjs_info').removeClass('d-none');
             if (suratKontrol && suratKontrol.no_surat) {
-                $('#box_sku_bpjs_info').removeClass('bg-warning-subtle border-warning-subtle').addClass('bg-success-subtle border-success-subtle');
+                $('#box_sku_bpjs_info').removeClass('bg-warning-subtle border-warning-subtle').addClass(
+                    'bg-success-subtle border-success-subtle');
                 $('#sku_status_content').html(`
                     <i class="bi bi-patch-check-fill text-success fs-5"></i>
                     <div>
@@ -682,7 +787,8 @@
                     </div>
                 `);
             } else {
-                $('#box_sku_bpjs_info').removeClass('bg-success-subtle border-success-subtle').addClass('bg-warning-subtle border-warning-subtle');
+                $('#box_sku_bpjs_info').removeClass('bg-success-subtle border-success-subtle').addClass(
+                    'bg-warning-subtle border-warning-subtle');
                 $('#sku_status_content').html(`
                     <i class="bi bi-shield-exclamation text-warning fs-5"></i>
                     <div>
@@ -719,13 +825,16 @@
             panelRanap.addClass('d-none');
             panelRujukLanjut.addClass('d-none');
 
-            badge.removeClass('bg-primary bg-success bg-info bg-warning bg-danger bg-secondary bg-secondary-subtle bg-purple text-dark text-white text-secondary border border-secondary-subtle');
+            badge.removeClass(
+                'bg-primary bg-success bg-info bg-warning bg-danger bg-secondary bg-secondary-subtle bg-purple text-dark text-white text-secondary border border-secondary-subtle'
+            );
 
             lastSelectedStatusTindakLanjut = status || null;
 
             if (!status) {
                 $('input[name="status_tindak_lanjut"]').prop('checked', false);
-                badge.addClass('bg-secondary-subtle text-secondary border border-secondary-subtle').html('<i class="bi bi-dash-circle me-1"></i>Belum Dipilih');
+                badge.addClass('bg-secondary-subtle text-secondary border border-secondary-subtle').html(
+                    '<i class="bi bi-dash-circle me-1"></i>Belum Dipilih');
                 return;
             }
 
@@ -754,7 +863,8 @@
                     break;
 
                 case 'RUJUK_BALIK':
-                    badge.addClass('bg-info text-white').html('<i class="bi bi-arrow-return-left me-1"></i>Kembali ke FKTP');
+                    badge.addClass('bg-info text-white').html(
+                        '<i class="bi bi-arrow-return-left me-1"></i>Kembali ke FKTP');
                     panelSelesai.removeClass('d-none');
                     $('#panel_tindak_lanjut_selesai strong.badge').text('PATUH (RUJUK BALIK FKTP)');
                     break;
@@ -824,7 +934,8 @@
                 });
                 kontrolUlang(noSep);
             } else {
-                const isBpjs = (currentRegPeriksaSoap.penjab && currentRegPeriksaSoap.penjab.png_jawab && currentRegPeriksaSoap.penjab.png_jawab.includes('BPJS')) || currentRegPeriksaSoap.kd_pj === 'BPJ';
+                const isBpjs = (currentRegPeriksaSoap.penjab && currentRegPeriksaSoap.penjab.png_jawab &&
+                    currentRegPeriksaSoap.penjab.png_jawab.includes('BPJS')) || currentRegPeriksaSoap.kd_pj === 'BPJ';
                 if (isBpjs) {
                     Swal.fire({
                         icon: 'warning',
@@ -903,10 +1014,14 @@
                     return;
                 }
 
-                const kdDokter = sepData.kddpjp || (currentRegPeriksaSoap.dokter ? currentRegPeriksaSoap.dokter.kd_dokter : '');
-                const nmDokter = (sepData.reg_periksa && sepData.reg_periksa.dokter) ? sepData.reg_periksa.dokter.nm_dokter : (currentRegPeriksaSoap.dokter?.nm_dokter || '-');
-                const kdPoli = sepData.kdpolitujuan || (currentRegPeriksaSoap.poliklinik ? currentRegPeriksaSoap.poliklinik.kd_poli : '');
-                const nmPoli = sepData.nmpolitujuan || (currentRegPeriksaSoap.poliklinik ? currentRegPeriksaSoap.poliklinik.nm_poli : '-');
+                const kdDokter = sepData.kddpjp || (currentRegPeriksaSoap.dokter ? currentRegPeriksaSoap.dokter
+                    .kd_dokter : '');
+                const nmDokter = (sepData.reg_periksa && sepData.reg_periksa.dokter) ? sepData.reg_periksa.dokter
+                    .nm_dokter : (currentRegPeriksaSoap.dokter?.nm_dokter || '-');
+                const kdPoli = sepData.kdpolitujuan || (currentRegPeriksaSoap.poliklinik ? currentRegPeriksaSoap
+                    .poliklinik.kd_poli : '');
+                const nmPoli = sepData.nmpolitujuan || (currentRegPeriksaSoap.poliklinik ? currentRegPeriksaSoap
+                    .poliklinik.nm_poli : '-');
 
                 if (!kdDokter || !kdPoli) {
                     Swal.fire({
@@ -984,7 +1099,8 @@
                             Swal.close();
 
                             if (!res || !res.metaData || res.metaData.code !== '200') {
-                                const errMsg = (res && res.metaData && res.metaData.message) ? res.metaData.message : 'Gagal membuat SKRJ ke server BPJS';
+                                const errMsg = (res && res.metaData && res.metaData.message) ?
+                                    res.metaData.message : 'Gagal membuat SKRJ ke server BPJS';
                                 Swal.fire({
                                     icon: 'warning',
                                     title: 'Respon BPJS',
@@ -1000,7 +1116,8 @@
                                 return;
                             }
 
-                            const noSurat = res.response ? (res.response.noSuratKontrol || res.response.noSurat) : '';
+                            const noSurat = res.response ? (res.response.noSuratKontrol || res
+                                .response.noSurat) : '';
 
                             getRegPeriksa(currentRegPeriksaSoap.no_rawat).done((freshRes) => {
                                 currentRegPeriksaSoap = freshRes;
@@ -1124,22 +1241,28 @@
                 pemeriksaanByDokter = Object.assign({}, ...filterByDokter)
                 pemeriksaanByPerawat = Object.assign({}, ...filterByPerawat)
 
-                const perawat = new Option(pemeriksaanByPerawat.pegawai?.nama, pemeriksaanByDokter.nip ? pemeriksaanByDokter.nip : pemeriksaanByPerawat?.nip, true, true)
+                const perawat = new Option(pemeriksaanByPerawat.pegawai?.nama, pemeriksaanByDokter.nip ?
+                    pemeriksaanByDokter.nip : pemeriksaanByPerawat?.nip, true, true)
                 formSoapPoli.find('select[name=nip]').append(perawat).trigger('change').prop('disabled', true)
 
-                const keluhan = pemeriksaanByDokter.keluhan ? pemeriksaanByDokter.keluhan : pemeriksaanByPerawat.keluhan
+                const keluhan = pemeriksaanByDokter.keluhan ? pemeriksaanByDokter.keluhan : pemeriksaanByPerawat
+                    .keluhan
                 formSoapPoli.find('textarea[name=keluhan]').val(keluhan.length ? keluhan : '-')
 
-                const pemeriksaan = pemeriksaanByDokter.pemeriksaan ? pemeriksaanByDokter.pemeriksaan : pemeriksaanByPerawat.pemeriksaan
+                const pemeriksaan = pemeriksaanByDokter.pemeriksaan ? pemeriksaanByDokter.pemeriksaan :
+                    pemeriksaanByPerawat.pemeriksaan
                 formSoapPoli.find('textarea[name=pemeriksaan]').val(pemeriksaan.length ? pemeriksaan : '-')
-                const penilaian = pemeriksaanByDokter.penilaian ? pemeriksaanByDokter.penilaian : pemeriksaanByPerawat.penilaian
+                const penilaian = pemeriksaanByDokter.penilaian ? pemeriksaanByDokter.penilaian :
+                    pemeriksaanByPerawat.penilaian
                 formSoapPoli.find('textarea[name=penilaian]').val(penilaian.length ? penilaian : '-')
                 const rtl = pemeriksaanByDokter.rtl ? pemeriksaanByDokter.rtl : pemeriksaanByPerawat.rtl
                 formSoapPoli.find('textarea[name=rtl]').val(rtl.length ? rtl : '-')
-                const instruksi = pemeriksaanByDokter.instruksi ? pemeriksaanByDokter.instruksi : pemeriksaanByPerawat.instruksi
+                const instruksi = pemeriksaanByDokter.instruksi ? pemeriksaanByDokter.instruksi :
+                    pemeriksaanByPerawat.instruksi
                 formSoapPoli.find('textarea[name=instruksi]').val(instruksi.length ? instruksi : '-')
 
-                const suhu_tubuh = pemeriksaanByDokter.suhu_tubuh ? pemeriksaanByDokter.suhu_tubuh : pemeriksaanByPerawat.suhu_tubuh
+                const suhu_tubuh = pemeriksaanByDokter.suhu_tubuh ? pemeriksaanByDokter.suhu_tubuh :
+                    pemeriksaanByPerawat.suhu_tubuh
                 formSoapPoli.find('input[name=suhu_tubuh]').val(suhu_tubuh.length ? suhu_tubuh : '-')
 
                 const nadi = pemeriksaanByDokter.nadi ? pemeriksaanByDokter.nadi : pemeriksaanByPerawat.nadi
@@ -1151,7 +1274,8 @@
                 const berat = pemeriksaanByDokter.berat ? pemeriksaanByDokter.berat : pemeriksaanByPerawat.berat
                 formSoapPoli.find('input[name=berat]').val(berat.length ? berat : '-')
 
-                const respirasi = pemeriksaanByDokter.respirasi ? pemeriksaanByDokter.respirasi : pemeriksaanByPerawat.respirasi
+                const respirasi = pemeriksaanByDokter.respirasi ? pemeriksaanByDokter.respirasi :
+                    pemeriksaanByPerawat.respirasi
                 formSoapPoli.find('input[name=respirasi]').val(respirasi.length ? respirasi : '-')
 
                 const tensi = pemeriksaanByDokter.tensi ? pemeriksaanByDokter.tensi : pemeriksaanByPerawat.tensi
@@ -1170,7 +1294,8 @@
                 const gcs = pemeriksaanByDokter.gcs ? pemeriksaanByDokter.gcs : pemeriksaanByPerawat.gcs
                 formSoapPoli.find('input[name=gcs]').val(gcs.length ? gcs : '-')
 
-                const kesadaran = pemeriksaanByDokter.kesadaran ? pemeriksaanByDokter.kesadaran : pemeriksaanByPerawat.kesadaran
+                const kesadaran = pemeriksaanByDokter.kesadaran ? pemeriksaanByDokter.kesadaran :
+                    pemeriksaanByPerawat.kesadaran
                 formSoapPoli.find('select[name=kesadaran]').val(kesadaran.length ? kesadaran : '-')
 
                 const alergi = pemeriksaanByDokter.alergi ? pemeriksaanByDokter.alergi : pemeriksaanByPerawat.alergi
@@ -1181,9 +1306,11 @@
                 }
 
 
-                const tgl_perawatan = pemeriksaanByDokter.tgl_perawatan ? pemeriksaanByDokter.tgl_perawatan : pemeriksaanByPerawat.tgl_perawatan
+                const tgl_perawatan = pemeriksaanByDokter.tgl_perawatan ? pemeriksaanByDokter.tgl_perawatan :
+                    pemeriksaanByPerawat.tgl_perawatan
                 formSoapPoli.find('input[name=tgl_perawatan]').val(tgl_perawatan).trigger('change')
-                const jam_rawat = pemeriksaanByDokter.jam_rawat ? pemeriksaanByDokter.jam_rawat : pemeriksaanByPerawat.jam_rawat
+                const jam_rawat = pemeriksaanByDokter.jam_rawat ? pemeriksaanByDokter.jam_rawat :
+                    pemeriksaanByPerawat.jam_rawat
                 formSoapPoli.find('input[name=jam_rawat]').val(jam_rawat).trigger('change')
             })
         }
@@ -1240,7 +1367,9 @@
         });
 
         function simpanSoapRalan() {
-            const data = getDataForm('#formSoapPoli', ['input', 'textarea', 'select'], ['nm_pasien', 'png_jawab', 'user', 'nama_user'])
+            const data = getDataForm('#formSoapPoli', ['input', 'textarea', 'select'], ['nm_pasien', 'png_jawab', 'user',
+                'nama_user'
+            ])
             data['_token'] = "{{ csrf_token() }}";
             const req = $.post('/erm/pemeriksaan/simpan', data).done((response) => {
                 console.log('DATA ===', data);
@@ -1280,6 +1409,12 @@
 
         let bsOffcanvasRiwayatSoap = null;
         let rawRiwayatSoapData = [];
+        let sideRiwayatFilterMode = 'all';
+
+        function setSideRiwayatFilter(mode) {
+            sideRiwayatFilterMode = mode === 'dpjp' ? 'dpjp' : 'all';
+            renderSideRiwayatSoap();
+        }
 
         function cleanVal(v) {
             if (v === null || v === undefined) return '';
@@ -1352,27 +1487,43 @@
             }
 
             const curKdDokter = $('#kd_dokter').val() || '';
-            let filteredList = rawRiwayatSoapData;
-
-            if (curKdDokter) {
-                filteredList = rawRiwayatSoapData.filter(function(item) {
+            const totalAll = rawRiwayatSoapData.length;
+            const dpjpOnlyList = curKdDokter ?
+                rawRiwayatSoapData.filter(function(item) {
                     return String(item.kd_dokter).trim() === String(curKdDokter).trim();
-                });
-            }
+                }) : [];
+
+            // Default tampilkan SEMUA riwayat kunjungan lintas DPJP/Poli
+            const filteredList = (sideRiwayatFilterMode === 'dpjp' && curKdDokter) ?
+                dpjpOnlyList :
+                rawRiwayatSoapData;
+
+            let html = `
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-2 pb-2 border-bottom">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" class="btn ${sideRiwayatFilterMode === 'all' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('all')">
+                            Semua Kunjungan (${totalAll})
+                        </button>
+                        ${curKdDokter ? `
+                                                            <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('dpjp')">
+                                                                DPJP Ini (${dpjpOnlyList.length})
+                                                            </button>` : ''}
+                    </div>
+                </div>
+            `;
 
             if (filteredList.length === 0) {
-                container.html(`
+                container.html(html + `
                     <div class="alert alert-info text-center small my-3">
-                        <i class="bi bi-info-circle me-1"></i> Belum ada riwayat kunjungan pemeriksaan khusus Dokter ini.
+                        <i class="bi bi-info-circle me-1"></i> Belum ada riwayat kunjungan untuk filter yang dipilih.
                     </div>
                 `);
                 return;
             }
 
-            let html = '';
-
             filteredList.forEach(function(item) {
-                const tgl = item.tgl_registrasi ? (typeof formatTanggal === 'function' ? formatTanggal(item.tgl_registrasi) : item.tgl_registrasi) : '-';
+                const tgl = item.tgl_registrasi ? (typeof formatTanggal === 'function' ? formatTanggal(item
+                    .tgl_registrasi) : item.tgl_registrasi) : '-';
                 const statusLanjut = item.status_lanjut || 'Ralan';
                 const badgeClass = statusLanjut === 'Ranap' ? 'bg-danger' : 'bg-primary';
                 const poli = item.poliklinik?.nm_poli || '-';
@@ -1382,20 +1533,21 @@
                 let diagnosaHtml = '';
                 if (item.diagnosa_pasien && item.diagnosa_pasien.length > 0) {
                     const diagList = item.diagnosa_pasien.map(d => `
-                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill me-1 mb-1 px-2 py-1" style="font-size: 10px; font-weight: 500;">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill me-1 mb-1 px-4 py-2 text-wrap text-start" style="font-size: 12.5px; font-weight: 500; line-height: 1.4;">
                             <strong>${d.kd_penyakit}</strong> - ${d.penyakit?.nm_penyakit || ''}
                         </span>
                     `).join('');
                     diagnosaHtml = `
                         <div class="mb-2">
-                            <div class="text-muted fw-bold mb-1" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;"><i class="bi bi-activity me-1"></i>Diagnosa:</div>
+                            <div class="text-muted fw-bold mb-1" style="font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px;"><i class="bi bi-activity me-1"></i>Diagnosa:</div>
                             <div>${diagList}</div>
                         </div>
                     `;
                 }
 
                 // Extract Resep List & Pemberian Obat (Filter non-drug consumables & deduplicate)
-                const nonDrugKeywords = /spuit|handscoon|glove|needle|hypafix|leukoplast|kassa|nasal|spalk|infuset|gelang|masker|o2|pot|cover glass|objek glass|tabung|cellpack|sulfolycer|lycer|flourocell|qc xnl|thermal|abocath|pipet|otsu water|wfi|mucus|suction|oneswab|sendok|reagen|reagent|stromatolizer|syphilis|strip|washcloth|tube|tip|cup|sampel|sample|tes|test|sysmex|aim|sinoheart|octenic/i;
+                const nonDrugKeywords =
+                    /spuit|handscoon|glove|needle|hypafix|leukoplast|kassa|nasal|spalk|infuset|gelang|masker|o2|pot|cover glass|objek glass|tabung|cellpack|sulfolycer|lycer|flourocell|qc xnl|thermal|abocath|pipet|otsu water|wfi|mucus|suction|oneswab|sendok|reagen|reagent|stromatolizer|syphilis|strip|washcloth|tube|tip|cup|sampel|sample|tes|test|sysmex|aim|sinoheart|octenic/i;
 
                 let listObat = [];
                 let setObat = new Set();
@@ -1404,7 +1556,8 @@
                     item.resep_obat.forEach(r => {
                         if (r.resep_dokter && r.resep_dokter.length > 0) {
                             r.resep_dokter.forEach(d => {
-                                const nm = d.data_barang?.nama_brng || d.dataBarang?.nama_brng || d.databarang?.nama_brng || d.kode_brng || '';
+                                const nm = d.data_barang?.nama_brng || d.dataBarang?.nama_brng || d
+                                    .databarang?.nama_brng || d.kode_brng || '';
                                 const jml = d.jml ? ` (${d.jml})` : '';
                                 const aturan = d.aturan_pakai ? ` - ${d.aturan_pakai}` : '';
                                 if (nm && !nonDrugKeywords.test(nm) && !setObat.has(nm.trim())) {
@@ -1429,11 +1582,13 @@
 
                 if (item.detail_pemberian_obat && item.detail_pemberian_obat.length > 0) {
                     item.detail_pemberian_obat.forEach(d => {
-                        const nm = d.data_barang?.nama_brng || d.dataBarang?.nama_brng || d.databarang?.nama_brng || d.kode_brng || '';
+                        const nm = d.data_barang?.nama_brng || d.dataBarang?.nama_brng || d.databarang
+                            ?.nama_brng || d.kode_brng || '';
                         if (nm && !nonDrugKeywords.test(nm) && !setObat.has(nm.trim())) {
                             setObat.add(nm.trim());
                             const jml = d.jml ? ` (${d.jml})` : '';
-                            const aturanStr = d.aturan_pakai?.aturan || (typeof d.aturan_pakai === 'string' ? d.aturan_pakai : '');
+                            const aturanStr = d.aturan_pakai?.aturan || (typeof d.aturan_pakai ===
+                                'string' ? d.aturan_pakai : '');
                             const aturan = aturanStr ? ` - ${aturanStr}` : '';
                             listObat.push(`${nm}${jml}${aturan}`);
                         }
@@ -1442,13 +1597,13 @@
 
                 let resepHtml = '';
                 if (listObat.length > 0) {
-                    const obatUl = listObat.map(o => `<li>${o}</li>`).join('');
+                    const obatUl = listObat.map(o => `<li class="mb-0.5">${o}</li>`).join('');
                     resepHtml = `
-                        <div class="mt-2 p-2 rounded-3 border border-success-subtle bg-success-subtle bg-opacity-10">
-                            <div class="text-success fw-bold d-flex align-items-center mb-1" style="font-size: 11px;">
+                        <div class="mt-2 p-4 rounded-3 border border-success-subtle bg-success-subtle bg-opacity-10">
+                            <div class="text-success fw-bold d-flex align-items-center mb-1" style="font-size: 12.5px;">
                                 <i class="bi bi-capsule me-1"></i> Resep / Pemberian Obat:
                             </div>
-                            <ul class="ps-3 mb-0 text-dark" style="font-size: 11px; line-height: 1.5;">${obatUl}</ul>
+                            <ul class="ps-3 mb-0 text-dark" style="font-size: 13px; line-height: 1.55;">${obatUl}</ul>
                         </div>
                     `;
                 }
@@ -1488,7 +1643,8 @@
                             if (docObj) {
                                 const kdSps = String(docObj.kd_sps || '').trim();
                                 const nmSps = String(docObj.spesialis?.nm_sps || '').toLowerCase();
-                                if (kdSps && kdSps !== '-' && kdSps !== 'S0007' && kdSps !== 'UMUM' && !nmSps.includes('umum')) {
+                                if (kdSps && kdSps !== '-' && kdSps !== 'S0007' && kdSps !== 'UMUM' && !
+                                    nmSps.includes('umum')) {
                                     return true;
                                 }
                             } else if (nip && dpjp && nip === dpjp) {
@@ -1501,8 +1657,10 @@
                             entriesToProcess = entriesToProcess.slice(-2);
                         }
                     } else {
-                        // Ralan
-                        let docEntries = targetSoapList.filter(pr => pr.pegawai?.dokter || (curKdDokter && String(pr.nip) === String(curKdDokter)));
+                        // Ralan: cocokkan dengan dokter pada kunjungan tersebut (lintas DPJP)
+                        const visitKdDokter = String(item.kd_dokter || '').trim();
+                        let docEntries = targetSoapList.filter(pr => pr.pegawai?.dokter || (visitKdDokter && String(
+                            pr.nip).trim() === visitKdDokter));
                         entriesToProcess = docEntries.length > 0 ? docEntries : targetSoapList;
                     }
 
@@ -1518,8 +1676,10 @@
                         if (cleanVal(pr.tensi)) vitals.push(`Tensi: ${pr.tensi}`);
                         if (cleanVal(pr.nadi)) vitals.push(`Nadi: ${pr.nadi}`);
                         if (cleanVal(pr.respirasi)) vitals.push(`RR: ${pr.respirasi}`);
-                        if (cleanVal(pr.berat) && String(pr.berat) !== '0' && String(pr.berat) !== '0.0' && String(pr.berat) !== '0.00') vitals.push(`BB: ${pr.berat} kg`);
-                        if (cleanVal(pr.tinggi) && String(pr.tinggi) !== '0' && String(pr.tinggi) !== '0.0' && String(pr.tinggi) !== '0.00') vitals.push(`TB: ${pr.tinggi} cm`);
+                        if (cleanVal(pr.berat) && String(pr.berat) !== '0' && String(pr.berat) !== '0.0' &&
+                            String(pr.berat) !== '0.00') vitals.push(`BB: ${pr.berat} kg`);
+                        if (cleanVal(pr.tinggi) && String(pr.tinggi) !== '0' && String(pr.tinggi) !==
+                            '0.0' && String(pr.tinggi) !== '0.00') vitals.push(`TB: ${pr.tinggi} cm`);
                         if (cleanVal(pr.spo2)) vitals.push(`SpO2: ${pr.spo2}%`);
                         if (cleanVal(pr.gcs)) vitals.push(`GCS: ${pr.gcs}`);
                         if (vitals.length > 0) {
@@ -1544,7 +1704,8 @@
 
                 // Fallback for A
                 if (aParts.length === 0 && item.diagnosa_pasien && item.diagnosa_pasien.length > 0) {
-                    const diagStr = item.diagnosa_pasien.map(d => `${d.kd_penyakit} - ${d.penyakit?.nm_penyakit || ''}`).join(', ');
+                    const diagStr = item.diagnosa_pasien.map(d =>
+                        `${d.kd_penyakit} - ${d.penyakit?.nm_penyakit || ''}`).join(', ');
                     if (diagStr) aParts.push(diagStr);
                 }
 
@@ -1564,42 +1725,42 @@
 
                 html += `
                     <div class="card mb-3 shadow-sm border-0 rounded-3 overflow-hidden" style="border-left: 4px solid ${borderLeftColor} !important; background: #ffffff; user-select: text !important; -webkit-user-select: text !important;">
-                        <div class="card-header bg-light bg-gradient py-2 px-3 border-bottom d-flex justify-content-between align-items-center" style="user-select: text !important; -webkit-user-select: text !important;">
+                        <div class="card-header bg-light bg-gradient py-2 px-3 border-bottom d-flex justify-content-between align-items-center gap-2" style="user-select: text !important; -webkit-user-select: text !important;">
                             <div class="d-flex align-items-center gap-2" style="user-select: text !important; -webkit-user-select: text !important;">
-                                <span class="badge ${badgeClass} rounded-pill px-2.5 py-1" style="font-size: 10px; font-weight: 600; user-select: text !important; -webkit-user-select: text !important;">${statusLanjut}</span>
-                                <strong class="text-dark fw-bold" style="font-size: 12.5px; user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-calendar3 me-1 text-primary"></i>${tgl}</strong>
+                                <span class="badge ${badgeClass} rounded-pill px-2.5 py-1" style="font-size: 11.5px; font-weight: 600; user-select: text !important; -webkit-user-select: text !important;">${statusLanjut}</span>
+                                <strong class="text-dark fw-bold" style="font-size: 14px; user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-calendar3 me-1 text-primary"></i>${tgl}</strong>
                             </div>
-                            <span class="badge bg-white text-secondary border rounded-pill px-2 py-1 shadow-2xs" style="font-size: 10px; font-weight: 500; user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-hospital me-1 text-muted"></i>${poli}</span>
+                            <span class="badge bg-white text-secondary border rounded-pill px-2.5 py-1 shadow-2xs" style="font-size: 11.5px; font-weight: 500; user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-hospital me-1 text-muted"></i>${poli}</span>
                         </div>
-                        <div class="card-body p-2.5" style="font-size: 12px; user-select: text !important; -webkit-user-select: text !important;">
-                            <div class="text-secondary small fw-semibold mb-2 d-flex align-items-center gap-1" style="user-select: text !important; -webkit-user-select: text !important;">
+                        <div class="card-body p-3" style="font-size: 13.5px; line-height: 1.55; user-select: text !important; -webkit-user-select: text !important;">
+                            <div class="text-secondary fw-semibold mb-2 d-flex align-items-center gap-1" style="font-size: 13.5px; user-select: text !important; -webkit-user-select: text !important;">
                                 <i class="bi bi-person-badge text-primary"></i>
                                 <span class="text-dark" style="user-select: text !important; -webkit-user-select: text !important;">${dokter}</span>
                             </div>
                             ${diagnosaHtml}
-                            <div class="p-2.5 rounded-3 border mb-2" style="background-color: #f8fafc; border-color: #e2e8f0 !important; font-size: 11px; user-select: text !important; -webkit-user-select: text !important;">
-                                <div class="mb-1.5 d-flex align-items-start gap-1" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-primary text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 9px; min-width: 18px; text-align: center; user-select: text !important; -webkit-user-select: text !important;">S</span>
+                            <div class="p-4 rounded-3 border mb-2" style="background-color: #f8fafc; border-color: #e2e8f0 !important; font-size: 13.5px; line-height: 1.55; user-select: text !important; -webkit-user-select: text !important;">
+                                <div class="mb-2 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
+                                    <span class="badge bg-primary text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">S</span>
                                     <span class="text-dark" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapS}</span>
                                 </div>
-                                <div class="mb-1.5 d-flex align-items-start gap-1" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-info text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 9px; min-width: 18px; text-align: center; user-select: text !important; -webkit-user-select: text !important;">O</span>
+                                <div class="mb-2 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
+                                    <span class="badge bg-info text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">O</span>
                                     <span class="text-dark" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapO}</span>
                                 </div>
-                                <div class="mb-1.5 d-flex align-items-start gap-1" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-warning text-dark me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 9px; min-width: 18px; text-align: center; user-select: text !important; -webkit-user-select: text !important;">A</span>
+                                <div class="mb-2 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
+                                    <span class="badge bg-warning text-dark me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">A</span>
                                     <span class="text-dark" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapA}</span>
                                 </div>
-                                <div class="d-flex align-items-start gap-1" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-success text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 9px; min-width: 18px; text-align: center; user-select: text !important; -webkit-user-select: text !important;">P</span>
+                                <div class="d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
+                                    <span class="badge bg-success text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">P</span>
                                     <span class="text-dark" style="flex:1; white-space: pre-line; user-select: text !important; -webkit-user-select: text !important;">${soapP}</span>
                                 </div>
                             </div>
                             <div class="d-flex gap-1.5 flex-wrap mb-1" style="user-select: none !important;">
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2.5 text-secondary" style="font-size: 10px; font-weight: 500;" onclick="copySideToSoap('subjek', decodeURIComponent('${jsonS}'))"><i class="bi bi-clipboard-check text-primary me-1"></i>Copy S</button>
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2.5 text-secondary" style="font-size: 10px; font-weight: 500;" onclick="copySideToSoap('objek', decodeURIComponent('${jsonO}'))"><i class="bi bi-clipboard-check text-info me-1"></i>Copy O</button>
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2.5 text-secondary" style="font-size: 10px; font-weight: 500;" onclick="copySideToSoap('asesmen', decodeURIComponent('${jsonA}'))"><i class="bi bi-clipboard-check text-warning me-1"></i>Copy A</button>
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2.5 text-secondary" style="font-size: 10px; font-weight: 500;" onclick="copySideToSoap('plan', decodeURIComponent('${jsonP}'))"><i class="bi bi-clipboard-check text-success me-1"></i>Copy P</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('subjek', decodeURIComponent('${jsonS}'))"><i class="bi bi-clipboard-check text-primary me-1"></i>Copy S</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('objek', decodeURIComponent('${jsonO}'))"><i class="bi bi-clipboard-check text-info me-1"></i>Copy O</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('asesmen', decodeURIComponent('${jsonA}'))"><i class="bi bi-clipboard-check text-warning me-1"></i>Copy A</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('plan', decodeURIComponent('${jsonP}'))"><i class="bi bi-clipboard-check text-success me-1"></i>Copy P</button>
                             </div>
                             ${resepHtml}
                         </div>
@@ -1636,26 +1797,15 @@
                 e.stopPropagation();
             });
 
-            // Shortcut keyboard untuk Buka / Tutup Riwayat Kunjungan Pasien
-            // Menggunakan capture-phase (useCapture: true) di window agar event ditangkap
-            // SEBELUM Bootstrap modal menerima event Escape, sehingga modal SOAP tidak ikut tertutup!
+            // Shortcut keyboard untuk Buka / Tutup Riwayat Kunjungan Pasien (Alt+R, Alt+H, F2)
+            // Catatan: Tombol Escape untuk menutup drawer, dropdown, popup, dan modal ditangani secara global di index.blade.php
             window.addEventListener('keydown', function(e) {
-                // 1. Tombol Escape: jika panel side riwayat sedang terbuka, cegah event sampai ke modal Bootstrap
-                if (e.key === 'Escape' || e.keyCode === 27) {
-                    const offcanvasEl = document.getElementById('offcanvasRiwayatSoap');
-                    if (offcanvasEl && offcanvasEl.classList.contains('show')) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        e.stopImmediatePropagation();
-                        closeSideRiwayatSoap();
-                        return false;
-                    }
-                }
-
-                // 2. Shortcut Buka / Tutup: Alt+R (Option+R di Mac), Alt+H, atau F2
-                // Hanya aktif jika modal Pemeriksaan / SOAP (#modalSoapRalan) sedang terbuka
                 const modalEl = document.getElementById('modalSoapRalan');
-                if (!modalEl || (!modalEl.classList.contains('show') && modalEl.style.display === 'none')) {
+                const isModalSoapOpen = modalEl && (modalEl.classList.contains('show') || modalEl.style
+                    .display === 'block');
+
+                // Hanya aktif jika modal Pemeriksaan / SOAP (#modalSoapRalan) sedang terbuka
+                if (!isModalSoapOpen) {
                     return;
                 }
 

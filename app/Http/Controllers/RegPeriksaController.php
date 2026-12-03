@@ -110,6 +110,7 @@ class RegPeriksaController extends Controller
             'p_jawab',
             'hubunganpj',
             'status_poli',
+            'stts',
             'stts_daftar',
             'no_rawat',
             'umurdaftar',
@@ -119,6 +120,9 @@ class RegPeriksaController extends Controller
         )->where('no_rawat', $request->no_rawat)
             ->with([
                 'pasien.bahasa',
+                'pasien.kel',
+                'pasien.kec',
+                'pasien.kab',
                 'kamarInap' => function ($query) {
                     return $query->where('stts_pulang', '!=', 'Pindah Kamar')->with('kamar.bangsal');
                 },
@@ -131,6 +135,7 @@ class RegPeriksaController extends Controller
                 'pasien.ketPasien',
                 'sep.suratKontrol',
                 'rencanaKontrolRalan',
+                'pemeriksaanRalan:no_rawat,tgl_perawatan,jam_rawat,nip',
             ])
             ->first();
         return response()->json($regPeriksa);
@@ -209,13 +214,18 @@ class RegPeriksaController extends Controller
                                 $q->with(['jnsPerawatanLab', 'detail.template', 'petugas'])->orderBy('tgl_periksa', 'ASC');
                             },
                             'kamarInap',
-                            'operasi',
-                            'operasi.laporan',
-                            'operasi.paketOperasi',
-                            'operasi.op1',
-                            'operasi.asistenOp1',
-                            'operasi.asistenOp2',
-                            'operasi.omloop',
+                            'operasiSafe' => function ($q) {
+                                $q->with([
+                                    'paketOperasi',
+                                    'operatorSatu',
+                                    'asistenOperatorSatu',
+                                    'asistenOperatorDua',
+                                    'dokterAnak',
+                                    'dokterAnestesi',
+                                    'asistenAnestesiPetugas',
+                                    'onloopPetugas',
+                                ]);
+                            },
                             'resumeMedis.regPeriksa.penjab',
                             'resumeMedis.dokter',
                             'resumeMedis.kamarInap' => function ($query) {
@@ -263,6 +273,7 @@ class RegPeriksaController extends Controller
                 'hubunganpj',
                 'status_bayar',
                 'status_poli',
+                'stts',
                 'stts_daftar',
                 'no_rawat',
                 'umurdaftar',
@@ -281,6 +292,7 @@ class RegPeriksaController extends Controller
                 'hubunganpj',
                 'status_bayar',
                 'status_poli',
+                'stts',
                 'stts_daftar',
                 'no_rawat',
                 'umurdaftar',

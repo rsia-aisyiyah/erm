@@ -175,10 +175,10 @@
                                                                                                             </div>
                                                                                                         </div>
 
-                                                                                                        <div class="col-6">
+                                                                                                        <div class="col-12 col-lg-7">
                                                                                                             <div class="border rounded p-3">
 
-                                                                                                                <div class="fw-bold text-warning mb-3">
+                                                                                                                <div class="fw-bold text-warning mb-2" style="font-size: 13.5px;">
                                                                                                                     <i class="bi bi-file-earmark-medical"></i>
                                                                                                                     Hasil Radiologi
                                                                                                                 </div>
@@ -192,7 +192,7 @@
                             ) {
 
                                 html += `
-                                                                                                                <div class="alert alert-light border mb-2" style="font-size: 0.8rem;">
+                                                                                                                <div class="alert alert-light border mb-2 text-dark" style="font-size: 14px; line-height: 1.65; white-space: pre-wrap;">
                                                                                                                     ${stringPemeriksaan(hasil.hasil)}
                                                                                                                 </div>
                                                                                                             `;
@@ -205,7 +205,7 @@
                                                                                                             </div>
                                                                                                         </div>
 
-                                                                                                        <div class="col-6">
+                                                                                                        <div class="col-12 col-lg-5">
 
                                                                                                             <div class="fw-bold text-success mb-3">
                                                                                                                 <i class="bi bi-images"></i>

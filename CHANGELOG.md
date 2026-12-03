@@ -2,6 +2,26 @@
 
 Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengikuti format [Semantic Versioning](https://semver.org/).
 
+## [v2.4.2] - 2026-12-03 (PATCH) — Laporan Tindakan Anestesi (RM 15), Penyempurnaan SOAP Poliklinik/Ranap, Riwayat Operasi & Shortcut Keyboard
+
+### Fitur Baru
+- Modul Laporan Tindakan Anestesi (RM 15) dengan grafik pemantauan 5 menit intra-operatif & ruang pemulihan, skor pemulihan (Aldrete/Steward/Bromage), serta kartu identitas pasien tetap di semua tab.
+- Auto-panggil pasien otomatis saat dokter poliklinik yang sesuai membuka SOAP (jika SOAP awal perawat sudah terisi) beserta konfirmasi Ya/Tidak pada tombol Selesai (Enter untuk Ya, Esc untuk Tidak).
+- Info Tanggal Lahir dan Alamat (Desa & Kecamatan dengan ellipsis serta detail alamat lengkap saat disorot) di sebelah umur pasien pada header SOAP Poliklinik dan Rawat Inap.
+- Shortcut keyboard global: Enter untuk OK/Konfirmasi pada popup dialog dan Esc untuk menutup popup, notifikasi toast, dropdown, drawer riwayat, serta modal teratas.
+
+### Peningkatan
+- Indikator Alergi pada SOAP Poliklinik dipindahkan ke header identitas paling atas dan area Resep (sinkron 2 arah) agar selalu tampak saat scroll.
+- Drawer Riwayat Kunjungan (Alt+R) menampilkan seluruh kunjungan lintas DPJP secara default dengan opsi filter DPJP Ini serta ukuran teks diperbesar agar lebih mudah dibaca.
+- Modal Cek Status Kepesertaan BPJS di Poliklinik disamakan tampilannya dengan modal BPJS di Rawat Inap.
+- Input Perawat Ruang Pemulihan, Dokter Ruang Pemulihan, dan Perawat Ruangan pada Laporan Tindakan Anestesi menggunakan Select2 dengan pencarian.
+- Ukuran font hasil bacaan Radiologi diperbesar agar lebih padan dan mudah dibaca.
+
+### Perbaikan Bug
+- Data operasi pada Riwayat Pasien (tampilan lama maupun tampilan baru) diperbaiki agar menggunakan model RsiaOperasiSafe.
+- Perbaikan posisi dropdown pencarian obat resep Rawat Jalan & UGD agar menempel presisi pada kolom input.
+- Perbaikan sinkronisasi tombol PANGGIL / RE-CALL, SELESAI, dan BATAL serta counter panggilan pasien poliklinik.
+
 ## [v2.4.1] - 2026-12-02 (PATCH) — Asesmen Pra Anestesi & Sedasi (RM 14c), Akses Transfusi OK & Penyempurnaan UI Modal
 
 ### Fitur Baru

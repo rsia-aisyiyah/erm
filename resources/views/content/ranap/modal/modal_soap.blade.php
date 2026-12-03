@@ -73,6 +73,15 @@
         text-overflow: ellipsis;
     }
 
+    #modalSoapRanap .erm-meta-alamat-text {
+        display: inline-block;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: bottom;
+    }
+
     #modalSoapRanap .erm-header-actions {
         display: flex;
         align-items: center;
@@ -676,7 +685,8 @@
                         <div class="erm-patient-meta">
                             <span class="erm-meta-chip d-none" id="ermRanapHdrNoRmWrap" title="Nomor Rekam Medis"><i class="bi bi-folder2-open text-primary"></i>RM: <span id="ermRanapHdrNoRm">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermRanapHdrNoRawatWrap" title="Nomor Rawat"><i class="bi bi-hash text-secondary"></i><span id="ermRanapHdrNoRawat">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Tanggal Lahir / Umur"><i class="bi bi-cake2 text-info"></i><span id="ermRanapHdrUmur">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Umur / Tanggal Lahir"><i class="bi bi-cake2 text-info"></i><span id="ermRanapHdrUmur">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermRanapHdrAlamatWrap" title="Alamat Pasien" style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span id="ermRanapHdrAlamat" class="erm-meta-alamat-text">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermRanapHdrPjawabWrap" title="Penanggung Jawab / Keluarga"><i class="bi bi-people-fill text-warning"></i>PJ: <span id="ermRanapHdrPjawab">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermRanapHdrKamarWrap" title="Bangsal / Lama Rawat"><i class="bi bi-door-open text-primary"></i><span id="ermRanapHdrKamar">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermRanapHdrDokterWrap" title="Dokter DPJP"><i class="bi bi-person-badge text-success"></i><span id="ermRanapHdrDokter">-</span></span>
@@ -1211,8 +1221,22 @@
                 $('#ermRanapHdrNoRawatWrap').removeClass('d-none');
             }
             if (pasien.tgl_lahir) {
-                $('#ermRanapHdrUmur').text(`${formatTanggal(pasien.tgl_lahir)} / ${hitungUmur(pasien.tgl_lahir)}`);
-                $('#ermRanapHdrUmurWrap').removeClass('d-none');
+                const umurStr = hitungUmur(pasien.tgl_lahir);
+                const tglLahirStr = typeof formatTanggal === 'function' ? formatTanggal(pasien.tgl_lahir) : pasien.tgl_lahir;
+                $('#ermRanapHdrUmur').text(`${umurStr} • ${tglLahirStr}`);
+                $('#ermRanapHdrUmurWrap').attr('title', `Umur: ${umurStr} | Tgl. Lahir: ${tglLahirStr}`).removeClass('d-none');
+            } else {
+                $('#ermRanapHdrUmurWrap').addClass('d-none');
+            }
+
+            const alamatInfo = typeof formatAlamatHeaderPasien === 'function'
+                ? formatAlamatHeaderPasien(pasien)
+                : { shortText: (pasien.alamat || '').toString().trim(), fullText: (pasien.alamat || '').toString().trim() };
+            if (alamatInfo.shortText) {
+                $('#ermRanapHdrAlamat').text(alamatInfo.shortText);
+                $('#ermRanapHdrAlamatWrap').attr('title', `Alamat Lengkap: ${alamatInfo.fullText}`).removeClass('d-none');
+            } else {
+                $('#ermRanapHdrAlamatWrap').addClass('d-none');
             }
 
             const pJawab = (response.p_jawab || '').toString().trim();

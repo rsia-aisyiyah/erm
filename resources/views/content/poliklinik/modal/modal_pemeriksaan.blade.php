@@ -70,6 +70,15 @@
         white-space: nowrap;
     }
 
+    #modalSoapRalan .erm-meta-alamat-text {
+        display: inline-block;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: bottom;
+    }
+
     #modalSoapRalan .erm-header-actions {
         display: flex;
         align-items: center;
@@ -472,16 +481,17 @@
                                 <span id="ermCekBpjsText">Cek Status BPJS</span>
                             </button>
                             <span class="badge rounded-pill d-none" id="ermHdrBpjsStatusBadge" role="button" onclick="cekStatusBpjsDariHeader()" title="Klik untuk refresh / lihat detail kepesertaan BPJS" style="font-size: 10.5px; cursor: pointer;"></span>
-                            <span class="badge rounded-pill text-bg-danger d-none" id="ermHdrAlergiBadge" style="font-size: 10.5px;">
-                                <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span id="ermHdrAlergiText"></span>
+                            <span class="badge rounded-pill bg-light text-secondary border" id="ermHdrAlergiBadge" role="button" onclick="focusInputAlergiResep()" title="Klik untuk melihat / mengubah riwayat alergi pasien" style="font-size: 10.5px; cursor: pointer;">
+                                <i class="bi bi-shield-exclamation me-1" id="ermHdrAlergiIcon"></i>Alergi: <span id="ermHdrAlergiText">Tidak ada</span>
                             </span>
                         </div>
                         <div class="erm-patient-meta">
-                            <span class="erm-meta-chip d-none" id="ermHdrNoRmWrap"><i class="bi bi-folder2-open text-primary"></i>RM: <span id="ermHdrNoRm">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermHdrNoRawatWrap"><i class="bi bi-hash text-secondary"></i><span id="ermHdrNoRawat">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermHdrUmurWrap"><i class="bi bi-cake2 text-info"></i><span id="ermHdrUmur">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermHdrPjawabWrap"><i class="bi bi-people-fill text-warning"></i>PJ: <span id="ermHdrPjawab">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermHdrDokterWrap"><i class="bi bi-person-badge text-success"></i><span id="ermHdrDokter">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermHdrNoRmWrap" title="Nomor Rekam Medis"><i class="bi bi-folder2-open text-primary"></i>RM: <span id="ermHdrNoRm">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermHdrNoRawatWrap" title="Nomor Rawat"><i class="bi bi-hash text-secondary"></i><span id="ermHdrNoRawat">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermHdrUmurWrap" title="Umur / Tanggal Lahir"><i class="bi bi-cake2 text-info"></i><span id="ermHdrUmur">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermHdrAlamatWrap" title="Alamat Pasien" style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span id="ermHdrAlamat" class="erm-meta-alamat-text">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermHdrPjawabWrap" title="Penanggung Jawab / Keluarga"><i class="bi bi-people-fill text-warning"></i>PJ: <span id="ermHdrPjawab">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermHdrDokterWrap" title="Dokter DPJP"><i class="bi bi-person-badge text-success"></i><span id="ermHdrDokter">-</span></span>
                         </div>
                     </div>
                 </div>
@@ -501,7 +511,7 @@
                         <i class="bi bi-shield-check" style="color: #00877a;"></i>
                         <span>SATUSEHAT</span>
                     </button>
-                    <button type="button" class="btn-close ms-1" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close ms-1" data-bs-dismiss="modal" aria-label="Close" title="Tutup (Esc)"></button>
                 </div>
             </div>
             <div class="modal-body">
@@ -864,8 +874,23 @@
             }
             if (pasien.tgl_lahir) {
                 const objUmur = hitungUmurDaftar(pasien.tgl_lahir, response.tgl_registrasi);
-                $('#ermHdrUmur').text(`${objUmur.tahun} Th ${objUmur.bulan} Bln ${objUmur.hari} Hr`);
-                $('#ermHdrUmurWrap').removeClass('d-none');
+                const umurStr = `${objUmur.tahun} Th ${objUmur.bulan} Bln ${objUmur.hari} Hr`;
+                const tglLahirStr = typeof formatTanggal === 'function' ? formatTanggal(pasien.tgl_lahir) : pasien.tgl_lahir;
+                $('#ermHdrUmur').text(`${umurStr} • ${tglLahirStr}`);
+                $('#ermHdrUmurWrap').attr('title', `Umur: ${umurStr} | Tgl. Lahir: ${tglLahirStr}`).removeClass('d-none');
+            } else {
+                $('#ermHdrUmurWrap').addClass('d-none');
+            }
+
+            // Alamat singkat (Desa & Kecamatan) + detail alamat lengkap saat disorot
+            const alamatInfo = typeof formatAlamatHeaderPasien === 'function'
+                ? formatAlamatHeaderPasien(pasien)
+                : { shortText: (pasien.alamat || '').toString().trim(), fullText: (pasien.alamat || '').toString().trim() };
+            if (alamatInfo.shortText) {
+                $('#ermHdrAlamat').text(alamatInfo.shortText);
+                $('#ermHdrAlamatWrap').attr('title', `Alamat Lengkap: ${alamatInfo.fullText}`).removeClass('d-none');
+            } else {
+                $('#ermHdrAlamatWrap').addClass('d-none');
             }
 
             // Nama Penanggung Jawab / Keluarga
@@ -1033,7 +1058,6 @@
                         badge.addClass('text-bg-success');
                         if (info.is_umum) {
                             badge.html(`<i class="bi bi-check-circle-fill me-1"></i>BPJS: ${statusKet}${kelas} &bull; Bisa Disarankan Pakai BPJS`);
-                            swalToast(`Pasien terdaftar UMUM, namun kepesertaan BPJS Kesehatan AKTIF${kelas} (dicek via ${sourceLabel}).`, 'info');
                         } else {
                             badge.html(`<i class="bi bi-check-circle-fill me-1"></i>BPJS: ${statusKet}${kelas}`);
                         }
@@ -1042,8 +1066,35 @@
                         badge.html(`<i class="bi bi-exclamation-circle-fill me-1"></i>BPJS: ${statusKet}`);
                     }
 
-                    renderModalPesertaBpjsData(p);
-                    $('#modalPesertaBpjs').modal('show');
+                    if (typeof showModalStatusBpjs === 'function') {
+                        showModalStatusBpjs(p, {
+                            is_umum: info.is_umum,
+                            sourceLabel: sourceLabel,
+                        });
+                    } else {
+                        const statusColor = isAktif ? '#16a34a' : '#dc2626';
+                        const infoUmumBanner = (isAktif && info.is_umum)
+                            ? `<div class="alert alert-info py-2 px-3 small text-start mb-2"><i class="bi bi-info-circle-fill me-1"></i>Pasien terdaftar <strong>UMUM</strong>, namun kepesertaan BPJS Kesehatan <strong>AKTIF</strong> (dicek via ${sourceLabel}).</div>`
+                            : '';
+
+                        Swal.fire({
+                            title: 'Status Kepesertaan BPJS Kesehatan',
+                            width: 540,
+                            html: `
+                                ${infoUmumBanner}
+                                <table class="table table-sm table-bordered text-start small mb-0">
+                                    <tr><th width="38%">Nama Peserta</th><td>${p.nama || '-'} (${p.sex === 'L' ? 'Laki-laki' : 'Perempuan'})</td></tr>
+                                    <tr><th>Status</th><td><strong style="color:${statusColor}">${statusKet}</strong></td></tr>
+                                    <tr><th>No. Kartu / NIK</th><td>${p.noKartu || '-'} / ${p.nik || '-'}</td></tr>
+                                    <tr><th>Hak Kelas</th><td>${p.hakKelas ? `${p.hakKelas.kode}. ${p.hakKelas.keterangan}` : '-'}</td></tr>
+                                    <tr><th>Jenis Peserta</th><td>${p.jenisPeserta ? `${p.jenisPeserta.kode}. ${p.jenisPeserta.keterangan}` : '-'}</td></tr>
+                                    <tr><th>Faskes Tingkat 1</th><td>${p.provUmum ? `${p.provUmum.kdProvider}. ${p.provUmum.nmProvider}` : '-'}</td></tr>
+                                    <tr><th>TMT / TAT</th><td>${p.tglTMT ? formatTanggal(p.tglTMT) : '-'} s/d ${p.tglTAT ? formatTanggal(p.tglTAT) : '-'}</td></tr>
+                                </table>
+                            `,
+                            confirmButtonText: 'Tutup',
+                        });
+                    }
                     return true;
                 }
                 return false;
@@ -1128,15 +1179,53 @@
         }
 
         function syncModalSoapAlergi(alergiVal) {
-            const val = (alergiVal || '').toString().trim();
+            const raw = (alergiVal === null || alergiVal === undefined) ? '' : String(alergiVal);
+            const val = raw.trim();
             const lower = val.toLowerCase();
-            if (val && val !== '-' && lower !== 'tidak ada' && lower !== 'tidak' && lower !== 'none') {
+            const hasAlergi = val && val !== '-' && lower !== 'tidak ada' && lower !== 'tidak' && lower !== 'none';
+
+            const $badge = $('#ermHdrAlergiBadge');
+            const $icon = $('#ermHdrAlergiIcon');
+            if (hasAlergi) {
                 $('#ermHdrAlergiText').text(val);
-                $('#ermHdrAlergiBadge').removeClass('d-none');
+                $badge.removeClass('d-none bg-light text-secondary border').addClass('text-bg-danger');
+                $icon.attr('class', 'bi bi-exclamation-triangle-fill me-1');
             } else {
-                $('#ermHdrAlergiText').text('');
-                $('#ermHdrAlergiBadge').addClass('d-none');
+                $('#ermHdrAlergiText').text('Tidak ada');
+                $badge.removeClass('d-none text-bg-danger').addClass('bg-light text-secondary border');
+                $icon.attr('class', 'bi bi-shield-check text-success me-1');
             }
+
+            // Sinkronkan juga ke bar Alergi di area Resep
+            const $resepInput = $('#resep_alergi_input');
+            if ($resepInput.length && !$resepInput.is(':focus')) {
+                $resepInput.val(val || '-');
+            }
+            const $resepBar = $('#resepAlergiBar');
+            if ($resepBar.length) {
+                if (hasAlergi) {
+                    $resepBar.removeClass('bg-light border-secondary-subtle').addClass('bg-danger-subtle border-danger');
+                    $('#resepAlergiLabel').removeClass('text-secondary').addClass('text-danger');
+                } else {
+                    $resepBar.removeClass('bg-danger-subtle border-danger').addClass('bg-light border-secondary-subtle');
+                    $('#resepAlergiLabel').removeClass('text-danger').addClass('text-secondary');
+                }
+            }
+        }
+
+        function focusInputAlergiResep() {
+            const isSoapTabActive = $('#tab-soap-pane').hasClass('active');
+            if (!isSoapTabActive) {
+                $('button[data-bs-target="#tab-soap-pane"]').tab('show');
+            }
+            setTimeout(() => {
+                const el = document.getElementById('resep_alergi_input');
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.focus();
+                    el.select();
+                }
+            }, isSoapTabActive ? 20 : 180);
         }
 
         // Sinkronisasi indikator tombol Detail Pasien secara realtime saat panel dibuka/ditutup
@@ -1161,7 +1250,9 @@
             }
             setDetailPasienButtonState(false);
             $('#ermHdrBpjsStatusBadge').addClass('d-none').text('');
+            $('#ermHdrAlamatWrap').addClass('d-none');
             $('#ermHdrPjawabWrap').addClass('d-none');
+            syncModalSoapAlergi('-');
         });
 
         // Auto-scroll active tab & update label konteks footer
