@@ -587,6 +587,16 @@ Route::middleware(['auth'])->group(function () {
 		Route::get('/print', [\App\Http\Controllers\RsiaKriteriaMasukNicuController::class, 'print'])->name('kriteria-masuk-nicu.print');
 	});
 
+	Route::prefix('kriteria-keluar-icu')->group(function () {
+		Route::get('/get', [\App\Http\Controllers\RsiaKriteriaKeluarIcuController::class, 'get'])->name('kriteria-keluar-icu.get');
+		Route::get('/tarik-data-awal', [\App\Http\Controllers\RsiaKriteriaKeluarIcuController::class, 'tarikDataAwal'])->name('kriteria-keluar-icu.tarik-data');
+		Route::post('/simpan', [\App\Http\Controllers\RsiaKriteriaKeluarIcuController::class, 'simpan'])->name('kriteria-keluar-icu.simpan');
+		Route::delete('/hapus', [\App\Http\Controllers\RsiaKriteriaKeluarIcuController::class, 'hapus'])->name('kriteria-keluar-icu.hapus');
+		Route::get('/print', [\App\Http\Controllers\RsiaKriteriaKeluarIcuController::class, 'print'])->name('kriteria-keluar-icu.print');
+		Route::get('/notifikasi-dokter', [\App\Http\Controllers\RsiaKriteriaKeluarIcuController::class, 'getNotifikasiDokter'])->name('kriteria-keluar-icu.notifikasi-dokter');
+		Route::post('/validasi-dokter/{id}', [\App\Http\Controllers\RsiaKriteriaKeluarIcuController::class, 'validasiDokter'])->name('kriteria-keluar-icu.validasi-dokter');
+	});
+
 	Route::prefix('transfusi-darah')->group(function () {
 		Route::get('/get', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'get'])->name('transfusi-darah.get');
 		Route::post('/kantong/simpan', [\App\Http\Controllers\RsiaMonitoringTransfusiDarahController::class, 'simpanKantong'])->name('transfusi-darah.kantong.simpan');

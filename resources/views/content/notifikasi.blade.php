@@ -4,6 +4,7 @@
 @include('content.lab.modal_hasil_permintaan_lab')
 @include('content.ranap.modal.modal_konfirmasi_transfusi_dpjp')
 @include('content.ranap.modal.modal_verif_asesmen_medis_dokter')
+@include('content.ranap.modal.modal_validasi_keluar_icu_dokter')
 
 <div class="position-fixed top-0 end-0 pt-3 pe-3 pb-3"
     style="z-index: 1000; margin-top: 50px; max-width: 360px; width: 100%;">
@@ -119,6 +120,36 @@
                         onclick="showModalVerifAsesmenMedis()">
                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                             <span id="textCountVerifAsmed">{{ $notification->getAsesmenMedisUnverifiedCount() }}</span>
+                        </span>
+                        Cek
+                    </button>
+                </div>
+            </div>
+            <button type="button" class="btn-close p-2" data-bs-dismiss="alert" aria-label="Close"
+                style="font-size: 0.65rem; top: 7px;"></button>
+        </div>
+    @endif
+
+    {{-- 4b. Alert Validasi Checklist Pasien Keluar ICU (RM 4Q1) --}}
+    @if($notification->getKriteriaKeluarIcuCount() > 0)
+        <div id="alertValidasiKeluarIcu"
+            class="alert alert-success alert-dismissible fade show shadow-sm border-start border-success border-3 p-2 mb-2 w-100"
+            role="alert"
+            style="background-color: rgba(209, 250, 229, 0.92) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 0.85rem;">
+
+            <div class="d-flex align-items-center justify-content-between pe-4">
+                <div class="d-flex align-items-center me-2">
+                    <i class="bi bi-box-arrow-right text-success me-2 fs-6"></i>
+                    <div class="text-dark">
+                        <span class="fw-bold">Keluar ICU!</span> Mohon validasi dokter.
+                    </div>
+                </div>
+
+                <div>
+                    <button type="button" class="btn btn-sm btn-success fw-bold px-2 py-05 text-white text-nowrap position-relative"
+                        onclick="showModalNotifikasiKeluarIcu()">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            <span id="textCountValidasiKeluarIcu">{{ $notification->getKriteriaKeluarIcuCount() }}</span>
                         </span>
                         Cek
                     </button>

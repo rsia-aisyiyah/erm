@@ -103,6 +103,7 @@
             #modalKriteriaMasukNicu .kmn-patient-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+
             #modalKriteriaMasukNicu .kmn-col-alamat {
                 grid-column: span 1;
             }
@@ -223,7 +224,8 @@
                                 CHECKLIST PASIEN MASUK NICU
                             </h5>
                             <span class="kmn-unit-pill">NICU</span>
-                            <span class="badge bg-light text-dark font-monospace" style="font-size:10.5px;">RM 4P3</span>
+                            <span class="badge bg-light text-dark font-monospace" style="font-size:10.5px;">RM
+                                4P3</span>
                         </div>
                         <small class="text-white-50" id="kmn_header_subinfo" style="font-size:11.5px;">
                             Memuat data pasien...
@@ -233,8 +235,8 @@
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     @if ($kmnCanAudit)
-                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold"
-                            onclick="kmnBukaAuditLog()" title="Riwayat Audit Perubahan Data NICU">
+                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold" onclick="kmnBukaAuditLog()"
+                            title="Riwayat Audit Perubahan Data NICU">
                             <i class="bi bi-shield-check me-1"></i> Log Audit
                         </button>
                     @endif
@@ -259,13 +261,16 @@
 
                     <!-- Toolbar Riwayat & Aksi Cepat -->
                     <div class="kmn-card">
-                        <div class="p-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2 bg-white">
+                        <div
+                            class="p-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2 bg-white">
                             <div class="d-flex align-items-center gap-2 flex-wrap flex-grow-1">
-                                <span class="badge bg-warning bg-opacity-10 text-warning-emphasis border border-warning-subtle fw-bold" style="font-size:11px;">
+                                <span
+                                    class="badge bg-warning bg-opacity-10 text-warning-emphasis border border-warning-subtle fw-bold"
+                                    style="font-size:11px;">
                                     <i class="bi bi-clock-history me-1"></i> Riwayat Pengajuan NICU
                                 </span>
-                                <select id="kmn_riwayat_select" class="form-select form-select-sm" style="max-width:360px;"
-                                    onchange="kmnPilihRiwayat(this.value)">
+                                <select id="kmn_riwayat_select" class="form-select form-select-sm"
+                                    style="max-width:360px;" onchange="kmnPilihRiwayat(this.value)">
                                     <option value="">-- Pengajuan Baru --</option>
                                 </select>
                                 <button type="button" class="btn btn-outline-primary btn-sm fw-semibold"
@@ -273,7 +278,8 @@
                                     <i class="bi bi-plus-circle me-1"></i> Baru
                                 </button>
                                 <button type="button" class="btn btn-primary btn-sm fw-semibold" id="kmn_btn_cetak_bar"
-                                    onclick="kmnCetakPdf()" disabled title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
+                                    onclick="kmnCetakPdf()" disabled
+                                    title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
                                     <i class="bi bi-printer-fill me-1"></i> Cetak RM 4P3
                                 </button>
                                 <button type="button" class="btn btn-outline-danger btn-sm fw-semibold d-none"
@@ -282,7 +288,8 @@
                                 </button>
                                 <span class="badge bg-secondary bg-opacity-10 text-secondary border d-none"
                                     id="kmn_hapus_locked_badge" style="font-size:10.5px;">
-                                    <i class="bi bi-lock-fill me-1"></i><span id="kmn_hapus_locked_text">Hanya pengisi yang dapat menghapus</span>
+                                    <i class="bi bi-lock-fill me-1"></i><span id="kmn_hapus_locked_text">Hanya pengisi
+                                        yang dapat menghapus</span>
                                 </span>
                             </div>
                             <div class="d-flex align-items-center gap-2">
@@ -301,7 +308,9 @@
                             <h6 class="kmn-card-title">
                                 <i class="bi bi-person-vcard-fill text-warning me-1"></i> Identitas Pasien
                             </h6>
-                            <span class="badge bg-warning bg-opacity-10 text-warning-emphasis border border-warning-subtle" style="font-size:11px;">
+                            <span
+                                class="badge bg-warning bg-opacity-10 text-warning-emphasis border border-warning-subtle"
+                                style="font-size:11px;">
                                 Unit Intensif: NICU (Neonatus Intensive Care Unit)
                             </span>
                         </div>
@@ -349,9 +358,6 @@
                                 <i class="bi bi-file-medical-fill text-warning me-1"></i>
                                 Pengajuan Masuk Ruang NICU
                             </h6>
-                            <small class="text-muted fw-semibold" style="font-size:11.5px;">
-                                Yth. Dokter Penanggung Jawab NICU: <strong class="text-dark" id="kmn_yth_dokter_pj">-</strong>
-                            </small>
                         </div>
                         <div class="p-3">
                             <div class="row g-3">
@@ -383,21 +389,23 @@
 
                             <div class="alert alert-light border mt-3 mb-3 py-2 px-3 small">
                                 <i class="bi bi-info-circle-fill text-warning me-1"></i>
-                                <em>Mohon Penatalaksanaan selanjutnya dapat dilakukan di ruang <strong>NICU</strong>.</em>
+                                <em>Mohon Penatalaksanaan selanjutnya dapat dilakukan di ruang
+                                    <strong>NICU</strong>.</em>
                             </div>
 
                             <!-- Tanda Tangan Atas: Dokter Pengaju & Pengisi Permohonan -->
                             <div class="p-3 rounded-3 border bg-light">
                                 <div class="row g-2 align-items-end">
                                     <div class="col-md-2 col-6">
-                                        <label for="kmn_tanggal" class="form-label small fw-semibold mb-1">Tanggal</label>
+                                        <label for="kmn_tanggal"
+                                            class="form-label small fw-semibold mb-1">Tanggal</label>
                                         <input type="date" id="kmn_tanggal" name="tanggal"
                                             class="form-control form-control-sm" value="{{ date('Y-m-d') }}">
                                     </div>
                                     <div class="col-md-2 col-6">
                                         <label for="kmn_jam" class="form-label small fw-semibold mb-1">Jam (WIB)</label>
-                                        <input type="time" id="kmn_jam" name="jam"
-                                            class="form-control form-control-sm" value="{{ date('H:i') }}">
+                                        <input type="time" id="kmn_jam" name="jam" class="form-control form-control-sm"
+                                            value="{{ date('H:i') }}">
                                     </div>
                                     <div class="col-md-4 col-12">
                                         <label for="kmn_kd_dokter_pengaju" class="form-label small fw-semibold mb-1">
@@ -455,10 +463,12 @@
                                                     <div class="mb-3">
                                                         <div class="kmn-subgrp-hdr">
                                                             <span>
-                                                                <i class="bi {{ $kmnGroupIcons[$grpName] ?? 'bi-check2-square' }} me-1"></i>
+                                                                <i
+                                                                    class="bi {{ $kmnGroupIcons[$grpName] ?? 'bi-check2-square' }} me-1"></i>
                                                                 {{ $grpName }}
                                                             </span>
-                                                            <span class="badge bg-white text-warning-emphasis border">{{ count($grpItems) }}</span>
+                                                            <span
+                                                                class="badge bg-white text-warning-emphasis border">{{ count($grpItems) }}</span>
                                                         </div>
                                                         @foreach ($grpItems as $item)
                                                             <label class="kmn-check-item" for="kmn_chk_{{ $item['kode_kriteria'] }}">
@@ -467,7 +477,8 @@
                                                                     data-kelompok="{{ $item['kelompok'] }}"
                                                                     value="{{ $item['kode_kriteria'] }}"
                                                                     onchange="kmnUpdateCheckState()">
-                                                                <span class="small text-dark" style="font-size:12.2px;line-height:1.38;">
+                                                                <span class="small text-dark"
+                                                                    style="font-size:12.2px;line-height:1.38;">
                                                                     {{ $item['uraian_kriteria'] }}
                                                                 </span>
                                                             </label>
@@ -498,7 +509,8 @@
                         <div class="p-3">
                             <div class="mb-3">
                                 <label for="kmn_keterangan" class="form-label fw-bold small mb-1">
-                                    Keterangan <span class="text-muted fw-normal">(Catatan klinis / instruksi DPJP Intensif)</span>
+                                    Keterangan <span class="text-muted fw-normal">(Catatan klinis / instruksi DPJP
+                                        Intensif)</span>
                                 </label>
                                 <textarea id="kmn_keterangan" name="keterangan" rows="3"
                                     class="form-control form-control-sm"
@@ -550,10 +562,11 @@
             </div>
 
             <!-- Footer Modal -->
-            <div class="modal-footer bg-white border-top py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div
+                class="modal-footer bg-white border-top py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <small class="text-muted" style="font-size:11px;">
                     <i class="bi bi-info-circle me-1"></i>
-                    Checklist minimal 1 kriteria wajib dipilih. Seluruh transaksi tercatat otomatis di Audit Log.
+                    Checklist minimal 1 kriteria wajib dipilih.
                 </small>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">

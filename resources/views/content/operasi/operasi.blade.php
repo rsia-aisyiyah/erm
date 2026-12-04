@@ -370,6 +370,29 @@
                         const safeNoRawat = (item.no_rawat || '').replace(/'/g, "\\'");
                         const safeTanggal = (item.tanggal || '').replace(/'/g, "\\'");
 
+                        // Kategori unit intensif otomatis berdasarkan usia pasien (NICU 0-28 hr, PICU 29 hr-<17 th, ICU >=17 th)
+                        let unitIntensifOp = null;
+                        if (pasien.tgl_lahir && !String(pasien.tgl_lahir).startsWith('0000')) {
+                            const pDob = String(pasien.tgl_lahir).slice(0, 10).split('-').map(Number);
+                            if (pDob.length === 3 && pDob[0] > 1900) {
+                                const dobDate = new Date(pDob[0], pDob[1] - 1, pDob[2]);
+                                const nowD = new Date();
+                                const todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+                                const diffDaysOp = Math.max(0, Math.floor((todayD - dobDate) / 86400000));
+                                if (diffDaysOp <= 28) {
+                                    unitIntensifOp = 'NICU';
+                                } else {
+                                    let yrsOp = todayD.getFullYear() - dobDate.getFullYear();
+                                    const mOp = todayD.getMonth() - dobDate.getMonth();
+                                    if (mOp < 0 || (mOp === 0 && todayD.getDate() < dobDate.getDate())) yrsOp--;
+                                    unitIntensifOp = yrsOp < 17 ? 'PICU' : 'ICU';
+                                }
+                            }
+                        }
+                        const opIcuOk = !unitIntensifOp || unitIntensifOp === 'ICU';
+                        const opPicuOk = !unitIntensifOp || unitIntensifOp === 'PICU';
+                        const opNicuOk = !unitIntensifOp || unitIntensifOp === 'NICU';
+
                         const tr = `
                                     <tr>
                                         <td class="text-center font-monospace">${idx + 1}</td>
@@ -419,13 +442,13 @@
                                                 <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalMonitoringTransfusi('${safeNoRawat}')" title="Monitoring Transfusi Darah (RM.60)">
                                                     <i class="bi bi-droplet-half"></i> Transfusi
                                                 </button>
-                                                <button type="button" class="btn btn-outline-warning text-dark btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalKriteriaMasukIcu('${safeNoRawat}')" title="Kriteria Pasien Masuk ICU (RM 4P1)">
+                                                <button type="button" class="btn btn-outline-warning text-dark btn-sm py-1 px-2 text-nowrap shadow-none ${opIcuOk ? '' : 'opacity-50'}" style="font-size: 11px;" ${opIcuOk ? `onclick="showModalKriteriaMasukIcu('${safeNoRawat}')"` : 'disabled'} title="${opIcuOk ? 'Kriteria Pasien Masuk ICU (RM 4P1)' : 'Khusus pasien usia ≥ 17 tahun (pasien ini ' + unitIntensifOp + ')'}">
                                                     <i class="bi bi-hospital-fill"></i> Kriteria ICU
                                                 </button>
-                                                <button type="button" class="btn btn-outline-info text-dark btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalKriteriaMasukPicu('${safeNoRawat}')" title="Checklist Pasien Masuk PICU (RM 4P2)">
+                                                <button type="button" class="btn btn-outline-info text-dark btn-sm py-1 px-2 text-nowrap shadow-none ${opPicuOk ? '' : 'opacity-50'}" style="font-size: 11px;" ${opPicuOk ? `onclick="showModalKriteriaMasukPicu('${safeNoRawat}')"` : 'disabled'} title="${opPicuOk ? 'Checklist Pasien Masuk PICU (RM 4P2)' : 'Khusus pasien usia 29 hari – <17 tahun (pasien ini ' + unitIntensifOp + ')'}">
                                                     <i class="bi bi-heart-pulse-fill"></i> Kriteria PICU
                                                 </button>
-                                                <button type="button" class="btn btn-outline-secondary text-dark btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalKriteriaMasukNicu('${safeNoRawat}')" title="Checklist Pasien Masuk NICU (RM 4P3)">
+                                                <button type="button" class="btn btn-outline-secondary text-dark btn-sm py-1 px-2 text-nowrap shadow-none ${opNicuOk ? '' : 'opacity-50'}" style="font-size: 11px;" ${opNicuOk ? `onclick="showModalKriteriaMasukNicu('${safeNoRawat}')"` : 'disabled'} title="${opNicuOk ? 'Checklist Pasien Masuk NICU (RM 4P3)' : 'Khusus pasien usia 0 – 28 hari (pasien ini ' + unitIntensifOp + ')'}">
                                                     <i class="bi bi-bandaid-fill text-warning"></i> Kriteria NICU
                                                 </button>
                                                 ${hasLaporan ? `

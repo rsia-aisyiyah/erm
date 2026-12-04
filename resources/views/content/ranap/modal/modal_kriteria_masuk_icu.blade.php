@@ -1309,10 +1309,17 @@
             }
 
             function kmiBukaAuditLog() {
+                if (typeof window.ERM_CAN_ACCESS_AUDIT !== 'undefined' && !window.ERM_CAN_ACCESS_AUDIT) {
+                    Swal.fire('Akses Ditolak', 'Anda tidak memiliki hak akses untuk melihat Audit Log.', 'warning');
+                    return;
+                }
                 if (typeof window.showAuditLog === 'function') {
                     window.showAuditLog({
                         no_rawat: kmiState.noRawat,
-                        table: 'rsia_kriteria_masuk_icu',
+                        table: ['rsia_kriteria_masuk_icu', 'rsia_kriteria_masuk_icu_detail'],
+                    }, {
+                        no_rawat: kmiState.noRawat,
+                        title: 'Log Audit Kriteria Pasien Masuk ICU (RM 4P1)',
                     });
                 } else {
                     Swal.fire('Info', 'Komponen Audit Log belum termuat di halaman ini.', 'info');

@@ -254,19 +254,59 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                 return typeof cekList === 'function' ? cekList(val) : '<i class="bi bi-check-circle text-success ms-1"></i>';
             }
 
+            function resolveUnitIntensifByAge(tglLahir, umurDaftar, sttsUmur) {
+                if (tglLahir && !String(tglLahir).startsWith('0000')) {
+                    const parts = String(tglLahir).slice(0, 10).split('-').map(Number);
+                    if (parts.length === 3 && parts[0] > 1900 && parts[1] >= 1 && parts[2] >= 1) {
+                        const dob = new Date(parts[0], parts[1] - 1, parts[2]);
+                        const now = new Date();
+                        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                        if (!isNaN(dob.getTime())) {
+                            const diffDays = Math.max(0, Math.floor((today - dob) / 86400000));
+                            if (diffDays <= 28) return 'NICU';
+
+                            let years = today.getFullYear() - dob.getFullYear();
+                            const mDiff = today.getMonth() - dob.getMonth();
+                            if (mDiff < 0 || (mDiff === 0 && today.getDate() < dob.getDate())) {
+                                years--;
+                            }
+                            return years < 17 ? 'PICU' : 'ICU';
+                        }
+                    }
+                }
+
+                const umur = parseInt(umurDaftar, 10);
+                const stts = String(sttsUmur || '').trim();
+                if (!isNaN(umur) && stts) {
+                    if (stts === 'Hr') return umur <= 28 ? 'NICU' : 'PICU';
+                    if (stts === 'Bl') return 'PICU';
+                    if (stts === 'Th') return umur < 17 ? 'PICU' : 'ICU';
+                }
+                return null;
+            }
+
             function renderMenuItem(item, isDirect) {
                 if (!item || item.show === false) return '';
                 if (item.rawHtml) return item.rawHtml;
 
+                const isDisabled = !!item.disabled;
                 const linkClass = isDirect
-                    ? `dropdown-item ranap-stage-direct ${item.className || ''}`.trim()
-                    : `dropdown-item py-1 ${item.className || ''}`.trim();
+                    ? `dropdown-item ranap-stage-direct ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`.trim()
+                    : `dropdown-item py-1 ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`.trim();
                 const iconHtml = item.icon ? `<i class="${item.icon}${isDirect ? '' : ' me-1'}"></i>` : '';
                 const checkHtml = item.checked !== undefined ? ` ${renderCheckIcon(item.checked, item.altCheckIcon)}` : '';
+                const badgeHtml = item.badgeText
+                    ? `<span class="badge ${item.badgeClass || 'bg-light text-secondary border'} ms-auto" style="font-size:9px;">${item.badgeText}</span>`
+                    : '';
                 const attrs = item.extraAttrs ? ` ${item.extraAttrs}` : '';
                 const labelHtml = isDirect ? `<span>${item.label}${checkHtml}</span>` : `${item.label}${checkHtml}`;
 
-                return `<li><a class="${linkClass}" href="javascript:void(0)" onclick="${item.onclick}"${attrs}>${iconHtml}${labelHtml}</a></li>`;
+                if (isDisabled) {
+                    const tip = item.disabledTitle ? ` title="${String(item.disabledTitle).replace(/"/g, '&quot;')}"` : '';
+                    return `<li${tip} style="cursor:not-allowed;"><a class="${linkClass}" href="javascript:void(0)" aria-disabled="true" tabindex="-1" style="pointer-events:none;"${attrs}>${iconHtml}${labelHtml}${badgeHtml}</a></li>`;
+                }
+
+                return `<li><a class="${linkClass}" href="javascript:void(0)" onclick="${item.onclick}"${attrs}>${iconHtml}${labelHtml}${badgeHtml}</a></li>`;
             }
 
             /**
@@ -276,7 +316,10 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
              * diinginkan atau di array `direct` untuk menu langsung 1 klik!
              */
             function getConfig(ctx) {
-                const { data, row, noRawat, noRm, kdSps, isDokter } = ctx;
+                const { data, row, noRawat, noRm, kdSps, isDokter, unitIntensif } = ctx;
+                const isIcuEligible = !unitIntensif || unitIntensif === 'ICU';
+                const isPicuEligible = !unitIntensif || unitIntensif === 'PICU';
+                const isNicuEligible = !unitIntensif || unitIntensif === 'NICU';
 
                 return {
                     // 1) TOMBOL CEPAT PALING ATAS
@@ -516,16 +559,37 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     label: 'Kriteria Masuk ICU (RM 4P1)',
                                     icon: 'bi bi-hospital-fill text-danger',
                                     onclick: `showModalKriteriaMasukIcu('${noRawat}')`,
+                                    disabled: !isIcuEligible,
+                                    disabledTitle: `Khusus pasien usia ≥ 17 tahun (pasien ini kategori ${unitIntensif})`,
+                                    badgeText: unitIntensif ? (isIcuEligible ? 'Sesuai Usia' : '≥17 Th') : '',
+                                    badgeClass: isIcuEligible ? 'bg-danger-subtle text-danger border border-danger-subtle' : 'bg-light text-secondary border',
                                 },
                                 {
                                     label: 'Kriteria Masuk PICU (RM 4P2)',
                                     icon: 'bi bi-heart-pulse-fill text-info',
                                     onclick: `showModalKriteriaMasukPicu('${noRawat}')`,
+                                    disabled: !isPicuEligible,
+                                    disabledTitle: `Khusus pasien usia 29 hari – <17 tahun (pasien ini kategori ${unitIntensif})`,
+                                    badgeText: unitIntensif ? (isPicuEligible ? 'Sesuai Usia' : '29 Hr–<17 Th') : '',
+                                    badgeClass: isPicuEligible ? 'bg-info-subtle text-info border border-info-subtle' : 'bg-light text-secondary border',
                                 },
                                 {
                                     label: 'Kriteria Masuk NICU (RM 4P3)',
                                     icon: 'bi bi-bandaid-fill text-warning',
                                     onclick: `showModalKriteriaMasukNicu('${noRawat}')`,
+                                    disabled: !isNicuEligible,
+                                    disabledTitle: `Khusus pasien usia 0 – 28 hari (pasien ini kategori ${unitIntensif})`,
+                                    badgeText: unitIntensif ? (isNicuEligible ? 'Sesuai Usia' : '0–28 Hr') : '',
+                                    badgeClass: isNicuEligible ? 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' : 'bg-light text-secondary border',
+                                },
+                                {
+                                    label: 'Checklist Keluar ICU (RM 4Q1)',
+                                    icon: 'bi bi-box-arrow-right text-success',
+                                    onclick: `showModalKriteriaKeluarIcu('${noRawat}')`,
+                                    disabled: !isIcuEligible,
+                                    disabledTitle: `Khusus pasien ICU usia ≥ 17 tahun (pasien ini kategori ${unitIntensif})`,
+                                    badgeText: unitIntensif ? (isIcuEligible ? 'ICU' : '≥17 Th') : '',
+                                    badgeClass: isIcuEligible ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-light text-secondary border',
                                 },
                                 {
                                     label: 'Permintaan Resep Pulang',
@@ -571,6 +635,9 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
             }
 
             function buildMenuHtml(data, row) {
+                const tglLahir = data.pasien?.tgl_lahir || row.pasien?.tgl_lahir || row.reg_periksa?.pasien?.tgl_lahir || '';
+                const umurDaftar = data.umurdaftar ?? row.reg_periksa?.umurdaftar;
+                const sttsUmur = data.sttsumur ?? row.reg_periksa?.sttsumur;
                 const ctx = {
                     data,
                     row,
@@ -578,6 +645,7 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                     noRm: data.no_rkm_medis,
                     kdSps: row.reg_periksa?.dokter?.kd_sps,
                     isDokter: userDepartemen,
+                    unitIntensif: resolveUnitIntensifByAge(tglLahir, umurDaftar, sttsUmur),
                 };
 
                 const cfg = getConfig(ctx);

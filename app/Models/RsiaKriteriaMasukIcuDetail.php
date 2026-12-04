@@ -36,6 +36,11 @@ class RsiaKriteriaMasukIcuDetail extends Model
         return 'KRITERIA_MASUK_ICU_DETAIL';
     }
 
+    protected function getAuditNoRawat(): ?string
+    {
+        return $this->header?->no_rawat;
+    }
+
     protected function getAuditNoRm(): ?string
     {
         return $this->header?->regPeriksa?->no_rkm_medis;

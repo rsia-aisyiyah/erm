@@ -9,6 +9,7 @@ use App\Models\Dokter;
 use App\Models\PemeriksaanRanap;
 use App\Models\PermintaanLab;
 use App\Models\RsiaHasilKritis;
+use App\Models\RsiaKriteriaKeluarIcu;
 use App\Models\RsiaTransfusiDarah;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
@@ -175,5 +176,47 @@ class NotificationService
         return $countFor(AsesmenMedisIgd::class)
             + $countFor(AsesmenMedisAnak::class)
             + $countFor(AsesmenMedisRanapKandungan::class);
+    }
+
+    /**
+     * Hitung jumlah Checklist Pasien Keluar ICU (RM 4Q1) yang belum divalidasi oleh Dokter PJ ICU / DPJP login.
+     */
+    public function getKriteriaKeluarIcuCount(): int
+    {
+        if (!Auth::check() || !session()->has('pegawai')) {
+            return 0;
+        }
+
+        if (!Schema::hasTable('rsia_kriteria_keluar_icu')) {
+            return 0;
+        }
+
+        $pegawai = session()->get('pegawai');
+        $nik = trim((string) ($pegawai->nik ?? ''));
+        if ($nik === '') {
+            return 0;
+        }
+
+        $isDokter = !empty($pegawai->dokter) || Dokter::where('kd_dokter', $nik)->exists();
+        if (!$isDokter) {
+            return 0;
+        }
+
+        return RsiaKriteriaKeluarIcu::where(function ($q) {
+                $q->whereNull('status_validasi_dokter')
+                  ->orWhere('status_validasi_dokter', '!=', 'Telah Divalidasi Dokter');
+            })
+            ->where(function ($q) use ($nik) {
+                $q->where('kd_dokter_pj', $nik)
+                  ->orWhere(function ($sub) use ($nik) {
+                      $sub->where(function ($empty) {
+                              $empty->whereNull('kd_dokter_pj')->orWhere('kd_dokter_pj', '');
+                          })
+                          ->whereHas('regPeriksa', function ($reg) use ($nik) {
+                              $reg->where('kd_dokter', $nik);
+                          });
+                  });
+            })
+            ->count();
     }
 }

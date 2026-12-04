@@ -63,6 +63,30 @@
         line-height: 1.45;
     }
 
+    #modalChangelogErm .erm-cl-module {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #f8fafc;
+        padding: 10px 12px 6px 12px;
+        margin-bottom: 10px;
+    }
+
+    #modalChangelogErm .erm-cl-module:last-child {
+        margin-bottom: 0;
+    }
+
+    #modalChangelogErm .erm-cl-module-hdr {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #1e3a8a;
+        padding-bottom: 5px;
+        margin-bottom: 7px;
+        border-bottom: 1px dashed #cbd5e1;
+    }
+
     #modalChangelogErm .erm-cl-filter-btn {
         font-size: 11.5px;
         border-radius: 999px;
@@ -141,6 +165,7 @@
                     @forelse ($releases as $idx => $rel)
                         @php
                             $relType = strtolower($rel['type'] ?? 'patch');
+                            $modules = $rel['modules'] ?? [];
                             $changes = $rel['changes'] ?? [];
                             $tglFormatted = !empty($rel['date']) ? date('d M Y', strtotime($rel['date'])) : '-';
                         @endphp
@@ -164,43 +189,94 @@
                                 </div>
                             @endif
 
-                            @if (!empty($changes['added']))
-                                <div class="erm-cl-group" data-category="added">
-                                    <div class="erm-cl-group-title text-primary">
-                                        <i class="bi bi-plus-circle-fill"></i> Fitur Baru
-                                    </div>
-                                    <ul class="erm-cl-list">
-                                        @foreach ($changes['added'] as $item)
-                                            <li>{{ $item }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
+                            @if (!empty($modules))
+                                @foreach ($modules as $mod)
+                                    @php $modChanges = $mod['changes'] ?? []; @endphp
+                                    <div class="erm-cl-module">
+                                        <div class="erm-cl-module-hdr">
+                                            <i class="bi {{ $mod['icon'] ?? 'bi-layers-fill' }}"></i>
+                                            <span>{{ $mod['name'] ?? 'Umum' }}</span>
+                                        </div>
 
-                            @if (!empty($changes['improved']))
-                                <div class="erm-cl-group" data-category="improved">
-                                    <div class="erm-cl-group-title text-info">
-                                        <i class="bi bi-arrow-up-circle-fill"></i> Peningkatan
-                                    </div>
-                                    <ul class="erm-cl-list">
-                                        @foreach ($changes['improved'] as $item)
-                                            <li>{{ $item }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
+                                        @if (!empty($modChanges['added']))
+                                            <div class="erm-cl-group" data-category="added">
+                                                <div class="erm-cl-group-title text-primary">
+                                                    <i class="bi bi-plus-circle-fill"></i> Fitur Baru
+                                                </div>
+                                                <ul class="erm-cl-list">
+                                                    @foreach ($modChanges['added'] as $item)
+                                                        <li>{{ $item }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+                                        @endif
 
-                            @if (!empty($changes['fixed']))
-                                <div class="erm-cl-group" data-category="fixed">
-                                    <div class="erm-cl-group-title text-success">
-                                        <i class="bi bi-check-circle-fill"></i> Perbaikan Bug
+                                        @if (!empty($modChanges['improved']))
+                                            <div class="erm-cl-group" data-category="improved">
+                                                <div class="erm-cl-group-title text-info">
+                                                    <i class="bi bi-arrow-up-circle-fill"></i> Peningkatan
+                                                </div>
+                                                <ul class="erm-cl-list">
+                                                    @foreach ($modChanges['improved'] as $item)
+                                                        <li>{{ $item }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+                                        @endif
+
+                                        @if (!empty($modChanges['fixed']))
+                                            <div class="erm-cl-group" data-category="fixed">
+                                                <div class="erm-cl-group-title text-success">
+                                                    <i class="bi bi-check-circle-fill"></i> Perbaikan Bug
+                                                </div>
+                                                <ul class="erm-cl-list mb-0">
+                                                    @foreach ($modChanges['fixed'] as $item)
+                                                        <li>{{ $item }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+                                        @endif
                                     </div>
-                                    <ul class="erm-cl-list mb-0">
-                                        @foreach ($changes['fixed'] as $item)
-                                            <li>{{ $item }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
+                                @endforeach
+                            @else
+                                @if (!empty($changes['added']))
+                                    <div class="erm-cl-group" data-category="added">
+                                        <div class="erm-cl-group-title text-primary">
+                                            <i class="bi bi-plus-circle-fill"></i> Fitur Baru
+                                        </div>
+                                        <ul class="erm-cl-list">
+                                            @foreach ($changes['added'] as $item)
+                                                <li>{{ $item }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
+                                @if (!empty($changes['improved']))
+                                    <div class="erm-cl-group" data-category="improved">
+                                        <div class="erm-cl-group-title text-info">
+                                            <i class="bi bi-arrow-up-circle-fill"></i> Peningkatan
+                                        </div>
+                                        <ul class="erm-cl-list">
+                                            @foreach ($changes['improved'] as $item)
+                                                <li>{{ $item }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
+                                @if (!empty($changes['fixed']))
+                                    <div class="erm-cl-group" data-category="fixed">
+                                        <div class="erm-cl-group-title text-success">
+                                            <i class="bi bi-check-circle-fill"></i> Perbaikan Bug
+                                        </div>
+                                        <ul class="erm-cl-list mb-0">
+                                            @foreach ($changes['fixed'] as $item)
+                                                <li>{{ $item }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
                             @endif
                         </div>
                     @empty
@@ -272,6 +348,10 @@
                             const match = filter === 'all' || grp.getAttribute('data-category') === filter;
                             grp.classList.toggle('d-none', !match);
                             if (match) visibleGroups++;
+                        });
+                        card.querySelectorAll('.erm-cl-module').forEach(modBox => {
+                            const hasVisible = modBox.querySelectorAll('.erm-cl-group:not(.d-none)').length > 0;
+                            modBox.classList.toggle('d-none', !hasVisible);
                         });
                         card.classList.toggle('d-none', visibleGroups === 0);
                     });
