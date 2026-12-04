@@ -412,6 +412,16 @@ Cara mudah menambah item menu baru:
                                     onclick: `showModalKriteriaMasukIcu('${noRawat}')`,
                                 },
                                 {
+                                    label: 'Kriteria Masuk PICU (RM 4P2)',
+                                    icon: 'bi bi-heart-pulse-fill text-info',
+                                    onclick: `showModalKriteriaMasukPicu('${noRawat}')`,
+                                },
+                                {
+                                    label: 'Kriteria Masuk NICU (RM 4P3)',
+                                    icon: 'bi bi-bandaid-fill text-warning',
+                                    onclick: `showModalKriteriaMasukNicu('${noRawat}')`,
+                                },
+                                {
                                     label: 'Lepas Tautan Triase Pre-Reg',
                                     icon: 'bi bi-link-45deg text-danger',
                                     className: 'text-danger',

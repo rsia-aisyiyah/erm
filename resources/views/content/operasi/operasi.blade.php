@@ -142,6 +142,8 @@
     @include('content.ranap.modal.modal_asesmen_pra_anestesi')
     @include('content.ranap.modal.modal_laporan_tindakan_anestesi')
     @include('content.ranap.modal.modal_kriteria_masuk_icu')
+    @include('content.ranap.modal.modal_kriteria_masuk_picu')
+    @include('content.ranap.modal.modal_kriteria_masuk_nicu')
     @include('content.ranap.modal.modal_monitoring_transfusi_darah')
     @include('content.ranap.modal.modal_audit_log')
 @endsection
@@ -419,6 +421,12 @@
                                                 </button>
                                                 <button type="button" class="btn btn-outline-warning text-dark btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalKriteriaMasukIcu('${safeNoRawat}')" title="Kriteria Pasien Masuk ICU (RM 4P1)">
                                                     <i class="bi bi-hospital-fill"></i> Kriteria ICU
+                                                </button>
+                                                <button type="button" class="btn btn-outline-info text-dark btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalKriteriaMasukPicu('${safeNoRawat}')" title="Checklist Pasien Masuk PICU (RM 4P2)">
+                                                    <i class="bi bi-heart-pulse-fill"></i> Kriteria PICU
+                                                </button>
+                                                <button type="button" class="btn btn-outline-secondary text-dark btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalKriteriaMasukNicu('${safeNoRawat}')" title="Checklist Pasien Masuk NICU (RM 4P3)">
+                                                    <i class="bi bi-bandaid-fill text-warning"></i> Kriteria NICU
                                                 </button>
                                                 ${hasLaporan ? `
                                                             <a href="{{ url('/operasi/laporan/cetak') }}/${encodeURIComponent(safeNoRawat.replace(/\//g, '-'))}" target="_blank" class="btn btn-outline-secondary btn-sm py-1 px-2 shadow-none" style="font-size: 11px;" title="Cetak Laporan Operasi PDF">

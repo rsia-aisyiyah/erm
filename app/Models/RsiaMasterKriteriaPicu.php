@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Models;
+
+use App\Traits\AuditTrail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class RsiaMasterKriteriaPicu extends Model
+{
+    use HasFactory, AuditTrail;
+
+    protected $table = 'rsia_master_kriteria_picu';
+    protected $primaryKey = 'id';
+    public $incrementing = true;
+    protected $keyType = 'int';
+
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'urutan' => 'integer',
+        'is_active' => 'boolean',
+    ];
+
+    protected function getAuditKeys(): array
+    {
+        return [
+            'id' => $this->id,
+            'kode_kriteria' => $this->kode_kriteria,
+        ];
+    }
+
+    protected function getAuditModule(): string
+    {
+        return 'MASTER_KRITERIA_MASUK_PICU';
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function scopeOrdered($query)
+    {
+        return $query->orderByRaw("FIELD(kelompok, 'MAYOR', 'MINOR')")
+            ->orderBy('urutan', 'asc')
+            ->orderBy('id', 'asc');
+    }
+
+    public function details(): HasMany
+    {
+        return $this->hasMany(RsiaKriteriaMasukPicuDetail::class, 'master_kriteria_id', 'id');
+    }
+}

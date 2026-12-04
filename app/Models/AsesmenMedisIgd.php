@@ -32,4 +32,10 @@ class AsesmenMedisIgd extends Model
     {
         return $this->hasOne(RsiaPenilaianMedisIgd::class, 'no_rawat', 'no_rawat');
     }
+
+    function verifikasi()
+    {
+        return $this->hasOne(RsiaVerifAsesmenMedis::class, 'no_rawat', 'no_rawat')
+            ->where('jenis_asesmen', RsiaVerifAsesmenMedis::JENIS_IGD);
+    }
 }

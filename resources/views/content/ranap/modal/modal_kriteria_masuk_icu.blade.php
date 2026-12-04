@@ -350,10 +350,12 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <button type="button" class="btn btn-outline-light btn-sm fw-semibold"
-                        onclick="kmiBukaAuditLog()" title="Riwayat Audit Perubahan Data">
-                        <i class="bi bi-shield-check me-1"></i> Log Audit
-                    </button>
+                    @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
+                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold"
+                            onclick="kmiBukaAuditLog()" title="Riwayat Audit Perubahan Data">
+                            <i class="bi bi-shield-check me-1"></i> Log Audit
+                        </button>
+                    @endif
                     <button type="button" class="btn btn-light btn-sm fw-bold text-dark" id="kmi_btn_cetak"
                         onclick="kmiCetakPdf()" disabled title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
                         <i class="bi bi-printer-fill me-1 text-primary"></i> Cetak Dokumen

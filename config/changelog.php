@@ -17,9 +17,9 @@ return [
       0 => 
       array (
         'version' => '2.4.2',
-        'date' => '2026-12-03',
+        'date' => '2026-12-04',
         'type' => 'patch',
-        'title' => 'Laporan Tindakan Anestesi (RM 15), Penyempurnaan SOAP Poliklinik/Ranap, Riwayat Operasi & Shortcut Keyboard',
+        'title' => 'Laporan Tindakan Anestesi (RM 15), Dashboard Audit Log, Kriteria Masuk ICU/PICU/NICU & Verifikasi Asesmen Medis Dokter',
         'changes' => 
         array (
           'added' => 
@@ -31,6 +31,9 @@ return [
             4 => 'Fitur Cetak Grafik Tanda Vital (PDF) format A4 landscape dengan grafik SVG dual-axis, tabel tanggal & waktu pengisian tanpa kolom petugas, serta kolom tanda tangan Dokter DPJP.',
             5 => 'Viewer Full Screen interaktif untuk gambar Radiologi (zoom, putar, geser, native fullscreen, tutup dengan Esc).',
             6 => 'Tautan cepat Aplikasi Terkait di sidebar menuju DMS (/dms) dan RSIAP V2 (/rsiap-v2) yang mengikuti origin/host URL aktif secara dinamis.',
+            7 => 'Dashboard Analisis & Log Audit ERM (/audit-log) lengkap dengan KPI, grafik tren & distribusi jam, deteksi anomali, diff viewer, export CSV, serta hak akses dinamis khusus IT & Rekam Medis (tanpa bypass Direksi) dan proteksi tombol audit di seluruh modal klinis.',
+            8 => 'Form modal & cetak PDF resmi Kriteria Pasien Masuk ICU (RM 4P1), Checklist Masuk PICU (RM 4P2 — Kriteria Mayor/Minor & kesimpulan prioritas), serta Checklist Masuk NICU (RM 4P3 — 6 kategori 3 kolom) dengan auto-tarik CPPT terakhir & diagnosis asesmen, default PJ dinamis, dan Audit Log (akses dari Ranap, UGD, & Kamar Operasi).',
+            9 => 'Notifikasi floating & daftar Verifikasi/Tanda Tangan Elektronik Dokter untuk Asesmen Medis UGD, Ranap Anak, dan Ranap Ibu/Kandungan (tabel rsia_verif_asesmen_medis) lengkap dengan tampilan detail asesmen, pencatatan waktu verifikasi, dan Audit Log.',
           ),
           'improved' => 
           array (

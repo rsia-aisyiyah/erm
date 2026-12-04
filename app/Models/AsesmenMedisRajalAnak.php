@@ -21,4 +21,10 @@ class AsesmenMedisRajalAnak extends Model
     {
         return $this->belongsTo(Dokter::class, 'kd_dokter', 'kd_dokter');
     }
+
+    function verifikasi()
+    {
+        return $this->hasOne(RsiaVerifAsesmenMedis::class, 'no_rawat', 'no_rawat')
+            ->where('jenis_asesmen', RsiaVerifAsesmenMedis::JENIS_RALAN_ANAK);
+    }
 }

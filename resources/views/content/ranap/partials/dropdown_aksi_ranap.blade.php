@@ -518,6 +518,16 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     onclick: `showModalKriteriaMasukIcu('${noRawat}')`,
                                 },
                                 {
+                                    label: 'Kriteria Masuk PICU (RM 4P2)',
+                                    icon: 'bi bi-heart-pulse-fill text-info',
+                                    onclick: `showModalKriteriaMasukPicu('${noRawat}')`,
+                                },
+                                {
+                                    label: 'Kriteria Masuk NICU (RM 4P3)',
+                                    icon: 'bi bi-bandaid-fill text-warning',
+                                    onclick: `showModalKriteriaMasukNicu('${noRawat}')`,
+                                },
+                                {
                                     label: 'Permintaan Resep Pulang',
                                     icon: 'bi bi-prescription2 text-primary',
                                     onclick: `bukaModalPermintaanResepPulang('${noRawat}')`,

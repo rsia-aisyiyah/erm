@@ -2,7 +2,7 @@
 
 Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengikuti format [Semantic Versioning](https://semver.org/).
 
-## [v2.4.2] - 2026-12-03 (PATCH) — Laporan Tindakan Anestesi (RM 15), Penyempurnaan SOAP Poliklinik/Ranap, Riwayat Operasi & Shortcut Keyboard
+## [v2.4.2] - 2026-12-04 (PATCH) — Laporan Tindakan Anestesi (RM 15), Dashboard Audit Log, Kriteria Masuk ICU/PICU/NICU & Verifikasi Asesmen Medis Dokter
 
 ### Fitur Baru
 - Modul Laporan Tindakan Anestesi (RM 15) dengan grafik pemantauan 5 menit intra-operatif & ruang pemulihan, skor pemulihan (Aldrete/Steward/Bromage), serta kartu identitas pasien tetap di semua tab.
@@ -12,6 +12,9 @@ Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengiku
 - Fitur Cetak Grafik Tanda Vital (PDF) format A4 landscape dengan grafik SVG dual-axis, tabel tanggal & waktu pengisian tanpa kolom petugas, serta kolom tanda tangan Dokter DPJP.
 - Viewer Full Screen interaktif untuk gambar Radiologi (zoom, putar, geser, native fullscreen, tutup dengan Esc).
 - Tautan cepat Aplikasi Terkait di sidebar menuju DMS (`/dms`) dan RSIAP V2 (`/rsiap-v2`) yang mengikuti origin/host URL aktif secara dinamis.
+- Dashboard Analisis & Log Audit ERM (`/audit-log`) lengkap dengan KPI, grafik tren & distribusi jam, deteksi anomali, diff viewer, export CSV, serta hak akses dinamis khusus IT & Rekam Medis (tanpa bypass Direksi) dan proteksi tombol audit di seluruh modal klinis.
+- Form modal & cetak PDF resmi Kriteria Pasien Masuk ICU (RM 4P1), Checklist Masuk PICU (RM 4P2 — Kriteria Mayor/Minor & kesimpulan prioritas), serta Checklist Masuk NICU (RM 4P3 — 6 kategori 3 kolom) dengan auto-tarik CPPT terakhir & diagnosis asesmen, default PJ dinamis, dan Audit Log (akses dari Ranap, UGD, & Kamar Operasi).
+- Notifikasi floating & daftar Verifikasi/Tanda Tangan Elektronik Dokter untuk Asesmen Medis UGD, Ranap Anak, dan Ranap Ibu/Kandungan (tabel `rsia_verif_asesmen_medis`) lengkap dengan tampilan detail asesmen, pencatatan waktu verifikasi, dan Audit Log.
 
 ### Peningkatan
 - Indikator Alergi pada SOAP Poliklinik dipindahkan ke header identitas paling atas dan area Resep (sinkron 2 arah) agar selalu tampak saat scroll.
