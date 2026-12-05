@@ -2249,6 +2249,20 @@
             return askep;
         }
 
+        function getAskepRanapKandungan(no_rawat) {
+            const askep = $.get('/erm/ranap/askep/kandungan', {
+                no_rawat: no_rawat
+            });
+            return askep;
+        }
+
+        function getAskepRanapNeonatus(no_rawat) {
+            const askep = $.get('/erm/ranap/askep/neonatus', {
+                no_rawat: no_rawat
+            });
+            return askep;
+        }
+
         function notifSend(topics, title, body, no_rawat, kategori) {
             $.ajax({
                 url: APIURL + '/notification/send',

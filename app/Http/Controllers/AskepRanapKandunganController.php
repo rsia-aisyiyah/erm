@@ -22,7 +22,10 @@ class AskepRanapKandunganController extends Controller
     }
     function get(Request $request)
     {
-        return $this->askep->where('no_rawat', $request->no_rawat)->with('pengkaji1', 'pengkaji2')->first();
+        $askep = $this->askep->where('no_rawat', $request->no_rawat)
+            ->with(['pengkaji1', 'pengkaji2', 'regPeriksa.pasien', 'regPeriksa.dokter'])
+            ->first();
+        return response()->json($askep ?? []);
     }
 
     function createOrUpdate(Request $request)

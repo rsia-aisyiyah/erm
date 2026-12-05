@@ -572,6 +572,32 @@
     }
 
     #offcanvasRiwayatSoap,
+    #offcanvasRiwayatSoap * {
+        font-family: "Noto Sans", serif;
+    }
+
+    #offcanvasRiwayatSoap,
+    #offcanvasRiwayatSoap .card-body,
+    #offcanvasRiwayatSoap .soap-ov-text,
+    #offcanvasRiwayatSoap .soap-ov-list {
+        font-size: var(--form-font-size, 11.5px) !important;
+        line-height: 1.4 !important;
+        color: var(--form-text, #1e293b);
+    }
+
+    #offcanvasRiwayatSoap .soap-ov-label,
+    #offcanvasRiwayatSoap .soap-ov-badge,
+    #offcanvasRiwayatSoap .soap-ov-btn {
+        font-size: var(--form-font-size-sm, 10.5px) !important;
+        line-height: 1.35 !important;
+    }
+
+    #offcanvasRiwayatSoap .offcanvas-title {
+        font-size: var(--form-font-size, 11.5px) !important;
+        font-weight: 700;
+    }
+
+    #offcanvasRiwayatSoap,
     #offcanvasRiwayatSoap *,
     #offcanvasRiwayatSoap .badge,
     #offcanvasRiwayatSoap .card,
@@ -665,11 +691,46 @@
             }
         }, true);
 
+        function resetScrollModalSoapRalan() {
+            const targets = [
+                '#modalSoapRalan',
+                '#modalSoapRalan .modal-body',
+                '#modalSoapRalan #tabContentPemeriksaan',
+                '#modalSoapRalan #tabContentPemeriksaan .tab-pane',
+                '#modalSoapRalan #tab-soap-rajal',
+                '#bodyOffcanvasRiwayatSoap',
+            ];
+            targets.forEach((sel) => {
+                $(sel).each(function() {
+                    this.scrollTop = 0;
+                });
+            });
+        }
+
+        modalSoapRalan.on('show.bs.modal', function() {
+            resetScrollModalSoapRalan();
+        });
+
+        modalSoapRalan.on('shown.bs.modal', function() {
+            resetScrollModalSoapRalan();
+            requestAnimationFrame(resetScrollModalSoapRalan);
+        });
+
         modalSoapRalan.on('hidden.bs.modal', function() {
             closeSoapTextareaExpand();
+            if (typeof closeSideRiwayatSoap === 'function') {
+                closeSideRiwayatSoap();
+            }
             formSoapPoli.find('textarea.form-control').css({
                 width: '',
                 height: ''
+            });
+            resetScrollModalSoapRalan();
+        });
+
+        $(document).on('shown.bs.tab', '#tab-soap-rajal button[data-bs-toggle="tab"]', function() {
+            $('#modalSoapRalan #tabContentPemeriksaan, #modalSoapRalan .modal-body').each(function() {
+                this.scrollTop = 0;
             });
         });
 
@@ -1682,11 +1743,11 @@
             let html = `
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-2 pb-2 border-bottom">
                     <div class="btn-group btn-group-sm" role="group">
-                        <button type="button" class="btn ${sideRiwayatFilterMode === 'all' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('all')">
+                        <button type="button" class="btn ${sideRiwayatFilterMode === 'all' ? 'btn-primary' : 'btn-outline-primary'} soap-ov-btn" onclick="setSideRiwayatFilter('all')">
                             Semua Kunjungan (${totalAll})
                         </button>
                         ${curKdDokter ? `
-                                                                        <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('dpjp')">
+                                                                        <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'} soap-ov-btn" onclick="setSideRiwayatFilter('dpjp')">
                                                                             DPJP Ini (${dpjpOnlyList.length})
                                                                         </button>` : ''}
                     </div>
@@ -1714,13 +1775,13 @@
                 let diagnosaHtml = '';
                 if (item.diagnosa_pasien && item.diagnosa_pasien.length > 0) {
                     const diagList = item.diagnosa_pasien.map(d => `
-                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill me-1 mb-1 px-4 py-2 text-wrap text-start" style="font-size: 12.5px; font-weight: 500; line-height: 1.4;">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill me-1 mb-1 px-2 py-1 text-wrap text-start soap-ov-text" style="font-weight: 500;">
                             <strong>${d.kd_penyakit}</strong> - ${d.penyakit?.nm_penyakit || ''}
                         </span>
                     `).join('');
                     diagnosaHtml = `
                         <div class="mb-2">
-                            <div class="text-muted fw-bold mb-1" style="font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px;"><i class="bi bi-activity me-1"></i>Diagnosa:</div>
+                            <div class="text-muted fw-semibold mb-1 soap-ov-label" style="text-transform: uppercase; letter-spacing: 0.4px;"><i class="bi bi-activity me-1"></i>Diagnosa:</div>
                             <div>${diagList}</div>
                         </div>
                     `;
@@ -1780,11 +1841,11 @@
                 if (listObat.length > 0) {
                     const obatUl = listObat.map(o => `<li class="mb-0.5">${o}</li>`).join('');
                     resepHtml = `
-                        <div class="mt-2 p-4 rounded-3 border border-success-subtle bg-success-subtle bg-opacity-10">
-                            <div class="text-success fw-bold d-flex align-items-center mb-1" style="font-size: 12.5px;">
+                        <div class="mt-2 p-2 rounded-3 border border-success-subtle bg-success-subtle bg-opacity-10">
+                            <div class="text-success fw-semibold d-flex align-items-center mb-1 soap-ov-label">
                                 <i class="bi bi-capsule me-1"></i> Resep / Pemberian Obat:
                             </div>
-                            <ul class="ps-3 mb-0 text-dark" style="font-size: 13px; line-height: 1.55;">${obatUl}</ul>
+                            <ul class="ps-3 mb-0 soap-ov-list">${obatUl}</ul>
                         </div>
                     `;
                 }
@@ -1905,43 +1966,43 @@
                 const borderLeftColor = statusLanjut === 'Ranap' ? '#dc3545' : '#0d6efd';
 
                 html += `
-                    <div class="card mb-3 shadow-sm border-0 rounded-3 overflow-hidden" style="border-left: 4px solid ${borderLeftColor} !important; background: #ffffff; user-select: text !important; -webkit-user-select: text !important;">
-                        <div class="card-header bg-light bg-gradient py-2 px-3 border-bottom d-flex justify-content-between align-items-center gap-2" style="user-select: text !important; -webkit-user-select: text !important;">
+                    <div class="card mb-2 shadow-sm border-0 rounded-3 overflow-hidden" style="border-left: 4px solid ${borderLeftColor} !important; background: #ffffff; user-select: text !important; -webkit-user-select: text !important;">
+                        <div class="card-header bg-light bg-gradient py-2 px-2.5 border-bottom d-flex justify-content-between align-items-center gap-2" style="user-select: text !important; -webkit-user-select: text !important;">
                             <div class="d-flex align-items-center gap-2" style="user-select: text !important; -webkit-user-select: text !important;">
-                                <span class="badge ${badgeClass} rounded-pill px-2.5 py-1" style="font-size: 11.5px; font-weight: 600; user-select: text !important; -webkit-user-select: text !important;">${statusLanjut}</span>
-                                <strong class="text-dark fw-bold" style="font-size: 14px; user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-calendar3 me-1 text-primary"></i>${tgl}</strong>
+                                <span class="badge ${badgeClass} rounded-pill px-2 py-1 soap-ov-badge" style="font-weight: 600; user-select: text !important; -webkit-user-select: text !important;">${statusLanjut}</span>
+                                <strong class="text-dark fw-bold soap-ov-text" style="user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-calendar3 me-1 text-primary"></i>${tgl}</strong>
                             </div>
-                            <span class="badge bg-white text-secondary border rounded-pill px-2.5 py-1 shadow-2xs" style="font-size: 11.5px; font-weight: 500; user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-hospital me-1 text-muted"></i>${poli}</span>
+                            <span class="badge bg-white text-secondary border rounded-pill px-2 py-1 shadow-2xs soap-ov-badge" style="font-weight: 500; user-select: text !important; -webkit-user-select: text !important;"><i class="bi bi-hospital me-1 text-muted"></i>${poli}</span>
                         </div>
-                        <div class="card-body p-3" style="font-size: 13.5px; line-height: 1.55; user-select: text !important; -webkit-user-select: text !important;">
-                            <div class="text-secondary fw-semibold mb-2 d-flex align-items-center gap-1" style="font-size: 13.5px; user-select: text !important; -webkit-user-select: text !important;">
+                        <div class="card-body p-2.5 soap-ov-text" style="user-select: text !important; -webkit-user-select: text !important;">
+                            <div class="text-secondary fw-semibold mb-2 d-flex align-items-center gap-1 soap-ov-text" style="user-select: text !important; -webkit-user-select: text !important;">
                                 <i class="bi bi-person-badge text-primary"></i>
                                 <span class="text-dark" style="user-select: text !important; -webkit-user-select: text !important;">${dokter}</span>
                             </div>
                             ${diagnosaHtml}
-                            <div class="p-4 rounded-3 border mb-2" style="background-color: #f8fafc; border-color: #e2e8f0 !important; font-size: 13.5px; line-height: 1.55; user-select: text !important; -webkit-user-select: text !important;">
-                                <div class="mb-2 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-primary text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">S</span>
-                                    <span class="text-dark" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapS}</span>
+                            <div class="p-2 rounded-3 border mb-2 soap-ov-text" style="background-color: #f8fafc; border-color: #e2e8f0 !important; user-select: text !important; -webkit-user-select: text !important;">
+                                <div class="mb-1.5 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
+                                    <span class="badge bg-primary text-white me-1 px-1.5 py-0.5 rounded fw-bold soap-ov-badge" style="min-width: 20px; text-align: center; margin-top: 1px; user-select: text !important; -webkit-user-select: text !important;">S</span>
+                                    <span class="text-dark soap-ov-text" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapS}</span>
                                 </div>
-                                <div class="mb-2 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-info text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">O</span>
-                                    <span class="text-dark" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapO}</span>
+                                <div class="mb-1.5 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
+                                    <span class="badge bg-info text-white me-1 px-1.5 py-0.5 rounded fw-bold soap-ov-badge" style="min-width: 20px; text-align: center; margin-top: 1px; user-select: text !important; -webkit-user-select: text !important;">O</span>
+                                    <span class="text-dark soap-ov-text" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapO}</span>
                                 </div>
-                                <div class="mb-2 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-warning text-dark me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">A</span>
-                                    <span class="text-dark" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapA}</span>
+                                <div class="mb-1.5 d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
+                                    <span class="badge bg-warning text-dark me-1 px-1.5 py-0.5 rounded fw-bold soap-ov-badge" style="min-width: 20px; text-align: center; margin-top: 1px; user-select: text !important; -webkit-user-select: text !important;">A</span>
+                                    <span class="text-dark soap-ov-text" style="flex:1; user-select: text !important; -webkit-user-select: text !important;">${soapA}</span>
                                 </div>
                                 <div class="d-flex align-items-start gap-1.5" style="user-select: text !important; -webkit-user-select: text !important;">
-                                    <span class="badge bg-success text-white me-1 px-1.5 py-0.5 rounded fw-bold" style="font-size: 11px; min-width: 22px; text-align: center; margin-top: 2px; user-select: text !important; -webkit-user-select: text !important;">P</span>
-                                    <span class="text-dark" style="flex:1; white-space: pre-line; user-select: text !important; -webkit-user-select: text !important;">${soapP}</span>
+                                    <span class="badge bg-success text-white me-1 px-1.5 py-0.5 rounded fw-bold soap-ov-badge" style="min-width: 20px; text-align: center; margin-top: 1px; user-select: text !important; -webkit-user-select: text !important;">P</span>
+                                    <span class="text-dark soap-ov-text" style="flex:1; white-space: pre-line; user-select: text !important; -webkit-user-select: text !important;">${soapP}</span>
                                 </div>
                             </div>
                             <div class="d-flex gap-1.5 flex-wrap mb-1" style="user-select: none !important;">
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('subjek', decodeURIComponent('${jsonS}'))"><i class="bi bi-clipboard-check text-primary me-1"></i>Copy S</button>
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('objek', decodeURIComponent('${jsonO}'))"><i class="bi bi-clipboard-check text-info me-1"></i>Copy O</button>
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('asesmen', decodeURIComponent('${jsonA}'))"><i class="bi bi-clipboard-check text-warning me-1"></i>Copy A</button>
-                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-1 px-2.5 text-secondary" style="font-size: 11.5px; font-weight: 500;" onclick="copySideToSoap('plan', decodeURIComponent('${jsonP}'))"><i class="bi bi-clipboard-check text-success me-1"></i>Copy P</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2 text-secondary soap-ov-btn" style="font-weight: 500;" onclick="copySideToSoap('subjek', decodeURIComponent('${jsonS}'))"><i class="bi bi-clipboard-check text-primary me-1"></i>Copy S</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2 text-secondary soap-ov-btn" style="font-weight: 500;" onclick="copySideToSoap('objek', decodeURIComponent('${jsonO}'))"><i class="bi bi-clipboard-check text-info me-1"></i>Copy O</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2 text-secondary soap-ov-btn" style="font-weight: 500;" onclick="copySideToSoap('asesmen', decodeURIComponent('${jsonA}'))"><i class="bi bi-clipboard-check text-warning me-1"></i>Copy A</button>
+                                <button type="button" class="btn btn-xs btn-light border shadow-2xs rounded-pill py-0.5 px-2 text-secondary soap-ov-btn" style="font-weight: 500;" onclick="copySideToSoap('plan', decodeURIComponent('${jsonP}'))"><i class="bi bi-clipboard-check text-success me-1"></i>Copy P</button>
                             </div>
                             ${resepHtml}
                         </div>
@@ -2005,6 +2066,7 @@
 
             // Sinkronisasi status visual tombol saat drawer riwayat dibuka / ditutup
             $('#offcanvasRiwayatSoap').on('show.bs.offcanvas', function() {
+                $('#bodyOffcanvasRiwayatSoap').scrollTop(0);
                 $('#btnToggleSideRiwayat')
                     .removeClass('btn-outline-primary')
                     .addClass('btn-primary');

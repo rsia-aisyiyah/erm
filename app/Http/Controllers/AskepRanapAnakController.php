@@ -22,12 +22,23 @@ class AskepRanapAnakController extends Controller
 
     function get(Request $request)
     {
-        return $this->askep->where('no_rawat', $request->no_rawat)
-            ->with('regPeriksa.penjab', 'masalahKeperawatan.masterMasalah', 'masalahKeperawatan.rencanaKeperawatan.masterRencana', 'pengkaji1', 'pengkaji2', 'dokter')
+        $askep = $this->askep->where('no_rawat', $request->no_rawat)
+            ->with([
+                'regPeriksa.penjab',
+                'regPeriksa.pasien.bahasa',
+                'regPeriksa.pasien.riwayatImunisasi.masterImunisasi',
+                'masalahKeperawatan.masterMasalah',
+                'masalahKeperawatan.rencanaKeperawatan.masterRencana',
+                'pengkaji1',
+                'pengkaji2',
+                'dokter',
+            ])
             ->with('pasien', function ($q) {
                 return $q->with('bahasa', 'riwayatImunisasi.masterImunisasi');
             })
             ->first();
+
+        return response()->json($askep ?? []);
     }
 
     function insert(AskepRanapAnakRequest $request)

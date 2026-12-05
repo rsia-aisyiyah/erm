@@ -22,6 +22,7 @@
                         <button class="nav-link nav-pemeriksaan-tab active" id="" data-bs-toggle="tab" data-bs-target=".nav-pemeriksaan" type="button" role="tab" aria-controls=".nav-pemeriksaan" aria-selected="true">Pemeriksaan</button>
                         <button class="nav-link nav-resume-tab" id="" data-bs-toggle="tab" data-bs-target=".nav-resume" type="button" role="tab" aria-controls=".nav-resume" aria-selected="false">Resume Medis</button>
                         <button class="nav-link nav-penunjang-tab" id="" data-bs-toggle="tab" data-bs-target=".nav-penunjang" type="button" role="tab" aria-controls=".nav-penunjang" aria-selected="false">Penunjang</button>
+                        <button class="nav-link nav-askep-poli-tab" id="" data-bs-toggle="tab" data-bs-target=".nav-askep-poli" type="button" role="tab" aria-controls=".nav-askep-poli" aria-selected="false">Asesmen Keperawatan &amp; Kebidanan</button>
                     </div>
                 </nav>
                 <div class="tab-content p-2 content-scrolled nav-tabContent" id="">
@@ -416,6 +417,13 @@
                              @include('content.ranap.modal.riwayat._skriningTB')
                          </div> --}}
                     </div>
+                    <div class="tab-pane fade nav-askep-poli" id="" role="tabpanel" aria-labelledby="nav-askep-poli-tab" tabindex="0">
+                        <div id="containerRiwayatAskepPoli" class="mt-2">
+                            <div class="alert alert-light border text-muted text-center small mb-0">
+                                Memuat data asesmen keperawatan &amp; kebidanan...
+                            </div>
+                        </div>
+                    </div>
 
 
                 </div>
@@ -488,6 +496,7 @@
             setPemeriksaanRawatJalan(no_rawat, kd_poli)
             setICDPasien(no_rawat)
             setPemeriksaanRawatInap(no_rawat)
+            setRiwayatAskepPoli(no_rawat)
 
         }
         btnTabRiwayatPemeriksaan.on('hide.bs.tab', function(e, x, y) {
@@ -639,6 +648,211 @@
                 bodyProsedurPasien.html(listProsedur)
             })
 
+        }
+
+        function _rpVal(v) {
+            return (v !== null && v !== undefined && String(v).trim() !== '') ? String(v) : '-';
+        }
+
+        function _rpTglJam(tgl) {
+            if (!tgl) return '-';
+            const p = String(tgl).split(' ');
+            return p[1] ? `${formatTanggal(p[0])} ${p[1]}` : formatTanggal(p[0]);
+        }
+
+        function _rpCardAskep(uid, title, printUrl, petugas, tgl, bodyHtml) {
+            const btnCetak = printUrl
+                ? `<a href="${printUrl}" target="_blank" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size:11px" onclick="event.stopPropagation()"><i class="bi bi-printer"></i> Cetak</a>`
+                : '';
+            return `
+                <div class="card position-relative mb-2">
+                    <div class="card-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#${uid}" role="button" aria-expanded="true" aria-controls="${uid}">
+                        <div>
+                            <strong>${title}</strong>
+                            <small class="text-muted ms-2">${tgl} &bull; ${petugas}</small>
+                        </div>
+                        ${btnCetak}
+                    </div>
+                    <div class="card-body collapse show" id="${uid}">
+                        ${bodyHtml}
+                    </div>
+                </div>`;
+        }
+
+        function setRiwayatAskepPoli(no_rawat) {
+            const $box = $('#containerRiwayatAskepPoli');
+            if (!$box.length || !no_rawat) return;
+            $box.html('<div class="alert alert-light border text-muted text-center small mb-0">Memuat data asesmen keperawatan &amp; kebidanan...</div>');
+
+            const isValidObj = (d) => d && typeof d === 'object' && !Array.isArray(d) && d.no_rawat;
+            const safeReq = (fn) => {
+                const dfd = $.Deferred();
+                if (typeof fn !== 'function') return dfd.resolve(null).promise();
+                try {
+                    fn(no_rawat).done((res) => dfd.resolve(res)).fail(() => dfd.resolve(null));
+                } catch (e) {
+                    dfd.resolve(null);
+                }
+                return dfd.promise();
+            };
+
+            $.when(
+                safeReq(typeof getAskepRalanKandungan === 'function' ? getAskepRalanKandungan : null),
+                safeReq(typeof getAskepRanapKandungan === 'function' ? getAskepRanapKandungan : null),
+                safeReq(typeof getAskepRalanAnak === 'function' ? getAskepRalanAnak : null),
+                safeReq(typeof getAskepRanapAnak === 'function' ? getAskepRanapAnak : null),
+                safeReq(typeof getAskepRanapNeonatus === 'function' ? getAskepRanapNeonatus : null),
+                safeReq(typeof getAskepUgd === 'function' ? getAskepUgd : null)
+            ).done((dKebRalan, dKebRanap, dAnakRalan, dAnakRanap, dNeoRanap, dUgd) => {
+
+                let cards = '';
+                const enc = encodeURIComponent(no_rawat);
+
+                if (isValidObj(dKebRalan)) {
+                    const petugas = dKebRalan.petugas ? dKebRalan.petugas.nama : _rpVal(dKebRalan.nip);
+                    cards += _rpCardAskep('rpAskepKebRalan', 'Asesmen Awal Kebidanan Rawat Jalan', `/erm/asesmen-keperawatan/kandungan/print?no_rawat=${enc}`, petugas, _rpTglJam(dKebRalan.tanggal), `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">TTV</th><td>: TD ${_rpVal(dKebRalan.td)} | Nadi ${_rpVal(dKebRalan.nadi)} | RR ${_rpVal(dKebRalan.rr)} | Suhu ${_rpVal(dKebRalan.suhu)}&deg;C | BB/TB ${_rpVal(dKebRalan.bb)}/${_rpVal(dKebRalan.tb)}</td></tr>
+                                    <tr><th>Keluhan Utama</th><td>: ${_rpVal(dKebRalan.keluhan_utama)}</td></tr>
+                                    <tr><th>Obstetri</th><td>: G${_rpVal(dKebRalan.g)} P${_rpVal(dKebRalan.p)} A${_rpVal(dKebRalan.a)} | HPHT: ${_rpVal(dKebRalan.hpht)} | TP: ${_rpVal(dKebRalan.tp)} | UK: ${_rpVal(dKebRalan.usia_kehamilan)}</td></tr>
+                                    <tr><th>Riwayat KB / Ginekologi</th><td>: KB: ${_rpVal(dKebRalan.kb)} (${_rpVal(dKebRalan.ket_kb)}) | Ginekologi: ${_rpVal(dKebRalan.ginekologi)}</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">TFU / TBJ / DJJ</th><td>: TFU ${_rpVal(dKebRalan.tfu)} cm | TBJ ${_rpVal(dKebRalan.tbj)} gr | DJJ ${_rpVal(dKebRalan.bjj)} (${_rpVal(dKebRalan.ket_bjj)})</td></tr>
+                                    <tr><th>Letak / His / VT</th><td>: ${_rpVal(dKebRalan.letak)} / ${_rpVal(dKebRalan.presentasi)} | His: ${_rpVal(dKebRalan.his)} | Portio: ${_rpVal(dKebRalan.portio)}, Serviks: ${_rpVal(dKebRalan.serviks)}</td></tr>
+                                    <tr><th>Masalah Kebidanan</th><td>: ${_rpVal(dKebRalan.masalah)}</td></tr>
+                                    <tr><th>Tindakan / Rencana</th><td>: ${_rpVal(dKebRalan.tindakan)}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                if (isValidObj(dKebRanap)) {
+                    const petugas = [dKebRanap.pengkaji1?.nama, dKebRanap.pengkaji2?.nama].filter(Boolean).join(', ') || _rpVal(dKebRanap.nip1);
+                    cards += _rpCardAskep('rpAskepKebRanap', 'Asesmen Awal Kebidanan Rawat Inap', `/erm/ranap/askep/kandungan/print?no_rawat=${enc}`, petugas, _rpTglJam(dKebRanap.tanggal), `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">TTV</th><td>: TD ${_rpVal(dKebRanap.pemeriksaan_kebidanan_td)} | Nadi ${_rpVal(dKebRanap.pemeriksaan_kebidanan_nadi)} | RR ${_rpVal(dKebRanap.pemeriksaan_kebidanan_rr)} | Suhu ${_rpVal(dKebRanap.pemeriksaan_kebidanan_suhu)}&deg;C | SpO2 ${_rpVal(dKebRanap.pemeriksaan_kebidanan_spo2)}%</td></tr>
+                                    <tr><th>Keluhan &amp; Alergi</th><td>: ${_rpVal(dKebRanap.keluhan)} (Alergi: ${_rpVal(dKebRanap.alergi)})</td></tr>
+                                    <tr><th>Obstetri</th><td>: G${_rpVal(dKebRanap.riwayat_persalinan_g)} P${_rpVal(dKebRanap.riwayat_persalinan_p)} A${_rpVal(dKebRanap.riwayat_persalinan_a)} | HPHT: ${_rpVal(dKebRanap.riwayat_hamil_hpht)} | TP: ${_rpVal(dKebRanap.riwayat_hamil_tp)} | UK: ${_rpVal(dKebRanap.riwayat_hamil_usiahamil)}</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">Kebidanan</th><td>: TFU ${_rpVal(dKebRanap.pemeriksaan_kebidanan_tfu)} | TBJ ${_rpVal(dKebRanap.pemeriksaan_kebidanan_tbj)} | DJJ ${_rpVal(dKebRanap.pemeriksaan_kebidanan_djj)} | Letak ${_rpVal(dKebRanap.pemeriksaan_kebidanan_letak)}</td></tr>
+                                    <tr><th>Masalah Kebidanan</th><td>: ${_rpVal(dKebRanap.masalah)}</td></tr>
+                                    <tr><th>Rencana Kebidanan</th><td>: ${_rpVal(dKebRanap.rencana)}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                if (isValidObj(dAnakRalan)) {
+                    const petugas = dAnakRalan.pegawai ? dAnakRalan.pegawai.nama : _rpVal(dAnakRalan.nip);
+                    const mList = Array.isArray(dAnakRalan.masalah) && dAnakRalan.masalah.length
+                        ? dAnakRalan.masalah.map(m => m.nama_masalah || m.kode_masalah).join('; ') : '-';
+                    const rList = Array.isArray(dAnakRalan.rencana_masalah) && dAnakRalan.rencana_masalah.length
+                        ? dAnakRalan.rencana_masalah.map(r => r.rencana_keperawatan || r.kode_rencana).join('; ') : '-';
+                    cards += _rpCardAskep('rpAskepAnakRalan', 'Asesmen Awal Keperawatan Rawat Jalan Anak / Bayi', `/erm/asesmen-keperawatan/anak/print?no_rawat=${enc}`, petugas, _rpTglJam(dAnakRalan.tanggal), `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">TTV &amp; Antropometri</th><td>: TD ${_rpVal(dAnakRalan.td)} | Nadi ${_rpVal(dAnakRalan.nadi)} | RR ${_rpVal(dAnakRalan.rr)} | Suhu ${_rpVal(dAnakRalan.suhu)}&deg;C | BB/TB ${_rpVal(dAnakRalan.bb)}/${_rpVal(dAnakRalan.tb)}</td></tr>
+                                    <tr><th>Keluhan Utama</th><td>: ${_rpVal(dAnakRalan.keluhan_utama)}</td></tr>
+                                    <tr><th>RPD / RPK / RPO / Alergi</th><td>: RPD: ${_rpVal(dAnakRalan.rpd)} | RPK: ${_rpVal(dAnakRalan.rpk)} | Alergi: ${_rpVal(dAnakRalan.alergi)}</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">Masalah Keperawatan</th><td>: ${mList}</td></tr>
+                                    <tr><th>Rencana Keperawatan</th><td>: ${rList}</td></tr>
+                                    <tr><th>Tindakan / Catatan</th><td>: ${_rpVal(dAnakRalan.rencana)}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                if (isValidObj(dAnakRanap)) {
+                    const petugas = [dAnakRanap.pengkaji1?.nama, dAnakRanap.pengkaji2?.nama].filter(Boolean).join(', ') || _rpVal(dAnakRanap.nip1);
+                    const mList = Array.isArray(dAnakRanap.masalah_keperawatan) && dAnakRanap.masalah_keperawatan.length
+                        ? dAnakRanap.masalah_keperawatan.map(m => m.master_masalah?.nama_masalah).filter(Boolean).join('; ') : '-';
+                    cards += _rpCardAskep('rpAskepAnakRanap', 'Asesmen Awal Keperawatan Rawat Inap Anak', `/erm/ranap/askep/anak/print?no_rawat=${enc}`, petugas, _rpTglJam(dAnakRanap.tanggal), `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">TTV</th><td>: TD ${_rpVal(dAnakRanap.pemeriksaan_td)} | Nadi ${_rpVal(dAnakRanap.pemeriksaan_nadi)} | RR ${_rpVal(dAnakRanap.pemeriksaan_rr)} | Suhu ${_rpVal(dAnakRanap.pemeriksaan_suhu)}&deg;C | SpO2 ${_rpVal(dAnakRanap.pemeriksaan_spo2)}%</td></tr>
+                                    <tr><th>RPS / RPD / Alergi</th><td>: RPS: ${_rpVal(dAnakRanap.rps)} | RPD: ${_rpVal(dAnakRanap.rpd)} | Alergi: ${_rpVal(dAnakRanap.riwayat_alergi)}</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">Masalah Keperawatan</th><td>: ${mList}</td></tr>
+                                    <tr><th>Tindakan / Rencana</th><td>: ${_rpVal(dAnakRanap.rencana)}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                if (isValidObj(dNeoRanap)) {
+                    const petugas = [dNeoRanap.pengkaji1?.nama, dNeoRanap.pengkaji2?.nama].filter(Boolean).join(', ') || _rpVal(dNeoRanap.nip1);
+                    cards += _rpCardAskep('rpAskepNeoRanap', 'Asesmen Awal Keperawatan Rawat Inap Neonatus', null, petugas, _rpTglJam(dNeoRanap.tanggal), `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">TTV</th><td>: Nadi ${_rpVal(dNeoRanap.pemeriksaan_nadi)} | RR ${_rpVal(dNeoRanap.pemeriksaan_rr)} | Suhu ${_rpVal(dNeoRanap.pemeriksaan_suhu)}&deg;C | SpO2 ${_rpVal(dNeoRanap.pemeriksaan_spo2)}% | BB ${_rpVal(dNeoRanap.pemeriksaan_bb)}</td></tr>
+                                    <tr><th>APGAR (1/5/10)</th><td>: ${_rpVal(dNeoRanap.n1)} / ${_rpVal(dNeoRanap.n5)} / ${_rpVal(dNeoRanap.n10)} | Cara Lahir: ${_rpVal(dNeoRanap.caralahir)}</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">RPS / RPD</th><td>: RPS: ${_rpVal(dNeoRanap.rps)} | RPD: ${_rpVal(dNeoRanap.rpd)}</td></tr>
+                                    <tr><th>Tindakan / Rencana</th><td>: ${_rpVal(dNeoRanap.rencana)}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                if (isValidObj(dUgd)) {
+                    const petugas = dUgd.pengkaji ? dUgd.pengkaji.nama : _rpVal(dUgd.nip);
+                    const mList = Array.isArray(dUgd.masalah_keperawatan) && dUgd.masalah_keperawatan.length
+                        ? dUgd.masalah_keperawatan.map(m => m.master_masalah?.nama_masalah).filter(Boolean).join('; ') : '-';
+                    cards += _rpCardAskep('rpAskepUgd', 'Asesmen Awal Keperawatan UGD', `/erm/ugd/asesmen/keperawatan/print?no_rawat=${enc}`, petugas, _rpTglJam(dUgd.tanggal), `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">Keluhan Utama</th><td>: ${_rpVal(dUgd.keluhan_utama)}</td></tr>
+                                    <tr><th>RPD / RPO</th><td>: RPD: ${_rpVal(dUgd.rpd)} | RPO: ${_rpVal(dUgd.rpo)}</td></tr>
+                                    <tr><th>Kehamilan</th><td>: ${_rpVal(dUgd.status_kehamilan)} (G${_rpVal(dUgd.gravida)} P${_rpVal(dUgd.para)} A${_rpVal(dUgd.abortus)})</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm table-responsive borderless m-0">
+                                    <tr><th width="38%">Masalah Keperawatan</th><td>: ${mList}</td></tr>
+                                    <tr><th>Tindakan / Rencana</th><td>: ${_rpVal(dUgd.rencana)}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                if (!cards) {
+                    $box.html('<div class="alert alert-light border text-muted text-center small mb-0">Belum terdapat data asesmen keperawatan atau kebidanan pada kunjungan ini.</div>');
+                } else {
+                    $box.html(cards);
+                }
+            }).fail(() => {
+                $box.html('<div class="alert alert-warning small mb-0">Sebagian data asesmen gagal dimuat.</div>');
+            });
         }
     </script>
 @endpush

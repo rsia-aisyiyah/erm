@@ -33,7 +33,7 @@
                                     <button class="nav-link" id="nav-resume-tab" data-bs-toggle="tab" data-bs-target="#nav-resume" type="button" role="tab" aria-controls="nav-resume" aria-selected="false">Resume Medis</button>
                                     <button class="nav-link" id="nav-penunjang-tab" data-bs-toggle="tab" data-bs-target="#nav-penunjang" type="button" role="tab" aria-controls="nav-penunjang" aria-selected="false">Penunjang</button>
                                     <button class="nav-link" id="nav-asmed-tab" data-bs-toggle="tab" data-bs-target="#nav-asmed" type="button" role="tab" aria-controls="nav-asmed" aria-selected="false">Asesmen Medis</button>
-                                    <button class="nav-link" id="nav-askep-tab" data-bs-toggle="tab" data-bs-target="#nav-askep" type="button" role="tab" aria-controls="nav-askep" aria-selected="false">Asesmen Keperawatan</button>
+                                    <button class="nav-link" id="nav-askep-tab" data-bs-toggle="tab" data-bs-target="#nav-askep" type="button" role="tab" aria-controls="nav-askep" aria-selected="false">Asesmen Keperawatan &amp; Kebidanan</button>
                                 </div>
                             </nav>
                             <div class="content-scrolled">
@@ -321,14 +321,21 @@
 
                                         </div>
                                         <div class="tab-pane fade" id="nav-askep" role="tabpanel" aria-labelledby="nav-askep-tab" tabindex="0">
+                                            <div class="alert alert-light border text-muted text-center small mt-2 mb-0" id="riwayatAskepKosong" style="display: none;">
+                                                Belum terdapat data asesmen keperawatan atau kebidanan pada kunjungan ini.
+                                            </div>
                                             @include('content.ranap.riwayat._askepAnakRalan')
                                             @include('content.ranap.riwayat._askepKandunganRalan')
                                             @include('content.ranap.riwayat._askepKandunganRanap')
-                                            <div class="card position-relative mt-2" id="riwayatAskepAnak">
-                                                <div class="card-header" data-bs-toggle="collapse" href="#collapseAskepAnak" role="button" aria-expanded="false" aria-controls="collapseAskepAnak">
-                                                    <div class="card-text">
-                                                        <span>Asesmen Awal Keperawatan Anak</span>
+                                            @include('content.ranap.riwayat._askepNeonatusRanap')
+                                            <div class="card position-relative mt-2" id="riwayatAskepAnak" style="display: none;">
+                                                <div class="card-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#collapseAskepAnak" role="button" aria-expanded="false" aria-controls="collapseAskepAnak">
+                                                    <div class="card-text mb-0">
+                                                        <span>Asesmen Awal Keperawatan Rawat Inap Anak</span>
                                                     </div>
+                                                    <a href="#" target="_blank" id="btnPrintAskepRanapAnak" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size:11px" onclick="event.stopPropagation()">
+                                                        <i class="bi bi-printer"></i> Cetak
+                                                    </a>
                                                 </div>
                                                 <div class="card-body collapse" id="collapseAskepAnak">
                                                     <div class="card-text">
@@ -347,11 +354,14 @@
                                                 </div>
                                             </div>
 
-                                            <div class="card position-relative mt-2" id="riwayatAskepUgd">
-                                                <div class="card-header" data-bs-toggle="collapse" href="#collapseAskepUgd" role="button" aria-expanded="false" aria-controls="collapseAskepUgd">
-                                                    <div class="card-text">
+                                            <div class="card position-relative mt-2" id="riwayatAskepUgd" style="display: none;">
+                                                <div class="card-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#collapseAskepUgd" role="button" aria-expanded="false" aria-controls="collapseAskepUgd">
+                                                    <div class="card-text mb-0">
                                                         <span>Asesmen Awal Keperawatan UGD</span>
                                                     </div>
+                                                    <a href="#" target="_blank" id="btnPrintAskepUgd" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size:11px" onclick="event.stopPropagation()">
+                                                        <i class="bi bi-printer"></i> Cetak
+                                                    </a>
                                                 </div>
                                                 <div class="card-body collapse" id="collapseAskepUgd">
                                                     <div class="card-text">
@@ -443,17 +453,15 @@
 
                 // status spesialisasi
                 if (regPeriksa.dokter.kd_sps == 'S0003') {
-                    // asmed & askep rawat jalan
-
-                    // asmed & askep rawat inap
                     $('#nav-asmed-tab').attr('onclick', `setRiwayatAsmedAnak('${no_rawat}')`);
-                    $('#nav-askep-tab').attr('onclick', `setRiwayatAskepAnak('${no_rawat}')`)
-                    $('#nav-askep-tab').removeClass('d-none')
                 } else if (regPeriksa.dokter.kd_sps == 'S0001') {
                     $('#nav-asmed-tab').attr('onclick', `setRiwayatAsmedKandungan('${no_rawat}')`);
-                    // $('#nav-askep-tab').addClass('d-none')
-                    $('#nav-askep-tab').attr('onclick', `setRiwayatAskepKandungan('${no_rawat}')`)
+                } else {
+                    $('#nav-asmed-tab').attr('onclick', `setAsmedUgd('${no_rawat}')`);
                 }
+                // Tab Asesmen Keperawatan & Kebidanan selalu aktif untuk semua spesialisasi & memuat seluruh jenis askep/askeb yang ada
+                $('#nav-askep-tab').removeClass('d-none').attr('onclick', `setRiwayatAskepSemua('${no_rawat}')`);
+                $('#nav-askep').data('no-rawat-loaded', '');
                 $('.header-riwayat h6').html(status_lanjut)
                 $('.header-riwayat').addClass(cardBg)
                 $('#nav-resume-tab').attr('onclick', `setResumeMedis('${no_rawat}')`)
@@ -1928,10 +1936,13 @@
             bodyInfoAskepAnak.empty()
             bodyContentAskepAnak.empty()
 
-            getAskepRanapAnak(no_rawat).done((askep) => {
-                if (Object.keys(askep).length) {
+            return getAskepRanapAnak(no_rawat).done((askep) => {
+                if (askep && typeof askep === 'object' && !Array.isArray(askep) && Object.keys(askep).length && askep.no_rawat) {
                     cardAskepAnak.show()
-                    const regPeriksa = askep.reg_periksa
+                    $('#btnPrintAskepRanapAnak').attr('href', `/erm/ranap/askep/anak/print?no_rawat=${encodeURIComponent(no_rawat)}`)
+                    const regPeriksa = askep.reg_periksa || {}
+                    const pasien = regPeriksa.pasien || askep.pasien || {}
+                    const tglAskepParts = (askep.tanggal || '').split(' ')
                     let infoAskep = `<div class="row">
                         <div class="col-lg-4 col-md-6 col-sm-12">
                             <table class="table table-responsive borderless m-0">
@@ -1939,45 +1950,45 @@
                                     <th width="35%">No. Rawat</th><td width="2%">:</td><td>${no_rawat}</td>
                                 </tr>    
                                 <tr>
-                                    <th>No. Rekam Medis</th><td>:</td><td>${regPeriksa.no_rkm_medis}</td>
+                                    <th>No. Rekam Medis</th><td>:</td><td>${regPeriksa.no_rkm_medis || pasien.no_rkm_medis || '-'}</td>
                                 </tr>    
                                 <tr>
-                                    <th width="35%">Nama / JK</th><td width="2%">:</td><td>${regPeriksa.pasien.nm_pasien} (${regPeriksa.pasien.jk})</td>
+                                    <th width="35%">Nama / JK</th><td width="2%">:</td><td>${pasien.nm_pasien || '-'} (${pasien.jk || '-'})</td>
                                 </tr>
                                 <tr>
-                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${formatTanggal(regPeriksa.pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}</td>        
-                                </tr>
-                            </table>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                            <table class="table table-responsive borderless m-0">
-                                <tr>
-                                    <th>Bahasa</th><td>:</td><td>${regPeriksa.pasien.bahasa.nama_bahasa }</td>        
-                                </tr>
-                                <tr>
-                                    <th>Cara Masuk</th><td>:</td><td>${askep.cara_masuk}</td>        
-                                </tr>
-                                <tr>
-                                    <th>Kasus</th><td>:</td><td>${askep.kasus_trauma}</td>        
-                                </tr>
-                                <tr>
-                                    <th>Anamnesis</th><td>:</td><td>${askep.informasi} (hub : ${askep.ket_informasi})</td>        
+                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${pasien.tgl_lahir ? formatTanggal(pasien.tgl_lahir) : '-'} / ${regPeriksa.umurdaftar || '-'} ${regPeriksa.sttsumur || ''}</td>        
                                 </tr>
                             </table>
                         </div>
                         <div class="col-lg-4 col-md-6 col-sm-12">
                             <table class="table table-responsive borderless m-0">
                                 <tr>
-                                    <th width="35%">Tgl Asesmen</th><td width="2%">:</td><td>${formatTanggal(askep.tanggal.split(" ")[0])} ${askep.tanggal.split(" ")[1]}</td>
+                                    <th>Bahasa</th><td>:</td><td>${pasien.bahasa?.nama_bahasa || '-'}</td>        
                                 </tr>
                                 <tr>
-                                    <th width="35%">Dokter DPJP</th><td width="2%">:</td><td>${askep.dokter.nm_dokter}</td>
+                                    <th>Cara Masuk</th><td>:</td><td>${askep.cara_masuk || '-'}</td>        
                                 </tr>
                                 <tr>
-                                    <th width="35%">Penkaji 1</th><td width="2%">:</td><td>${askep.pengkaji1.nama}</td>
+                                    <th>Kasus</th><td>:</td><td>${askep.kasus_trauma || '-'}</td>        
                                 </tr>
                                 <tr>
-                                    <th width="35%">Penkaji 2</th><td width="2%">:</td><td>${askep.pengkaji2?.nama}</td>
+                                    <th>Anamnesis</th><td>:</td><td>${askep.informasi || '-'} (hub : ${askep.ket_informasi || '-'})</td>        
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <table class="table table-responsive borderless m-0">
+                                <tr>
+                                    <th width="35%">Tgl Asesmen</th><td width="2%">:</td><td>${tglAskepParts[0] ? formatTanggal(tglAskepParts[0]) : '-'} ${tglAskepParts[1] || ''}</td>
+                                </tr>
+                                <tr>
+                                    <th width="35%">Dokter DPJP</th><td width="2%">:</td><td>${askep.dokter?.nm_dokter || '-'}</td>
+                                </tr>
+                                <tr>
+                                    <th width="35%">Penkaji 1</th><td width="2%">:</td><td>${askep.pengkaji1?.nama || '-'}</td>
+                                </tr>
+                                <tr>
+                                    <th width="35%">Penkaji 2</th><td width="2%">:</td><td>${askep.pengkaji2?.nama || '-'}</td>
                                 </tr>
                             </table>
                         </div>
@@ -2041,7 +2052,7 @@
                                                     <th width=30%>Hubungan Keluarga</th><td width=2%>:</td><td>${askep.riwayat_psiko_hubungan_keluarga}</td>    
                                                 </tr>
                                                 <tr>
-                                                    <th width=30%>Jaminan Kesehatan</th><td width=2%>:</td><td>${regPeriksa.penjab.png_jawab}</td>    
+                                                    <th width=30%>Jaminan Kesehatan</th><td width=2%>:</td><td>${regPeriksa.penjab?.png_jawab || '-'}</td>    
                                                 </tr>
                                             </table>
                                         </div>
@@ -2050,10 +2061,10 @@
                                         <div class="card-text">
                                              <table class="table table-responsive borderless text-sm m-0">
                                                 <tr>
-                                                    <th width=30%>Pendidikan Orangtua</th><td width=2%>:</td><td>${askep.riwayat_psiko_pendidikan_pj}</td>
+                                                    <th width=30%>Pendidikan Orangtua</th><td width=2%>:</td><td>${askep.riwayat_psiko_pendidikan_pj || '-'}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th width=30%>Agama</th><td width=2%>:</td><td>${regPeriksa.pasien.agama}</td>    
+                                                    <th width=30%>Agama</th><td width=2%>:</td><td>${pasien.agama || '-'}</td>    
                                                 </tr>
                                                 <tr>
                                                     <th width=30%>Nilai Budaya</th><td width=2%>:</td><td>${askep.riwayat_psiko_nilai_kepercayaan}, Ket : ${askep.riwayat_psiko_nilai_kepercayaan_keterangan}</td>    
@@ -2255,18 +2266,23 @@
                         
                     </div>`
 
-                    let masalahKeperawatan = `<ol class="mb-0">`
-                    let rencanaKeperawatan = `<ol class="mb-0">`
+                    let masalahKeperawatan = `<ol class="mb-0">`;
+                    let rencanaKeperawatan = `<ol class="mb-0">`;
+                    const listMasalahAnak = Array.isArray(askep.masalah_keperawatan) ? askep.masalah_keperawatan : [];
 
-                    askep.masalah_keperawatan.map((masalah, index) => {
-                        masalahKeperawatan += `<li>${masalah.master_masalah.nama_masalah}</li>`
-                        masalah.rencana_keperawatan.map((rencana, index) => {
-                            rencanaKeperawatan += `<li>${rencana.master_rencana.rencana_keperawatan}</li>`
-
-                        })
-                    })
-                    rencanaKeperawatan += `</ol>`
-                    masalahKeperawatan += `</ol>`
+                    listMasalahAnak.forEach((masalah) => {
+                        if (masalah.master_masalah?.nama_masalah) {
+                            masalahKeperawatan += `<li>${masalah.master_masalah.nama_masalah}</li>`;
+                        }
+                        const listRencanaAnak = Array.isArray(masalah.rencana_keperawatan) ? masalah.rencana_keperawatan : [];
+                        listRencanaAnak.forEach((rencana) => {
+                            if (rencana.master_rencana?.rencana_keperawatan) {
+                                rencanaKeperawatan += `<li>${rencana.master_rencana.rencana_keperawatan}</li>`;
+                            }
+                        });
+                    });
+                    rencanaKeperawatan += `</ol>`;
+                    masalahKeperawatan += `</ol>`;
 
                     const masalahRencana = `<div class="card mt-2">
                     <div class="card-header">3. Masalah & Rencana & Tindakan Keperawatan</div>
@@ -2316,7 +2332,7 @@
                                             <tr>
                                         </thead>
                                         <tbody>
-                                            ${setRiwayatImunisasi(regPeriksa.pasien.riwayat_imunisasi)}
+                                            ${setRiwayatImunisasi(pasien.riwayat_imunisasi || [])}
                                         </tbody>
                                     </table>
                                 </div>
@@ -2334,19 +2350,35 @@
             })
         }
 
-        function setRiwayatAskepAnak(no_rawat) {
-            setAskepUgd(no_rawat)
-            setAskepRanapAnak(no_rawat)
-            setAskepRalanAnak(no_rawat)
+        function setRiwayatAskepSemua(no_rawat) {
+            if (!no_rawat) return;
+            $('#riwayatAskepKosong').hide();
+            const reqs = [
+                setAskepUgd(no_rawat),
+                setAskepRalanKandungan(no_rawat),
+                setAskepRanapKandungan(no_rawat),
+                setAskepRalanAnak(no_rawat),
+                setAskepRanapAnak(no_rawat),
+                setAskepRanapNeonatus(no_rawat),
+            ];
+            $.when.apply($, reqs).always(() => {
+                const anyVisible = $(
+                    '#riwayatAskepUgd:visible, #riwayatAskepRalanKandungan:visible, #riwayatAskepRanapKandungan:visible, #riwayatAskepRalanAnak:visible, #riwayatAskepAnak:visible, #riwayatAskepNeonatus:visible'
+                ).length > 0;
+                if (!anyVisible) {
+                    $('#riwayatAskepKosong').show();
+                } else {
+                    $('#riwayatAskepKosong').hide();
+                }
+            });
+        }
 
+        function setRiwayatAskepAnak(no_rawat) {
+            setRiwayatAskepSemua(no_rawat);
         }
 
         function setRiwayatAskepKandungan(no_rawat) {
-            setAskepUgd(no_rawat)
-            // $('#riwayatAskepAnak').hide();
-            // $('#riwayatAskepRalanAnak').hide();
-            setAskepRanapKandungan(no_rawat)
-            setAskepRalanKandungan(no_rawat)
+            setRiwayatAskepSemua(no_rawat);
         }
 
 
@@ -2362,11 +2394,13 @@
             cardAskepUgd.hide()
             infoAskepUgd.empty()
             contentAskepUgd.empty()
-            getAskepUgd(no_rawat).done((askep) => {
-                if (Object.keys(askep).length) {
+            return getAskepUgd(no_rawat).done((askep) => {
+                if (askep && typeof askep === 'object' && !Array.isArray(askep) && Object.keys(askep).length && askep.no_rawat) {
                     cardAskepUgd.show()
-                    const regPeriksa = askep.reg_periksa;
-                    const pasien = regPeriksa.pasien;
+                    $('#btnPrintAskepUgd').attr('href', `/erm/ugd/asesmen/keperawatan/print?no_rawat=${encodeURIComponent(no_rawat)}`)
+                    const regPeriksa = askep.reg_periksa || {};
+                    const pasien = regPeriksa.pasien || {};
+                    const tglUgdParts = (askep.tanggal || '').split(' ');
                     const infoAskep = `<div class="row">
                         <div class="col-lg-4 col-md-6 col-sm-12">
                             <table class="table table-responsive borderless m-0">
@@ -2374,10 +2408,10 @@
                                     <th width="35%">No. Rawat</th><td width="2%">:</td><td>${no_rawat}</td>
                                 </tr>    
                                 <tr>
-                                    <th>No. Rekam Medis</th><td>:</td><td>${regPeriksa.no_rkm_medis}</td>
+                                    <th>No. Rekam Medis</th><td>:</td><td>${regPeriksa.no_rkm_medis || pasien.no_rkm_medis || '-'}</td>
                                 </tr>    
                                 <tr>
-                                    <th width="35%">Nama / JK</th><td width="2%">:</td><td>${regPeriksa.pasien.nm_pasien} (${regPeriksa.pasien.jk})</td>
+                                    <th width="35%">Nama / JK</th><td width="2%">:</td><td>${pasien.nm_pasien || '-'} (${pasien.jk || '-'})</td>
                                 </tr>
                             </table>
                         </div>
@@ -2385,23 +2419,23 @@
                             <table class="table table-responsive borderless m-0">
                                
                                 <tr>
-                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${formatTanggal(regPeriksa.pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}</td>        
+                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${pasien.tgl_lahir ? formatTanggal(pasien.tgl_lahir) : '-'} / ${regPeriksa.umurdaftar || '-'} ${regPeriksa.sttsumur || ''}</td>        
                                 </tr>
                                 <tr>
-                                    <th>Bahasa</th><td>:</td><td>${regPeriksa.pasien.bahasa.nama_bahasa }</td>        
+                                    <th>Bahasa</th><td>:</td><td>${pasien.bahasa?.nama_bahasa || '-'}</td>        
                                 </tr>
                                 <tr>
-                                    <th>Anamnesis</th><td>:</td><td>${askep.informasi} (hub : ${askep.ket_informasi})</td>        
+                                    <th>Anamnesis</th><td>:</td><td>${askep.informasi || '-'} (hub : ${askep.ket_informasi || '-'})</td>        
                                 </tr>
                             </table>
                         </div>
                         <div class="col-lg-4 col-md-6 col-sm-12">
                             <table class="table table-responsive borderless m-0">
                                 <tr>
-                                    <th width="35%">Tgl Asesmen</th><td width="2%">:</td><td>${formatTanggal(askep.tanggal.split(" ")[0])} ${askep.tanggal.split(" ")[1]}</td>
+                                    <th width="35%">Tgl Asesmen</th><td width="2%">:</td><td>${tglUgdParts[0] ? formatTanggal(tglUgdParts[0]) : '-'} ${tglUgdParts[1] || ''}</td>
                                 </tr>
                                 <tr>
-                                    <th width="35%">Penkaji</th><td width="2%">:</td><td>${askep.pengkaji.nama}</td>
+                                    <th width="35%">Penkaji</th><td width="2%">:</td><td>${askep.pengkaji?.nama || askep.nip || '-'}</td>
                                 </tr>
                             </table>
                         </div>
@@ -2467,14 +2501,14 @@
                                                     <th width=50%>Hubungan Keluarga</th><td width=2%>:</td><td>${askep.hubungan}</td>    
                                                 </tr>
                                                 <tr>
-                                                    <th width=50%>Jaminan Kesehatan</th><td width=2%>:</td><td>${regPeriksa.penjab.png_jawab}</td>    
+                                                    <th width=50%>Jaminan Kesehatan</th><td width=2%>:</td><td>${regPeriksa.penjab?.png_jawab || '-'}</td>    
                                                 </tr>
 
                                                 <tr>
-                                                    <th width=50%>Edukasi Melalui</th><td width=2%>:</td><td>${askep.edukasi}</td>
+                                                    <th width=50%>Edukasi Melalui</th><td width=2%>:</td><td>${askep.edukasi || '-'}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th width=50%>Pendidikan Orangtua</th><td width=2%>:</td><td>${askep.pendidikan_pj}</td>
+                                                    <th width=50%>Pendidikan Orangtua</th><td width=2%>:</td><td>${askep.pendidikan_pj || '-'}</td>
                                                 </tr>
                                             </table>
                                         </div>
@@ -2483,7 +2517,7 @@
                                         <div class="card-text">
                                              <table class="table table-responsive borderless text-sm m-0">
                                                 <tr>
-                                                    <th width=60%>Agama</th><td width=2%>:</td><td>${regPeriksa.pasien.agama}</td>    
+                                                    <th width=60%>Agama</th><td width=2%>:</td><td>${pasien.agama || '-'}</td>    
                                                 </tr>
                                                 <tr>
                                                     <th width=60%>Nilai Budaya</th><td width=2%>:</td><td>${askep.budaya}, Ket : ${askep.ket_budaya}</td>    
@@ -2560,7 +2594,7 @@
                                             <th width=40%>Alat Bantu</th><td> : ${askep.alat_bantu}, Ket : ${askep.ket_bantu}</td>         
                                         </tr>
                                         <tr>
-                                            <th width=40%>Cacat Tubuh</th><td> : ${pasien.cacat.nama_cacat}</td>         
+                                            <th width=40%>Cacat Tubuh</th><td> : ${pasien.cacat?.nama_cacat || '-'}</td>         
                                         </tr>
                                     </table>
                                 </div>
@@ -2581,12 +2615,16 @@
 
                     let masalahUgd = ``;
                     let rencanaUgd = ``;
-                    askep.masalah_keperawatan.map((masalah, index) => {
-                        masalahUgd += `<li>${masalah.master_masalah.nama_masalah}</li> `
-                    })
-                    askep.rencana_keperawatan.map((rencana, index) => {
-                        rencanaUgd += `<li>${rencana.master_rencana.rencana_keperawatan}</li> `
-                    })
+                    (askep.masalah_keperawatan || []).forEach((masalah) => {
+                        if (masalah.master_masalah?.nama_masalah) {
+                            masalahUgd += `<li>${masalah.master_masalah.nama_masalah}</li> `;
+                        }
+                    });
+                    (askep.rencana_keperawatan || []).forEach((rencana) => {
+                        if (rencana.master_rencana?.rencana_keperawatan) {
+                            rencanaUgd += `<li>${rencana.master_rencana.rencana_keperawatan}</li> `;
+                        }
+                    });
                     const masalahKeperawatan = `<div class="card mb-1">
                         <div class="card-header">
                             5. Masalah, Rencana & Tindakan Keperawtatan

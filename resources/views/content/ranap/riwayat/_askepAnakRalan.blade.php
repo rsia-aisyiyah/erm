@@ -1,8 +1,11 @@
-<div class="card position-relative mt-2" id="riwayatAskepRalanAnak">
-    <div class="card-header" data-bs-toggle="collapse" href="#collapseAskepRalanAnak" role="button" aria-expanded="false" aria-controls="collapseAskepRalanAnak">
-        <div class="card-text">
-            <span>Asesmen Awal Keperawatan Anak</span>
+<div class="card position-relative mt-2" id="riwayatAskepRalanAnak" style="display: none;">
+    <div class="card-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#collapseAskepRalanAnak" role="button" aria-expanded="false" aria-controls="collapseAskepRalanAnak">
+        <div class="card-text mb-0">
+            <span>Asesmen Awal Keperawatan Rawat Jalan Anak / Bayi</span>
         </div>
+        <a href="#" target="_blank" id="btnPrintAskepRalanAnak" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size:11px" onclick="event.stopPropagation()">
+            <i class="bi bi-printer"></i> Cetak
+        </a>
     </div>
     <div class="card-body collapse" id="collapseAskepRalanAnak">
         <div class="card-text">
@@ -176,7 +179,7 @@
                 </div>
             </div>
             <div class="card mb-2">
-                <div class="card-header">3. Fungsional & Riwayat Psiko Sosial, Spiritual & Budaya</div>
+                <div class="card-header">3. Fungsional, Riwayat Psikososial &amp; Masalah Keperawatan</div>
                 <div class="card-body">
                     <div class="card-text">
                         <div class="row p-2">
@@ -195,6 +198,25 @@
                                     Aktivitas sehari-hari (ADL) : <span class="adl"></span>
                                 </p>
                             </div>
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <p>
+                                    Alergi : <span class="alergi"></span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row px-2">
+                            <div class="col-lg-4 col-md-4 col-sm-12 mb-2">
+                                <div class="text-muted small mb-1">Masalah Keperawatan</div>
+                                <div class="border rounded p-2" id="masalahAskepRalanAnak">-</div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-12 mb-2">
+                                <div class="text-muted small mb-1">Rencana Keperawatan</div>
+                                <div class="border rounded p-2" id="rencanaAskepRalanAnak">-</div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-12 mb-2">
+                                <div class="text-muted small mb-1">Tindakan / Catatan</div>
+                                <div class="border rounded p-2 rencana">-</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -208,26 +230,36 @@
     <script>
         function setAskepRalanAnak(no_rawat) {
             const riwayatAskepRalanAnak = $('#riwayatAskepRalanAnak')
-            const collapseAskepRalanAnak = $('#collapseAskepRalanAnak')
             riwayatAskepRalanAnak.hide()
-            getAskepRalanAnak(no_rawat).done((askep) => {
-                if (Object.keys(askep).length) {
+            return getAskepRalanAnak(no_rawat).done((askep) => {
+                if (askep && typeof askep === 'object' && !Array.isArray(askep) && askep.no_rawat) {
                     riwayatAskepRalanAnak.show()
-                    const regPeriksa = askep.reg_periksa;
-                    const pasien = regPeriksa.pasien;
-                    Object.keys(askep).map((key, index) => {
-
-                        console.log(`${key}===`, askep[key]);
-                        if (key != 'reg_periksa') {
-                            $(`#collapseAskepRalanAnak .${key}`).html(`${askep[key]}`)
+                    $('#btnPrintAskepRalanAnak').attr('href', `/erm/asesmen-keperawatan/anak/print?no_rawat=${encodeURIComponent(no_rawat)}`)
+                    const regPeriksa = askep.reg_periksa || {};
+                    const pasien = regPeriksa.pasien || {};
+                    Object.keys(askep).map((key) => {
+                        if (key !== 'reg_periksa' && key !== 'pegawai' && key !== 'masalah' && key !== 'rencana_masalah') {
+                            $(`#collapseAskepRalanAnak .${key}`).text(askep[key] !== null && askep[key] !== '' ? askep[key] : '-')
                         }
                     })
-                    $(`#collapseAskepRalanAnak .nm_pasien`).html(`${pasien.nm_pasien} / ${pasien.jk}`)
-                    $(`#collapseAskepRalanAnak .no_rkm_medis`).html(regPeriksa.no_rkm_medis)
-                    $(`#collapseAskepRalanAnak .umur`).html(`${formatTanggal(pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}`)
-                    $(`#collapseAskepRalanAnak .tgl_asesmen`).html(`${formatTanggal(askep.tanggal.split(' ')[0])} ${askep.tanggal.split(' ')[1]}`)
-                    $(`#collapseAskepRalanAnak .petugas`).html(`${askep.pegawai ? askep.pegawai.nama : askep.nip}`)
-                    $(`#collapseAskepRalanAnak .jk`).html(`${pasien.jk == 'L' ? 'Laki-laki' : 'Perempuan'}`)
+                    $(`#collapseAskepRalanAnak .nm_pasien`).html(`${pasien.nm_pasien || '-'} / ${pasien.jk || '-'}`)
+                    $(`#collapseAskepRalanAnak .no_rkm_medis`).html(regPeriksa.no_rkm_medis || '-')
+                    $(`#collapseAskepRalanAnak .umur`).html(`${pasien.tgl_lahir ? formatTanggal(pasien.tgl_lahir) : '-'} / ${regPeriksa.umurdaftar || '-'} ${regPeriksa.sttsumur || ''}`)
+                    const tglParts = (askep.tanggal || '').split(' ');
+                    $(`#collapseAskepRalanAnak .tgl_asesmen`).html(tglParts[0] ? `${formatTanggal(tglParts[0])} ${tglParts[1] || ''}` : '-')
+                    $(`#collapseAskepRalanAnak .petugas`).html(`${askep.pegawai ? askep.pegawai.nama : (askep.nip || '-')}`)
+                    $(`#collapseAskepRalanAnak .jk`).html(`${pasien.jk == 'L' ? 'Laki-laki' : (pasien.jk == 'P' ? 'Perempuan' : '-')}`)
+
+                    if (Array.isArray(askep.masalah) && askep.masalah.length) {
+                        $('#masalahAskepRalanAnak').html('<ol class="mb-0 ps-3">' + askep.masalah.map(m => `<li>${m.nama_masalah || m.kode_masalah}</li>`).join('') + '</ol>');
+                    } else {
+                        $('#masalahAskepRalanAnak').html('-');
+                    }
+                    if (Array.isArray(askep.rencana_masalah) && askep.rencana_masalah.length) {
+                        $('#rencanaAskepRalanAnak').html('<ol class="mb-0 ps-3">' + askep.rencana_masalah.map(r => `<li>${r.rencana_keperawatan || r.kode_rencana}</li>`).join('') + '</ol>');
+                    } else {
+                        $('#rencanaAskepRalanAnak').html('-');
+                    }
                 }
             })
         }

@@ -17,7 +17,10 @@ class AskepRanapNeonatusController extends Controller
 
     function get(Request $request)
     {
-        return $this->askep->where('no_rawat', $request->no_rawat)->with('masalahKeperawatan.masterMasalah', 'masalahKeperawatan.rencanaKeperawatan.masterRencana', 'pengkaji1', 'pengkaji2')->first();
+        $askep = $this->askep->where('no_rawat', $request->no_rawat)
+            ->with(['masalahKeperawatan.masterMasalah', 'masalahKeperawatan.rencanaKeperawatan.masterRencana', 'pengkaji1', 'pengkaji2', 'regPeriksa.pasien'])
+            ->first();
+        return response()->json($askep ?? []);
     }
 
     function createOrUpdate(Request $request)
