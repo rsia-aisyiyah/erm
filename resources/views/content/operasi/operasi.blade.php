@@ -112,14 +112,14 @@
                     <table class="table table-hover align-middle mb-0" id="tabelJadwalOperasi" style="font-size: 11.5px;">
                         <thead class="table-light text-uppercase text-muted" style="font-size: 10.5px;">
                             <tr>
-                                <th class="text-center py-2" style="width: 40px;">No</th>
+                                <th class="text-center" style="width: 90px;">Aksi</th>
                                 <th style="width: 140px;">Waktu Operasi</th>
                                 <th style="width: 220px;">Identitas Pasien</th>
                                 <th>Tindakan Operasi</th>
                                 <th style="width: 180px;">Dokter Operator</th>
                                 <th class="text-center" style="width: 130px;">Status</th>
                                 <th class="text-center" style="width: 120px;">Laporan OK</th>
-                                <th class="text-center" style="width: 90px;">Aksi</th>
+
                             </tr>
                         </thead>
                         <tbody id="tbodyJadwalOperasi">
@@ -157,26 +157,26 @@
         // State aplikasi
         let timeoutSearchPasienBooking = null;
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             loadDataJadwalOperasi();
 
             // Event handler filter
-            $('#btnCariJadwal').on('click', function () {
+            $('#btnCariJadwal').on('click', function() {
                 loadDataJadwalOperasi();
             });
 
-            $('#fil_tgl_awal, #fil_tgl_akhir, #fil_status, #fil_dokter').on('change', function () {
+            $('#fil_tgl_awal, #fil_tgl_akhir, #fil_status, #fil_dokter').on('change', function() {
                 loadDataJadwalOperasi();
             });
 
-            $('#fil_keyword').on('keyup', function (e) {
+            $('#fil_keyword').on('keyup', function(e) {
                 if (e.key === 'Enter') {
                     loadDataJadwalOperasi();
                 }
             });
 
             // Live search autocomplete pasien di modal booking
-            $('#booking_cari_pasien').on('keyup', function () {
+            $('#booking_cari_pasien').on('keyup', function() {
                 const query = $(this).val().trim();
                 clearTimeout(timeoutSearchPasienBooking);
                 if (query.length < 2) {
@@ -184,10 +184,10 @@
                     return;
                 }
 
-                timeoutSearchPasienBooking = setTimeout(function () {
+                timeoutSearchPasienBooking = setTimeout(function() {
                     $.get("{{ route('operasi.pasien.cari') }}", {
                         keyword: query
-                    }).done(function (res) {
+                    }).done(function(res) {
                         const data = res?.data || [];
                         const $drop = $('#booking_dropdown_pasien');
                         $drop.empty();
@@ -197,15 +197,15 @@
                                 '<div class="list-group-item list-group-item-action text-muted p-2" style="font-size:11px;">Pasien tidak ditemukan.</div>'
                             );
                         } else {
-                            data.forEach(function (item) {
+                            data.forEach(function(item) {
                                 const nmPasien = item.pasien?.nm_pasien || '-';
                                 const noRm = item.no_rkm_medis || '-';
                                 const noRawat = item.no_rawat || '-';
                                 const kamar = item.kamar_inap && item.kamar_inap
                                     .length > 0 ? (item.kamar_inap[0]?.kamar
                                         ?.bangsal?.nm_bangsal || item.kamar_inap[0]
-                                            ?.kd_kamar || '-') : (item.poliklinik
-                                                ?.nm_poli || 'Ralan');
+                                        ?.kd_kamar || '-') : (item.poliklinik
+                                        ?.nm_poli || 'Ralan');
 
                                 const a = $(`
                                             <a href="javascript:void(0)" class="list-group-item list-group-item-action p-2" style="font-size:11.5px;">
@@ -220,7 +220,7 @@
                                             </a>
                                         `);
 
-                                a.on('click', function () {
+                                a.on('click', function() {
                                     pilihPasienBooking(item, kamar);
                                 });
                                 $drop.append(a);
@@ -232,7 +232,7 @@
             });
 
             // Simpan Booking
-            $('#btnSimpanBookingOperasi').on('click', function () {
+            $('#btnSimpanBookingOperasi').on('click', function() {
                 const noRawat = $('#booking_no_rawat').val();
                 const paket = $('#booking_kode_paket').val();
                 const tanggal = $('#booking_tanggal').val();
@@ -267,7 +267,7 @@
                         kd_dokter: dokter,
                         status: status
                     },
-                    beforeSend: function () {
+                    beforeSend: function() {
                         Swal.fire({
                             title: 'Menyimpan Jadwal...',
                             allowOutsideClick: false,
@@ -276,13 +276,13 @@
                             }
                         });
                     },
-                    success: function (resp) {
+                    success: function(resp) {
                         Swal.fire('Berhasil!', resp.message ||
                             'Jadwal operasi berhasil disimpan.', 'success');
                         $('#modalBookingOperasi').modal('hide');
                         loadDataJadwalOperasi();
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         const msg = xhr.responseJSON?.message ||
                             'Gagal menyimpan jadwal operasi.';
                         Swal.fire('Gagal!', msg, 'error');
@@ -315,7 +315,7 @@
                 status: status,
                 kd_dokter: kdDokter,
                 keyword: keyword
-            }).done(function (res) {
+            }).done(function(res) {
                 const list = res?.data || [];
                 $tbody.empty();
 
@@ -334,7 +334,7 @@
                                 </tr>
                             `);
                 } else {
-                    list.forEach(function (item, idx) {
+                    list.forEach(function(item, idx) {
                         if (item.status === 'Menunggu') countMenunggu++;
                         else if (item.status === 'Proses Operasi') countProses++;
                         else if (item.status === 'Selesai') countSelesai++;
@@ -382,14 +382,16 @@
                             if (pDob.length === 3 && pDob[0] > 1900) {
                                 const dobDate = new Date(pDob[0], pDob[1] - 1, pDob[2]);
                                 const nowD = new Date();
-                                const todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+                                const todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD
+                                    .getDate());
                                 const diffDaysOp = Math.max(0, Math.floor((todayD - dobDate) / 86400000));
                                 if (diffDaysOp <= 28) {
                                     unitIntensifOp = 'NICU';
                                 } else {
                                     let yrsOp = todayD.getFullYear() - dobDate.getFullYear();
                                     const mOp = todayD.getMonth() - dobDate.getMonth();
-                                    if (mOp < 0 || (mOp === 0 && todayD.getDate() < dobDate.getDate())) yrsOp--;
+                                    if (mOp < 0 || (mOp === 0 && todayD.getDate() < dobDate.getDate()))
+                                        yrsOp--;
                                     unitIntensifOp = yrsOp < 17 ? 'PICU' : 'ICU';
                                 }
                             }
@@ -400,7 +402,22 @@
 
                         const tr = `
                                     <tr>
-                                        <td class="text-center font-monospace">${idx + 1}</td>
+                                       <td class="text-center">
+                                            ${window.OperasiDropdownMenu.buildButton(
+                                                idx,
+                                                safeNoRawat,
+                                                window.OperasiDropdownMenu.buildMenu({
+                                                    noRawat: safeNoRawat,
+                                                    noRm: safeNoRm,
+                                                    tanggal: safeTanggal,
+                                                    hasLaporan: hasLaporan,
+                                                    unitIntensif: unitIntensifOp,
+                                                    opIcuOk: opIcuOk,
+                                                    opPicuOk: opPicuOk,
+                                                    opNicuOk: opNicuOk,
+                                                })
+                                            )}
+                                        </td>
                                         <td>
                                             <strong class="d-block text-dark">${item.tanggal}</strong>
                                             <small class="text-muted"><i class="bi bi-clock me-0.5"></i>${item.jam_mulai} - ${item.jam_selesai}</small>
@@ -433,22 +450,7 @@
                                         <td class="text-center">
                                             ${badgeLaporan}
                                         </td>
-                                        <td class="text-center">
-                                            ${window.OperasiDropdownMenu.buildButton(
-                                                idx,
-                                                safeNoRawat,
-                                                window.OperasiDropdownMenu.buildMenu({
-                                                    noRawat: safeNoRawat,
-                                                    noRm: safeNoRm,
-                                                    tanggal: safeTanggal,
-                                                    hasLaporan: hasLaporan,
-                                                    unitIntensif: unitIntensifOp,
-                                                    opIcuOk: opIcuOk,
-                                                    opPicuOk: opPicuOk,
-                                                    opNicuOk: opNicuOk,
-                                                })
-                                            )}
-                                        </td>
+                                        
                                     </tr>
                                 `;
                         $tbody.append(tr);
@@ -494,9 +496,9 @@
                 no_rawat: noRawat,
                 tanggal: tanggal,
                 status: status
-            }).done(function (res) {
+            }).done(function(res) {
                 loadDataJadwalOperasi();
-            }).fail(function (xhr) {
+            }).fail(function(xhr) {
                 Swal.fire('Gagal!', xhr.responseJSON?.message || 'Gagal mengubah status operasi.', 'error');
             });
         }
@@ -521,12 +523,12 @@
                             no_rawat: noRawat,
                             tanggal: tanggal
                         },
-                        success: function (res) {
+                        success: function(res) {
                             Swal.fire('Terhapus!', res.message || 'Jadwal operasi berhasil dihapus.',
                                 'success');
                             loadDataJadwalOperasi();
                         },
-                        error: function (xhr) {
+                        error: function(xhr) {
                             Swal.fire('Gagal!', xhr.responseJSON?.message ||
                                 'Gagal menghapus jadwal operasi.', 'error');
                         }
