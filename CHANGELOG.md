@@ -2,30 +2,35 @@
 
 Seluruh perubahan penting pada sistem ERM didokumentasikan pada file ini mengikuti format [Semantic Versioning](https://semver.org/).
 
-## [v2.4.2] - 2026-12-04 (PATCH) — Laporan Tindakan Anestesi (RM 15), Dashboard Audit Log, Kriteria Masuk ICU/PICU/NICU & Verifikasi Asesmen Medis Dokter
+## [v2.4.2] - 2026-12-05 (PATCH) — Unit Intensif (ICU/PICU/NICU & Keluar ICU), Anestesi RM 15, Audit Log, Verifikasi Dokter, Dropdown OK & Optimasi SOAP/Riwayat
 
 ### Fitur Baru
 - Modul Laporan Tindakan Anestesi (RM 15) dengan grafik pemantauan 5 menit intra-operatif & ruang pemulihan, skor pemulihan (Aldrete/Steward/Bromage), serta kartu identitas pasien tetap di semua tab.
 - Auto-panggil pasien otomatis saat dokter poliklinik yang sesuai membuka SOAP (jika SOAP awal perawat sudah terisi) beserta konfirmasi Ya/Tidak pada tombol Selesai (Enter untuk Ya, Esc untuk Tidak).
-- Info Tanggal Lahir dan Alamat (Desa & Kecamatan dengan ellipsis serta detail alamat lengkap saat disorot) di sebelah umur pasien pada header SOAP Poliklinik dan Rawat Inap.
+- Info Tanggal Lahir dan Alamat (Desa & Kecamatan dengan ellipsis serta detail alamat lengkap saat disorot) pada header SOAP Poliklinik dan Rawat Inap.
 - Shortcut keyboard global: Enter untuk OK/Konfirmasi pada popup dialog dan Esc untuk menutup popup, notifikasi toast, dropdown, drawer riwayat, serta modal teratas.
 - Fitur Cetak Grafik Tanda Vital (PDF) format A4 landscape dengan grafik SVG dual-axis, tabel tanggal & waktu pengisian tanpa kolom petugas, serta kolom tanda tangan Dokter DPJP.
 - Viewer Full Screen interaktif untuk gambar Radiologi (zoom, putar, geser, native fullscreen, tutup dengan Esc).
 - Tautan cepat Aplikasi Terkait di sidebar menuju DMS (`/dms`) dan RSIAP V2 (`/rsiap-v2`) yang mengikuti origin/host URL aktif secara dinamis.
 - Dashboard Analisis & Log Audit ERM (`/audit-log`) lengkap dengan KPI, grafik tren & distribusi jam, deteksi anomali, diff viewer, export CSV, serta hak akses dinamis khusus IT & Rekam Medis (tanpa bypass Direksi) dan proteksi tombol audit di seluruh modal klinis.
-- Form modal & cetak PDF resmi Kriteria Pasien Masuk ICU (RM 4P1), Checklist Masuk PICU (RM 4P2 — Kriteria Mayor/Minor & kesimpulan prioritas), serta Checklist Masuk NICU (RM 4P3 — 6 kategori 3 kolom) dengan auto-tarik CPPT terakhir & diagnosis asesmen, default PJ dinamis, dan Audit Log (akses dari Ranap, UGD, & Kamar Operasi).
-- Notifikasi floating & daftar Verifikasi/Tanda Tangan Elektronik Dokter untuk Asesmen Medis UGD, Ranap Anak, dan Ranap Ibu/Kandungan (tabel `rsia_verif_asesmen_medis`) lengkap dengan tampilan detail asesmen, pencatatan waktu verifikasi, dan Audit Log.
+- Form modal & cetak PDF resmi Kriteria Pasien Masuk ICU (RM 4P1), Checklist Masuk PICU (RM 4P2 — Kriteria Mayor/Minor & kesimpulan prioritas), Checklist Masuk NICU (RM 4P3 — 6 kategori 3 kolom), serta Checklist Pasien Keluar ICU (RM 4Q1) dengan auto-tarik CPPT terakhir & diagnosis asesmen, enable/disable otomatis sesuai usia, dan Audit Log.
+- Notifikasi floating & daftar Verifikasi/Validasi Dokter untuk Asesmen Medis (UGD, Ranap Anak, Ranap Ibu/Kandungan — tabel `rsia_verif_asesmen_medis`) dan Checklist Keluar ICU (RM 4Q1) lengkap dengan pencatatan waktu verifikasi dan Audit Log.
+- Konten lengkap Asesmen Kebidanan (Rawat Jalan & Rawat Inap) serta Asesmen Keperawatan (Anak/Bayi Ralan, Anak Ranap, Neonatus Ranap, & UGD) lengkap dengan tombol cetak PDF pada Riwayat Pasien (`#modalRiwayatV2` dan Tab Riwayat SOAP Poliklinik) tanpa mengubah layout.
 
 ### Peningkatan
-- Indikator Alergi pada SOAP Poliklinik dipindahkan ke header identitas paling atas dan area Resep (sinkron 2 arah) agar selalu tampak saat scroll.
-- Drawer Riwayat Kunjungan (Alt+R) menampilkan seluruh kunjungan lintas DPJP secara default dengan opsi filter DPJP Ini serta ukuran teks diperbesar agar lebih mudah dibaca.
+- Tombol aksi pada tabel Jadwal & Laporan Kamar Operasi diubah menjadi dropdown bertingkat gaya Rawat Inap (`OperasiDropdownMenu`) mencakup akses cepat CPPT (SOAP), Operasi & Anestesi, Transfusi & Unit Intensif (ICU/PICU/NICU sesuai usia), Riwayat Pasien, Cetak PDF, dan Hapus Jadwal.
+- Indikator Alergi pada SOAP Poliklinik dan Rawat Inap diposisikan selalu tampil di header identitas paling atas (dapat diklik ke input Alergi & sinkron 2 arah dengan area Resep), serta menu Kelengkapan Berkas pada SOAP Rawat Inap dipindah ke bawah Pemeriksaan UGD.
+- Drawer Overlay Riwayat Kunjungan Poliklinik (`Alt+R`) dioptimalkan dengan paginasi default 10 kunjungan terbaru (`mode=overlay`), tombol Muat Berikutnya, query `aturan_pakai` terindeks per `no_rawat`, cache client-side (~9× lebih cepat), serta profil font yang disamakan dengan isi form SOAP.
+- Textarea SOAP Poliklinik (Subjek, Objek, Asesmen, Instruksi, Plan) mendukung resize vertikal bebas (resize horizontal dinonaktifkan) dilengkapi tombol cepat **Perlebar** (editor lebar dengan pintasan Esc), dan posisi scroll modal SOAP otomatis reset ke atas saat modal ditutup/dibuka kembali atau berpindah tab.
+- Penyeragaman urutan tampilan identitas pasien menjadi **Tanggal Lahir terlebih dahulu diikuti Usia** di seluruh header SOAP (Poliklinik & Rawat Inap), Modal Riwayat Pasien, dan partial asesmen.
 - Modal Cek Status Kepesertaan BPJS di Poliklinik disamakan tampilannya dengan modal BPJS di Rawat Inap.
 - Input Perawat Ruang Pemulihan, Dokter Ruang Pemulihan, dan Perawat Ruangan pada Laporan Tindakan Anestesi menggunakan Select2 dengan pencarian.
 - Tampilan Hasil Radiologi Rawat Inap diperbarui menjadi 2 kolom (gambar full rasio di kiri + keterangan & hasil bacaan di kanan dengan ukuran font diperbesar).
 - Grafik Tanda Vital Rawat Inap diperbarui agar garis Suhu & Nadi tetap saling terhubung meski ada data kosong, dilengkapi warning tidak ada TTV, dual sumbu Y sejajar, serta tabel waktu dan tanggal pengisian di bawah grafik.
 
 ### Perbaikan Bug
-- Data operasi pada Riwayat Pasien (tampilan lama maupun tampilan baru) diperbaiki agar menggunakan model RsiaOperasiSafe.
+- Data operasi pada Riwayat Pasien (tampilan lama maupun tampilan baru) diperbaiki agar menggunakan model `RsiaOperasiSafe`.
+- Perbaikan error JavaScript saat membuka Asesmen Keperawatan Anak pada Riwayat Pasien (eager loading relasi `regPeriksa.pasien` & *null-safe rendering*).
 - Perbaikan posisi dropdown pencarian obat resep Rawat Jalan & UGD agar menempel presisi pada kolom input.
 - Perbaikan sinkronisasi tombol PANGGIL / RE-CALL, SELESAI, dan BATAL serta counter panggilan pasien poliklinik.
 

@@ -17,7 +17,7 @@ return [
       0 => 
       array (
         'version' => '2.4.2',
-        'date' => '2026-12-04',
+        'date' => '2026-12-05',
         'type' => 'patch',
         'title' => 'Unit Intensif (ICU/PICU/NICU & Keluar ICU), Anestesi RM 15, Audit Log & Verifikasi Dokter',
         'modules' => 
@@ -78,6 +78,7 @@ return [
               'improved' => 
               array (
                 0 => 'Input Perawat Ruang Pemulihan, Dokter Ruang Pemulihan, dan Perawat Ruangan pada Laporan Tindakan Anestesi menggunakan Select2 dengan pencarian.',
+                1 => 'Tombol aksi pada tabel Jadwal & Laporan Kamar Operasi diubah menjadi dropdown bertingkat gaya Rawat Inap mencakup CPPT (SOAP), Laporan Operasi & Anestesi, Monitoring Transfusi, Kriteria Masuk ICU/PICU/NICU sesuai usia, Riwayat Pasien, Cetak PDF, dan Hapus Jadwal.',
               ),
             ),
           ),
@@ -91,12 +92,18 @@ return [
               array (
                 0 => 'Fitur Cetak Grafik Tanda Vital (PDF) format A4 landscape dengan grafik SVG dual-axis, tabel tanggal & waktu pengisian tanpa kolom petugas, serta kolom tanda tangan Dokter DPJP.',
                 1 => 'Viewer Full Screen interaktif untuk gambar Radiologi (zoom, putar, geser, native fullscreen, tutup dengan Esc).',
-                2 => 'Info Tanggal Lahir dan Alamat (Desa & Kecamatan dengan ellipsis serta detail alamat lengkap saat disorot) di sebelah umur pasien pada header SOAP Rawat Inap.',
+                2 => 'Info Tanggal Lahir dan Alamat (Desa & Kecamatan dengan ellipsis serta detail alamat lengkap saat disorot) di sebelah usia pasien pada header SOAP Rawat Inap.',
+                3 => 'Konten lengkap Asesmen Kebidanan (Ralan & Ranap) dan Asesmen Keperawatan (Anak/Bayi Ralan, Anak Ranap, Neonatus Ranap, & UGD) beserta tombol cetak PDF pada Riwayat Pasien tanpa mengubah layout.',
               ),
               'improved' => 
               array (
                 0 => 'Tampilan Hasil Radiologi Rawat Inap diperbarui menjadi 2 kolom (gambar full rasio di kiri + keterangan & hasil bacaan di kanan dengan ukuran font diperbesar).',
                 1 => 'Grafik Tanda Vital Rawat Inap diperbarui agar garis Suhu & Nadi tetap saling terhubung meski ada data kosong, dilengkapi warning tidak ada TTV, dual sumbu Y sejajar, serta tabel waktu dan tanggal pengisian di bawah grafik.',
+                2 => 'Menu Kelengkapan Berkas pada modal SOAP Rawat Inap dipindahkan ke bawah Pemeriksaan UGD, dan badge Alergi pada header atas Rawat Inap diselaraskan agar selalu tampil, dapat diklik ke input Alergi, serta tersinkron 2 arah dengan tab Resep seperti SOAP Poliklinik.',
+              ),
+              'fixed' => 
+              array (
+                0 => 'Perbaikan error JavaScript saat membuka Asesmen Keperawatan Anak pada Riwayat Pasien (eager loading relasi regPeriksa.pasien & null-safe rendering).',
               ),
             ),
           ),
@@ -114,8 +121,10 @@ return [
               'improved' => 
               array (
                 0 => 'Indikator Alergi pada SOAP Poliklinik dipindahkan ke header identitas paling atas dan area Resep (sinkron 2 arah) agar selalu tampak saat scroll.',
-                1 => 'Drawer Riwayat Kunjungan (Alt+R) menampilkan seluruh kunjungan lintas DPJP secara default dengan opsi filter DPJP Ini serta ukuran teks diperbesar agar lebih mudah dibaca.',
+                1 => 'Drawer Overlay Riwayat Kunjungan (Alt+R) dioptimalkan dengan paginasi default 10 kunjungan terbaru (tombol Muat Berikutnya), query terindeks, cache client-side, filter lintas DPJP/DPJP Ini, serta profil font yang disamakan dengan isi form SOAP.',
                 2 => 'Modal Cek Status Kepesertaan BPJS di Poliklinik disamakan tampilannya dengan modal BPJS di Rawat Inap.',
+                3 => 'Textarea SOAP Poliklinik (Subjek, Objek, Asesmen, Instruksi, Plan) mendukung resize vertikal bebas (resize horizontal dinonaktifkan) dilengkapi tombol Perlebar mode editor dengan pintasan Esc.',
+                4 => 'Posisi scroll modal SOAP Poliklinik otomatis kembali ke paling atas saat modal ditutup/dibuka kembali atau berpindah tab.',
               ),
               'fixed' => 
               array (
@@ -135,7 +144,11 @@ return [
                 0 => 'Shortcut keyboard global: Enter untuk OK/Konfirmasi pada popup dialog dan Esc untuk menutup popup, notifikasi toast, dropdown, drawer riwayat, serta modal teratas.',
                 1 => 'Tautan cepat Aplikasi Terkait di sidebar menuju DMS (/dms) dan RSIAP V2 (/rsiap-v2) yang mengikuti origin/host URL aktif secara dinamis.',
               ),
-              'fixed' => 
+              'improved' => 
+              array (
+                0 => 'Penyeragaman urutan tampilan identitas pasien menjadi Tanggal Lahir terlebih dahulu diikuti Usia di seluruh header SOAP Poliklinik, SOAP Rawat Inap, Modal Riwayat Pasien, dan partial asesmen.',
+              ),
+              'fixed' =>  
               array (
                 0 => 'Data operasi pada Riwayat Pasien (tampilan lama maupun tampilan baru) diperbaiki agar menggunakan model RsiaOperasiSafe.',
               ),
