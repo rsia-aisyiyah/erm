@@ -1632,6 +1632,7 @@
                 formSoapPoli.find('textarea').val('-').trigger('change');
                 formSoapPoli.find('input[name=role]').val("{{ session()->get('role') }}")
                 closeSideRiwayatSoap();
+                Object.keys(sideRiwayatCache).forEach((k) => delete sideRiwayatCache[k]);
                 resetRencanaKontrolRalan();
                 $('#modalSoapRalan').modal('hide');
             }).fail((request) => {
@@ -1652,10 +1653,30 @@
         let bsOffcanvasRiwayatSoap = null;
         let rawRiwayatSoapData = [];
         let sideRiwayatFilterMode = 'all';
+        const SIDE_RIWAYAT_PAGE_SIZE = 10;
+        let sideRiwayatState = {
+            noRm: '',
+            kdDokter: '',
+            offset: 0,
+            totalAll: 0,
+            totalDpjp: 0,
+            totalFiltered: 0,
+            hasMore: false,
+            loadingMore: false,
+            xhr: null,
+        };
+        const sideRiwayatCache = {};
 
         function setSideRiwayatFilter(mode) {
-            sideRiwayatFilterMode = mode === 'dpjp' ? 'dpjp' : 'all';
-            renderSideRiwayatSoap();
+            const nextMode = mode === 'dpjp' ? 'dpjp' : 'all';
+            if (sideRiwayatFilterMode === nextMode) return;
+            sideRiwayatFilterMode = nextMode;
+            if (sideRiwayatState.noRm) {
+                $('#bodyOffcanvasRiwayatSoap').scrollTop(0);
+                loadSideRiwayatSoap(sideRiwayatState.noRm, { append: false });
+            } else {
+                renderSideRiwayatSoap();
+            }
         }
 
         function cleanVal(v) {
@@ -1693,33 +1714,112 @@
             }
         }
 
-        function loadSideRiwayatSoap(noRm) {
-            $('#loadingRiwayatSoap').removeClass('d-none');
-            $('#contentRiwayatSoap').addClass('d-none').empty();
+        function loadSideRiwayatSoap(noRm, opts = {}) {
+            const append = Boolean(opts.append);
+            const force = Boolean(opts.force);
+            const curKdDokter = $('#kd_dokter').val() || '';
+            const cacheKey = `${noRm}|${sideRiwayatFilterMode}|${curKdDokter}`;
 
-            $.get('/erm/registrasi/riwayat', {
-                no_rkm_medis: noRm
-            }).done(function(response) {
+            if (!append && !force && sideRiwayatCache[cacheKey]) {
+                const cached = sideRiwayatCache[cacheKey];
+                rawRiwayatSoapData = cached.items.slice();
+                sideRiwayatState = {
+                    ...sideRiwayatState,
+                    noRm,
+                    kdDokter: curKdDokter,
+                    offset: cached.items.length,
+                    totalAll: cached.totalAll,
+                    totalDpjp: cached.totalDpjp,
+                    totalFiltered: cached.totalFiltered,
+                    hasMore: cached.hasMore,
+                    loadingMore: false,
+                };
                 $('#loadingRiwayatSoap').addClass('d-none');
                 $('#contentRiwayatSoap').removeClass('d-none');
-
-                rawRiwayatSoapData = response.reg_periksa || [];
                 renderSideRiwayatSoap();
-            }).fail(function() {
+                return;
+            }
+
+            if (sideRiwayatState.xhr && sideRiwayatState.xhr.readyState !== 4) {
+                sideRiwayatState.xhr.abort();
+            }
+
+            const reqOffset = append ? sideRiwayatState.offset : 0;
+            sideRiwayatState.noRm = noRm;
+            sideRiwayatState.kdDokter = curKdDokter;
+
+            if (append) {
+                sideRiwayatState.loadingMore = true;
+                $('#btnLoadMoreRiwayatSoap').prop('disabled', true).html(
+                    '<span class="spinner-border spinner-border-sm me-1"></span>Memuat...'
+                );
+            } else {
+                rawRiwayatSoapData = [];
+                sideRiwayatState.offset = 0;
+                $('#loadingRiwayatSoap').removeClass('d-none');
+                $('#contentRiwayatSoap').addClass('d-none').empty();
+            }
+
+            sideRiwayatState.xhr = $.get('/erm/registrasi/riwayat', {
+                mode: 'overlay',
+                no_rkm_medis: noRm,
+                limit: SIDE_RIWAYAT_PAGE_SIZE,
+                offset: reqOffset,
+                kd_dokter: curKdDokter,
+                filter: sideRiwayatFilterMode,
+            }).done(function(response) {
+                const newItems = response.reg_periksa || [];
+                rawRiwayatSoapData = append ? rawRiwayatSoapData.concat(newItems) : newItems;
+                sideRiwayatState.offset = rawRiwayatSoapData.length;
+                sideRiwayatState.totalAll = Number(response.total_all ?? rawRiwayatSoapData.length);
+                sideRiwayatState.totalDpjp = Number(response.total_dpjp ?? 0);
+                sideRiwayatState.totalFiltered = Number(response.total_filtered ?? rawRiwayatSoapData.length);
+                sideRiwayatState.hasMore = Boolean(response.has_more);
+                sideRiwayatState.loadingMore = false;
+
+                sideRiwayatCache[cacheKey] = {
+                    items: rawRiwayatSoapData.slice(),
+                    totalAll: sideRiwayatState.totalAll,
+                    totalDpjp: sideRiwayatState.totalDpjp,
+                    totalFiltered: sideRiwayatState.totalFiltered,
+                    hasMore: sideRiwayatState.hasMore,
+                };
+
                 $('#loadingRiwayatSoap').addClass('d-none');
-                $('#contentRiwayatSoap').removeClass('d-none').html(`
-                    <div class="alert alert-danger text-center small my-3">
-                        <i class="bi bi-exclamation-triangle me-1"></i> Gagal memuat data riwayat kunjungan.
-                    </div>
-                `);
+                $('#contentRiwayatSoap').removeClass('d-none');
+                renderSideRiwayatSoap();
+            }).fail(function(jqXHR, textStatus) {
+                sideRiwayatState.loadingMore = false;
+                if (textStatus === 'abort') return;
+                $('#loadingRiwayatSoap').addClass('d-none');
+                $('#contentRiwayatSoap').removeClass('d-none');
+                if (append) {
+                    renderSideRiwayatSoap();
+                } else {
+                    $('#contentRiwayatSoap').html(`
+                        <div class="alert alert-danger text-center small my-3">
+                            <i class="bi bi-exclamation-triangle me-1"></i> Gagal memuat data riwayat kunjungan.
+                        </div>
+                    `);
+                }
             });
+        }
+
+        function loadMoreSideRiwayatSoap() {
+            if (!sideRiwayatState.noRm || !sideRiwayatState.hasMore || sideRiwayatState.loadingMore) return;
+            loadSideRiwayatSoap(sideRiwayatState.noRm, { append: true });
         }
 
         function renderSideRiwayatSoap() {
             const container = $('#contentRiwayatSoap');
             container.empty();
 
-            if (!rawRiwayatSoapData || rawRiwayatSoapData.length === 0) {
+            const curKdDokter = sideRiwayatState.kdDokter || $('#kd_dokter').val() || '';
+            const totalAll = sideRiwayatState.totalAll || rawRiwayatSoapData.length;
+            const totalDpjp = sideRiwayatState.totalDpjp || 0;
+            const filteredList = rawRiwayatSoapData || [];
+
+            if (totalAll === 0 && filteredList.length === 0) {
                 container.html(`
                     <div class="alert alert-warning text-center small my-3">
                         <i class="bi bi-info-circle me-1"></i> Belum ada data riwayat kunjungan medis untuk pasien ini.
@@ -1728,29 +1828,20 @@
                 return;
             }
 
-            const curKdDokter = $('#kd_dokter').val() || '';
-            const totalAll = rawRiwayatSoapData.length;
-            const dpjpOnlyList = curKdDokter ?
-                rawRiwayatSoapData.filter(function(item) {
-                    return String(item.kd_dokter).trim() === String(curKdDokter).trim();
-                }) : [];
-
-            // Default tampilkan SEMUA riwayat kunjungan lintas DPJP/Poli
-            const filteredList = (sideRiwayatFilterMode === 'dpjp' && curKdDokter) ?
-                dpjpOnlyList :
-                rawRiwayatSoapData;
-
             let html = `
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 mb-2 pb-2 border-bottom">
                     <div class="btn-group btn-group-sm" role="group">
                         <button type="button" class="btn ${sideRiwayatFilterMode === 'all' ? 'btn-primary' : 'btn-outline-primary'} soap-ov-btn" onclick="setSideRiwayatFilter('all')">
-                            Semua Kunjungan (${totalAll})
+                            Semua (${totalAll})
                         </button>
                         ${curKdDokter ? `
-                                                                        <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'} soap-ov-btn" onclick="setSideRiwayatFilter('dpjp')">
-                                                                            DPJP Ini (${dpjpOnlyList.length})
-                                                                        </button>` : ''}
+                        <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'} soap-ov-btn" onclick="setSideRiwayatFilter('dpjp')">
+                            DPJP Ini (${totalDpjp})
+                        </button>` : ''}
                     </div>
+                    <span class="text-muted soap-ov-label">
+                        Tampil ${filteredList.length} / ${sideRiwayatState.totalFiltered || filteredList.length}
+                    </span>
                 </div>
             `;
 
@@ -2009,6 +2100,18 @@
                     </div>
                 `;
             });
+
+            if (sideRiwayatState.hasMore) {
+                const sisa = Math.max(0, (sideRiwayatState.totalFiltered || 0) - filteredList.length);
+                const nextBatch = Math.min(SIDE_RIWAYAT_PAGE_SIZE, sisa || SIDE_RIWAYAT_PAGE_SIZE);
+                html += `
+                    <div class="d-grid mt-2 mb-3">
+                        <button type="button" id="btnLoadMoreRiwayatSoap" class="btn btn-outline-primary btn-sm soap-ov-btn" onclick="loadMoreSideRiwayatSoap()">
+                            <i class="bi bi-arrow-down-circle me-1"></i>Muat ${nextBatch} Kunjungan Berikutnya (sisa ${sisa})
+                        </button>
+                    </div>
+                `;
+            }
 
             container.html(html);
         }

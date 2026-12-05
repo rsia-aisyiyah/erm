@@ -142,6 +142,123 @@ class RegPeriksaController extends Controller
     }
     public function riwayat(Request $request)
     {
+        if ($request->mode === 'overlay') {
+            $noRm = trim((string) $request->no_rkm_medis);
+            $limit = max(1, min((int) $request->input('limit', 10), 50));
+            $offset = max(0, (int) $request->input('offset', 0));
+            $kdDokter = trim((string) $request->input('kd_dokter', ''));
+            $filter = $request->input('filter', 'all') === 'dpjp' ? 'dpjp' : 'all';
+
+            $baseQuery = RegPeriksa::where('no_rkm_medis', $noRm)
+                ->where(function ($q) {
+                    $q->where('stts', 'Sudah')
+                        ->orWhere('status_lanjut', '=', 'Ranap')
+                        ->orWhere('kd_poli', 'IGDK');
+                });
+
+            $totalAll = (clone $baseQuery)->count();
+            $totalDpjp = $kdDokter !== ''
+                ? (clone $baseQuery)->where('kd_dokter', $kdDokter)->count()
+                : 0;
+
+            $listQuery = clone $baseQuery;
+            if ($filter === 'dpjp' && $kdDokter !== '') {
+                $listQuery->where('kd_dokter', $kdDokter);
+            }
+
+            $rows = $listQuery->select(
+                DB::raw('TRIM(no_rkm_medis) as no_rkm_medis'),
+                DB::raw('TRIM(kd_poli) as kd_poli'),
+                DB::raw('TRIM(kd_dokter) as kd_dokter'),
+                'tgl_registrasi',
+                'jam_reg',
+                'no_rawat',
+                'status_lanjut'
+            )
+                ->with([
+                    'poliklinik:kd_poli,nm_poli',
+                    'dokter:kd_dokter,nm_dokter',
+                    'diagnosaPasien' => function ($q) {
+                        $q->select('no_rawat', 'kd_penyakit', 'prioritas')
+                            ->with('penyakit:kd_penyakit,nm_penyakit')
+                            ->orderBy('prioritas', 'ASC');
+                    },
+                    'pemeriksaanRalan' => function ($q) {
+                        $q->select(
+                            'no_rawat', 'tgl_perawatan', 'jam_rawat', 'nip',
+                            'keluhan', 'pemeriksaan', 'suhu_tubuh', 'tensi', 'nadi',
+                            'respirasi', 'berat', 'tinggi', 'spo2', 'gcs',
+                            'penilaian', 'rtl', 'instruksi', 'evaluasi'
+                        )->with('pegawai:nik,nama', 'pegawai.dokter:kd_dokter,kd_sps', 'pegawai.dokter.spesialis:kd_sps,nm_sps');
+                    },
+                    'pemeriksaanRanap' => function ($q) {
+                        $q->select(
+                            'no_rawat', 'tgl_perawatan', 'jam_rawat', 'nip',
+                            'keluhan', 'pemeriksaan', 'suhu_tubuh', 'tensi', 'nadi',
+                            'respirasi', 'berat', 'tinggi', 'spo2', 'gcs',
+                            'penilaian', 'rtl', 'instruksi', 'evaluasi'
+                        )->with('pegawai:nik,nama', 'pegawai.dokter:kd_dokter,kd_sps', 'pegawai.dokter.spesialis:kd_sps,nm_sps');
+                    },
+                    'catatanPerawatan:no_rawat,catatan',
+                    'resepObat' => function ($q) {
+                        $q->select('no_resep', 'no_rawat')
+                            ->with([
+                                'resepDokter:no_resep,kode_brng,jml,aturan_pakai',
+                                'resepDokter.dataBarang:kode_brng,nama_brng',
+                                'resepRacikan:no_resep,nama_racik,jml_dr,aturan_pakai',
+                            ]);
+                    },
+                    'detailPemberianObat' => function ($q) {
+                        $q->select('no_rawat', 'kode_brng', 'jml', 'tgl_perawatan', 'jam')
+                            ->with('dataBarang:kode_brng,nama_brng');
+                    },
+                ])
+                ->orderBy('tgl_registrasi', 'desc')
+                ->orderBy('jam_reg', 'desc')
+                ->orderBy('no_rawat', 'desc')
+                ->skip($offset)
+                ->take($limit)
+                ->get();
+
+            // Ambil aturan_pakai terindeks berdasarkan no_rawat (hindari full scan aturan_pakai lintas pasien)
+            $noRawats = $rows->pluck('no_rawat')->all();
+            $aturanMap = [];
+            if (!empty($noRawats)) {
+                $aturanRows = DB::table('aturan_pakai')
+                    ->whereIn('no_rawat', $noRawats)
+                    ->get(['no_rawat', 'kode_brng', 'aturan']);
+                foreach ($aturanRows as $ar) {
+                    $aturanMap[$ar->no_rawat . '|' . $ar->kode_brng] = $ar->aturan;
+                }
+            }
+
+            $items = $rows->map(function ($reg) use ($aturanMap) {
+                $arr = $reg->toArray();
+                if (!empty($arr['detail_pemberian_obat'])) {
+                    foreach ($arr['detail_pemberian_obat'] as &$d) {
+                        $k = ($d['no_rawat'] ?? $reg->no_rawat) . '|' . ($d['kode_brng'] ?? '');
+                        if (isset($aturanMap[$k])) {
+                            $d['aturan_pakai'] = ['aturan' => $aturanMap[$k]];
+                        }
+                    }
+                    unset($d);
+                }
+                return $arr;
+            })->values();
+
+            $filteredTotal = ($filter === 'dpjp' && $kdDokter !== '') ? $totalDpjp : $totalAll;
+
+            return response()->json([
+                'reg_periksa' => $items,
+                'total_all' => $totalAll,
+                'total_dpjp' => $totalDpjp,
+                'total_filtered' => $filteredTotal,
+                'limit' => $limit,
+                'offset' => $offset,
+                'has_more' => ($offset + $items->count()) < $filteredTotal,
+            ]);
+        }
+
         if ($request->mode === 'ringkas') {
             $pemeriksaan = Pasien::where('no_rkm_medis', $request->no_rkm_medis)
                 ->with(['regPeriksa' => function ($q) use ($request) {
