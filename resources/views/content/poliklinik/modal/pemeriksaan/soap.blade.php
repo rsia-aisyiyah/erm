@@ -474,18 +474,12 @@
     }
 
     #formSoapPoli textarea.form-control {
-        resize: both !important;
+        resize: vertical !important;
+        width: 100%;
+        max-width: 100%;
         min-height: 76px;
-        min-width: 220px;
-        max-width: calc(100vw - 64px);
         overflow: auto;
         line-height: 1.45;
-    }
-
-    #formSoapPoli textarea.form-control:focus,
-    #formSoapPoli textarea.form-control:hover {
-        position: relative;
-        z-index: 25;
     }
 
     .soap-ta-backdrop {
