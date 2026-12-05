@@ -174,6 +174,12 @@
             if ($('#formSoapPoli').length) {
                 $('#formSoapPoli input[name="alergi"]').val(clean);
             }
+            if ($('#formSoapRanap').length) {
+                $('#formSoapRanap input[name="alergi"]').val(clean);
+                if (typeof syncModalSoapRanapAlergi === 'function') {
+                    syncModalSoapRanapAlergi(clean);
+                }
+            }
             if ($('#formSoapUgd').length) {
                 $('#formSoapUgd [name="alergi"]').val(clean);
                 if (typeof syncModalSoapUgdAlergi === 'function') {

@@ -732,10 +732,13 @@
                                     onclick="cekStatusBpjsRanapHeader()"
                                     title="Klik untuk refresh / lihat detail kepesertaan BPJS"
                                     style="font-size: 10.5px; cursor: pointer;"></span>
-                                <span class="badge rounded-pill text-bg-danger d-none" id="ermRanapHdrAlergiBadge"
-                                    style="font-size: 10.5px;">
-                                    <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span
-                                        id="ermRanapHdrAlergiText"></span>
+                                <span class="badge rounded-pill bg-light text-secondary border"
+                                    id="ermRanapHdrAlergiBadge" role="button" onclick="focusInputAlergiRanap()"
+                                    title="Klik untuk melihat / mengubah riwayat alergi pasien"
+                                    style="font-size: 10.5px; cursor: pointer;">
+                                    <i class="bi bi-shield-check text-success me-1"
+                                        id="ermRanapHdrAlergiIcon"></i>Alergi: <span
+                                        id="ermRanapHdrAlergiText">Tidak ada</span>
                                 </span>
                                 <span class="badge rounded-pill d-none" id="ermRanapHdrEwsBadge" role="button"
                                     onclick="$('#tab-ews').trigger('click')" title="Klik untuk melihat tab EWS"
@@ -809,16 +812,6 @@
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tabKelengkapanBerkas" data-bs-toggle="tab"
-                                data-bs-target="#tabKelengkapanBerkas-pane" type="button" role="tab"
-                                aria-controls="tabKelengkapanBerkas-pane" aria-selected="false"
-                                title="Kelengkapan Berkas">
-                                <i class="bi bi-folder-check"></i><span class="erm-tab-label">Kelengkapan
-                                    Berkas</span><span class="badge rounded-pill erm-tab-badge d-none"
-                                    id="ranapBerkasTabBadge">0/0</span>
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tabSbar" data-bs-toggle="tab"
                                 data-bs-target="#tabSbar-pane" type="button" role="tab"
                                 aria-controls="tabSbar-pane" aria-selected="false" title="SBAR"><i
@@ -838,6 +831,16 @@
                                 aria-controls="tabPemeriksaanUgd-pane" aria-selected="false"
                                 title="Pemeriksaan UGD"><i class="bi bi-truck-front"></i><span
                                     class="erm-tab-label">Pemeriksaan UGD</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tabKelengkapanBerkas" data-bs-toggle="tab"
+                                data-bs-target="#tabKelengkapanBerkas-pane" type="button" role="tab"
+                                aria-controls="tabKelengkapanBerkas-pane" aria-selected="false"
+                                title="Kelengkapan Berkas">
+                                <i class="bi bi-folder-check"></i><span class="erm-tab-label">Kelengkapan
+                                    Berkas</span><span class="badge rounded-pill erm-tab-badge d-none"
+                                    id="ranapBerkasTabBadge">0/0</span>
                             </button>
                         </li>
 
@@ -1328,15 +1331,53 @@
         }
 
         function syncModalSoapRanapAlergi(alergiVal) {
-            const val = (alergiVal || '').toString().trim();
+            const raw = (alergiVal === null || alergiVal === undefined) ? '' : String(alergiVal);
+            const val = raw.trim();
             const lower = val.toLowerCase();
-            if (val && val !== '-' && lower !== 'tidak ada' && lower !== 'tidak' && lower !== 'none') {
+            const hasAlergi = val && val !== '-' && lower !== 'tidak ada' && lower !== 'tidak' && lower !== 'none';
+
+            const $badge = $('#ermRanapHdrAlergiBadge');
+            const $icon = $('#ermRanapHdrAlergiIcon');
+            if (hasAlergi) {
                 $('#ermRanapHdrAlergiText').text(val);
-                $('#ermRanapHdrAlergiBadge').removeClass('d-none');
+                $badge.removeClass('d-none bg-light text-secondary border').addClass('text-bg-danger');
+                $icon.attr('class', 'bi bi-exclamation-triangle-fill me-1');
             } else {
-                $('#ermRanapHdrAlergiText').text('');
-                $('#ermRanapHdrAlergiBadge').addClass('d-none');
+                $('#ermRanapHdrAlergiText').text('Tidak ada');
+                $badge.removeClass('d-none text-bg-danger').addClass('bg-light text-secondary border');
+                $icon.attr('class', 'bi bi-shield-check text-success me-1');
             }
+
+            // Sinkronkan juga ke bar Alergi di area Resep Ranap
+            const $resepInput = $('#resep_alergi_input');
+            if ($resepInput.length && !$resepInput.is(':focus')) {
+                $resepInput.val(val || '-');
+            }
+            const $resepBar = $('#resepAlergiBar');
+            if ($resepBar.length) {
+                if (hasAlergi) {
+                    $resepBar.removeClass('bg-light border-secondary-subtle').addClass('bg-danger-subtle border-danger');
+                    $('#resepAlergiLabel').removeClass('text-secondary').addClass('text-danger');
+                } else {
+                    $resepBar.removeClass('bg-danger-subtle border-danger').addClass('bg-light border-secondary-subtle');
+                    $('#resepAlergiLabel').removeClass('text-danger').addClass('text-secondary');
+                }
+            }
+        }
+
+        function focusInputAlergiRanap() {
+            const isSoapTabActive = $('#tab-soap-pane').hasClass('active');
+            if (!isSoapTabActive) {
+                $('button[data-bs-target="#tab-soap-pane"]').tab('show');
+            }
+            setTimeout(() => {
+                const el = document.querySelector('#formSoapRanap #alergi');
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.focus();
+                    el.select();
+                }
+            }, isSoapTabActive ? 20 : 180);
         }
 
         function syncModalSoapRanapHeader(response, no_rawat) {
@@ -1621,7 +1662,7 @@
             }
             setDetailPasienRanapButtonState(false);
             $('#ermRanapHdrBpjsStatusBadge').addClass('d-none').text('');
-            $('#ermRanapHdrAlergiBadge').addClass('d-none');
+            syncModalSoapRanapAlergi('-');
             $('#ermRanapHdrEwsBadge').addClass('d-none').text('');
             $('#ranapEwsTabBadge').addClass('d-none').text('');
             $('#ewsWarningBanner').addClass('d-none').empty();
@@ -1974,6 +2015,7 @@
                 $('#formSoapRanap input[name=spesialis]').val(response.dokter.kd_sps);
 
                 syncModalSoapRanapHeader(response, no_rawat);
+                syncModalSoapRanapAlergi($('#formSoapRanap #alergi').val());
                 if (typeof loadKelengkapanBerkasRanap === 'function') {
                     loadKelengkapanBerkasRanap(no_rawat);
                 }

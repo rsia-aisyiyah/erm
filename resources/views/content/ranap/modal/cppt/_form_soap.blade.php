@@ -21,7 +21,9 @@
             <div class="col-12 col-md-6 col-xl-3">
                 <label for="alergi" class="form-label mb-1 fw-semibold"><i class="bi bi-exclamation-triangle text-danger me-1"></i>Alergi</label>
                 <input type="text" class="form-control form-control-sm" id="alergi" name="alergi" placeholder="Ada riwayat alergi obat/makanan..."
-                    onfocus="removeZero(this)" onblur="cekKosong(this); if (typeof syncModalSoapRanapAlergi === 'function') syncModalSoapRanapAlergi(this.value);" value="-"
+                    onfocus="removeZero(this)"
+                    oninput="if (typeof syncModalSoapRanapAlergi === 'function') syncModalSoapRanapAlergi(this.value);"
+                    onblur="cekKosong(this); if (typeof syncModalSoapRanapAlergi === 'function') syncModalSoapRanapAlergi(this.value);" value="-"
                     autocomplete="off">
             </div>
             <div class="col-6 col-md-6 col-xl-2 waktuSoap">
