@@ -1442,7 +1442,7 @@
                                     <th width="35%">JK</th><td width="2%">:</td><td>${regPeriksa.pasien.jk == 'L' ? 'Laki-laki' : 'Perempuan'}</td>
                                 </tr>
                                 <tr>
-                                    <th>Umur / Tgl Lahir</th><td>:</td><td>${regPeriksa.umurdaftar} ${regPeriksa.sttsumur} / ${formatTanggal(regPeriksa.pasien.tgl_lahir)}</td>        
+                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${formatTanggal(regPeriksa.pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}</td>        
                                 </tr>
                                   <tr>
                                     <th width="35%">Dokter DPJP</th><td width="2%">:</td><td>${regPeriksa.dokter.nm_dokter}</td>
@@ -1690,7 +1690,7 @@
                                     <th width="35%">Nama / JK</th><td width="2%">:</td><td>${regPeriksa.pasien.nm_pasien} (${regPeriksa.pasien.jk})</td>
                                 </tr>
                                 <tr>
-                                    <th>Umur / Tgl Lahir</th><td>:</td><td>${regPeriksa.umurdaftar} ${regPeriksa.sttsumur} / ${formatTanggal(regPeriksa.pasien.tgl_lahir)}</td>        
+                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${formatTanggal(regPeriksa.pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}</td>        
                                 </tr>
                             </table>
                         </div>
@@ -1945,7 +1945,7 @@
                                     <th width="35%">Nama / JK</th><td width="2%">:</td><td>${regPeriksa.pasien.nm_pasien} (${regPeriksa.pasien.jk})</td>
                                 </tr>
                                 <tr>
-                                    <th>Umur / Tgl Lahir</th><td>:</td><td>${regPeriksa.umurdaftar} ${regPeriksa.sttsumur} / ${formatTanggal(regPeriksa.pasien.tgl_lahir)}</td>        
+                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${formatTanggal(regPeriksa.pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}</td>        
                                 </tr>
                             </table>
                         </div>
@@ -2385,7 +2385,7 @@
                             <table class="table table-responsive borderless m-0">
                                
                                 <tr>
-                                    <th>Umur / Tgl Lahir</th><td>:</td><td>${regPeriksa.umurdaftar} ${regPeriksa.sttsumur} / ${formatTanggal(regPeriksa.pasien.tgl_lahir)}</td>        
+                                    <th>Tgl. Lahir / Usia</th><td>:</td><td>${formatTanggal(regPeriksa.pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}</td>        
                                 </tr>
                                 <tr>
                                     <th>Bahasa</th><td>:</td><td>${regPeriksa.pasien.bahasa.nama_bahasa }</td>        

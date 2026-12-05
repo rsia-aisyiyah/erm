@@ -769,7 +769,7 @@
                                 id="ermRanapHdrNoRm">-</span></span>
                         <span class="erm-meta-chip d-none" id="ermRanapHdrNoRawatWrap" title="Nomor Rawat"><i
                                 class="bi bi-hash text-secondary"></i><span id="ermRanapHdrNoRawat">-</span></span>
-                        <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Umur / Tanggal Lahir"><i
+                        <span class="erm-meta-chip d-none" id="ermRanapHdrUmurWrap" title="Tanggal Lahir / Usia"><i
                                 class="bi bi-cake2 text-info"></i><span id="ermRanapHdrUmur">-</span></span>
                         <span class="erm-meta-chip d-none" id="ermRanapHdrAlamatWrap" title="Alamat Pasien"
                             style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span
@@ -1358,8 +1358,8 @@
                 const umurStr = hitungUmur(pasien.tgl_lahir);
                 const tglLahirStr = typeof formatTanggal === 'function' ? formatTanggal(pasien.tgl_lahir) : pasien
                     .tgl_lahir;
-                $('#ermRanapHdrUmur').text(`${umurStr} • ${tglLahirStr}`);
-                $('#ermRanapHdrUmurWrap').attr('title', `Umur: ${umurStr} | Tgl. Lahir: ${tglLahirStr}`).removeClass(
+                $('#ermRanapHdrUmur').text(`${tglLahirStr} • ${umurStr}`);
+                $('#ermRanapHdrUmurWrap').attr('title', `Tgl. Lahir: ${tglLahirStr} | Usia: ${umurStr}`).removeClass(
                     'd-none');
             } else {
                 $('#ermRanapHdrUmurWrap').addClass('d-none');

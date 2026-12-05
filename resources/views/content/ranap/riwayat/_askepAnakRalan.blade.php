@@ -37,7 +37,7 @@
                             <div class="col-lg-6 col-md-6 col-sm-12">
                                 <table class="table table-responsive borderless">
                                     <tr>
-                                        <th>Umur / Tgl. Lahir</th>
+                                        <th>Tgl. Lahir / Usia</th>
                                         <td>:</td>
                                         <td class="umur"></td>
                                     </tr>
@@ -224,7 +224,7 @@
                     })
                     $(`#collapseAskepRalanAnak .nm_pasien`).html(`${pasien.nm_pasien} / ${pasien.jk}`)
                     $(`#collapseAskepRalanAnak .no_rkm_medis`).html(regPeriksa.no_rkm_medis)
-                    $(`#collapseAskepRalanAnak .umur`).html(`${regPeriksa.umurdaftar} ${regPeriksa.sttsumur} / ${formatTanggal(pasien.tgl_lahir)}`)
+                    $(`#collapseAskepRalanAnak .umur`).html(`${formatTanggal(pasien.tgl_lahir)} / ${regPeriksa.umurdaftar} ${regPeriksa.sttsumur}`)
                     $(`#collapseAskepRalanAnak .tgl_asesmen`).html(`${formatTanggal(askep.tanggal.split(' ')[0])} ${askep.tanggal.split(' ')[1]}`)
                     $(`#collapseAskepRalanAnak .petugas`).html(`${askep.pegawai ? askep.pegawai.nama : askep.nip}`)
                     $(`#collapseAskepRalanAnak .jk`).html(`${pasien.jk == 'L' ? 'Laki-laki' : 'Perempuan'}`)

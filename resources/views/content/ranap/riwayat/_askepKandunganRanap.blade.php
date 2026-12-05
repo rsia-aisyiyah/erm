@@ -37,7 +37,7 @@
                             <div class="col-lg-6 col-md-6 col-sm-12">
                                 <table class="table table-responsive borderless">
                                     <tr>
-                                        <th>Umur / Tgl. Lahir</th>
+                                        <th>Tgl. Lahir / Usia</th>
                                         <td>:</td>
                                         <td class="umur"></td>
                                     </tr>

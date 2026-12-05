@@ -488,7 +488,7 @@
                         <div class="erm-patient-meta">
                             <span class="erm-meta-chip d-none" id="ermHdrNoRmWrap" title="Nomor Rekam Medis"><i class="bi bi-folder2-open text-primary"></i>RM: <span id="ermHdrNoRm">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermHdrNoRawatWrap" title="Nomor Rawat"><i class="bi bi-hash text-secondary"></i><span id="ermHdrNoRawat">-</span></span>
-                            <span class="erm-meta-chip d-none" id="ermHdrUmurWrap" title="Umur / Tanggal Lahir"><i class="bi bi-cake2 text-info"></i><span id="ermHdrUmur">-</span></span>
+                            <span class="erm-meta-chip d-none" id="ermHdrUmurWrap" title="Tanggal Lahir / Usia"><i class="bi bi-cake2 text-info"></i><span id="ermHdrUmur">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermHdrAlamatWrap" title="Alamat Pasien" style="cursor: help;"><i class="bi bi-geo-alt-fill text-danger"></i><span id="ermHdrAlamat" class="erm-meta-alamat-text">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermHdrPjawabWrap" title="Penanggung Jawab / Keluarga"><i class="bi bi-people-fill text-warning"></i>PJ: <span id="ermHdrPjawab">-</span></span>
                             <span class="erm-meta-chip d-none" id="ermHdrDokterWrap" title="Dokter DPJP"><i class="bi bi-person-badge text-success"></i><span id="ermHdrDokter">-</span></span>
@@ -876,8 +876,8 @@
                 const objUmur = hitungUmurDaftar(pasien.tgl_lahir, response.tgl_registrasi);
                 const umurStr = `${objUmur.tahun} Th ${objUmur.bulan} Bln ${objUmur.hari} Hr`;
                 const tglLahirStr = typeof formatTanggal === 'function' ? formatTanggal(pasien.tgl_lahir) : pasien.tgl_lahir;
-                $('#ermHdrUmur').text(`${umurStr} • ${tglLahirStr}`);
-                $('#ermHdrUmurWrap').attr('title', `Umur: ${umurStr} | Tgl. Lahir: ${tglLahirStr}`).removeClass('d-none');
+                $('#ermHdrUmur').text(`${tglLahirStr} • ${umurStr}`);
+                $('#ermHdrUmurWrap').attr('title', `Tgl. Lahir: ${tglLahirStr} | Usia: ${umurStr}`).removeClass('d-none');
             } else {
                 $('#ermHdrUmurWrap').addClass('d-none');
             }

@@ -113,10 +113,10 @@
                     <div class="col-12 soap-ta-wrap">
                         <div class="soap-ta-header">
                             <label for="subjek" class="form-label mb-0 fw-semibold">Subjek (Keluhan Utama)</label>
-                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
-                                title="Perlebar / Kembalikan ukuran">
+                            <button type="button" class="soap-ta-expand-btn"
+                                onclick="toggleSoapTextareaExpand(this)" title="Perlebar / Kembalikan ukuran">
                                 <i class="bi bi-arrows-angle-expand"></i>
-                                <span>Perlebar</span>
+
                             </button>
                         </div>
                         <x-textarea name="keluhan" id="subjek" rows="3" onfocus="removeZero(this)"
@@ -124,11 +124,12 @@
                     </div>
                     <div class="col-12 soap-ta-wrap">
                         <div class="soap-ta-header">
-                            <label for="objek" class="form-label mb-0 fw-semibold">Objek (Pemeriksaan Fisik)</label>
-                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
-                                title="Perlebar / Kembalikan ukuran">
+                            <label for="objek" class="form-label mb-0 fw-semibold">Objek (Pemeriksaan
+                                Fisik)</label>
+                            <button type="button" class="soap-ta-expand-btn"
+                                onclick="toggleSoapTextareaExpand(this)" title="Perlebar / Kembalikan ukuran">
                                 <i class="bi bi-arrows-angle-expand"></i>
-                                <span>Perlebar</span>
+
                             </button>
                         </div>
                         <x-textarea name="pemeriksaan" id="objek" rows="3" onfocus="removeZero(this)"
@@ -199,10 +200,10 @@
                     <div class="col-12 soap-ta-wrap">
                         <div class="soap-ta-header">
                             <label for="asesmen" class="form-label mb-0 fw-semibold">Asesmen</label>
-                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
-                                title="Perlebar / Kembalikan ukuran">
+                            <button type="button" class="soap-ta-expand-btn"
+                                onclick="toggleSoapTextareaExpand(this)" title="Perlebar / Kembalikan ukuran">
                                 <i class="bi bi-arrows-angle-expand"></i>
-                                <span>Perlebar</span>
+
                             </button>
                         </div>
                         <x-textarea name="penilaian" id="asesmen" rows="4" onfocus="removeZero(this)"
@@ -211,10 +212,10 @@
                     <div class="col-12 soap-ta-wrap">
                         <div class="soap-ta-header">
                             <label for="instruksi" class="form-label mb-0 fw-semibold">Instruksi</label>
-                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
-                                title="Perlebar / Kembalikan ukuran">
+                            <button type="button" class="soap-ta-expand-btn"
+                                onclick="toggleSoapTextareaExpand(this)" title="Perlebar / Kembalikan ukuran">
                                 <i class="bi bi-arrows-angle-expand"></i>
-                                <span>Perlebar</span>
+
                             </button>
                         </div>
                         <x-textarea name="instruksi" id="instruksi" rows="4" onfocus="removeZero(this)"
@@ -421,10 +422,10 @@
                     <div class="col-12 soap-ta-wrap">
                         <div class="soap-ta-header">
                             <label for="rtl" class="form-label mb-0 fw-semibold">Plan (Terapi / Rencana)</label>
-                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
-                                title="Perlebar / Kembalikan ukuran">
+                            <button type="button" class="soap-ta-expand-btn"
+                                onclick="toggleSoapTextareaExpand(this)" title="Perlebar / Kembalikan ukuran">
                                 <i class="bi bi-arrows-angle-expand"></i>
-                                <span>Perlebar</span>
+
                             </button>
                         </div>
                         <x-textarea rows="6" name="rtl" id="rtl"></x-textarea>
@@ -634,7 +635,7 @@
             if (!$expanded.length) return;
             $expanded.removeClass('is-expanded');
             $expanded.find('.soap-ta-expand-btn').html(
-                '<i class="bi bi-arrows-angle-expand"></i><span>Perlebar</span>'
+                '<i class="bi bi-arrows-angle-expand"></i>'
             );
             $('#soapTaExpandBackdrop').removeClass('show');
         }
@@ -1685,9 +1686,9 @@
                             Semua Kunjungan (${totalAll})
                         </button>
                         ${curKdDokter ? `
-                                                                    <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('dpjp')">
-                                                                        DPJP Ini (${dpjpOnlyList.length})
-                                                                    </button>` : ''}
+                                                                        <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('dpjp')">
+                                                                            DPJP Ini (${dpjpOnlyList.length})
+                                                                        </button>` : ''}
                     </div>
                 </div>
             `;
