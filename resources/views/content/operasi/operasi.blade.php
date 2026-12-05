@@ -119,7 +119,7 @@
                                 <th style="width: 180px;">Dokter Operator</th>
                                 <th class="text-center" style="width: 130px;">Status</th>
                                 <th class="text-center" style="width: 120px;">Laporan OK</th>
-                                <th class="text-center" style="width: 295px;">Aksi</th>
+                                <th class="text-center" style="width: 90px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="tbodyJadwalOperasi">
@@ -136,9 +136,13 @@
         </div>
     </div>
 
-    <!-- Sertakan Modal Booking, Laporan Operasi, Asesmen Pra Anestesi, Laporan Tindakan Anestesi & Monitoring Transfusi Darah -->
+    <!-- Sertakan Modal Booking, Laporan Operasi, CPPT (SOAP), Riwayat, Anestesi, Unit Intensif & Monitoring Transfusi Darah -->
+    @include('content.operasi.partials.dropdown_aksi_operasi')
     @include('content.operasi.modal.modal_booking_operasi')
     @include('content.operasi.modal.modal_laporan_operasi')
+    @include('content.ranap.modal.modal_soap')
+    @include('content.ranap.modal.modal_grafik_harian')
+    @include('content.ranap.modal.modal_riwayat')
     @include('content.ranap.modal.modal_asesmen_pra_anestesi')
     @include('content.ranap.modal.modal_laporan_tindakan_anestesi')
     @include('content.ranap.modal.modal_kriteria_masuk_icu')
@@ -368,6 +372,7 @@
                             `<span class="badge bg-secondary-subtle text-muted border py-1 px-1.5 rounded-pill" style="font-size: 10px;"><i class="bi bi-dash-circle me-0.5"></i>Belum</span>`;
 
                         const safeNoRawat = (item.no_rawat || '').replace(/'/g, "\\'");
+                        const safeNoRm = (noRm || '').replace(/'/g, "\\'");
                         const safeTanggal = (item.tanggal || '').replace(/'/g, "\\'");
 
                         // Kategori unit intensif otomatis berdasarkan usia pasien (NICU 0-28 hr, PICU 29 hr-<17 th, ICU >=17 th)
@@ -429,37 +434,20 @@
                                             ${badgeLaporan}
                                         </td>
                                         <td class="text-center">
-                                            <div class="d-inline-flex align-items-center gap-1">
-                                                <button type="button" class="btn btn-sm ${hasLaporan ? 'btn-outline-primary' : 'btn-primary'} py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="bukaModalLaporanOperasi('${safeNoRawat}')" title="${hasLaporan ? 'Lihat / Edit Laporan Operasi' : 'Isi Laporan Operasi'}">
-                                                    <i class="bi ${hasLaporan ? 'bi-pencil-square' : 'bi-plus-circle'}"></i> Laporan
-                                                </button>
-                                                <button type="button" class="btn btn-outline-info btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalAsesmenPraAnestesi('${safeNoRawat}')" title="Asesmen Pra Anestesi &amp; Sedasi (RM 14c)">
-                                                    <i class="bi bi-clipboard2-pulse"></i> Pra Anestesi
-                                                </button>
-                                                <button type="button" class="btn btn-outline-success btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalLaporanAnestesi('${safeNoRawat}')" title="Laporan Tindakan Anestesi [RM15]">
-                                                    <i class="bi bi-activity"></i> Lap. Anestesi
-                                                </button>
-                                                <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2 text-nowrap shadow-none" style="font-size: 11px;" onclick="showModalMonitoringTransfusi('${safeNoRawat}')" title="Monitoring Transfusi Darah (RM.60)">
-                                                    <i class="bi bi-droplet-half"></i> Transfusi
-                                                </button>
-                                                <button type="button" class="btn btn-outline-warning text-dark btn-sm py-1 px-2 text-nowrap shadow-none ${opIcuOk ? '' : 'opacity-50'}" style="font-size: 11px;" ${opIcuOk ? `onclick="showModalKriteriaMasukIcu('${safeNoRawat}')"` : 'disabled'} title="${opIcuOk ? 'Kriteria Pasien Masuk ICU (RM 4P1)' : 'Khusus pasien usia ≥ 17 tahun (pasien ini ' + unitIntensifOp + ')'}">
-                                                    <i class="bi bi-hospital-fill"></i> Kriteria ICU
-                                                </button>
-                                                <button type="button" class="btn btn-outline-info text-dark btn-sm py-1 px-2 text-nowrap shadow-none ${opPicuOk ? '' : 'opacity-50'}" style="font-size: 11px;" ${opPicuOk ? `onclick="showModalKriteriaMasukPicu('${safeNoRawat}')"` : 'disabled'} title="${opPicuOk ? 'Checklist Pasien Masuk PICU (RM 4P2)' : 'Khusus pasien usia 29 hari – <17 tahun (pasien ini ' + unitIntensifOp + ')'}">
-                                                    <i class="bi bi-heart-pulse-fill"></i> Kriteria PICU
-                                                </button>
-                                                <button type="button" class="btn btn-outline-secondary text-dark btn-sm py-1 px-2 text-nowrap shadow-none ${opNicuOk ? '' : 'opacity-50'}" style="font-size: 11px;" ${opNicuOk ? `onclick="showModalKriteriaMasukNicu('${safeNoRawat}')"` : 'disabled'} title="${opNicuOk ? 'Checklist Pasien Masuk NICU (RM 4P3)' : 'Khusus pasien usia 0 – 28 hari (pasien ini ' + unitIntensifOp + ')'}">
-                                                    <i class="bi bi-bandaid-fill text-warning"></i> Kriteria NICU
-                                                </button>
-                                                ${hasLaporan ? `
-                                                            <a href="{{ url('/operasi/laporan/cetak') }}/${encodeURIComponent(safeNoRawat.replace(/\//g, '-'))}" target="_blank" class="btn btn-outline-secondary btn-sm py-1 px-2 shadow-none" style="font-size: 11px;" title="Cetak Laporan Operasi PDF">
-                                                                <i class="bi bi-printer"></i>
-                                                            </a>
-                                                        ` : ''}
-                                                <button type="button" class="btn btn-outline-danger btn-sm py-1 px-1.5 shadow-none" onclick="hapusBookingOperasi('${safeNoRawat}', '${safeTanggal}')" title="Hapus Jadwal Operasi">
-                                                    <i class="bi bi-trash"></i>
-                                                </button>
-                                            </div>
+                                            ${window.OperasiDropdownMenu.buildButton(
+                                                idx,
+                                                safeNoRawat,
+                                                window.OperasiDropdownMenu.buildMenu({
+                                                    noRawat: safeNoRawat,
+                                                    noRm: safeNoRm,
+                                                    tanggal: safeTanggal,
+                                                    hasLaporan: hasLaporan,
+                                                    unitIntensif: unitIntensifOp,
+                                                    opIcuOk: opIcuOk,
+                                                    opPicuOk: opPicuOk,
+                                                    opNicuOk: opNicuOk,
+                                                })
+                                            )}
                                         </td>
                                     </tr>
                                 `;
