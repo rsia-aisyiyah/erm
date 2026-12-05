@@ -110,13 +110,27 @@
                     <span>Subjek (S) &amp; Objek (O)</span>
                 </div>
                 <div class="row g-2">
-                    <div class="col-12">
-                        <label for="subjek" class="form-label mb-1 fw-semibold">Subjek (Keluhan Utama)</label>
+                    <div class="col-12 soap-ta-wrap">
+                        <div class="soap-ta-header">
+                            <label for="subjek" class="form-label mb-0 fw-semibold">Subjek (Keluhan Utama)</label>
+                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
+                                title="Perlebar / Kembalikan ukuran">
+                                <i class="bi bi-arrows-angle-expand"></i>
+                                <span>Perlebar</span>
+                            </button>
+                        </div>
                         <x-textarea name="keluhan" id="subjek" rows="3" onfocus="removeZero(this)"
                             onblur="cekKosong(this)" />
                     </div>
-                    <div class="col-12">
-                        <label for="objek" class="form-label mb-1 fw-semibold">Objek (Pemeriksaan Fisik)</label>
+                    <div class="col-12 soap-ta-wrap">
+                        <div class="soap-ta-header">
+                            <label for="objek" class="form-label mb-0 fw-semibold">Objek (Pemeriksaan Fisik)</label>
+                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
+                                title="Perlebar / Kembalikan ukuran">
+                                <i class="bi bi-arrows-angle-expand"></i>
+                                <span>Perlebar</span>
+                            </button>
+                        </div>
                         <x-textarea name="pemeriksaan" id="objek" rows="3" onfocus="removeZero(this)"
                             onblur="cekKosong(this)" />
                     </div>
@@ -182,14 +196,28 @@
                     <span>Asesmen (A) &amp; Instruksi</span>
                 </div>
                 <div class="row g-2">
-                    <div class="col-12">
-                        <label for="asesmen" class="form-label mb-1 fw-semibold">Asesmen</label>
-                        <x-textarea name="penilaian" id="asesmen" rows="3" onfocus="removeZero(this)"
+                    <div class="col-12 soap-ta-wrap">
+                        <div class="soap-ta-header">
+                            <label for="asesmen" class="form-label mb-0 fw-semibold">Asesmen</label>
+                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
+                                title="Perlebar / Kembalikan ukuran">
+                                <i class="bi bi-arrows-angle-expand"></i>
+                                <span>Perlebar</span>
+                            </button>
+                        </div>
+                        <x-textarea name="penilaian" id="asesmen" rows="4" onfocus="removeZero(this)"
                             onblur="cekKosong(this)" />
                     </div>
-                    <div class="col-12">
-                        <label for="instruksi" class="form-label mb-1 fw-semibold">Instruksi</label>
-                        <x-textarea name="instruksi" id="instruksi" rows="2" onfocus="removeZero(this)"
+                    <div class="col-12 soap-ta-wrap">
+                        <div class="soap-ta-header">
+                            <label for="instruksi" class="form-label mb-0 fw-semibold">Instruksi</label>
+                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
+                                title="Perlebar / Kembalikan ukuran">
+                                <i class="bi bi-arrows-angle-expand"></i>
+                                <span>Perlebar</span>
+                            </button>
+                        </div>
+                        <x-textarea name="instruksi" id="instruksi" rows="4" onfocus="removeZero(this)"
                             onblur="cekKosong(this)" />
                     </div>
                 </div>
@@ -390,8 +418,15 @@
                 </div>
                 <input type="hidden" id="alergi" name="alergi" value="-" />
                 <div class="row g-2">
-                    <div class="col-12">
-                        <label for="rtl" class="form-label mb-1 fw-semibold">Plan (Terapi / Rencana)</label>
+                    <div class="col-12 soap-ta-wrap">
+                        <div class="soap-ta-header">
+                            <label for="rtl" class="form-label mb-0 fw-semibold">Plan (Terapi / Rencana)</label>
+                            <button type="button" class="soap-ta-expand-btn" onclick="toggleSoapTextareaExpand(this)"
+                                title="Perlebar / Kembalikan ukuran">
+                                <i class="bi bi-arrows-angle-expand"></i>
+                                <span>Perlebar</span>
+                            </button>
+                        </div>
                         <x-textarea rows="6" name="rtl" id="rtl"></x-textarea>
                     </div>
                 </div>
@@ -404,7 +439,109 @@
 </form>
 
 <!-- Offcanvas Drawer Riwayat Kunjungan Pasien (SOAP) -->
+<div id="soapTaExpandBackdrop" class="soap-ta-backdrop" onclick="closeSoapTextareaExpand()"></div>
 <style>
+    /* Resizable & Expandable Textarea di Form SOAP Poliklinik */
+    #formSoapPoli .soap-ta-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+    }
+
+    #formSoapPoli .soap-ta-expand-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 1px 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    #formSoapPoli .soap-ta-expand-btn:hover {
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
+    }
+
+    #formSoapPoli textarea.form-control {
+        resize: both !important;
+        min-height: 76px;
+        min-width: 220px;
+        max-width: calc(100vw - 64px);
+        overflow: auto;
+        line-height: 1.45;
+    }
+
+    #formSoapPoli textarea.form-control:focus,
+    #formSoapPoli textarea.form-control:hover {
+        position: relative;
+        z-index: 25;
+    }
+
+    .soap-ta-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 1075;
+    }
+
+    .soap-ta-backdrop.show {
+        display: block;
+    }
+
+    #formSoapPoli .soap-ta-wrap.is-expanded {
+        position: fixed !important;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(920px, 94vw) !important;
+        max-width: 94vw !important;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 14px 16px 16px;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+        z-index: 1080 !important;
+    }
+
+    #formSoapPoli .soap-ta-wrap.is-expanded .soap-ta-header {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed #e2e8f0;
+    }
+
+    #formSoapPoli .soap-ta-wrap.is-expanded .soap-ta-header label {
+        font-size: 13.5px !important;
+        color: #0f172a;
+    }
+
+    #formSoapPoli .soap-ta-wrap.is-expanded .soap-ta-expand-btn {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+        color: #ffffff;
+        padding: 3px 10px;
+        font-size: 11.5px;
+    }
+
+    #formSoapPoli .soap-ta-wrap.is-expanded textarea.form-control {
+        width: 100% !important;
+        min-height: 55vh !important;
+        max-height: 75vh;
+        max-width: 100% !important;
+        font-size: 13px !important;
+        resize: vertical !important;
+    }
+
     .btn-outline-purple {
         color: #6f42c1 !important;
         border-color: #6f42c1 !important;
@@ -490,6 +627,49 @@
 
         $(document).on('mousedown selectstart pointerdown', '#offcanvasRiwayatSoap', function(e) {
             e.stopPropagation();
+        });
+
+        function closeSoapTextareaExpand() {
+            const $expanded = $('#formSoapPoli .soap-ta-wrap.is-expanded');
+            if (!$expanded.length) return;
+            $expanded.removeClass('is-expanded');
+            $expanded.find('.soap-ta-expand-btn').html(
+                '<i class="bi bi-arrows-angle-expand"></i><span>Perlebar</span>'
+            );
+            $('#soapTaExpandBackdrop').removeClass('show');
+        }
+
+        function toggleSoapTextareaExpand(btn) {
+            const $wrap = $(btn).closest('.soap-ta-wrap');
+            if (!$wrap.length) return;
+            const willExpand = !$wrap.hasClass('is-expanded');
+            closeSoapTextareaExpand();
+            if (willExpand) {
+                $wrap.addClass('is-expanded');
+                $(btn).html('<i class="bi bi-arrows-angle-contract"></i><span>Perkecil (Esc)</span>');
+                $('#soapTaExpandBackdrop').addClass('show');
+                const $ta = $wrap.find('textarea').first();
+                if ($ta.length) {
+                    $ta.trigger('focus');
+                }
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && $('#formSoapPoli .soap-ta-wrap.is-expanded').length) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                closeSoapTextareaExpand();
+            }
+        }, true);
+
+        modalSoapRalan.on('hidden.bs.modal', function() {
+            closeSoapTextareaExpand();
+            formSoapPoli.find('textarea.form-control').css({
+                width: '',
+                height: ''
+            });
         });
 
 
@@ -1505,9 +1685,9 @@
                             Semua Kunjungan (${totalAll})
                         </button>
                         ${curKdDokter ? `
-                                                            <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('dpjp')">
-                                                                DPJP Ini (${dpjpOnlyList.length})
-                                                            </button>` : ''}
+                                                                    <button type="button" class="btn ${sideRiwayatFilterMode === 'dpjp' ? 'btn-primary' : 'btn-outline-primary'}" style="font-size: 12.5px;" onclick="setSideRiwayatFilter('dpjp')">
+                                                                        DPJP Ini (${dpjpOnlyList.length})
+                                                                    </button>` : ''}
                     </div>
                 </div>
             `;

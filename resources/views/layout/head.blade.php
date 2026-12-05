@@ -1152,12 +1152,12 @@
             border-radius: calc(var(--form-radius) - 1px) !important;
         }
 
-        /* TEXTAREA: Menghormati atribut rows dan cols HTML bawaan */
+        /* TEXTAREA: Menghormati atribut rows dan cols HTML bawaan (tanpa !important agar bisa di-resize) */
         textarea,
         textarea.form-control,
         textarea.form-control-sm {
-            height: auto !important;
-            min-height: auto !important;
+            height: auto;
+            min-height: auto;
             max-height: none;
             padding: 5px 8px;
             border: 1px solid var(--form-border);
