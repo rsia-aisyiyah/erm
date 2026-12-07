@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use App\Models\DetailPermintaanLab;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Model;
@@ -13,7 +15,7 @@ use Mockery\Generator\StringManipulation\Pass\Pass;
 
 class PermintaanLab extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
     protected $table = 'permintaan_lab';
     protected $guarded = [];
     public $timestamps = false;
@@ -53,5 +55,10 @@ class PermintaanLab extends Model
     function detailSaran()
     {
         return $this->hasOne(RsiaSaranKesan::class, 'noorder', 'noorder');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'PERMINTAAN_LAB';
     }
 }

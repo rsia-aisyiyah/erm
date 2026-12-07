@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +13,7 @@ use SebastianBergmann\Template\Template;
 
 class PeriksaLab extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
     protected $table = 'periksa_lab';
 
 
@@ -61,5 +63,10 @@ class PeriksaLab extends Model
     function regPeriksa()
     {
         return $this->belongsTo(RegPeriksa::class, 'no_rawat', 'no_rawat');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'PERIKSA_LAB';
     }
 }

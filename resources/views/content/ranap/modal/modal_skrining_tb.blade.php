@@ -92,20 +92,23 @@
         })
 
         function skoringTb(no_rawat) {
+            formPasienSkoringTb.find('input[name="no_rawat"]').val(no_rawat || '');
             modalSkoringTb.modal('show')
             getRegPeriksa(no_rawat).done((response) => {
-                const kamar = response.kamar_inap.map((item) => {
-                    const valKamar = item.stts_pulang != 'Pindah Kamar' ? item.kamar.bangsal.nm_bangsal : '-';
-                    return [valKamar, item.diagnosa_awal];
-                }).join(',');
-                formPasienSkoringTb.find('#no_rawat').val(no_rawat);
-                formPasienSkoringTb.find('#nm_pasien').val(`${response.no_rkm_medis} - ${response.pasien.nm_pasien} (${response.pasien.jk})`);
-                formPasienSkoringTb.find('#dokter').val(response.dokter.nm_dokter);
-                formPasienSkoringTb.find('#kd_dokter').val(response.kd_dokter);
-                formPasienSkoringTb.find('#tgl_lahir').val(`${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
-                formPasienSkoringTb.find('#keluarga').val(`${response.p_jawab}`);
-                formPasienSkoringTb.find('#kamar').val(kamar.split(',')[0]);
-                formPasienSkoringTb.find('#diagnosa').val(kamar.split(',')[1]);
+                if (!response) return;
+                const kamarList = Array.isArray(response.kamar_inap) ? response.kamar_inap : [];
+                const activeKamar = kamarList.find((item) => item && item.stts_pulang != 'Pindah Kamar') || kamarList[0] || null;
+                const valKamar = activeKamar?.kamar?.bangsal?.nm_bangsal || response.poliklinik?.nm_poli || '-';
+                const valDiagnosa = activeKamar?.diagnosa_awal || '-';
+
+                formPasienSkoringTb.find('input[name="no_rawat"]').val(no_rawat);
+                formPasienSkoringTb.find('#nm_pasien').val(`${response.no_rkm_medis || ''} - ${response.pasien?.nm_pasien || ''} (${response.pasien?.jk || ''})`);
+                formPasienSkoringTb.find('#dokter').val(response.dokter?.nm_dokter || '');
+                formPasienSkoringTb.find('input[name="kd_dokter"]').val(response.kd_dokter || '');
+                formPasienSkoringTb.find('#tgl_lahir').val(`${response.pasien?.tgl_lahir ? formatTanggal(response.pasien.tgl_lahir) : '-'} / ${response.umurdaftar || ''} ${response.sttsumur || ''}`);
+                formPasienSkoringTb.find('#keluarga').val(`${response.p_jawab || ''}`);
+                formPasienSkoringTb.find('#kamar').val(valKamar);
+                formPasienSkoringTb.find('#diagnosa').val(valDiagnosa);
             })
             drawTbSkriningTb(no_rawat)
             drawTbSkoringTb(no_rawat)

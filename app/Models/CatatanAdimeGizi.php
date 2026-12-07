@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CatatanAdimeGizi extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'catatan_adime_gizi';
     protected $primaryKey = ['no_rawat', 'tanggal'];
     public $incrementing = false;
@@ -72,5 +74,10 @@ class CatatanAdimeGizi extends Model
             'no_rawat',
             'no_rawat'
         )->select('no_rawat', 'kd_kamar', 'tgl_masuk', 'tgl_keluar', 'kd_kamar');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'CATATAN_ADIME_GIZI';
     }
 }

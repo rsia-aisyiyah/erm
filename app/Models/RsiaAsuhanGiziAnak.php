@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class RsiaAsuhanGiziAnak extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
 	protected $table = 'rsia_asuhan_gizi_anak';
 	protected $guarded = [];
 	public $timestamps = false;
@@ -28,4 +30,9 @@ class RsiaAsuhanGiziAnak extends Model
         return $this->belongsTo(KamarInap::class, 'no_rawat', 'no_rawat');
     }
 
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASUHAN_GIZI_ANAK';
+    }
 }

@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class KomunikasiEdukasiObatPulang extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
 
     protected $table = 'rsia_formulir_komunikasi_edukasi_obat_pulang';
     protected $guarded = [];
@@ -27,5 +29,10 @@ class KomunikasiEdukasiObatPulang extends Model
     public function petugas()
     {
         return $this->belongsTo(Pegawai::class, 'nip', 'nik');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'EDUKASI_OBAT_PULANG';
     }
 }

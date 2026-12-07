@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AskepRanapKandungan extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'penilaian_awal_keperawatan_kebidanan_ranap';
     protected $guarded = [];
     public $timestamps = false;
@@ -23,5 +25,10 @@ class AskepRanapKandungan extends Model
     function pengkaji2()
     {
         return $this->belongsTo(Petugas::class, 'nip2', 'nip');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASKEP_RANAP_KANDUNGAN';
     }
 }

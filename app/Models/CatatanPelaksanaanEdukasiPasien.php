@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 class CatatanPelaksanaanEdukasiPasien extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
 
 	protected $table = 'rsia_catatan_pelaksanaan_edukasi_pasien';
 	protected $guarded = [];
@@ -30,4 +32,9 @@ class CatatanPelaksanaanEdukasiPasien extends Model
 	{
 		return $this->belongsTo(Petugas::class, 'nip', 'nip');
 	}
+
+    protected function getAuditModule(): ?string
+    {
+        return 'CATATAN_EDUKASI_PASIEN';
+    }
 }

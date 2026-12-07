@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\RsiaTriasePreRegistrasi;
 use App\Models\RegPeriksa;
 use App\Models\RsiaDataTriaseUgdDetailSkala1;
@@ -97,22 +98,34 @@ class RsiaTriasePreRegistrasiController extends Controller
                             $kodeKasus = '006';
                         }
 
+                        $triaseIgdPayload = [
+                            'tgl_kunjungan' => $triase->tgl_triase,
+                            'cara_masuk' => $triase->cara_masuk,
+                            'alat_transportasi' => $triase->alat_transportasi,
+                            'alasan_kedatangan' => $triase->alasan_kedatangan,
+                            'keterangan_kedatangan' => $triase->keterangan_kedatangan,
+                            'kode_kasus' => $kodeKasus,
+                            'tekanan_darah' => $triase->tekanan_darah,
+                            'nadi' => $triase->nadi,
+                            'pernapasan' => $triase->pernapasan,
+                            'suhu' => $triase->suhu,
+                            'saturasi_o2' => $triase->saturasi_o2,
+                            'nyeri' => $triase->nyeri,
+                        ];
+                        $oldTriaseIgd = DB::table('data_triase_igd')->where('no_rawat', $triase->no_rawat)->first();
                         DB::table('data_triase_igd')->updateOrInsert(
                             ['no_rawat' => $triase->no_rawat],
-                            [
-                                'tgl_kunjungan' => $triase->tgl_triase,
-                                'cara_masuk' => $triase->cara_masuk,
-                                'alat_transportasi' => $triase->alat_transportasi,
-                                'alasan_kedatangan' => $triase->alasan_kedatangan,
-                                'keterangan_kedatangan' => $triase->keterangan_kedatangan,
-                                'kode_kasus' => $kodeKasus,
-                                'tekanan_darah' => $triase->tekanan_darah,
-                                'nadi' => $triase->nadi,
-                                'pernapasan' => $triase->pernapasan,
-                                'suhu' => $triase->suhu,
-                                'saturasi_o2' => $triase->saturasi_o2,
-                                'nyeri' => $triase->nyeri,
-                            ]
+                            $triaseIgdPayload
+                        );
+                        AuditLog::recordManual(
+                            'DATA_TRIASE_IGD',
+                            'data_triase_igd',
+                            $oldTriaseIgd ? 'UPDATE' : 'INSERT',
+                            ['no_rawat' => $triase->no_rawat],
+                            $triase->no_rawat,
+                            $triase->no_rkm_medis,
+                            $oldTriaseIgd ? (array) $oldTriaseIgd : null,
+                            array_merge(['no_rawat' => $triase->no_rawat], $triaseIgdPayload)
                         );
 
                         // Sync detail indikator skala
@@ -291,22 +304,34 @@ class RsiaTriasePreRegistrasiController extends Controller
             ]);
 
             // Sync data ke data_triase_igd Khanza bawaan
+            $triaseIgdPayload = [
+                'tgl_kunjungan' => $triase->tgl_triase,
+                'cara_masuk' => $triase->cara_masuk,
+                'alat_transportasi' => $triase->alat_transportasi,
+                'alasan_kedatangan' => $triase->alasan_kedatangan,
+                'keterangan_kedatangan' => $triase->keterangan_kedatangan,
+                'kode_kasus' => $kodeKasus,
+                'tekanan_darah' => $triase->tekanan_darah,
+                'nadi' => $triase->nadi,
+                'pernapasan' => $triase->pernapasan,
+                'suhu' => $triase->suhu,
+                'saturasi_o2' => $triase->saturasi_o2,
+                'nyeri' => $triase->nyeri,
+            ];
+            $oldTriaseIgd = DB::table('data_triase_igd')->where('no_rawat', $regPeriksa->no_rawat)->first();
             DB::table('data_triase_igd')->updateOrInsert(
                 ['no_rawat' => $regPeriksa->no_rawat],
-                [
-                    'tgl_kunjungan' => $triase->tgl_triase,
-                    'cara_masuk' => $triase->cara_masuk,
-                    'alat_transportasi' => $triase->alat_transportasi,
-                    'alasan_kedatangan' => $triase->alasan_kedatangan,
-                    'keterangan_kedatangan' => $triase->keterangan_kedatangan,
-                    'kode_kasus' => $kodeKasus,
-                    'tekanan_darah' => $triase->tekanan_darah,
-                    'nadi' => $triase->nadi,
-                    'pernapasan' => $triase->pernapasan,
-                    'suhu' => $triase->suhu,
-                    'saturasi_o2' => $triase->saturasi_o2,
-                    'nyeri' => $triase->nyeri,
-                ]
+                $triaseIgdPayload
+            );
+            AuditLog::recordManual(
+                'DATA_TRIASE_IGD',
+                'data_triase_igd',
+                $oldTriaseIgd ? 'UPDATE' : 'INSERT',
+                ['no_rawat' => $regPeriksa->no_rawat],
+                $regPeriksa->no_rawat,
+                $regPeriksa->no_rkm_medis,
+                $oldTriaseIgd ? (array) $oldTriaseIgd : null,
+                array_merge(['no_rawat' => $regPeriksa->no_rawat], $triaseIgdPayload)
             );
 
             // Sync detail indikator skala 1 s.d 5
@@ -369,7 +394,20 @@ class RsiaTriasePreRegistrasiController extends Controller
             ]);
 
             // Hapus data sync di data_triase_igd Khanza
-            DB::table('data_triase_igd')->where('no_rawat', $noRawat)->delete();
+            $oldTriaseIgd = DB::table('data_triase_igd')->where('no_rawat', $noRawat)->first();
+            $deletedIgd = DB::table('data_triase_igd')->where('no_rawat', $noRawat)->delete();
+            if ($deletedIgd && $oldTriaseIgd) {
+                AuditLog::recordManual(
+                    'DATA_TRIASE_IGD',
+                    'data_triase_igd',
+                    'DELETE',
+                    ['no_rawat' => $noRawat],
+                    $noRawat,
+                    null,
+                    (array) $oldTriaseIgd,
+                    null
+                );
+            }
             RsiaDataTriaseUgdDetailSkala1::where('no_rawat', $noRawat)->delete();
             RsiaDataTriaseUgdDetailSkala2::where('no_rawat', $noRawat)->delete();
             RsiaDataTriaseUgdDetailSkala3::where('no_rawat', $noRawat)->delete();

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\RsiaDataTriaseUgdDetailSkala1;
 use App\Models\RsiaDataTriaseUgdDetailSkala2;
@@ -12,7 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class RsiaTriaseUgd extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
 
     protected $table = 'rsia_triase_ugd';
 
@@ -48,5 +50,10 @@ class RsiaTriaseUgd extends Model
     function triaseDetail5()
     {
         return $this->hasMany(RsiaDataTriaseUgdDetailSkala5::class, 'no_rawat', 'no_rawat');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'TRIASE_IGD';
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use App\Models\Pegawai;
 use App\Models\RegPeriksa;
 use App\Models\MasalahAskepRanap;
@@ -11,7 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class AskepUgd extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'penilaian_awal_keperawatan_igd';
     protected $primaryKey = 'no_rawat';
     public $incrementing = false;
@@ -38,5 +40,10 @@ class AskepUgd extends Model
     function gizi()
     {
         return $this->hasOne(RsiaPenilaianGiziIgd::class, 'no_rawat', 'no_rawat');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASKEP_IGD';
     }
 }

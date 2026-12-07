@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class MasalahAskepUgd extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'penilaian_awal_keperawatan_igd_masalah';
     protected $guarded = [];
     public $timestamps = false;
@@ -20,5 +22,10 @@ class MasalahAskepUgd extends Model
     function rencanaKeperawatan()
     {
         return $this->hasMany(RencanaAskepUgd::class, 'no_rawat', 'no_rawat');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'MASALAH_ASKEP_IGD';
     }
 }

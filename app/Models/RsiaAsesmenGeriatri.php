@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class RsiaAsesmenGeriatri extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
 
     protected $table = 'rsia_asesmen_geriatri';
     protected $primaryKey = 'no_rawat';
@@ -34,5 +36,10 @@ class RsiaAsesmenGeriatri extends Model
     public function dokterRuangan()
     {
         return $this->belongsTo(Dokter::class, 'kd_dokter_ruangan', 'kd_dokter');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_GERIATRI';
     }
 }

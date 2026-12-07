@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class HasilRadiologi extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'hasil_radiologi';
     protected $guarded = [];
     public $timestamps = false;
@@ -19,5 +21,10 @@ class HasilRadiologi extends Model
     function dokter()
     {
         return $this->belongsTo(Dokter::class, 'kd_dokter', 'kd_dokter');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'HASIL_RADIOLOGI';
     }
 }

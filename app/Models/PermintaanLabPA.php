@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PermintaanLabPA extends Model
 {
-	use HasFactory, Compoships;
+	use HasFactory, Compoships, AuditTrail;
 
 	protected $table = 'permintaan_labpa';
 	protected $primaryKey = 'noorder';
@@ -38,4 +40,9 @@ class PermintaanLabPA extends Model
 	}
 
 
+
+    protected function getAuditModule(): ?string
+    {
+        return 'PERMINTAAN_LAB_PA';
+    }
 }

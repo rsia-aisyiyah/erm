@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class RsiaTriasePreRegistrasi extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
 
     protected $table = 'rsia_triase_pre_registrasi';
     protected $primaryKey = 'id_triase';
@@ -66,5 +68,10 @@ class RsiaTriasePreRegistrasi extends Model
     public function linker()
     {
         return $this->belongsTo(Petugas::class, 'nip_linker', 'nip');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'TRIASE_PRE_REGISTRASI';
     }
 }

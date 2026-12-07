@@ -121,10 +121,15 @@ Route::middleware(['auth'])->group(function () {
 	]);
 	Route::get('periksa/detail', [RegPeriksaController::class, 'detailPeriksa']);
 	Route::get('/upload', [UploadController::class, 'index']);
+	Route::get('/upload/summary', [UploadController::class, 'summary'])->name('upload.summary');
 	Route::get('/upload/show', [UploadController::class, 'showUpload']);
 	Route::delete('/upload/delete/{id}', [UploadController::class, 'delete']);
 	Route::post('/upload', [UploadController::class, 'upload']);
 	Route::get('/upload/status', [PoliklinikController::class, 'statusUpload']);
+	Route::get('/upload/kategori', [UploadController::class, 'kategoriIndex'])->name('upload.kategori.index');
+	Route::post('/upload/kategori', [UploadController::class, 'kategoriStore'])->name('upload.kategori.store');
+	Route::put('/upload/kategori/{id}', [UploadController::class, 'kategoriUpdate'])->name('upload.kategori.update');
+	Route::delete('/upload/kategori/{id}', [UploadController::class, 'kategoriDestroy'])->name('upload.kategori.destroy');
 
 	Route::get('/petugas/cari', [PetugasController::class, 'cari'])->name('petugas.cari');
 

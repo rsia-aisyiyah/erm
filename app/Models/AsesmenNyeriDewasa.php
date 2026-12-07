@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use App\Models\Pasien;
 use App\Models\Petugas;
 use App\Models\RegPeriksa;
@@ -11,7 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class AsesmenNyeriDewasa extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
 
     protected $table = 'rsia_asesmen_nyeri_dewasa';
     protected $guarded = [];
@@ -27,5 +29,10 @@ class AsesmenNyeriDewasa extends Model
     }
     function petugas(){
         return $this->belongsTo(Petugas::class, 'nip', 'nip');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_NYERI_DEWASA';
     }
 }

@@ -71,8 +71,11 @@ class RsiaErmMenu extends Model
     /**
      * Single source of truth untuk mengecek apakah pegawai berhak melihat Audit Log & Dashboard Analisis Audit.
      */
-    public static function canAccessAudit($pegawai): bool
+    public static function canAccessAudit($pegawai = null): bool
     {
+        if (func_num_args() === 0) {
+            $pegawai = session()->get('pegawai');
+        }
         return self::canUserAccess($pegawai, 'audit-log');
     }
 

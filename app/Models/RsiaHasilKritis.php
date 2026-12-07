@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class RsiaHasilKritis extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'rsia_hasil_kritis';
     protected $guarded = [];
     public $timestamps = false;
@@ -38,5 +40,10 @@ class RsiaHasilKritis extends Model
         return $this->hasOneThrough(Kamar::class, KamarInap::class, 'no_rawat', 'kd_kamar', 'no_rawat', 'kd_kamar')
             ->join('bangsal', 'kamar.kd_bangsal', '=', 'bangsal.kd_bangsal')
             ->select('kamar.*', 'bangsal.nm_bangsal');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'HASIL_KRITIS_LAB_RAD';
     }
 }

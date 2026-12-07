@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PenilaianMedisRalanKandungan extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'penilaian_medis_ralan_kandungan';
 
     public function dokter()
@@ -21,5 +23,10 @@ class PenilaianMedisRalanKandungan extends Model
     public function semua()
     {
         return $this->with(['dokter', 'regPeriksa']);
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_MEDIS_RAJAL_KANDUNGAN';
     }
 }

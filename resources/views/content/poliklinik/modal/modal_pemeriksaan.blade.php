@@ -1339,22 +1339,24 @@
 
         btnsSkriningTB.on('shown.bs.tab', function (e, x, y) {
             const no_rawat = formSoapPoli.find('input[name="no_rawat"]').val();
+            formPasienSkoringTb.find('input[name=no_rawat]').val(no_rawat || '');
             drawTbSkriningTb(no_rawat)
             drawTbSkoringTb(no_rawat)
             getRegPeriksa(no_rawat).done((response) => {
+                if (!response) return;
                 const {
                     pasien,
                     dokter,
                     poliklinik
                 } = response;
                 formPasienSkoringTb.find('input[name=no_rawat]').val(no_rawat)
-                formPasienSkoringTb.find('input[name=no_rkm_medis]').val(response.no_rkm_medis)
-                formPasienSkoringTb.find('input[name=nm_pasien]').val(`${pasien.nm_pasien} (${pasien.jk})`)
-                formPasienSkoringTb.find('input[name=tgl_lahir]').val(`${formatTanggal(pasien.tgl_lahir)} / ${hitungUmur(pasien.tgl_lahir)}`)
-                formPasienSkoringTb.find('input[name=nm_poli]').val(poliklinik.nm_poli)
-                formPasienSkoringTb.find('input[name=p_jawab]').val(`${response.p_jawab} (${response.hubunganpj})`)
-                formPasienSkoringTb.find('input[name=nm_dokter]').val(dokter.nm_dokter)
-                formPasienSkoringTb.find('input[name=kd_dokter]').val(response.kd_dokter)
+                formPasienSkoringTb.find('input[name=no_rkm_medis]').val(response.no_rkm_medis || '')
+                formPasienSkoringTb.find('input[name=nm_pasien]').val(pasien ? `${pasien.nm_pasien} (${pasien.jk})` : '')
+                formPasienSkoringTb.find('input[name=tgl_lahir]').val(pasien?.tgl_lahir ? `${formatTanggal(pasien.tgl_lahir)} / ${hitungUmur(pasien.tgl_lahir)}` : '')
+                formPasienSkoringTb.find('input[name=nm_poli]').val(poliklinik?.nm_poli || '')
+                formPasienSkoringTb.find('input[name=p_jawab]').val(`${response.p_jawab || ''} (${response.hubunganpj || ''})`)
+                formPasienSkoringTb.find('input[name=nm_dokter]').val(dokter?.nm_dokter || '')
+                formPasienSkoringTb.find('input[name=kd_dokter]').val(response.kd_dokter || '')
             })
 
             updateActionButtons('')

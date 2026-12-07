@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class DetailPeriksaLabPA extends Model
 {
-	use HasFactory, Compoships;
+	use HasFactory, Compoships, AuditTrail;
 
 
 	protected $table = 'detail_periksa_labpa';
@@ -28,4 +30,9 @@ class DetailPeriksaLabPA extends Model
 	}
 
 
+
+    protected function getAuditModule(): ?string
+    {
+        return 'HASIL_LAB_PA';
+    }
 }

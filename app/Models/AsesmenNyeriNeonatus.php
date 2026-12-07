@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AsesmenNyeriNeonatus extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'rsia_asesmen_nyeri_neonatal';
     protected $guarded = [];
     public $timestamps = false;
@@ -24,4 +26,9 @@ class AsesmenNyeriNeonatus extends Model
         return $this->belongsTo(Petugas::class, 'nip', 'nip');
     }
 
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_NYERI_NEONATUS';
+    }
 }

@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class PermintaanRadiologi extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'permintaan_radiologi';
     protected $guarded = [];
     public $timestamps = false;
@@ -46,5 +48,10 @@ class PermintaanRadiologi extends Model
             ->join('periksa_radiologi', 'periksa_radiologi.no_rawat', '=', 'permintaan_radiologi.no_rawat')
             ->join('periksa_radiologi', 'periksa_radiologi.tgl_periksa', '=', 'permintaan_radiologi.tgl_hasil')
             ->join('periksa_radiologi', 'periksa_radiologi.jam', '=', 'permintaan_radiologi.jam_hasil');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'PERMINTAAN_RADIOLOGI';
     }
 }

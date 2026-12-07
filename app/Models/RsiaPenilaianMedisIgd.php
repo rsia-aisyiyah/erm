@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class RsiaPenilaianMedisIgd extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
 
     protected $table = 'rsia_penilaian_medis_igd';
     protected $primaryKey = 'no_rawat';
@@ -30,5 +32,10 @@ class RsiaPenilaianMedisIgd extends Model
     public function dpjp()
     {
         return $this->belongsTo(Dokter::class, 'ranap_dpjp', 'kd_dokter');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_MEDIS_IGD_LANJUTAN';
     }
 }

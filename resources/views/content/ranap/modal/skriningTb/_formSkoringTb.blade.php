@@ -230,15 +230,28 @@
                 const name = text.attr('name');
                 data[name] = valueText;
             })
-            data['no_rawat'] = formPasienSkoringTb.find('#no_rawat').val();
-            data['kd_dokter'] = formPasienSkoringTb.find('#kd_dokter').val();
-            $.post('/erm/skoring/tb', data).done((response) => {
+            data['no_rawat'] = formPasienSkoringTb.find('input[name="no_rawat"]').val() || $('#formSoapPoli input[name="no_rawat"]').val() || '';
+            data['kd_dokter'] = formPasienSkoringTb.find('input[name="kd_dokter"]').val() || $('#formSoapPoli input[name="kd_dokter"]').val() || '';
+            if (!data['no_rawat']) {
+                Swal.fire('Perhatian', 'No. Rawat pasien belum terisi. Silakan tutup dan buka kembali form Skoring TB.', 'warning');
+                return;
+            }
+            $.post(`${url}/skoring/tb`, data).done((response) => {
                 alertSuccessAjax().then(() => {
                     drawTbSkoringTb(data['no_rawat'])
                     formSkoringTb.find('input[name=id]').remove();
                     formSkoringTb.trigger('reset')
                     instanceTableSkoringTb.show()
                 })
+            }).fail((request) => {
+                const msg = Array.isArray(request.responseJSON)
+                    ? request.responseJSON.join(', ')
+                    : (request.responseJSON?.message || request.responseText || request.statusText);
+                Swal.fire({
+                    title: 'Gagal menyimpan Skoring TB!',
+                    html: `Error Code : ${request.status}<br/>${msg}`,
+                    icon: 'error',
+                });
             })
 
         }
@@ -274,7 +287,7 @@
                 cancelButtonText: 'Tidak',
             }).then((result) => {
                 if (result.isConfirmed) {
-                    $.post(`/erm/skoring/tb/delete`, {
+                    $.post(`${url}/skoring/tb/delete`, {
                         id: id,
                         _token: "{{ csrf_token() }}",
                     }).done((response) => {
@@ -289,7 +302,7 @@
         }
 
         function editSkoringTb(id) {
-            $.get('/erm/skoring/tb', {
+            $.get(`${url}/skoring/tb`, {
                 id: id,
             }).done((response) => {
                 formSkoringTb.append($('<input>', {

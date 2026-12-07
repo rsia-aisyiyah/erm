@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AsesmenMedisRajalKandungan extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected  $table = 'penilaian_medis_ralan_kandungan';
     protected $guarded = [];
     public $timestamps = false;
@@ -27,5 +29,10 @@ class AsesmenMedisRajalKandungan extends Model
     {
         return $this->hasOne(RsiaVerifAsesmenMedis::class, 'no_rawat', 'no_rawat')
             ->where('jenis_asesmen', RsiaVerifAsesmenMedis::JENIS_RALAN_KANDUNGAN);
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_MEDIS_RAJAL_KANDUNGAN';
     }
 }

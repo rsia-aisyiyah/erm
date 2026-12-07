@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use App\Models\JenisPerawatanRadiologi;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Model;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class PeriksaRadiologi extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
     protected $table = 'periksa_radiologi';
     protected $guarded = [];
     public $timestamps = false;
@@ -49,5 +51,10 @@ class PeriksaRadiologi extends Model
     function dokter()
     {
         return $this->belongsTo(Dokter::class, 'kd_dokter', 'kd_dokter');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'PERIKSA_RADIOLOGI';
     }
 }

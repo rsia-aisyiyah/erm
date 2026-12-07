@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 class SkrinigTb extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'rsia_skrining_tb';
     protected $primaryKey = 'id';
     public $timestamps = false;
@@ -37,5 +39,10 @@ class SkrinigTb extends Model
     function kamar(): HasOne
     {
         return $this->hasOne(KamarInap::class, 'no_rawat', 'no_rawat')->where('stts_pulang', '!=', 'Pindah Kamar')->select(['kd_kamar', 'no_rawat']);
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'SKRINING_TB';
     }
 }

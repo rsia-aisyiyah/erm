@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ResikoJatuhAnak extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
     protected $guarded = [];
     public $timestamps = false;
 
@@ -28,5 +30,10 @@ class ResikoJatuhAnak extends Model
     function departemen()
     {
         return $this->hasOneThrough(Departemen::class, Pegawai::class, 'nip', 'nik', 'departemen', 'dep_id');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_RESIKO_JATUH_ANAK';
     }
 }

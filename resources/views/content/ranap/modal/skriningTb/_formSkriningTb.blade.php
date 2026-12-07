@@ -142,11 +142,15 @@
 
         function simpanSkriningTb() {
             let data = {
-                no_rawat: formPasienSkoringTb.find('#no_rawat').val(),
-                kd_dokter: formPasienSkoringTb.find('#kd_dokter').val(),
+                no_rawat: formPasienSkoringTb.find('input[name="no_rawat"]').val() || $('#formSoapPoli input[name="no_rawat"]').val() || '',
+                kd_dokter: formPasienSkoringTb.find('input[name="kd_dokter"]').val() || $('#formSoapPoli input[name="kd_dokter"]').val() || '',
                 _token: $('#formSkriningTb').find('input[name=_token]').val(),
                 id: $('#formSkriningTb').find('#id').val()
 
+            }
+            if (!data.no_rawat) {
+                Swal.fire('Perhatian', 'No. Rawat pasien belum terisi. Silakan tutup dan buka kembali form Skrining TB.', 'warning');
+                return;
             }
             formSkriningTb.find('input[type=radio]:checked').each((item, index) => {
                 data[index.name] = index.value;

@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AsesmenMedisAnak extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'penilaian_medis_ranap';
     protected $fillable = ['no_rawat', 'tanggal', 'kd_dokter', 'anamnesis', 'hubungan', 'keluhan_utama', 'rps', 'rpd', 'rpk', 'rpo', 'alergi', 'keadaan', 'gcs', 'kesadaran', 'td', 'nadi', 'rr', 'suhu', 'spo', 'bb', 'tb', 'kepala', 'mata', 'gigi', 'tht', 'thoraks', 'jantung', 'paru', 'abdomen', 'genital', 'ekstremitas', 'kulit', 'ket_fisik', 'ket_lokalis', 'lab', 'rad', 'penunjang', 'diagnosis', 'tata', 'edukasi'];
     public $timestamps = false;
@@ -25,5 +27,10 @@ class AsesmenMedisAnak extends Model
     {
         return $this->hasOne(RsiaVerifAsesmenMedis::class, 'no_rawat', 'no_rawat')
             ->where('jenis_asesmen', RsiaVerifAsesmenMedis::JENIS_RANAP_ANAK);
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_MEDIS_RANAP_ANAK';
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use App\Models\MasalahAskepRanap;
 use App\Models\RencanaAskepRanap;
 use Illuminate\Database\Eloquent\Model;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class AskepRanapAnak extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
     protected $table = 'penilaian_awal_keperawatan_ranap_anak';
     protected $guarded = [];
     public $timestamps = false;
@@ -54,5 +56,10 @@ class AskepRanapAnak extends Model
             'no_rawat', // Local key on AskepRanapAnak table
             'no_rkm_medis' // Local key on RegPeriksa table
         );
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASKEP_RANAP_ANAK';
     }
 }

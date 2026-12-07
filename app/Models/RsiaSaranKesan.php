@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class RsiaSaranKesan extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
 
     protected $table = 'rsia_saran_kesan';
     protected $fillable = ['noorder', 'kd_dokter', 'saran', 'kesan'];
@@ -21,5 +23,10 @@ class RsiaSaranKesan extends Model
     public function permintaanLab()
     {
         return $this->belongsTo(PermintaanLab::class, 'noorder', 'noorder');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'SARAN_KESAN_LAB_DETAIL';
     }
 }

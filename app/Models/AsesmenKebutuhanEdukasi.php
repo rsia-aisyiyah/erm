@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\AuditTrail;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 
 class AsesmenKebutuhanEdukasi extends Model
 {
-    use HasFactory, Compoships;
+    use HasFactory, Compoships, AuditTrail;
 
     protected $table = 'rsia_asesmen_kebutuhan_edukasi';
     protected $primaryKey = 'no_rawat';
@@ -46,5 +48,10 @@ class AsesmenKebutuhanEdukasi extends Model
     public function pegawai(): BelongsTo
     {
         return $this->belongsTo(Pegawai::class, 'nip', 'nik');
+    }
+
+    protected function getAuditModule(): ?string
+    {
+        return 'ASESMEN_KEBUTUHAN_EDUKASI';
     }
 }
