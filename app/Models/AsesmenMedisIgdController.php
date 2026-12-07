@@ -28,7 +28,7 @@ class AsesmenMedisIgdController extends Model
     {
         $id = str_replace('-', '/', $noRawat);
         $asmed = $this->asesmen->where('no_rawat', $id)
-            ->with(['regPeriksa.pasien', 'dokter', 'rsiaAsmed.dpjp'])
+            ->with(['regPeriksa.pasien', 'regPeriksa.dokter', 'dokter', 'rsiaAsmed.dpjp', 'verifikasi.dokter'])
             ->first();
         return response()->json($asmed);
     }

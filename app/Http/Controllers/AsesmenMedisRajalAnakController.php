@@ -23,7 +23,7 @@ class AsesmenMedisRajalAnakController extends Controller
     function get($noRawat)
     {
         $id = str_replace('-', '/', $noRawat);
-        $asmed = $this->asmed->with(['regPeriksa.pasien', 'dokter'])->where('no_rawat', $id)->first();
+        $asmed = $this->asmed->with(['regPeriksa.pasien', 'regPeriksa.dokter', 'dokter', 'verifikasi.dokter'])->where('no_rawat', $id)->first();
         return response()->json($asmed);
     }
     function insert(Request $request)

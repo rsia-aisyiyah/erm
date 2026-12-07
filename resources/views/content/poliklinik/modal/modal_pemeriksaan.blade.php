@@ -2327,7 +2327,11 @@
         }
 
         function setAsmedRajalKandungan(no_rawat) {
+            $('#asmedRajalKandunganVerifBanner').addClass('d-none').empty();
             getAsmedRajalKandungan(no_rawat).done((response) => {
+                if (typeof window.renderAsmedVerifBanner === 'function') {
+                    window.renderAsmedVerifBanner('#asmedRajalKandunganVerifBanner', 'ralan_kandungan', response);
+                }
                 if (Object.keys(response).length) {
                     $.each(response, (index, value) => {
                         select = $(`#formAsmedRajalKandungan select[name=${index}]`);
@@ -2350,7 +2354,11 @@
         }
 
         function setAsmedAnak(no_rawat) {
+            $('#asmedRajalAnakVerifBanner').addClass('d-none').empty();
             getAsmedAnak(no_rawat).done((response) => {
+                if (typeof window.renderAsmedVerifBanner === 'function') {
+                    window.renderAsmedVerifBanner('#asmedRajalAnakVerifBanner', 'ralan_anak', response);
+                }
                 $('.form-asmed-anak button[name="simpan"]').removeClass('d-none')
                 $('.form-asmed-anak button[name="edit"]').addClass('d-none')
                 if (Object.keys(response).length != 0) {
@@ -2405,7 +2413,11 @@
 
 
         function setAsmedRanapAnak(no_rawat) {
+            $('#asmedRanapAnakVerifBanner').addClass('d-none').empty();
             getAsmedRanapAnak(no_rawat).done((response) => {
+                if (typeof window.renderAsmedVerifBanner === 'function') {
+                    window.renderAsmedVerifBanner('#asmedRanapAnakVerifBanner', 'ranap_anak', response);
+                }
                 if (Object.keys(response).length) {
                     $.each(response, (index, value) => {
                         select = $(`#formAsmedRanapAnak select[name=${index}]`);
@@ -2428,7 +2440,11 @@
         }
 
         function setAsmedRanapKandungan(no_rawat) {
+            $('#asmedRanapKandunganVerifBanner').addClass('d-none').empty();
             getAsmedRanapKandungan(no_rawat).done((response) => {
+                if (typeof window.renderAsmedVerifBanner === 'function') {
+                    window.renderAsmedVerifBanner('#asmedRanapKandunganVerifBanner', 'ranap_kandungan', response);
+                }
                 if (Object.keys(response).length) {
                     $.each(response, (index, value) => {
                         select = $(`#formAsmedRanapKandungan select[name=${index}]`);

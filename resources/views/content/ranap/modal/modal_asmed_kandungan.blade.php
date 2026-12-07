@@ -51,7 +51,8 @@
         }
 
         $('#modalAsmedRanapKandungan').on('hidden.bs.modal', () => {
-            document.getElementById('formAsmedRanapKandungan').reset()
+            document.getElementById('formAsmedRanapKandungan').reset();
+            $('#asmedRanapKandunganVerifBanner').addClass('d-none').empty();
         });
 
         function replaceAsmedRanapKandungan(no_rawat) {

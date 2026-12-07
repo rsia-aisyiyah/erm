@@ -1,4 +1,5 @@
 <form action="" class="form-asmed-anak" id="formAsmedAnak">
+    <div id="asmedRajalAnakVerifBanner" class="d-none mb-2"></div>
     <div class="row">
         <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-6">
@@ -323,6 +324,11 @@
                 });
                 $('.form-asmed-anak button[name=simpan]').css('display', 'none')
                 $('.form-asmed-anak button[name=edit]').css('display', 'inline')
+                if (typeof renderAsmedVerifBanner === 'function' && typeof getAsmedAnak === 'function') {
+                    getAsmedAnak(data.no_rawat).done((asmedRes) => {
+                        renderAsmedVerifBanner('#asmedRajalAnakVerifBanner', 'ralan_anak', asmedRes);
+                    });
+                }
                 getListAsmedRajalAnak(no_rkm_medis).done((data) => {
                     listAsmedAnak(data);
                 })
@@ -339,6 +345,11 @@
                 method: 'POST',
                 dataType: 'JSON',
             }).done((response) => {
+                if (typeof renderAsmedVerifBanner === 'function' && typeof getAsmedAnak === 'function') {
+                    getAsmedAnak(data.no_rawat).done((asmedRes) => {
+                        renderAsmedVerifBanner('#asmedRajalAnakVerifBanner', 'ralan_anak', asmedRes);
+                    });
+                }
                 Swal.fire({
                     icon: 'success',
                     title: 'Sukses !',

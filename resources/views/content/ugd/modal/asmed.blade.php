@@ -8,6 +8,9 @@
             <div class="modal-body" style="background-color: #f8f9fa;">
                 <form action="" id="formAsmedUgd">
                     <div class="container-fluid" style="font-size: 12px">
+                        <!-- STATUS VERIFIKASI DOKTER -->
+                        <div id="asmedUgdVerifBanner" class="d-none mb-3"></div>
+
                         <!-- HEADER DATA PASIEN & DOKTER -->
                         <div class="card mb-3 shadow-sm border-0">
                             <div class="card-body py-2">
@@ -1256,8 +1259,12 @@
 
         function modalAsmedUgd(params) {
             resetFormAsmedUgd();
+            $('#asmedUgdVerifBanner').addClass('d-none').empty();
 
             getAsmedUgd(params).done((response) => {
+                if (typeof window.renderAsmedVerifBanner === 'function') {
+                    window.renderAsmedVerifBanner('#asmedUgdVerifBanner', 'igd', response);
+                }
                 if (Object.keys(response).length == 0) {
                     // Entri Baru: Tombol Cetak disembunyikan
                     $('.btn-asmed-ugd-print').addClass('d-none');

@@ -1,4 +1,5 @@
 <form action="" class="form-asmed-kandungan" id="formAsmedRajalKandungan">
+    <div id="asmedRajalKandunganVerifBanner" class="d-none mb-2"></div>
     <div class="row">
         <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-6">
@@ -380,6 +381,11 @@
                 method: 'POST',
                 dataType: 'JSON',
                 success: (response) => {
+                    if (typeof renderAsmedVerifBanner === 'function' && typeof getAsmedRajalKandungan === 'function') {
+                        getAsmedRajalKandungan(data.no_rawat).done((asmedRes) => {
+                            renderAsmedVerifBanner('#asmedRajalKandunganVerifBanner', 'ralan_kandungan', asmedRes);
+                        });
+                    }
                     alertSuccessAjax('Berhasil menambah asesmen medis').then(() => {
 
                     })
@@ -397,6 +403,11 @@
                 method: 'POST',
                 dataType: 'JSON',
                 success: (response) => {
+                    if (typeof renderAsmedVerifBanner === 'function' && typeof getAsmedRajalKandungan === 'function') {
+                        getAsmedRajalKandungan(data.no_rawat).done((asmedRes) => {
+                            renderAsmedVerifBanner('#asmedRajalKandunganVerifBanner', 'ralan_kandungan', asmedRes);
+                        });
+                    }
                     alertSuccessAjax('Berhasil mengubah asesmen medis').then(() => {
 
                     })

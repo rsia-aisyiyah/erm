@@ -1,4 +1,5 @@
 <form action="" id="formAsmedRanapKandungan" class="form-asmed-kandungan">
+    <div id="asmedRanapKandunganVerifBanner" class="d-none mb-2"></div>
     <div class="row" style="font-size: 12px">
         <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-6">
@@ -354,6 +355,11 @@
             getAsmedRanapKandungan(data.no_rawat).done((response) => {
                 if (Object.keys(response).length) {
                     updateAsmedRanapKandungan(data).done((response) => {
+                        if (typeof renderAsmedVerifBanner === 'function') {
+                            getAsmedRanapKandungan(data.no_rawat).done((asmedRes) => {
+                                renderAsmedVerifBanner('#asmedRanapKandunganVerifBanner', 'ranap_kandungan', asmedRes);
+                            });
+                        }
                         alertSuccessAjax('Berhasil mengubah asesmen medis').then(() => {
                             const tableRanap = $('#tb_ranap');
                             if (tableRanap) {
@@ -366,6 +372,11 @@
                     })
                 } else {
                     createAsmedRanapKandungan(data).done((response) => {
+                        if (typeof renderAsmedVerifBanner === 'function') {
+                            getAsmedRanapKandungan(data.no_rawat).done((asmedRes) => {
+                                renderAsmedVerifBanner('#asmedRanapKandunganVerifBanner', 'ranap_kandungan', asmedRes);
+                            });
+                        }
                         alertSuccessAjax('Berhasil menambah asesmen medis').then(() => {
                             const tableRanap = $('#tb_ranap');
                             if (tableRanap) {

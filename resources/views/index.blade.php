@@ -2210,6 +2210,173 @@
             return asmed;
         }
 
+        @php
+            $__ermLoginPegawai = session()->get('pegawai');
+            $__ermLoginNik = trim((string) ($__ermLoginPegawai->nik ?? ''));
+            $__ermIsDokter = $__ermLoginNik !== '' && (
+                !empty($__ermLoginPegawai->dokter)
+                || \App\Models\Dokter::where('kd_dokter', $__ermLoginNik)->exists()
+            );
+        @endphp
+        window.ERM_LOGIN_NIK = @json($__ermLoginNik);
+        window.ERM_IS_DOKTER_LOGIN = @json($__ermIsDokter);
+
+        window.renderAsmedVerifBanner = function(containerSelector, jenisAsesmen, response) {
+            const $box = $(containerSelector);
+            if (!$box.length) return;
+
+            if (!response || typeof response !== 'object' || !response.no_rawat) {
+                $box.addClass('d-none').empty();
+                return;
+            }
+
+            const esc = (s) => String(s ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+
+            const fmtWaktu = (w) => {
+                if (!w || String(w).startsWith('0000')) return '-';
+                const str = String(w).replace('T', ' ').slice(0, 19);
+                const parts = str.split(' ');
+                const d = (parts[0] || '').split('-');
+                const tgl = d.length === 3 ? `${d[2]}-${d[1]}-${d[0]}` : (parts[0] || '');
+                const jam = parts[1] ? parts[1].slice(0, 5) : '';
+                return jam ? `${tgl} ${jam} WIB` : tgl;
+            };
+
+            const verif = response.verifikasi || null;
+            const noRawat = response.no_rawat;
+            const kdDokAsmed = String(response.kd_dokter || '').trim();
+            const nmDokAsmed = response.dokter?.nm_dokter || kdDokAsmed || '-';
+            const kdDpjp = String(response.reg_periksa?.kd_dokter || '').trim();
+            const nmDpjp = response.reg_periksa?.dokter?.nm_dokter || '';
+
+            if (verif && (verif.waktu_verif || verif.tgl_verif || verif.kd_dokter)) {
+                const nmValidator = verif.dokter?.nm_dokter || verif.nm_dokter || verif.kd_dokter || '-';
+                const waktuStr = verif.waktu_verif
+                    ? fmtWaktu(verif.waktu_verif)
+                    : fmtWaktu(`${verif.tgl_verif || ''} ${verif.jam_verif || ''}`.trim());
+                const catatanHtml = verif.catatan
+                    ? `<div class="mt-1 text-dark">Catatan Verifikasi: <strong>${esc(verif.catatan)}</strong></div>`
+                    : '';
+
+                $box.removeClass('d-none').html(`
+                    <div class="alert alert-success border-success py-2 px-3 mb-0 d-flex align-items-center justify-content-between flex-wrap gap-2 shadow-sm">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-patch-check-fill fs-5 text-success mt-0.5"></i>
+                            <div style="font-size:12px;">
+                                <div class="fw-bold text-success">
+                                    Status Verifikasi Dokter: Telah Diverifikasi &amp; Ditandatangani Elektronik
+                                </div>
+                                <div class="text-dark">
+                                    Dokter Validator: <strong>${esc(nmValidator)}</strong>
+                                    &bull; Waktu Verifikasi: <strong class="font-monospace">${esc(waktuStr)}</strong>
+                                </div>
+                                ${catatanHtml}
+                            </div>
+                        </div>
+                        <span class="badge bg-success px-2.5 py-1.5" style="font-size:11px;">
+                            <i class="bi bi-check-circle-fill me-1"></i>TERVERIFIKASI
+                        </span>
+                    </div>
+                `);
+                return;
+            }
+
+            const loginNik = String(window.ERM_LOGIN_NIK || '').trim();
+            const canVerify = !!window.ERM_IS_DOKTER_LOGIN && loginNik !== '' && (loginNik === kdDokAsmed || loginNik === kdDpjp);
+            const dpjpInfo = (nmDpjp && kdDpjp && kdDpjp !== kdDokAsmed)
+                ? ` &bull; DPJP: <strong>${esc(nmDpjp)}</strong>`
+                : '';
+
+            const actionBtn = canVerify
+                ? `<button type="button" class="btn btn-success btn-sm fw-bold px-3 shadow-sm"
+                        onclick="verifikasiAsmedDariForm('${esc(containerSelector)}', '${esc(jenisAsesmen)}', '${esc(noRawat)}')">
+                        <i class="bi bi-patch-check-fill me-1"></i>Verifikasi &amp; TTD Sekarang
+                   </button>`
+                : `<span class="badge bg-warning text-dark border border-warning-subtle px-2.5 py-1.5" style="font-size:11px;">
+                        <i class="bi bi-hourglass-split me-1"></i>MENUNGGU VERIFIKASI DOKTER
+                   </span>`;
+
+            $box.removeClass('d-none').html(`
+                <div class="alert alert-warning border-warning py-2 px-3 mb-0 d-flex align-items-center justify-content-between flex-wrap gap-2 shadow-sm">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="bi bi-exclamation-circle-fill fs-5 text-warning mt-0.5"></i>
+                        <div style="font-size:12px;" class="text-dark">
+                            <div class="fw-bold text-warning-emphasis">
+                                Status Verifikasi Dokter: Belum Diverifikasi
+                            </div>
+                            <div>
+                                Dokter Pemeriksa: <strong>${esc(nmDokAsmed)}</strong>${dpjpInfo}
+                            </div>
+                        </div>
+                    </div>
+                    <div>${actionBtn}</div>
+                </div>
+            `);
+        };
+
+        window.verifikasiAsmedDariForm = function(containerSelector, jenisAsesmen, noRawat) {
+            if (!noRawat || !jenisAsesmen) return;
+
+            Swal.fire({
+                title: 'Verifikasi & TTD Elektronik Asesmen Medis?',
+                html: `
+                    <div class="text-start small">
+                        <p class="mb-2">Anda akan menandatangani dan memverifikasi asesmen medis untuk No. Rawat <strong class="font-monospace">${noRawat}</strong>.</p>
+                        <label class="form-label fw-semibold mb-1">Catatan Verifikasi (Opsional):</label>
+                        <textarea id="swalAsmedVerifCatatan" class="form-control form-control-sm" rows="2" placeholder="Tuliskan catatan bila perlu..."></textarea>
+                    </div>
+                `,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#15803d',
+                confirmButtonText: '<i class="bi bi-patch-check-fill me-1"></i>Ya, Verifikasi',
+                cancelButtonText: 'Batal',
+                preConfirm: () => {
+                    return document.getElementById('swalAsmedVerifCatatan')?.value || '';
+                }
+            }).then((result) => {
+                if (!result.isConfirmed) return;
+
+                $.post("{{ route('verif-asesmen-medis.verifikasi') }}", {
+                    _token: "{{ csrf_token() }}",
+                    no_rawat: noRawat,
+                    jenis_asesmen: jenisAsesmen,
+                    catatan: result.value || '',
+                }).done((res) => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Terverifikasi!',
+                        text: res.message || 'Asesmen medis berhasil diverifikasi.',
+                        timer: 1600,
+                        showConfirmButton: false,
+                    });
+
+                    if (typeof res.new_count !== 'undefined') {
+                        $('#textCountVerifAsmed').text(res.new_count);
+                        if (parseInt(res.new_count, 10) <= 0) {
+                            $('#alertVerifAsesmenMedis').fadeOut(250);
+                        }
+                    }
+
+                    window.renderAsmedVerifBanner(containerSelector, jenisAsesmen, {
+                        no_rawat: noRawat,
+                        verifikasi: res.data || {
+                            waktu_verif: new Date().toISOString().slice(0, 19).replace('T', ' '),
+                            nm_dokter: "{{ session()->get('pegawai')->nama ?? '' }}",
+                            catatan: result.value || '',
+                        }
+                    });
+                }).fail((xhr) => {
+                    Swal.fire('Gagal Verifikasi', xhr.responseJSON?.message || 'Gagal memverifikasi asesmen medis.', 'error');
+                });
+            });
+        };
+
         function getAskepRanapAnak(no_rawat) {
             const askep = $.ajax({
                 url: '/erm/ranap/askep/anak',

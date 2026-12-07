@@ -49,7 +49,8 @@
         }
 
         $('#modalAsmedRanapAnak').on('hidden.bs.modal', () => {
-            document.getElementById('formAsmedRanapAnak').reset()
+            document.getElementById('formAsmedRanapAnak').reset();
+            $('#asmedRanapAnakVerifBanner').addClass('d-none').empty();
         });
 
         function replaceAsmedRanapAnak(no_rawat) {

@@ -1454,6 +1454,7 @@
         }
 
         function asmedRanapKandungan(noRawat) {
+            $('#asmedRanapKandunganVerifBanner').addClass('d-none').empty();
             const kd_dokter = "{{ session()->get('pegawai')->nik }}"
             const nm_dokter = "{{ session()->get('pegawai')->nama }}"
             $('#formAsmedRanapKandungan input[name=kd_dokter]').val(kd_dokter);
@@ -1483,6 +1484,9 @@
             })
 
             getAsmedRanapKandungan(noRawat).done((response) => {
+                if (typeof window.renderAsmedVerifBanner === 'function') {
+                    window.renderAsmedVerifBanner('#asmedRanapKandunganVerifBanner', 'ranap_kandungan', response);
+                }
                 if (Object.keys(response).length) {
                     $.each(response, (index, value) => {
                         select = $(`#formAsmedRanapKandungan select[name=${index}]`);
@@ -1511,6 +1515,7 @@
         }
 
         function asmedRanapAnak(noRawat) {
+            $('#asmedRanapAnakVerifBanner').addClass('d-none').empty();
             const kd_dokter = "{{ session()->get('pegawai')->nik }}"
             const nm_dokter = "{{ session()->get('pegawai')->nama }}"
             $('#formAsmedRanapAnak input[name=kd_dokter]').val(kd_dokter);
@@ -1525,6 +1530,9 @@
                     `showRiwayatAsmedAnak('ranap', '${response.no_rkm_medis}')`);
             });
             getAsmedRanapAnak(textRawat(noRawat, '-')).done((response) => {
+                if (typeof window.renderAsmedVerifBanner === 'function') {
+                    window.renderAsmedVerifBanner('#asmedRanapAnakVerifBanner', 'ranap_anak', response);
+                }
                 if (Object.keys(response).length) {
                     $(`#formAsmedRanapAnak input[name=nm_dokter]`).val(response.dokter.nm_dokter)
                     $(`#formAsmedRanapAnak input[name=nm_dokter]`).attr('readonly', 'readonly')

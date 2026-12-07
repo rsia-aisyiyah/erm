@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\AsesmenMedisAnak;
 use App\Models\AsesmenMedisIgd;
+use App\Models\AsesmenMedisRajalAnak;
+use App\Models\AsesmenMedisRajalKandungan;
 use App\Models\AsesmenMedisRanapKandungan;
 use App\Models\Dokter;
 use App\Models\RsiaVerifAsesmenMedis;
@@ -41,6 +43,18 @@ class RsiaVerifAsesmenMedisController extends Controller
                 'label' => 'Asesmen Medis Ranap Ibu / Kandungan',
                 'short' => 'Ranap Ibu/Kandungan',
                 'print_url' => '/asmed/ranap/kandungan/print',
+            ],
+            RsiaVerifAsesmenMedis::JENIS_RALAN_ANAK => [
+                'class' => AsesmenMedisRajalAnak::class,
+                'label' => 'Asesmen Medis Poliklinik Anak',
+                'short' => 'Ralan Anak',
+                'print_url' => '/asmed/anak/print',
+            ],
+            RsiaVerifAsesmenMedis::JENIS_RALAN_KANDUNGAN => [
+                'class' => AsesmenMedisRajalKandungan::class,
+                'label' => 'Asesmen Medis Poliklinik Kandungan',
+                'short' => 'Ralan Kandungan',
+                'print_url' => '/asmed/kandungan/print',
             ],
         ];
 
