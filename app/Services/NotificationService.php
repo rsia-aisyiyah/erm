@@ -10,6 +10,8 @@ use App\Models\PemeriksaanRanap;
 use App\Models\PermintaanLab;
 use App\Models\RsiaHasilKritis;
 use App\Models\RsiaKriteriaKeluarIcu;
+use App\Models\RsiaKriteriaKeluarNicu;
+use App\Models\RsiaKriteriaKeluarPicu;
 use App\Models\RsiaTransfusiDarah;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
@@ -179,15 +181,15 @@ class NotificationService
     }
 
     /**
-     * Hitung jumlah Checklist Pasien Keluar ICU (RM 4Q1) yang belum divalidasi oleh Dokter PJ ICU / DPJP login.
+     * Helper hitung Checklist Pasien Keluar (ICU/PICU/NICU) yang belum divalidasi dokter login.
      */
-    public function getKriteriaKeluarIcuCount(): int
+    protected function countKriteriaKeluarByModel(string $tableName, string $modelClass): int
     {
         if (!Auth::check() || !session()->has('pegawai')) {
             return 0;
         }
 
-        if (!Schema::hasTable('rsia_kriteria_keluar_icu')) {
+        if (!Schema::hasTable($tableName)) {
             return 0;
         }
 
@@ -202,7 +204,7 @@ class NotificationService
             return 0;
         }
 
-        return RsiaKriteriaKeluarIcu::where(function ($q) {
+        return $modelClass::where(function ($q) {
                 $q->whereNull('status_validasi_dokter')
                   ->orWhere('status_validasi_dokter', '!=', 'Telah Divalidasi Dokter');
             })
@@ -218,5 +220,39 @@ class NotificationService
                   });
             })
             ->count();
+    }
+
+    /**
+     * Hitung jumlah Checklist Pasien Keluar ICU (RM 4Q1) yang belum divalidasi oleh Dokter PJ ICU / DPJP login.
+     */
+    public function getKriteriaKeluarIcuCount(): int
+    {
+        return $this->countKriteriaKeluarByModel('rsia_kriteria_keluar_icu', RsiaKriteriaKeluarIcu::class);
+    }
+
+    /**
+     * Hitung jumlah Checklist Pasien Keluar PICU (RM 4Q2) yang belum divalidasi oleh Dokter PJ PICU / DPJP login.
+     */
+    public function getKriteriaKeluarPicuCount(): int
+    {
+        return $this->countKriteriaKeluarByModel('rsia_kriteria_keluar_picu', RsiaKriteriaKeluarPicu::class);
+    }
+
+    /**
+     * Hitung jumlah Checklist Pasien Keluar NICU (RM 4Q3) yang belum divalidasi oleh Dokter PJ NICU / DPJP login.
+     */
+    public function getKriteriaKeluarNicuCount(): int
+    {
+        return $this->countKriteriaKeluarByModel('rsia_kriteria_keluar_nicu', RsiaKriteriaKeluarNicu::class);
+    }
+
+    /**
+     * Total gabungan Checklist Pasien Keluar ICU + PICU + NICU yang belum divalidasi dokter login.
+     */
+    public function getKriteriaKeluarIntensifCount(): int
+    {
+        return $this->getKriteriaKeluarIcuCount()
+            + $this->getKriteriaKeluarPicuCount()
+            + $this->getKriteriaKeluarNicuCount();
     }
 }

@@ -25,7 +25,7 @@
     </style>
 @endpush
 
-{{-- MODAL 1: DAFTAR NOTIFIKASI VALIDASI CHECKLIST KELUAR ICU UNTUK DOKTER --}}
+{{-- MODAL 1: DAFTAR NOTIFIKASI VALIDASI CHECKLIST KELUAR ICU / PICU / NICU UNTUK DOKTER --}}
 <div class="modal fade" id="modalNotifikasiValidasiKeluarIcu" tabindex="-1" aria-hidden="true"
     data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
@@ -35,10 +35,10 @@
                 <div class="min-w-0">
                     <h6 class="modal-title mb-0 fw-bold">
                         <i class="bi bi-box-arrow-right me-2"></i>
-                        Notifikasi Validasi Checklist Pasien Keluar ICU (RM 4Q1)
+                        Notifikasi Validasi Checklist Pasien Keluar ICU / PICU / NICU (RM 4Q1 / 4Q2 / 4Q3)
                     </h6>
                     <small class="text-white-50 d-block" style="font-size: 11px;">
-                        Daftar pengajuan pasien keluar ICU yang memerlukan telaah dan validasi Dokter PJ ICU / DPJP
+                        Daftar pengajuan pasien keluar ICU, PICU, dan NICU yang memerlukan telaah &amp; validasi Dokter PJ / DPJP
                     </small>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" title="Tutup"></button>
@@ -49,13 +49,22 @@
                     <div class="col-12 text-center py-5 text-muted">
                         <div class="spinner-border text-success mb-2" role="status"></div>
                         <br>
-                        Memuat data notifikasi keluar ICU...
+                        Memuat data notifikasi keluar ICU / PICU / NICU...
                     </div>
                 </div>
             </div>
 
             <div class="modal-footer flex-wrap justify-content-between flex-shrink-0 bg-white">
                 <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="d-flex align-items-center">
+                        <label class="me-2 small text-muted mb-0" for="kki_fil_unit_notif">Unit</label>
+                        <select id="kki_fil_unit_notif" class="form-select form-select-sm">
+                            <option value="ALL" selected>Semua Unit (ICU / PICU / NICU)</option>
+                            <option value="ICU">ICU (RM 4Q1)</option>
+                            <option value="PICU">PICU (RM 4Q2)</option>
+                            <option value="NICU">NICU (RM 4Q3)</option>
+                        </select>
+                    </div>
                     <div class="d-flex align-items-center">
                         <label class="me-2 small text-muted mb-0" for="kki_fil_bulan_notif">Bulan</label>
                         <input type="month" id="kki_fil_bulan_notif" class="form-control form-control-sm"
@@ -82,14 +91,14 @@
     </div>
 </div>
 
-{{-- MODAL 2: DETAIL CHECKLIST KELUAR ICU & FORM VALIDASI DOKTER --}}
+{{-- MODAL 2: DETAIL CHECKLIST KELUAR ICU / PICU / NICU & FORM VALIDASI DOKTER --}}
 <div class="modal fade" id="modalDetailValidasiKeluarIcu" tabindex="-1" aria-hidden="true"
     data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg">
-            <div class="modal-header text-white"
+            <div class="modal-header text-white" id="kki_val_modal_hdr"
                 style="background: linear-gradient(135deg, #0f172a 0%, #047857 100%);">
-                <h6 class="modal-title fw-bold mb-0">
+                <h6 class="modal-title fw-bold mb-0" id="kki_val_modal_title">
                     <i class="bi bi-clipboard2-check-fill me-2"></i>
                     Detail Checklist Pasien Keluar ICU &amp; Validasi Dokter (RM 4Q1)
                 </h6>
@@ -102,7 +111,7 @@
                     @endif
                     <button type="button" class="btn btn-light btn-sm fw-bold text-dark" id="kki_val_btn_cetak"
                         onclick="kkiCetakDariNotif()">
-                        <i class="bi bi-printer-fill me-1 text-primary"></i> Cetak RM 4Q1
+                        <i class="bi bi-printer-fill me-1 text-primary"></i> <span id="kki_val_btn_cetak_lbl">Cetak RM 4Q1</span>
                     </button>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" title="Tutup"></button>
                 </div>
@@ -110,6 +119,7 @@
 
             <div class="modal-body bg-light p-3">
                 <input type="hidden" id="kki_val_record_id" value="">
+                <input type="hidden" id="kki_val_record_unit" value="ICU">
 
                 <!-- Ringkasan Pasien & Pengajuan -->
                 <div class="row g-2 mb-3">
@@ -135,7 +145,7 @@
                         <div class="card border-0 shadow-sm h-100 border-start border-primary border-4">
                             <div class="card-body p-2.5">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-bold text-primary text-uppercase" style="font-size:10.5px;">
+                                    <span class="small fw-bold text-primary text-uppercase" id="kki_val_ringkasan_lbl" style="font-size:10.5px;">
                                         <i class="bi bi-info-circle me-1"></i> Ringkasan Pengajuan Keluar ICU
                                     </span>
                                     <span id="kki_val_status_badge"></span>
@@ -181,11 +191,11 @@
                     </div>
                 </div>
 
-                <!-- Daftar Kriteria Keluar ICU yang Dipilih -->
+                <!-- Daftar Kriteria yang Dipilih -->
                 <div class="card border-0 shadow-sm mb-3">
                     <div class="card-header bg-white py-2 px-3 d-flex justify-content-between align-items-center">
-                        <span class="fw-bold small text-dark">
-                            <i class="bi bi-ui-checks text-success me-1"></i> Kriteria Keluar ICU yang Terpenuhi / Dipilih
+                        <span class="fw-bold small text-dark" id="kki_val_kriteria_hdr">
+                            <i class="bi bi-ui-checks text-success me-1"></i> Kriteria Keluar yang Terpenuhi / Dipilih
                         </span>
                         <span class="badge bg-success rounded-pill" id="kki_val_jml_kriteria">0 Kriteria</span>
                     </div>
@@ -197,8 +207,8 @@
                 <!-- Panel Validasi Dokter -->
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-success bg-opacity-10 border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
-                        <span class="fw-bold small text-success">
-                            <i class="bi bi-patch-check-fill me-1"></i> Validasi &amp; Persetujuan Dokter PJ ICU / DPJP
+                        <span class="fw-bold small text-success" id="kki_val_panel_hdr">
+                            <i class="bi bi-patch-check-fill me-1"></i> Validasi &amp; Persetujuan Dokter PJ / DPJP
                         </span>
                     </div>
                     <div class="card-body p-3">
@@ -206,7 +216,7 @@
                             <div class="alert alert-success border-success mb-0 d-flex align-items-start gap-3">
                                 <i class="bi bi-check-circle-fill fs-3 text-success"></i>
                                 <div class="flex-grow-1 small">
-                                    <div class="fw-bold text-success mb-1">Checklist Pasien Keluar ICU Telah Divalidasi Dokter</div>
+                                    <div class="fw-bold text-success mb-1" id="kki_val_verified_title">Checklist Pasien Keluar Telah Divalidasi Dokter</div>
                                     <div>
                                         Dokter Validator: <strong id="kki_val_verified_nama">-</strong>
                                         &bull; Waktu: <strong class="font-monospace" id="kki_val_verified_waktu">-</strong>
@@ -224,7 +234,7 @@
                                     Catatan / Instruksi Dokter <span class="text-muted fw-normal">(Opsional)</span>
                                 </label>
                                 <textarea id="kki_val_input_catatan" rows="3" class="form-control form-control-sm"
-                                    placeholder="Tuliskan catatan atau arahan medis perpindahan pasien keluar ICU..."></textarea>
+                                    placeholder="Tuliskan catatan atau arahan medis perpindahan pasien keluar ruang intensif..."></textarea>
                             </div>
                             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                                 <small class="text-muted">
@@ -233,7 +243,7 @@
                                 </small>
                                 <button type="button" class="btn btn-success btn-sm fw-bold px-4 shadow-sm"
                                     id="kki_val_btn_submit" onclick="kkiSubmitValidasiDokter()">
-                                    <i class="bi bi-check2-circle me-1"></i> Validasi &amp; Setujui Keluar ICU
+                                    <i class="bi bi-check2-circle me-1"></i> <span id="kki_val_btn_submit_lbl">Validasi &amp; Setujui Keluar</span>
                                 </button>
                             </div>
                         </div>
@@ -257,6 +267,39 @@
     <script>
         (function (window, $) {
             'use strict';
+
+            const KKI_UNIT_META = {
+                ICU: {
+                    label: 'ICU',
+                    rm: 'RM 4Q1',
+                    badgeCls: 'bg-success text-white',
+                    headerBg: 'linear-gradient(135deg, #0f172a 0%, #047857 100%)',
+                    notifUrl: "{{ route('kriteria-keluar-icu.notifikasi-dokter') }}",
+                    validasiUrl: "{{ route('kriteria-keluar-icu.validasi-dokter', ['id' => '__ID__']) }}",
+                    printUrl: "{{ route('kriteria-keluar-icu.print') }}",
+                    auditTables: ['rsia_kriteria_keluar_icu', 'rsia_kriteria_keluar_icu_detail'],
+                },
+                PICU: {
+                    label: 'PICU',
+                    rm: 'RM 4Q2',
+                    badgeCls: 'bg-info text-dark',
+                    headerBg: 'linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%)',
+                    notifUrl: "{{ route('kriteria-keluar-picu.notifikasi-dokter') }}",
+                    validasiUrl: "{{ route('kriteria-keluar-picu.validasi-dokter', ['id' => '__ID__']) }}",
+                    printUrl: "{{ route('kriteria-keluar-picu.print') }}",
+                    auditTables: ['rsia_kriteria_keluar_picu', 'rsia_kriteria_keluar_picu_detail'],
+                },
+                NICU: {
+                    label: 'NICU',
+                    rm: 'RM 4Q3',
+                    badgeCls: 'bg-warning text-dark',
+                    headerBg: 'linear-gradient(135deg, #78350f 0%, #d97706 100%)',
+                    notifUrl: "{{ route('kriteria-keluar-nicu.notifikasi-dokter') }}",
+                    validasiUrl: "{{ route('kriteria-keluar-nicu.validasi-dokter', ['id' => '__ID__']) }}",
+                    printUrl: "{{ route('kriteria-keluar-nicu.print') }}",
+                    auditTables: ['rsia_kriteria_keluar_nicu', 'rsia_kriteria_keluar_nicu_detail'],
+                },
+            };
 
             let kkiNotifItems = [];
 
@@ -288,33 +331,72 @@
                 $box.html(`
                     <div class="col-12 text-center py-5 text-muted">
                         <div class="spinner-border text-success mb-2" role="status"></div>
-                        <br>Memuat data notifikasi keluar ICU...
+                        <br>Memuat data notifikasi keluar ICU / PICU / NICU...
                     </div>
                 `);
 
-                $.get("{{ route('kriteria-keluar-icu.notifikasi-dokter') }}", {
+                const selectedUnit = $('#kki_fil_unit_notif').val() || 'ALL';
+                const params = {
                     bulan: $('#kki_fil_bulan_notif').val(),
                     status: $('#kki_fil_status_notif').val(),
-                }).done(function (res) {
-                    kkiNotifItems = Array.isArray(res?.data) ? res.data : [];
-                    kkiUpdateAlertCount(res?.unvalidated_count ?? 0);
+                };
+                const targetUnits = selectedUnit === 'ALL' ? ['ICU', 'PICU', 'NICU'] : [selectedUnit];
+
+                const reqs = targetUnits.map(function (u) {
+                    return $.get(KKI_UNIT_META[u].notifUrl, params)
+                        .then(function (res) {
+                            return { unit: u, res: res };
+                        }, function () {
+                            return { unit: u, res: { data: [], unvalidated_count: null } };
+                        });
+                });
+
+                $.when.apply($, reqs).done(function () {
+                    const results = reqs.length === 1 ? [arguments[0]] : Array.prototype.slice.call(arguments);
+                    let merged = [];
+                    let latestCount = null;
+
+                    results.forEach(function (entry) {
+                        if (!entry || !entry.res) return;
+                        if (entry.res.unvalidated_count !== null && entry.res.unvalidated_count !== undefined) {
+                            latestCount = entry.res.unvalidated_count;
+                        }
+                        const list = Array.isArray(entry.res.data) ? entry.res.data : [];
+                        list.forEach(function (it) {
+                            merged.push(Object.assign({}, it, { _unit: entry.unit }));
+                        });
+                    });
+
+                    merged.sort(function (a, b) {
+                        const dtA = `${a.tanggal || ''} ${a.jam || ''}`;
+                        const dtB = `${b.tanggal || ''} ${b.jam || ''}`;
+                        if (dtA !== dtB) return dtB.localeCompare(dtA);
+                        return (b.id || 0) - (a.id || 0);
+                    });
+
+                    kkiNotifItems = merged;
+                    if (latestCount !== null) {
+                        kkiUpdateAlertCount(latestCount);
+                    }
 
                     $box.empty();
                     if (kkiNotifItems.length === 0) {
                         $box.html(`
                             <div class="col-12 text-center py-5 text-muted">
                                 <i class="bi bi-check-circle fs-1 text-success opacity-50 d-block mb-2"></i>
-                                <div class="fw-semibold">Tidak ada Checklist Pasien Keluar ICU pada filter ini.</div>
+                                <div class="fw-semibold">Tidak ada Checklist Pasien Keluar ICU / PICU / NICU pada filter ini.</div>
                             </div>
                         `);
                         return;
                     }
 
                     kkiNotifItems.forEach(function (item) {
+                        const unit = item._unit || 'ICU';
+                        const meta = KKI_UNIT_META[unit] || KKI_UNIT_META.ICU;
                         const pasien = item.reg_periksa?.pasien || {};
                         const nmPasien = pasien.nm_pasien || '-';
                         const noRm = item.reg_periksa?.no_rkm_medis || '-';
-                        const kamar = item.reg_periksa?.kamar_inap?.[0]?.kamar?.bangsal?.nm_bangsal || 'ICU';
+                        const kamar = item.reg_periksa?.kamar_inap?.[0]?.kamar?.bangsal?.nm_bangsal || meta.label;
                         const tgl = kkiNotifFmtDate(item.tanggal);
                         const jam = item.jam ? String(item.jam).slice(0, 5) : '';
                         const ppa = item.nm_petugas || item.petugas?.nama || item.nip_petugas || '-';
@@ -331,7 +413,10 @@
                                         <div>
                                             <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                                 <div>
-                                                    <h6 class="fw-bold text-dark mb-0">${kkiNotifEsc(nmPasien)}</h6>
+                                                    <div class="d-flex align-items-center gap-1 flex-wrap mb-0.5">
+                                                        <span class="badge ${meta.badgeCls}" style="font-size:10px;">${meta.label} (${meta.rm})</span>
+                                                        <h6 class="fw-bold text-dark mb-0">${kkiNotifEsc(nmPasien)}</h6>
+                                                    </div>
                                                     <small class="text-muted font-monospace">RM: ${kkiNotifEsc(noRm)} &bull; ${kkiNotifEsc(item.no_rawat)}</small>
                                                 </div>
                                                 ${badge}
@@ -353,7 +438,7 @@
                                         </div>
                                         <div class="d-flex justify-content-end gap-2 pt-2 border-top">
                                             <button type="button" class="btn btn-sm ${isVal ? 'btn-outline-success' : 'btn-success'} fw-semibold"
-                                                onclick="kkiBukaDetailValidasi(${item.id})">
+                                                onclick="kkiBukaDetailValidasi(${item.id}, '${unit}')">
                                                 <i class="bi bi-clipboard2-check me-1"></i>
                                                 ${isVal ? 'Lihat Detail' : 'Telaah & Validasi'}
                                             </button>
@@ -363,8 +448,6 @@
                             </div>
                         `);
                     });
-                }).fail(function () {
-                    $box.html('<div class="col-12"><div class="alert alert-danger mb-0">Gagal memuat data notifikasi keluar ICU.</div></div>');
                 });
             }
 
@@ -373,17 +456,29 @@
                 kkiLoadNotifikasiDokter();
             }
 
-            function kkiBukaDetailValidasi(id) {
-                const item = kkiNotifItems.find(x => String(x.id) === String(id));
+            function kkiBukaDetailValidasi(id, unit) {
+                const u = unit || 'ICU';
+                const item = kkiNotifItems.find(x => String(x.id) === String(id) && (x._unit || 'ICU') === u);
                 if (!item) return;
 
+                const meta = KKI_UNIT_META[u] || KKI_UNIT_META.ICU;
                 const pasien = item.reg_periksa?.pasien || {};
-                const kamar = item.reg_periksa?.kamar_inap?.[0]?.kamar?.bangsal?.nm_bangsal || 'ICU';
+                const kamar = item.reg_periksa?.kamar_inap?.[0]?.kamar?.bangsal?.nm_bangsal || meta.label;
                 const tgl = kkiNotifFmtDate(item.tanggal);
                 const jam = item.jam ? String(item.jam).slice(0, 5) : '';
                 const isVal = item.status_validasi_dokter === 'Telah Divalidasi Dokter';
 
                 $('#kki_val_record_id').val(item.id);
+                $('#kki_val_record_unit').val(u);
+                $('#kki_val_modal_hdr').css('background', meta.headerBg);
+                $('#kki_val_modal_title').html(`<i class="bi bi-clipboard2-check-fill me-2"></i>Detail Checklist Pasien Keluar ${meta.label} &amp; Validasi Dokter (${meta.rm})`);
+                $('#kki_val_btn_cetak_lbl').text(`Cetak ${meta.rm}`);
+                $('#kki_val_ringkasan_lbl').html(`<i class="bi bi-info-circle me-1"></i> Ringkasan Pengajuan Keluar ${meta.label}`);
+                $('#kki_val_kriteria_hdr').html(`<i class="bi bi-ui-checks text-success me-1"></i> Kriteria Keluar ${meta.label} yang Terpenuhi / Dipilih`);
+                $('#kki_val_panel_hdr').html(`<i class="bi bi-patch-check-fill me-1"></i> Validasi &amp; Persetujuan Dokter PJ ${meta.label} / DPJP`);
+                $('#kki_val_verified_title').text(`Checklist Pasien Keluar ${meta.label} Telah Divalidasi Dokter`);
+                $('#kki_val_btn_submit_lbl').text(`Validasi & Setujui Keluar ${meta.label}`);
+
                 $('#kki_val_nm_pasien').text(pasien.nm_pasien || '-');
                 $('#kki_val_no_rm').text(item.reg_periksa?.no_rkm_medis || '-');
                 $('#kki_val_no_rawat').text(item.no_rawat || '-');
@@ -393,7 +488,7 @@
 
                 $('#kki_val_waktu_aju').text(`${tgl} ${jam} WIB`);
                 $('#kki_val_ppa').text(item.nm_petugas || item.petugas?.nama || item.nip_petugas || '-');
-                $('#kki_val_kesimpulan').text(item.kesimpulan || 'Pasien dapat dipindahkan dari ICU');
+                $('#kki_val_kesimpulan').text(item.kesimpulan || `Pasien dapat dipindahkan dari ${meta.label}`);
                 $('#kki_val_ruang_tujuan').text(item.dipindahkan_ke_ruang || '-');
                 $('#kki_val_status_badge').html(
                     isVal
@@ -404,7 +499,6 @@
                 $('#kki_val_diagnosis').text(item.diagnosis_medis || '-');
                 $('#kki_val_keterangan').text(item.keterangan || '-');
 
-                // Kelompokkan detail kriteria
                 const details = Array.isArray(item.details) ? item.details : [];
                 $('#kki_val_jml_kriteria').text(`${details.length} Kriteria`);
 
@@ -429,7 +523,7 @@
                         html += `
                             <div class="col-md-6">
                                 <div class="p-2 rounded-2 border bg-light h-100">
-                                    <div class="fw-bold small text-success mb-1">${kkiNotifEsc(grp.replace('_', ' '))}</div>
+                                    <div class="fw-bold small text-success mb-1">${kkiNotifEsc(grp.replace(/_/g, ' '))}</div>
                                     <ul class="mb-0 ps-3 small">
                                         ${grouped[grp].map(t => `<li>${kkiNotifEsc(t)}</li>`).join('')}
                                     </ul>
@@ -458,12 +552,14 @@
 
             function kkiSubmitValidasiDokter() {
                 const id = $('#kki_val_record_id').val();
+                const unit = $('#kki_val_record_unit').val() || 'ICU';
+                const meta = KKI_UNIT_META[unit] || KKI_UNIT_META.ICU;
                 if (!id) return;
 
                 const $btn = $('#kki_val_btn_submit');
                 $btn.prop('disabled', true);
 
-                const url = "{{ route('kriteria-keluar-icu.validasi-dokter', ['id' => '__ID__']) }}".replace('__ID__', encodeURIComponent(id));
+                const url = meta.validasiUrl.replace('__ID__', encodeURIComponent(id));
                 $.post(url, {
                     _token: "{{ csrf_token() }}",
                     catatan_validasi_dokter: $('#kki_val_input_catatan').val(),
@@ -471,7 +567,7 @@
                     Swal.fire({
                         icon: 'success',
                         title: 'Tervalidasi!',
-                        text: res.message || 'Checklist Pasien Keluar ICU berhasil divalidasi.',
+                        text: res.message || `Checklist Pasien Keluar ${meta.label} berhasil divalidasi.`,
                         timer: 1800,
                         showConfirmButton: false,
                     });
@@ -479,7 +575,7 @@
                     $('#modalDetailValidasiKeluarIcu').modal('hide');
                     kkiLoadNotifikasiDokter();
                 }).fail(function (xhr) {
-                    Swal.fire('Gagal Validasi', xhr.responseJSON?.message || 'Gagal memvalidasi checklist keluar ICU.', 'error');
+                    Swal.fire('Gagal Validasi', xhr.responseJSON?.message || `Gagal memvalidasi checklist keluar ${meta.label}.`, 'error');
                 }).always(function () {
                     $btn.prop('disabled', false);
                 });
@@ -487,8 +583,10 @@
 
             function kkiCetakDariNotif() {
                 const id = $('#kki_val_record_id').val();
+                const unit = $('#kki_val_record_unit').val() || 'ICU';
+                const meta = KKI_UNIT_META[unit] || KKI_UNIT_META.ICU;
                 if (!id) return;
-                window.open("{{ route('kriteria-keluar-icu.print') }}?id=" + encodeURIComponent(id), '_blank');
+                window.open(meta.printUrl + '?id=' + encodeURIComponent(id), '_blank');
             }
 
             function kkiBukaAuditDariNotif() {
@@ -497,14 +595,16 @@
                     return;
                 }
                 const noRawat = $('#kki_val_no_rawat').text().trim();
+                const unit = $('#kki_val_record_unit').val() || 'ICU';
+                const meta = KKI_UNIT_META[unit] || KKI_UNIT_META.ICU;
                 if (!noRawat || noRawat === '-') return;
                 if (typeof window.showAuditLog === 'function') {
                     window.showAuditLog({
                         no_rawat: noRawat,
-                        table: ['rsia_kriteria_keluar_icu', 'rsia_kriteria_keluar_icu_detail'],
+                        table: meta.auditTables,
                     }, {
                         no_rawat: noRawat,
-                        title: 'Log Audit Checklist Pasien Keluar ICU (RM 4Q1)',
+                        title: `Log Audit Checklist Pasien Keluar ${meta.label} (${meta.rm})`,
                     });
                 } else {
                     Swal.fire('Info', 'Buka Audit Log dari halaman Rawat Inap atau menu Dashboard Audit Log.', 'info');

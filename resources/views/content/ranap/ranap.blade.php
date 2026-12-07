@@ -361,6 +361,8 @@
     @include('content.ranap.modal.modal_kriteria_masuk_picu')
     @include('content.ranap.modal.modal_kriteria_masuk_nicu')
     @include('content.ranap.modal.modal_kriteria_keluar_icu')
+    @include('content.ranap.modal.modal_kriteria_keluar_picu')
+    @include('content.ranap.modal.modal_kriteria_keluar_nicu')
     @include('content.ranap.modal.modal_monitoring_transfusi_darah')
     @include('content.operasi.modal.modal_laporan_operasi')
     @include('content.ranap.modal.modal_audit_log')

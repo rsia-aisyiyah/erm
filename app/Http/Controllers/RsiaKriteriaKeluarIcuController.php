@@ -522,7 +522,7 @@ class RsiaKriteriaKeluarIcuController extends Controller
 
         return response()->json([
             'data' => $items,
-            'unvalidated_count' => $notifService->getKriteriaKeluarIcuCount(),
+            'unvalidated_count' => $notifService->getKriteriaKeluarIntensifCount(),
         ]);
     }
 
@@ -574,7 +574,7 @@ class RsiaKriteriaKeluarIcuController extends Controller
                 'status' => 'success',
                 'message' => "Checklist Pasien Keluar ICU berhasil divalidasi oleh {$nmDok}.",
                 'data' => $record->load(['details.masterKriteria', 'dokterPj', 'dokterValidasi', 'petugas']),
-                'unvalidated_count' => $notifService->getKriteriaKeluarIcuCount(),
+                'unvalidated_count' => $notifService->getKriteriaKeluarIntensifCount(),
             ]);
         } catch (\Throwable $e) {
             return response()->json([

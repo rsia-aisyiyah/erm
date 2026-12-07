@@ -51,6 +51,10 @@ class PemeriksaanRalan extends Model
     {
         return $this->belongsTo(Pegawai::class, 'nip', 'nik');
     }
+    public function petugas()
+    {
+        return $this->belongsTo(Petugas::class, 'nip', 'nip');
+    }
     function grafik()
     {
         return $this->hasMany(GrafikHarian::class, 'no_rawat', 'no_rawat');

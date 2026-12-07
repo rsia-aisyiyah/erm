@@ -205,6 +205,43 @@
         #modalKriteriaMasukNicu .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 32px;
         }
+        #modalKriteriaMasukNicu .kmn-cppt-picker {
+            border: 1px solid #fde68a;
+            background: #fffbeb;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+
+        #modalKriteriaMasukNicu .kmn-cppt-list {
+            max-height: 210px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #modalKriteriaMasukNicu .kmn-cppt-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        #modalKriteriaMasukNicu .kmn-cppt-option:hover {
+            border-color: #d97706;
+            background: #f8fafc;
+        }
+
+        #modalKriteriaMasukNicu .kmn-cppt-option.is-selected {
+            border-color: #d97706;
+            background: #fef3c7;
+        }
     </style>
 @endpush
 
@@ -358,20 +395,43 @@
                                 <i class="bi bi-file-medical-fill text-warning me-1"></i>
                                 Pengajuan Masuk Ruang NICU
                             </h6>
+                            <button type="button" class="btn btn-outline-primary btn-sm fw-semibold"
+                                id="kmn_btn_toggle_cppt" onclick="kmnToggleCpptPicker()">
+                                <i class="bi bi-journal-medical me-1"></i>Pilih dari CPPT
+                                <span class="badge bg-primary ms-1" id="kmn_cppt_count_badge">0</span>
+                            </button>
                         </div>
                         <div class="p-3">
                             <div class="row g-3">
                                 <div class="col-md-7">
-                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
                                         <label for="kmn_kondisi_pasien" class="form-label fw-bold small mb-0">
                                             Bersama ini kami hadapkan pasien dengan kondisi:
                                         </label>
                                         <span class="badge bg-info bg-opacity-10 text-primary border d-none"
                                             id="kmn_sumber_kondisi_badge" style="font-size:10px;"></span>
                                     </div>
+                                    <div class="kmn-cppt-picker d-none" id="kmn_cppt_picker_box">
+                                        <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
+                                            <span class="fw-bold small text-warning-emphasis">
+                                                <i class="bi bi-ui-radios me-1"></i>
+                                                Pilih Item Pemeriksaan CPPT untuk Ditarik:
+                                            </span>
+                                            <button type="button"
+                                                class="btn btn-sm btn-link text-muted p-0 text-decoration-none"
+                                                style="font-size:11px;" onclick="kmnToggleCpptPicker(false)">
+                                                <i class="bi bi-x-lg"></i> Tutup
+                                            </button>
+                                        </div>
+                                        <div class="kmn-cppt-list" id="kmn_cppt_list">
+                                            <div class="small text-muted fst-italic py-2 text-center">
+                                                Belum ada data pemeriksaan CPPT pada pasien ini.
+                                            </div>
+                                        </div>
+                                    </div>
                                     <textarea id="kmn_kondisi_pasien" name="kondisi_pasien" rows="4"
                                         class="form-control form-control-sm"
-                                        placeholder="Otomatis ditarik dari CPPT terakhir (dapat disunting sesuai kondisi pasien)..."></textarea>
+                                        placeholder="Default kosong — ketik kondisi pasien atau klik 'Pilih dari CPPT' untuk menarik dari item pemeriksaan..."></textarea>
                                 </div>
                                 <div class="col-md-5">
                                     <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
@@ -659,11 +719,74 @@
                 $el.val(val || '').trigger('change');
             }
 
+            function kmnEscapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function kmnRenderCpptPicker(list) {
+                kmnState.cpptList = Array.isArray(list) ? list : [];
+                $('#kmn_cppt_count_badge').text(kmnState.cpptList.length);
+
+                const $list = $('#kmn_cppt_list');
+                $list.empty();
+
+                if (kmnState.cpptList.length === 0) {
+                    $list.html('<div class="small text-muted fst-italic py-2 text-center">Belum ada data pemeriksaan CPPT pada pasien ini.</div>');
+                    return;
+                }
+
+                kmnState.cpptList.forEach(function (item, idx) {
+                    const radioId = `kmn_cppt_radio_${idx}`;
+                    const $row = $(`
+                        <label class="kmn-cppt-option" for="${radioId}">
+                            <input type="radio" class="form-check-input mt-1 flex-shrink-0" name="kmn_cppt_kondisi_choice"
+                                id="${radioId}" value="${idx}">
+                            <div class="flex-grow-1" style="min-width:0;">
+                                <div class="d-flex align-items-center gap-2 flex-wrap mb-1" style="font-size:11px;">
+                                    <span class="badge bg-warning bg-opacity-25 text-warning-emphasis">${kmnEscapeHtml(item.sumber)}</span>
+                                    <strong class="text-dark font-monospace">${kmnEscapeHtml(item.tgl_label)}</strong>
+                                    <span class="text-muted">&bull; ${kmnEscapeHtml(item.petugas_nama)}</span>
+                                </div>
+                                <div class="small text-dark" style="white-space:pre-line;font-size:11.5px;">${kmnEscapeHtml(item.teks_kondisi)}</div>
+                            </div>
+                        </label>
+                    `);
+
+                    $row.find('input[type="radio"]').on('change', function () {
+                        $('#kmn_cppt_list .kmn-cppt-option').removeClass('is-selected');
+                        $row.addClass('is-selected');
+                        $('#kmn_kondisi_pasien').val(item.teks_kondisi || '');
+                        const srcTxt = `${item.sumber || 'CPPT'} (${item.tgl_label || ''})`;
+                        $('#kmn_sumber_kondisi_badge').removeClass('d-none').text(`Sumber: ${srcTxt}`);
+                    });
+
+                    $list.append($row);
+                });
+            }
+
+            function kmnToggleCpptPicker(forceState) {
+                const $box = $('#kmn_cppt_picker_box');
+                if (typeof forceState === 'boolean') {
+                    $box.toggleClass('d-none', !forceState);
+                } else {
+                    $box.toggleClass('d-none');
+                }
+            }
+
             function kmnResetModal() {
                 kmnState.noRawat = '';
                 kmnState.records = [];
                 kmnState.pasien = null;
                 kmnState.prefill = null;
+                kmnState.cpptList = [];
+                $('#kmn_cppt_picker_box').addClass('d-none');
+                $('#kmn_cppt_count_badge').text('0');
+                $('#kmn_cppt_list').empty();
 
                 $('#kmn_id').val('');
                 $('#kmn_no_rawat').val('');
@@ -829,7 +952,11 @@
 
                 $('#kmn_tanggal').val(pre.tanggal || '{{ date("Y-m-d") }}');
                 $('#kmn_jam').val(pre.jam || '{{ date("H:i") }}');
-                $('#kmn_kondisi_pasien').val(pre.kondisi_pasien || '');
+                $('#kmn_kondisi_pasien').val('');
+                $('#kmn_sumber_kondisi_badge').addClass('d-none').text('');
+                $('#kmn_cppt_picker_box').addClass('d-none');
+                $('#kmn_cppt_list input[type="radio"]').prop('checked', false);
+                $('#kmn_cppt_list .kmn-cppt-option').removeClass('is-selected');
                 $('#kmn_diagnosis_medis').val(pre.diagnosis_medis || '');
                 kmnSetSelectVal('#kmn_kd_dokter_pengaju', pre.kd_dokter_pengaju || '');
 
@@ -875,24 +1002,25 @@
                         kmnState.defaultPj = res.default_pj;
                     }
                     kmnRenderPatientInfo(kmnState.pasien);
+                    kmnRenderCpptPicker(res.cppt_kondisi_list || []);
 
-                    const srcKondisi = res.prefill?.sumber_kondisi || '';
                     const srcDiag = res.prefill?.sumber_diagnosis || '';
-                    $('#kmn_sumber_kondisi_badge')
-                        .toggleClass('d-none', !srcKondisi)
-                        .text(srcKondisi ? `Sumber: ${srcKondisi}` : '');
                     $('#kmn_sumber_diagnosis_badge')
                         .toggleClass('d-none', !srcDiag)
                         .text(srcDiag ? `Sumber: ${srcDiag}` : '');
 
                     if (overwriteFields) {
-                        $('#kmn_kondisi_pasien').val(res.prefill?.kondisi_pasien || '');
                         $('#kmn_diagnosis_medis').val(res.prefill?.diagnosis_medis || '');
+                        if (kmnState.cpptList.length > 0) {
+                            kmnToggleCpptPicker(true);
+                        }
                         Swal.fire({
                             icon: 'success',
-                            title: 'Data Diperbarui',
-                            text: 'Kondisi pasien (CPPT terakhir) & diagnosis medis (Pemeriksaan/Asesmen) berhasil ditarik.',
-                            timer: 1500,
+                            title: 'Daftar CPPT & Asesmen Diperbarui',
+                            text: kmnState.cpptList.length > 0
+                                ? 'Silakan pilih item pemeriksaan CPPT yang ingin ditarik ke kondisi pasien.'
+                                : 'Diagnosis medis diperbarui. Belum ada data CPPT untuk pasien ini.',
+                            timer: 1800,
                             showConfirmButton: false,
                         });
                     }
@@ -1128,6 +1256,7 @@
             window.kmnUpdateCheckState = kmnUpdateCheckState;
             window.kmnPilihRiwayat = kmnPilihRiwayat;
             window.kmnModeBaru = kmnModeBaru;
+            window.kmnToggleCpptPicker = kmnToggleCpptPicker;
             window.kmnTarikDataAwal = kmnTarikDataAwal;
             window.kmnSimpanData = kmnSimpanData;
             window.kmnSimpanDefaultPj = kmnSimpanDefaultPj;

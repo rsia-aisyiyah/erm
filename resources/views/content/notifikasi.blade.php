@@ -130,8 +130,8 @@
         </div>
     @endif
 
-    {{-- 4b. Alert Validasi Checklist Pasien Keluar ICU (RM 4Q1) --}}
-    @if($notification->getKriteriaKeluarIcuCount() > 0)
+    {{-- 4b. Alert Validasi Checklist Pasien Keluar ICU / PICU / NICU (RM 4Q1 / 4Q2 / 4Q3) --}}
+    @if($notification->getKriteriaKeluarIntensifCount() > 0)
         <div id="alertValidasiKeluarIcu"
             class="alert alert-success alert-dismissible fade show shadow-sm border-start border-success border-3 p-2 mb-2 w-100"
             role="alert"
@@ -141,7 +141,7 @@
                 <div class="d-flex align-items-center me-2">
                     <i class="bi bi-box-arrow-right text-success me-2 fs-6"></i>
                     <div class="text-dark">
-                        <span class="fw-bold">Keluar ICU!</span> Mohon validasi dokter.
+                        <span class="fw-bold">Keluar ICU / PICU / NICU!</span> Mohon validasi dokter.
                     </div>
                 </div>
 
@@ -149,7 +149,7 @@
                     <button type="button" class="btn btn-sm btn-success fw-bold px-2 py-05 text-white text-nowrap position-relative"
                         onclick="showModalNotifikasiKeluarIcu()">
                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                            <span id="textCountValidasiKeluarIcu">{{ $notification->getKriteriaKeluarIcuCount() }}</span>
+                            <span id="textCountValidasiKeluarIcu">{{ $notification->getKriteriaKeluarIntensifCount() }}</span>
                         </span>
                         Cek
                     </button>

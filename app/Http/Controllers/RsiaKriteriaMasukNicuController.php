@@ -291,45 +291,9 @@ class RsiaKriteriaMasukNicuController extends Controller
         $tglLahir = $reg->pasien->tgl_lahir ?? null;
         $ageInfo = RsiaKriteriaMasukIcuController::resolveKategoriByAge($tglLahir, date('Y-m-d'));
 
-        // 1. Kondisi Pasien: ditarik dari CPPT terakhir (Ranap terbaru, fallback CPPT Ralan/UGD terbaru)
-        $sumberKondisi = '';
-        $cppt = PemeriksaanRanap::where('no_rawat', $noRawat)
-            ->orderBy('tgl_perawatan', 'desc')
-            ->orderBy('jam_rawat', 'desc')
-            ->first();
-
-        if ($cppt) {
-            $tglCppt = !empty($cppt->tgl_perawatan) ? date('d-m-Y', strtotime($cppt->tgl_perawatan)) : '';
-            $jamCppt = !empty($cppt->jam_rawat) ? substr((string) $cppt->jam_rawat, 0, 5) : '';
-            $sumberKondisi = trim("CPPT Ranap ({$tglCppt} {$jamCppt})");
-        } else {
-            $cppt = PemeriksaanRalan::where('no_rawat', $noRawat)
-                ->orderBy('tgl_perawatan', 'desc')
-                ->orderBy('jam_rawat', 'desc')
-                ->first();
-            if ($cppt) {
-                $tglCppt = !empty($cppt->tgl_perawatan) ? date('d-m-Y', strtotime($cppt->tgl_perawatan)) : '';
-                $jamCppt = !empty($cppt->jam_rawat) ? substr((string) $cppt->jam_rawat, 0, 5) : '';
-                $sumberKondisi = trim("CPPT Ralan/UGD ({$tglCppt} {$jamCppt})");
-            }
-        }
-
-        $kondisiParts = [];
-        if ($cppt) {
-            if (!empty($cppt->keluhan)) $kondisiParts[] = 'Keluhan (S): ' . trim($cppt->keluhan);
-            $ttv = [];
-            if (!empty($cppt->kesadaran)) $ttv[] = 'Kesadaran ' . trim($cppt->kesadaran);
-            if (!empty($cppt->tensi)) $ttv[] = 'TD ' . $cppt->tensi . ' mmHg';
-            if (!empty($cppt->nadi)) $ttv[] = 'N ' . $cppt->nadi . ' x/m';
-            if (!empty($cppt->respirasi)) $ttv[] = 'RR ' . $cppt->respirasi . ' x/m';
-            if (!empty($cppt->suhu_tubuh)) $ttv[] = 'S ' . $cppt->suhu_tubuh . ' °C';
-            if (!empty($cppt->spo2)) $ttv[] = 'SpO2 ' . $cppt->spo2 . '%';
-            if (!empty($cppt->gcs)) $ttv[] = 'GCS ' . $cppt->gcs;
-            if (!empty($cppt->o2)) $ttv[] = 'O2 ' . $cppt->o2;
-            if (!empty($ttv)) $kondisiParts[] = 'TTV: ' . implode(', ', $ttv);
-            if (!empty($cppt->pemeriksaan)) $kondisiParts[] = 'Pemeriksaan (O): ' . trim($cppt->pemeriksaan);
-            if (!empty($cppt->penilaian)) $kondisiParts[] = 'Asesmen/Penilaian (A): ' . trim($cppt->penilaian);
-        }
+        // 1. Daftar CPPT (Ranap + Ralan/UGD) untuk dipilih manual — default field kondisi pasien kosong
+        $cpptList = RsiaKriteriaMasukIcuController::buildCpptKondisiList($noRawat);
+        $latestCppt = $cpptList[0] ?? null;
 
         // 2. Diagnosis Medis: ditarik dari pemeriksaan / asesmen (prioritas Asesmen Medis Anak/Neonatus -> IGD -> Kandungan -> CPPT Penilaian -> ICD-10 -> Diagnosa Awal)
         $diagnosaText = '';
@@ -363,9 +327,9 @@ class RsiaKriteriaMasukNicuController extends Controller
             }
         }
 
-        if ($diagnosaText === '' && $cppt && trim((string) ($cppt->penilaian ?? '')) !== '') {
-            $diagnosaText = trim((string) $cppt->penilaian);
-            $sumberDiagnosis = $sumberKondisi ? "Pemeriksaan {$sumberKondisi}" : 'Pemeriksaan / CPPT';
+        if ($diagnosaText === '' && $latestCppt && trim((string) ($latestCppt['penilaian'] ?? '')) !== '') {
+            $diagnosaText = trim((string) $latestCppt['penilaian']);
+            $sumberDiagnosis = trim(($latestCppt['sumber'] ?? 'CPPT') . ' (' . ($latestCppt['tgl_label'] ?? '') . ')');
         }
 
         if ($diagnosaText === '' && $reg) {
@@ -405,12 +369,13 @@ class RsiaKriteriaMasukNicuController extends Controller
                 'rekomendasi_unit_usia' => $ageInfo['kategori'],
             ],
             'default_pj' => $pjDefault,
+            'cppt_kondisi_list' => $cpptList,
             'prefill' => [
                 'tanggal' => date('Y-m-d'),
                 'jam' => date('H:i'),
                 'usia_saat_masuk' => $ageInfo['usia_label'],
-                'kondisi_pasien' => implode("\n", $kondisiParts),
-                'sumber_kondisi' => $sumberKondisi,
+                'kondisi_pasien' => '',
+                'sumber_kondisi' => '',
                 'diagnosis_medis' => $diagnosaText,
                 'sumber_diagnosis' => $sumberDiagnosis,
                 'kd_dokter_pengaju' => $kdPengajuDefault,

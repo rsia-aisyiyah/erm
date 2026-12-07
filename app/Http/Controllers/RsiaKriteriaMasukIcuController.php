@@ -232,6 +232,92 @@ class RsiaKriteriaMasukIcuController extends Controller
         ];
     }
 
+    /**
+     * Susun daftar pemeriksaan CPPT (Ranap + Ralan/UGD) yang dapat dipilih manual
+     * untuk mengisi field "Bersama ini kami hadapkan pasien dengan kondisi:" pada ICU / PICU / NICU.
+     */
+    public static function buildCpptKondisiList(string $noRawat): array
+    {
+        $formatRow = function ($row, string $sumber, string $key): ?array {
+            $keluhan = trim((string) ($row->keluhan ?? ''));
+            $pemeriksaan = trim((string) ($row->pemeriksaan ?? ''));
+            $penilaian = trim((string) ($row->penilaian ?? ''));
+
+            $ttv = [];
+            if (!empty($row->kesadaran) && trim((string) $row->kesadaran) !== '-') $ttv[] = 'Kesadaran ' . trim((string) $row->kesadaran);
+            if (!empty($row->tensi) && trim((string) $row->tensi) !== '-') $ttv[] = 'TD ' . trim((string) $row->tensi) . ' mmHg';
+            if (!empty($row->nadi) && trim((string) $row->nadi) !== '-') $ttv[] = 'N ' . trim((string) $row->nadi) . ' x/m';
+            if (!empty($row->respirasi) && trim((string) $row->respirasi) !== '-') $ttv[] = 'RR ' . trim((string) $row->respirasi) . ' x/m';
+            if (!empty($row->suhu_tubuh) && trim((string) $row->suhu_tubuh) !== '-') $ttv[] = 'S ' . trim((string) $row->suhu_tubuh) . ' °C';
+            if (!empty($row->spo2) && trim((string) $row->spo2) !== '-') $ttv[] = 'SpO2 ' . trim((string) $row->spo2) . '%';
+            if (!empty($row->gcs) && trim((string) $row->gcs) !== '-') $ttv[] = 'GCS ' . trim((string) $row->gcs);
+            if (!empty($row->o2) && trim((string) $row->o2) !== '-') $ttv[] = 'O2 ' . trim((string) $row->o2);
+
+            $parts = [];
+            if ($keluhan !== '' && $keluhan !== '-') $parts[] = 'Keluhan (S): ' . $keluhan;
+            if (!empty($ttv)) $parts[] = 'TTV: ' . implode(', ', $ttv);
+            if ($pemeriksaan !== '' && $pemeriksaan !== '-') $parts[] = 'Pemeriksaan (O): ' . $pemeriksaan;
+            if ($penilaian !== '' && $penilaian !== '-') $parts[] = 'Asesmen/Penilaian (A): ' . $penilaian;
+
+            if (empty($parts)) {
+                return null;
+            }
+
+            $tglFmt = !empty($row->tgl_perawatan) ? date('d-m-Y', strtotime($row->tgl_perawatan)) : '-';
+            $jamFmt = !empty($row->jam_rawat) ? substr((string) $row->jam_rawat, 0, 5) : '';
+            $namaPpa = $row->pegawai->nama ?? ($row->petugas->nama ?? ($row->nip ?: '-'));
+
+            return [
+                'key' => $key,
+                'sumber' => $sumber,
+                'tgl_raw' => trim((string) ($row->tgl_perawatan ?? '')) . ' ' . trim((string) ($row->jam_rawat ?? '')),
+                'tgl_label' => trim("{$tglFmt} {$jamFmt}"),
+                'petugas_nama' => $namaPpa,
+                'keluhan' => $keluhan !== '-' ? $keluhan : '',
+                'ttv' => implode(', ', $ttv),
+                'pemeriksaan' => $pemeriksaan !== '-' ? $pemeriksaan : '',
+                'penilaian' => $penilaian !== '-' ? $penilaian : '',
+                'teks_kondisi' => implode("\n", $parts),
+            ];
+        };
+
+        $list = [];
+
+        $cpptRanap = PemeriksaanRanap::with(['pegawai', 'petugas'])
+            ->where('no_rawat', $noRawat)
+            ->orderBy('tgl_perawatan', 'desc')
+            ->orderBy('jam_rawat', 'desc')
+            ->limit(30)
+            ->get();
+
+        foreach ($cpptRanap as $idx => $row) {
+            $item = $formatRow($row, 'CPPT Ranap', 'ranap_' . $idx);
+            if ($item) {
+                $list[] = $item;
+            }
+        }
+
+        $cpptRalan = PemeriksaanRalan::with(['pegawai', 'petugas'])
+            ->where('no_rawat', $noRawat)
+            ->orderBy('tgl_perawatan', 'desc')
+            ->orderBy('jam_rawat', 'desc')
+            ->limit(20)
+            ->get();
+
+        foreach ($cpptRalan as $idx => $row) {
+            $item = $formatRow($row, 'CPPT Ralan/UGD', 'ralan_' . $idx);
+            if ($item) {
+                $list[] = $item;
+            }
+        }
+
+        usort($list, function ($a, $b) {
+            return strcmp($b['tgl_raw'], $a['tgl_raw']);
+        });
+
+        return array_values($list);
+    }
+
     public function get(Request $request): JsonResponse
     {
         $query = $this->model->with(['details.masterKriteria', 'dokterPengaju', 'dokterPj', 'regPeriksa.pasien', 'petugas']);
@@ -276,44 +362,10 @@ class RsiaKriteriaMasukIcuController extends Controller
         // Fokus form saat ini untuk ICU (NICU & PICU menyusul)
         $unitAktif = 'ICU';
 
-        // 1. Kondisi Pasien: tarik dari CPPT Ranap terbaru (fallback CPPT Ralan jika pasien dari UGD)
+        // 1. Daftar CPPT (Ranap + Ralan/UGD) untuk dipilih manual — default field kondisi pasien kosong
+        $cpptList = self::buildCpptKondisiList($noRawat);
+        $latestCppt = $cpptList[0] ?? null;
         $sumberKondisi = '';
-        $cppt = PemeriksaanRanap::where('no_rawat', $noRawat)
-            ->orderBy('tgl_perawatan', 'desc')
-            ->orderBy('jam_rawat', 'desc')
-            ->first();
-        if ($cppt) {
-            $tglCppt = !empty($cppt->tgl_perawatan) ? date('d-m-Y', strtotime($cppt->tgl_perawatan)) : '';
-            $jamCppt = !empty($cppt->jam_rawat) ? substr((string) $cppt->jam_rawat, 0, 5) : '';
-            $sumberKondisi = trim("CPPT Ranap ({$tglCppt} {$jamCppt})");
-        } else {
-            $cppt = PemeriksaanRalan::where('no_rawat', $noRawat)
-                ->orderBy('tgl_perawatan', 'desc')
-                ->orderBy('jam_rawat', 'desc')
-                ->first();
-            if ($cppt) {
-                $tglCppt = !empty($cppt->tgl_perawatan) ? date('d-m-Y', strtotime($cppt->tgl_perawatan)) : '';
-                $jamCppt = !empty($cppt->jam_rawat) ? substr((string) $cppt->jam_rawat, 0, 5) : '';
-                $sumberKondisi = trim("CPPT Ralan/UGD ({$tglCppt} {$jamCppt})");
-            }
-        }
-
-        $kondisiParts = [];
-        if ($cppt) {
-            if (!empty($cppt->keluhan)) $kondisiParts[] = 'Keluhan (S): ' . trim($cppt->keluhan);
-            $ttv = [];
-            if (!empty($cppt->kesadaran)) $ttv[] = 'Kesadaran ' . trim($cppt->kesadaran);
-            if (!empty($cppt->tensi)) $ttv[] = 'TD ' . $cppt->tensi . ' mmHg';
-            if (!empty($cppt->nadi)) $ttv[] = 'N ' . $cppt->nadi . ' x/m';
-            if (!empty($cppt->respirasi)) $ttv[] = 'RR ' . $cppt->respirasi . ' x/m';
-            if (!empty($cppt->suhu_tubuh)) $ttv[] = 'S ' . $cppt->suhu_tubuh . ' °C';
-            if (!empty($cppt->spo2)) $ttv[] = 'SpO2 ' . $cppt->spo2 . '%';
-            if (!empty($cppt->gcs)) $ttv[] = 'GCS ' . $cppt->gcs;
-            if (!empty($cppt->o2)) $ttv[] = 'O2 ' . $cppt->o2;
-            if (!empty($ttv)) $kondisiParts[] = 'TTV: ' . implode(', ', $ttv);
-            if (!empty($cppt->pemeriksaan)) $kondisiParts[] = 'Pemeriksaan (O): ' . trim($cppt->pemeriksaan);
-            if (!empty($cppt->penilaian)) $kondisiParts[] = 'Asesmen/Penilaian (A): ' . trim($cppt->penilaian);
-        }
 
         // 2. Diagnosis Medis: tarik prioritas dari Asesmen Medis (Ranap Kandungan / Ranap Anak / IGD)
         $diagnosaText = '';
@@ -348,9 +400,9 @@ class RsiaKriteriaMasukIcuController extends Controller
         }
 
         // Fallback jika asesmen medis belum diisi: CPPT penilaian -> diagnosa ICD-10 -> kamar_inap.diagnosa_awal
-        if ($diagnosaText === '' && $cppt && trim((string) ($cppt->penilaian ?? '')) !== '') {
-            $diagnosaText = trim((string) $cppt->penilaian);
-            $sumberDiagnosis = $sumberKondisi ?: 'CPPT';
+        if ($diagnosaText === '' && $latestCppt && trim((string) ($latestCppt['penilaian'] ?? '')) !== '') {
+            $diagnosaText = trim((string) $latestCppt['penilaian']);
+            $sumberDiagnosis = trim(($latestCppt['sumber'] ?? 'CPPT') . ' (' . ($latestCppt['tgl_label'] ?? '') . ')');
         }
         if ($diagnosaText === '' && $reg) {
             if ($reg->diagnosaPasien && $reg->diagnosaPasien->count()) {
@@ -392,13 +444,14 @@ class RsiaKriteriaMasukIcuController extends Controller
                 'ICU' => self::resolveDefaultPjDokter('ICU'),
                 'active' => $pjDefault,
             ],
+            'cppt_kondisi_list' => $cpptList,
             'prefill' => [
                 'tanggal' => date('Y-m-d'),
                 'jam' => date('H:i'),
                 'kategori_unit' => $unitAktif,
                 'usia_saat_masuk' => $ageInfo['usia_label'],
-                'kondisi_pasien' => implode("\n", $kondisiParts),
-                'sumber_kondisi' => $sumberKondisi,
+                'kondisi_pasien' => '',
+                'sumber_kondisi' => '',
                 'diagnosis_medis' => $diagnosaText,
                 'sumber_diagnosis' => $sumberDiagnosis,
                 'kd_dokter_pengaju' => $kdPengajuDefault,
