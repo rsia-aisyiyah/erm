@@ -443,6 +443,12 @@
                 asesmen: 'Asesmen Gizi (ADIME)',
                 intervensi: 'Intervensi Gizi',
                 monitoring: 'Monitoring Gizi',
+                // Permintaan / Booking Jadwal Operasi
+                kode_paket: 'Kode Paket Operasi',
+                tanggal: 'Tanggal Operasi',
+                jam_mulai: 'Jam Mulai Operasi',
+                jam_selesai: 'Jam Selesai Operasi',
+                status: 'Status Jadwal',
             };
 
             if (labels[field]) {

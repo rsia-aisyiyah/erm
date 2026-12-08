@@ -585,6 +585,12 @@
                                 aria-selected="false" title="Tindakan"><i class="bi bi-bandaid"></i><span class="erm-tab-label">Tindakan</span>
                             </button>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" type="button"
+                                onclick="showModalPermintaanOperasi($('#no_rawat').val())"
+                                title="Permintaan Jadwal Operasi"><i class="bi bi-calendar2-plus text-danger"></i><span class="erm-tab-label">Jadwal Operasi</span>
+                            </button>
+                        </li>
 
                         <li class="nav-item" role="presentation" id="li-lab-ana">
                             <button class="nav-link" id="tab-lab" data-bs-toggle="tab" data-bs-target="#lab-ana"

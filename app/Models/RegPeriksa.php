@@ -166,6 +166,10 @@ class RegPeriksa extends Model
     {
         return $this->hasOne(Operasi::class, 'no_rawat', 'no_rawat');
     }
+    public function bookingOperasi()
+    {
+        return $this->hasMany(BookingOperasi::class, 'no_rawat', 'no_rawat');
+    }
     public function operasiSafe()
     {
         return $this->hasOne(RsiaOperasiSafe::class, 'no_rawat', 'no_rawat');

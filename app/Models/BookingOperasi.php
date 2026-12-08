@@ -2,17 +2,33 @@
 
 namespace App\Models;
 
+use App\Traits\AuditTrail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class BookingOperasi extends Model
 {
-    use HasFactory;
+    use HasFactory, AuditTrail;
 
     protected $table = 'booking_operasi';
     public $timestamps = false;
     public $incrementing = false;
     protected $guarded = [];
+
+    protected function getAuditModule(): ?string
+    {
+        return 'BOOKING_OPERASI';
+    }
+
+    protected function getAuditKeys(): array
+    {
+        return array_filter([
+            'no_rawat' => $this->getAttribute('no_rawat'),
+            'kode_paket' => $this->getAttribute('kode_paket'),
+            'tanggal' => $this->getAttribute('tanggal'),
+            'jam_mulai' => $this->getAttribute('jam_mulai'),
+        ], fn($val) => $val !== null && $val !== '');
+    }
 
     public function regPeriksa()
     {
@@ -49,4 +65,3 @@ class BookingOperasi extends Model
         return $this->hasOne(Operasi::class, 'no_rawat', 'no_rawat');
     }
 }
-

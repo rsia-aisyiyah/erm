@@ -418,6 +418,12 @@ Cara mudah menambah item menu baru:
                                     icon: 'bi bi-upload text-secondary',
                                     onclick: `detailPeriksa('${noRawat}', 'Ralan')`,
                                 },
+                                {
+                                    label: 'Permintaan Jadwal Operasi',
+                                    icon: 'bi bi-calendar2-plus text-danger',
+                                    onclick: `showModalPermintaanOperasi('${noRawat}')`,
+                                    checked: Array.isArray(row.booking_operasi) && row.booking_operasi.length > 0,
+                                },
                             ],
                         },
                         {

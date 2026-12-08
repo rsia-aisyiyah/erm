@@ -78,6 +78,7 @@
     @include('content.ranap.modal.modal_kriteria_masuk_icu')
     @include('content.ranap.modal.modal_kriteria_masuk_picu')
     @include('content.ranap.modal.modal_kriteria_masuk_nicu')
+    @include('content.operasi.modal.modal_permintaan_operasi')
     @include('content.ranap.modal.modal_audit_log')
 @endsection
 

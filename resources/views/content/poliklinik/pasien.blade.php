@@ -734,6 +734,8 @@
     @include('content.ranap.modal.modal_hasil_kritis')
     @include('content.ranap.modal.modal_penunjang')
     @include('content.ranap.modal.modal_riwayat_vaksin')
+    @include('content.operasi.modal.modal_permintaan_operasi')
+    @include('content.ranap.modal.modal_audit_log')
 @endsection
 
 @push('script')

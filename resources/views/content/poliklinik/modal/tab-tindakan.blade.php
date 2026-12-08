@@ -49,6 +49,13 @@
             Dokter & Perawat
         </button>
     </li>
+    <li class="nav-item ms-auto d-flex align-items-center py-1">
+        <button type="button" class="btn btn-danger btn-sm fw-semibold shadow-sm"
+            onclick="showModalPermintaanOperasi($('.formInfoTindakan #no_rawat').val() || $('#no_rawat').val())"
+            title="Buat / Kelola Permintaan Jadwal Operasi (booking_operasi)">
+            <i class="bi bi-calendar2-plus me-1"></i>Permintaan Jadwal Operasi
+        </button>
+    </li>
 </ul>
 <div class="row">
     <div class="col-lg-5 col-xl-6 col-md-12 col-sm-12">

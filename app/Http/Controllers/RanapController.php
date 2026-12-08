@@ -68,7 +68,8 @@ class RanapController extends Controller
             'skoringTb',
             'skriningTb',
             'rsiaSkriningGizi',
-            'skriningGizi'
+            'skriningGizi',
+            'bookingOperasi'
         ])->orderBy('no_rawat', 'DESC');
 
         if ($request->stts_pulang == '-') {

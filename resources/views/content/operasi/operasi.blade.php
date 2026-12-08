@@ -156,9 +156,11 @@
     <script>
         // State aplikasi
         let timeoutSearchPasienBooking = null;
+        window._jadwalOperasiList = [];
 
         $(document).ready(function() {
             loadDataJadwalOperasi();
+            initModalBookingSelect2();
 
             // Event handler filter
             $('#btnCariJadwal').on('click', function() {
@@ -172,6 +174,24 @@
             $('#fil_keyword').on('keyup', function(e) {
                 if (e.key === 'Enter') {
                     loadDataJadwalOperasi();
+                }
+            });
+
+            $(document).on('change', '#booking_kode_paket', function() {
+                if (window.OperasiPaketHelper) {
+                    window.OperasiPaketHelper.loadAndRenderPreview($('#booking_paket_preview'), $(this).val());
+                }
+            });
+
+            $(document).on('change', 'input[name="booking_filter_kategori"]', function() {
+                const kat = $('input[name="booking_filter_kategori"]:checked').val() || 'Semua';
+                const currentKode = $('#booking_kode_paket').val();
+                if (window.OperasiPaketHelper) {
+                    window.OperasiPaketHelper.populateSelect($('#booking_kode_paket'), {
+                        kategoriFilter: kat,
+                        selectedKode: currentKode,
+                        dropdownParent: $('#modalBookingOperasi'),
+                    });
                 }
             });
 
@@ -231,8 +251,9 @@
                 }, 300);
             });
 
-            // Simpan Booking
+            // Simpan / Update Booking
             $('#btnSimpanBookingOperasi').on('click', function() {
+                const isEdit = $('#booking_is_edit').val() === '1';
                 const noRawat = $('#booking_no_rawat').val();
                 const paket = $('#booking_kode_paket').val();
                 const tanggal = $('#booking_tanggal').val();
@@ -254,22 +275,30 @@
                     return;
                 }
 
+                const url = isEdit ? "{{ route('operasi.booking.update') }}" : "{{ route('operasi.booking.simpan') }}";
+                const payload = {
+                    _token: "{{ csrf_token() }}",
+                    no_rawat: noRawat,
+                    kode_paket: paket,
+                    tanggal: tanggal,
+                    jam_mulai: jamMulai,
+                    jam_selesai: jamSelesai,
+                    kd_dokter: dokter,
+                    status: status
+                };
+                if (isEdit) {
+                    payload.orig_tanggal = $('#booking_orig_tanggal').val();
+                    payload.orig_kode_paket = $('#booking_orig_kode_paket').val();
+                    payload.orig_jam_mulai = $('#booking_orig_jam_mulai').val();
+                }
+
                 $.ajax({
-                    url: "{{ route('operasi.booking.simpan') }}",
+                    url: url,
                     type: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        no_rawat: noRawat,
-                        kode_paket: paket,
-                        tanggal: tanggal,
-                        jam_mulai: jamMulai,
-                        jam_selesai: jamSelesai,
-                        kd_dokter: dokter,
-                        status: status
-                    },
+                    data: payload,
                     beforeSend: function() {
                         Swal.fire({
-                            title: 'Menyimpan Jadwal...',
+                            title: isEdit ? 'Memperbarui Jadwal...' : 'Menyimpan Jadwal...',
                             allowOutsideClick: false,
                             didOpen: () => {
                                 Swal.showLoading();
@@ -317,6 +346,7 @@
                 keyword: keyword
             }).done(function(res) {
                 const list = res?.data || [];
+                window._jadwalOperasiList = list;
                 $tbody.empty();
 
                 let total = list.length;
@@ -350,6 +380,10 @@
                             (reg.poliklinik?.nm_poli || 'Ralan');
 
                         const tindakan = item.paket_operasi?.nm_perawatan || item.kode_paket || '-';
+                        const estimasiTarif = Number(item.paket_detail?.total_tarif || 0);
+                        const tarifText = typeof formatCurrency === 'function'
+                            ? formatCurrency(estimasiTarif)
+                            : ('Rp ' + estimasiTarif.toLocaleString('id-ID'));
                         const dokter = item.dokter?.nm_dokter || item.kd_dokter || '-';
 
                         // Status Badge & Dropdown Action
@@ -374,6 +408,8 @@
                         const safeNoRawat = (item.no_rawat || '').replace(/'/g, "\\'");
                         const safeNoRm = (noRm || '').replace(/'/g, "\\'");
                         const safeTanggal = (item.tanggal || '').replace(/'/g, "\\'");
+                        const safeKodePaket = (item.kode_paket || '').replace(/'/g, "\\'");
+                        const safeJamMulai = (item.jam_mulai || '').replace(/'/g, "\\'");
 
                         // Kategori unit intensif otomatis berdasarkan usia pasien (NICU 0-28 hr, PICU 29 hr-<17 th, ICU >=17 th)
                         let unitIntensifOp = null;
@@ -407,9 +443,12 @@
                                                 idx,
                                                 safeNoRawat,
                                                 window.OperasiDropdownMenu.buildMenu({
+                                                    rowIndex: idx,
                                                     noRawat: safeNoRawat,
                                                     noRm: safeNoRm,
                                                     tanggal: safeTanggal,
+                                                    kodePaket: safeKodePaket,
+                                                    jamMulai: safeJamMulai,
                                                     hasLaporan: hasLaporan,
                                                     unitIntensif: unitIntensifOp,
                                                     opIcuOk: opIcuOk,
@@ -430,7 +469,12 @@
                                         </td>
                                         <td>
                                             <strong class="text-dark">${tindakan}</strong>
-                                            <small class="d-block text-muted font-monospace">${item.kode_paket}</small>
+                                            <div class="d-flex align-items-center gap-1 flex-wrap mt-0.5">
+                                                <small class="text-muted font-monospace">${item.kode_paket}</small>
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size:10px;">
+                                                    Est: ${tarifText}
+                                                </span>
+                                            </div>
                                         </td>
                                         <td>
                                             <span class="fw-semibold text-dark">${dokter}</span>
@@ -441,9 +485,9 @@
                                                     ${statusBadge}
                                                 </button>
                                                 <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size: 11.5px;">
-                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Menunggu')"><i class="bi bi-hourglass-split text-warning me-1"></i> Set Menunggu</a></li>
-                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Proses Operasi')"><i class="bi bi-gear-wide-connected text-primary me-1"></i> Set Proses OK</a></li>
-                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Selesai')"><i class="bi bi-check-circle text-success me-1"></i> Set Selesai</a></li>
+                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Menunggu', '${safeKodePaket}', '${safeJamMulai}')"><i class="bi bi-hourglass-split text-warning me-1"></i> Set Menunggu</a></li>
+                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Proses Operasi', '${safeKodePaket}', '${safeJamMulai}')"><i class="bi bi-gear-wide-connected text-primary me-1"></i> Set Proses OK</a></li>
+                                                    <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="updateStatusOperasi('${safeNoRawat}', '${safeTanggal}', 'Selesai', '${safeKodePaket}', '${safeJamMulai}')"><i class="bi bi-check-circle text-success me-1"></i> Set Selesai</a></li>
                                                 </ul>
                                             </div>
                                         </td>
@@ -464,12 +508,109 @@
             });
         }
 
+        function initModalBookingSelect2() {
+            if ($.fn.select2 && $('#booking_kd_dokter').length) {
+                if ($('#booking_kd_dokter').hasClass('select2-hidden-accessible')) {
+                    $('#booking_kd_dokter').select2('destroy');
+                }
+                $('#booking_kd_dokter').select2({
+                    width: '100%',
+                    dropdownParent: $('#modalBookingOperasi'),
+                    placeholder: '-- Pilih Dokter Operator --',
+                });
+            }
+        }
+
         // Modal Booking Baru
         function bukaModalBookingBaru() {
             $('#formBookingOperasi')[0].reset();
+            $('#booking_is_edit').val('0');
+            $('#booking_orig_tanggal').val('');
+            $('#booking_orig_kode_paket').val('');
+            $('#booking_orig_jam_mulai').val('');
+            $('#modalBookingOperasiLabel').text('TAMBAH JADWAL OPERASI');
+            $('#btnSimpanBookingOperasi').html('<i class="bi bi-check2-circle me-1"></i> Simpan Jadwal Operasi');
+            $('#btnBookingAuditLog').addClass('d-none');
+            $('#booking_search_pasien_group').removeClass('d-none');
+            $('#btnResetPasienBooking').removeClass('d-none');
+            $('#bookingKatSemua').prop('checked', true);
+
             resetPilihanPasienBooking();
+            initModalBookingSelect2();
+            $('#booking_kd_dokter').val('').trigger('change');
             $('#booking_tanggal').val($('#fil_tgl_awal').val() || moment().format('YYYY-MM-DD'));
             $('#modalBookingOperasi').modal('show');
+
+            if (window.OperasiPaketHelper) {
+                window.OperasiPaketHelper.populateSelect($('#booking_kode_paket'), {
+                    kategoriFilter: 'Semua',
+                    selectedKode: '',
+                    dropdownParent: $('#modalBookingOperasi'),
+                }).then(function() {
+                    window.OperasiPaketHelper.loadAndRenderPreview($('#booking_paket_preview'), '');
+                });
+            }
+        }
+
+        // Modal Edit Booking (dari tabel jadwal IBS)
+        function bukaModalEditBooking(idx) {
+            const item = (window._jadwalOperasiList || [])[idx];
+            if (!item) return;
+
+            const reg = item.reg_periksa || {};
+            const pasien = reg.pasien || {};
+            const kamar = reg.kamar_inap && reg.kamar_inap.length > 0 ?
+                (reg.kamar_inap[0]?.kamar?.bangsal?.nm_bangsal || reg.kamar_inap[0]?.kd_kamar || '-') :
+                (reg.poliklinik?.nm_poli || 'Ralan');
+
+            $('#formBookingOperasi')[0].reset();
+            $('#booking_is_edit').val('1');
+            $('#booking_orig_tanggal').val(item.tanggal);
+            $('#booking_orig_kode_paket').val(item.kode_paket);
+            $('#booking_orig_jam_mulai').val(item.jam_mulai);
+            $('#modalBookingOperasiLabel').text('EDIT JADWAL OPERASI');
+            $('#btnSimpanBookingOperasi').html('<i class="bi bi-save2 me-1"></i> Simpan Perubahan Jadwal');
+            $('#btnBookingAuditLog').removeClass('d-none');
+            $('#booking_search_pasien_group').addClass('d-none');
+            $('#btnResetPasienBooking').addClass('d-none');
+            $('#bookingKatSemua').prop('checked', true);
+
+            pilihPasienBooking({
+                no_rawat: item.no_rawat,
+                no_rkm_medis: reg.no_rkm_medis || pasien.no_rkm_medis,
+                pasien: pasien,
+                kd_dokter: item.kd_dokter,
+            }, kamar);
+
+            initModalBookingSelect2();
+            $('#booking_tanggal').val(item.tanggal);
+            $('#booking_jam_mulai').val(String(item.jam_mulai || '08:00').slice(0, 5));
+            $('#booking_jam_selesai').val(String(item.jam_selesai || '10:00').slice(0, 5));
+            $('#booking_status').val(item.status || 'Menunggu');
+            $('#booking_kd_dokter').val(item.kd_dokter).trigger('change');
+            $('#modalBookingOperasi').modal('show');
+
+            if (window.OperasiPaketHelper) {
+                window.OperasiPaketHelper.populateSelect($('#booking_kode_paket'), {
+                    kategoriFilter: 'Semua',
+                    selectedKode: item.kode_paket,
+                    dropdownParent: $('#modalBookingOperasi'),
+                }).then(function() {
+                    window.OperasiPaketHelper.loadAndRenderPreview($('#booking_paket_preview'), item.kode_paket);
+                });
+            }
+        }
+
+        function bukaAuditBookingAktif() {
+            const nr = $('#booking_no_rawat').val();
+            if (!nr || typeof showAuditLog !== 'function') return;
+            showAuditLog({
+                table: 'booking_operasi',
+                no_rawat: nr,
+            }, {
+                no_rawat: nr,
+                title: 'Jadwal Operasi (booking_operasi)',
+            });
         }
 
         function pilihPasienBooking(item, kamar) {
@@ -481,6 +622,9 @@
             $('#booking_info_pasien_terpilih').removeClass('d-none');
             $('#booking_dropdown_pasien').addClass('d-none').empty();
             $('#booking_cari_pasien').val('');
+            if ($('#booking_is_edit').val() !== '1' && item.kd_dokter && $(`#booking_kd_dokter option[value="${item.kd_dokter}"]`).length) {
+                $('#booking_kd_dokter').val(item.kd_dokter).trigger('change');
+            }
         }
 
         function resetPilihanPasienBooking() {
@@ -490,11 +634,13 @@
         }
 
         // Update Status Cepat
-        function updateStatusOperasi(noRawat, tanggal, status) {
+        function updateStatusOperasi(noRawat, tanggal, status, kodePaket = '', jamMulai = '') {
             $.post("{{ route('operasi.booking.status') }}", {
                 _token: "{{ csrf_token() }}",
                 no_rawat: noRawat,
                 tanggal: tanggal,
+                kode_paket: kodePaket,
+                jam_mulai: jamMulai,
                 status: status
             }).done(function(res) {
                 loadDataJadwalOperasi();
@@ -504,7 +650,7 @@
         }
 
         // Hapus Booking
-        function hapusBookingOperasi(noRawat, tanggal) {
+        function hapusBookingOperasi(noRawat, tanggal, kodePaket = '', jamMulai = '') {
             Swal.fire({
                 title: 'Hapus Jadwal Operasi?',
                 text: `Yakin ingin menghapus jadwal operasi pasien ${noRawat} pada ${tanggal}?`,
@@ -521,7 +667,9 @@
                         data: {
                             _token: "{{ csrf_token() }}",
                             no_rawat: noRawat,
-                            tanggal: tanggal
+                            tanggal: tanggal,
+                            kode_paket: kodePaket,
+                            jam_mulai: jamMulai,
                         },
                         success: function(res) {
                             Swal.fire('Terhapus!', res.message || 'Jadwal operasi berhasil dihapus.',

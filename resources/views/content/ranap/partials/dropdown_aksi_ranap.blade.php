@@ -469,6 +469,12 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             iconClass: 'is-asesmen',
                             items: [
                                 {
+                                    label: 'Permintaan Jadwal Operasi',
+                                    icon: 'bi bi-calendar2-plus text-danger',
+                                    onclick: `showModalPermintaanOperasi('${noRawat}')`,
+                                    checked: Array.isArray(row.booking_operasi) && row.booking_operasi.length > 0,
+                                },
+                                {
                                     label: 'Laporan Operasi',
                                     icon: 'bi bi-file-earmark-medical-fill text-primary',
                                     onclick: `bukaModalLaporanOperasi('${noRawat}')`,

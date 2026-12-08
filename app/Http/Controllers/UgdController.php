@@ -59,6 +59,7 @@ class UgdController extends Controller
                 'triaseSkala4',
                 'triaseSkala5',
                 'triasePreReg',
+                'bookingOperasi',
                 'kamarPulang' => function ($q) {
                     return $q->where('stts_pulang', '!=', 'Pindah Kamar')->with('kamar.bangsal');
                 }

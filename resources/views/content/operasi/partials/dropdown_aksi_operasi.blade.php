@@ -243,9 +243,12 @@ Cetak PDF, dan Hapus Jadwal Operasi.
 
             function buildMenuOperasi(ctx) {
                 const {
+                    rowIndex,
                     noRawat,
                     noRm,
                     tanggal,
+                    kodePaket,
+                    jamMulai,
                     hasLaporan,
                     unitIntensif,
                     opIcuOk,
@@ -337,6 +340,18 @@ Cetak PDF, dan Hapus Jadwal Operasi.
 
                 const directItems = [
                     {
+                        label: 'Edit Jadwal Operasi',
+                        icon: 'bi bi-calendar2-week text-warning',
+                        onclick: `bukaModalEditBooking(${rowIndex})`,
+                        show: rowIndex !== undefined && rowIndex !== null,
+                    },
+                    {
+                        label: 'Audit Log Jadwal Operasi',
+                        icon: 'bi bi-clock-history text-secondary',
+                        onclick: `showAuditLog({ table: 'booking_operasi', no_rawat: '${noRawat}' }, { no_rawat: '${noRawat}', title: 'Jadwal Operasi (booking_operasi)' })`,
+                        show: typeof window.ERM_CAN_ACCESS_AUDIT === 'undefined' ? true : !!window.ERM_CAN_ACCESS_AUDIT,
+                    },
+                    {
                         label: hasLaporan ? 'Laporan Operasi' : 'Isi Laporan Operasi',
                         icon: 'bi bi-file-medical text-primary',
                         onclick: `bukaModalLaporanOperasi('${noRawat}')`,
@@ -359,7 +374,7 @@ Cetak PDF, dan Hapus Jadwal Operasi.
                         label: 'Hapus Jadwal Operasi',
                         icon: 'bi bi-trash text-danger',
                         className: 'text-danger',
-                        onclick: `hapusBookingOperasi('${noRawat}', '${tanggal}')`,
+                        onclick: `hapusBookingOperasi('${noRawat}', '${tanggal}', '${kodePaket || ''}', '${jamMulai || ''}')`,
                     },
                 ];
 
