@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\OperasiController;
+use App\Http\Controllers\RsiaAskepPerioperatifController;
 use App\Http\Controllers\RsiaSurgicalSafetyChecklistController;
+use App\Http\Controllers\RsiaVerifikasiLokasiPraoperasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->prefix('operasi')->name('operasi.')->group(function () {
@@ -27,6 +29,22 @@ Route::middleware(['auth'])->prefix('operasi')->name('operasi.')->group(function
         Route::post('/sign-out', [RsiaSurgicalSafetyChecklistController::class, 'saveSignOut'])->name('sign-out.simpan');
         Route::delete('/hapus', [RsiaSurgicalSafetyChecklistController::class, 'destroy'])->name('hapus');
         Route::get('/cetak/{no_rawat}', [RsiaSurgicalSafetyChecklistController::class, 'cetak'])->name('cetak');
+    });
+
+    Route::prefix('verifikasi-lokasi')->name('verif-lokasi.')->group(function () {
+        Route::get('/detail', [RsiaVerifikasiLokasiPraoperasiController::class, 'show'])->name('detail');
+        Route::post('/simpan', [RsiaVerifikasiLokasiPraoperasiController::class, 'store'])->name('simpan');
+        Route::delete('/hapus', [RsiaVerifikasiLokasiPraoperasiController::class, 'destroy'])->name('hapus');
+        Route::get('/notif-list', [RsiaVerifikasiLokasiPraoperasiController::class, 'listPendingNotif'])->name('notif');
+        Route::post('/verifikasi', [RsiaVerifikasiLokasiPraoperasiController::class, 'verifikasiDokter'])->name('verifikasi');
+    });
+
+    Route::prefix('askep-perioperatif')->name('askep-periop.')->group(function () {
+        Route::get('/detail', [RsiaAskepPerioperatifController::class, 'show'])->name('detail');
+        Route::post('/pre', [RsiaAskepPerioperatifController::class, 'savePre'])->name('pre.simpan');
+        Route::post('/durante', [RsiaAskepPerioperatifController::class, 'saveDurante'])->name('durante.simpan');
+        Route::post('/post', [RsiaAskepPerioperatifController::class, 'savePost'])->name('post.simpan');
+        Route::delete('/hapus', [RsiaAskepPerioperatifController::class, 'destroy'])->name('hapus');
     });
 });
 

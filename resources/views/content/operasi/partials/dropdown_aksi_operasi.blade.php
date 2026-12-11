@@ -285,6 +285,16 @@ Cetak PDF, dan Hapus Jadwal Operasi.
                                 onclick: `showModalSurgicalSafetyChecklist('${noRawat}')`,
                             },
                             {
+                                label: 'Verifikasi & Penandaan Lokasi Praoperasi',
+                                icon: 'bi bi-geo-alt-fill text-warning',
+                                onclick: `showModalVerifikasiLokasiPraoperasi('${noRawat}')`,
+                            },
+                            {
+                                label: 'Askep Perioperatif Instalasi Bedah',
+                                icon: 'bi bi-clipboard2-pulse text-success',
+                                onclick: `showModalAskepPerioperatif('${noRawat}')`,
+                            },
+                            {
                                 label: 'Asesmen Pra Anestesi (RM 14c)',
                                 icon: 'bi bi-clipboard2-pulse text-info',
                                 onclick: `showModalAsesmenPraAnestesi('${noRawat}')`,

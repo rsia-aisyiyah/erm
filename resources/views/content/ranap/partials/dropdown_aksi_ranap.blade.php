@@ -496,6 +496,16 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     checked: !!row.surgical_safety_checklist,
                                 },
                                 {
+                                    label: 'Verifikasi & Penandaan Lokasi Praoperasi',
+                                    icon: 'bi bi-geo-alt-fill text-warning',
+                                    onclick: `showModalVerifikasiLokasiPraoperasi('${noRawat}')`,
+                                },
+                                {
+                                    label: 'Askep Perioperatif Instalasi Bedah',
+                                    icon: 'bi bi-clipboard2-pulse text-success',
+                                    onclick: `showModalAskepPerioperatif('${noRawat}')`,
+                                },
+                                {
                                     label: 'Asesmen Pra Anestesi & Sedasi (RM 14c)',
                                     icon: 'bi bi-clipboard2-pulse text-info',
                                     onclick: `showModalAsesmenPraAnestesi('${noRawat}')`,

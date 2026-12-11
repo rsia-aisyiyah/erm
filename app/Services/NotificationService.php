@@ -13,6 +13,7 @@ use App\Models\RsiaKriteriaKeluarIcu;
 use App\Models\RsiaKriteriaKeluarNicu;
 use App\Models\RsiaKriteriaKeluarPicu;
 use App\Models\RsiaTransfusiDarah;
+use App\Models\RsiaVerifikasiLokasiPraoperasi;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 
@@ -254,5 +255,27 @@ class NotificationService
         return $this->getKriteriaKeluarIcuCount()
             + $this->getKriteriaKeluarPicuCount()
             + $this->getKriteriaKeluarNicuCount();
+    }
+
+    /**
+     * Hitung jumlah Lembar Verifikasi & Penandaan Lokasi Praoperasi yang belum diverifikasi oleh DPJP Operator / Anestesi login.
+     */
+    public function getVerifLokasiPraopCount(): int
+    {
+        if (!Auth::check() || !session()->has('pegawai')) {
+            return 0;
+        }
+        $nik = trim((string) (session()->get('pegawai')->nik ?? ''));
+        if ($nik === '' || !Schema::hasTable('rsia_verifikasi_lokasi_praoperasis')) {
+            return 0;
+        }
+
+        return RsiaVerifikasiLokasiPraoperasi::where(function ($q) use ($nik) {
+            $q->where(function ($sub) use ($nik) {
+                $sub->where('kd_dokter_operator', $nik)->where('status_verif_operator', 'Belum');
+            })->orWhere(function ($sub) use ($nik) {
+                $sub->where('kd_dokter_anestesi', $nik)->where('status_verif_anestesi', 'Belum');
+            });
+        })->count();
     }
 }
