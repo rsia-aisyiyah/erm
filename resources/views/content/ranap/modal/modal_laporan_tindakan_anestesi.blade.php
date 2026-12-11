@@ -3,6 +3,10 @@
         ->where('status', '1')
         ->orderBy('nm_dokter', 'asc')
         ->get(['kd_dokter', 'nm_dokter', 'kd_sps']);
+    $ltaDokterAnestesiList = \App\Models\Dokter::where('status', '1')
+        ->where('kd_sps', 'S0002')
+        ->orderBy('nm_dokter', 'asc')
+        ->get(['kd_dokter', 'nm_dokter']);
     $ltaPetugasList = \App\Models\Petugas::where('status', '1')
         ->orderBy('nama', 'asc')
         ->get(['nip', 'nama']);
@@ -504,11 +508,11 @@
                     </div>
 
                     @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
-                    <button type="button" class="btn btn-outline-light btn-sm fw-semibold px-2.5"
-                        style="min-height: 36px;" onclick="ltaBukaAuditLog()"
-                        title="Lihat Riwayat Audit Log Perubahan (Semua Bagian RM 15)">
-                        <i class="bi bi-clock-history me-1"></i>Log Audit
-                    </button>
+                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold px-2.5"
+                            style="min-height: 36px;" onclick="ltaBukaAuditLog()"
+                            title="Lihat Riwayat Audit Log Perubahan (Semua Bagian RM 15)">
+                            <i class="bi bi-clock-history me-1"></i>Log Audit
+                        </button>
                     @endif
                     <button type="button" class="btn btn-success btn-sm fw-bold px-3 lta-touch-btn"
                         style="min-height: 36px;" onclick="simpanLaporanTindakanAnestesi(false)">
@@ -640,10 +644,16 @@
                                     </div>
                                     <div class="min-w-0">
                                         <div class="d-flex align-items-center flex-wrap gap-2">
-                                            <span id="lta_pat_nama" class="lta-patient-name">Memuat identitas pasien...</span>
-                                            <span id="lta_pat_jk_badge" class="badge rounded-pill text-bg-light border text-dark d-none" style="font-size: 11px;">-</span>
-                                            <span id="lta_pat_goldar_badge" class="badge rounded-pill text-bg-danger-subtle text-danger border border-danger-subtle d-none" style="font-size: 11px;">
-                                                <i class="bi bi-droplet-fill me-1"></i>Gol: <span id="lta_pat_goldar_val">-</span>
+                                            <span id="lta_pat_nama" class="lta-patient-name">Memuat identitas
+                                                pasien...</span>
+                                            <span id="lta_pat_jk_badge"
+                                                class="badge rounded-pill text-bg-light border text-dark d-none"
+                                                style="font-size: 11px;">-</span>
+                                            <span id="lta_pat_goldar_badge"
+                                                class="badge rounded-pill text-bg-danger-subtle text-danger border border-danger-subtle d-none"
+                                                style="font-size: 11px;">
+                                                <i class="bi bi-droplet-fill me-1"></i>Gol: <span
+                                                    id="lta_pat_goldar_val">-</span>
                                             </span>
                                         </div>
                                         <div class="text-muted mt-0.5" style="font-size: 11.5px;">
@@ -652,38 +662,51 @@
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center flex-wrap gap-1.5">
-                                    <span id="lta_pat_sifat_badge" class="badge rounded-pill text-bg-primary px-2.5 py-1.5" style="font-size: 11px;">
+                                    <span id="lta_pat_sifat_badge"
+                                        class="badge rounded-pill text-bg-primary px-2.5 py-1.5"
+                                        style="font-size: 11px;">
                                         Elektif
                                     </span>
-                                    <span id="lta_pat_alergi_badge" class="badge rounded-pill text-bg-danger px-2.5 py-1.5 d-none" style="font-size: 11px;">
-                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span id="lta_pat_alergi_val">-</span>
+                                    <span id="lta_pat_alergi_badge"
+                                        class="badge rounded-pill text-bg-danger px-2.5 py-1.5 d-none"
+                                        style="font-size: 11px;">
+                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>Alergi: <span
+                                            id="lta_pat_alergi_val">-</span>
                                     </span>
                                 </div>
                             </div>
 
                             <div class="lta-patient-grid">
                                 <div class="lta-patient-item">
-                                    <div class="lta-patient-item-lbl"><i class="bi bi-folder2-open me-1 text-primary"></i>No. RM</div>
-                                    <div id="lta_pat_no_rm" class="lta-patient-item-val font-monospace text-primary">-</div>
+                                    <div class="lta-patient-item-lbl"><i
+                                            class="bi bi-folder2-open me-1 text-primary"></i>No. RM</div>
+                                    <div id="lta_pat_no_rm" class="lta-patient-item-val font-monospace text-primary">-
+                                    </div>
                                 </div>
                                 <div class="lta-patient-item">
-                                    <div class="lta-patient-item-lbl"><i class="bi bi-hash me-1 text-secondary"></i>No. Rawat</div>
+                                    <div class="lta-patient-item-lbl"><i
+                                            class="bi bi-hash me-1 text-secondary"></i>No.
+                                        Rawat</div>
                                     <div id="lta_pat_no_rawat" class="lta-patient-item-val font-monospace">-</div>
                                 </div>
                                 <div class="lta-patient-item">
-                                    <div class="lta-patient-item-lbl"><i class="bi bi-cake2 me-1 text-info"></i>Tgl. Lahir / Umur</div>
+                                    <div class="lta-patient-item-lbl"><i class="bi bi-cake2 me-1 text-info"></i>Tgl.
+                                        Lahir / Umur</div>
                                     <div id="lta_pat_tgl_lahir" class="lta-patient-item-val" title="-">-</div>
                                 </div>
                                 <div class="lta-patient-item">
-                                    <div class="lta-patient-item-lbl"><i class="bi bi-door-open me-1 text-success"></i>Ruang / Kelas</div>
+                                    <div class="lta-patient-item-lbl"><i
+                                            class="bi bi-door-open me-1 text-success"></i>Ruang / Kelas</div>
                                     <div id="lta_pat_ruang" class="lta-patient-item-val" title="-">-</div>
                                 </div>
                                 <div class="lta-patient-item">
-                                    <div class="lta-patient-item-lbl"><i class="bi bi-person-badge me-1 text-primary"></i>Dokter DPJP</div>
+                                    <div class="lta-patient-item-lbl"><i
+                                            class="bi bi-person-badge me-1 text-primary"></i>Dokter DPJP</div>
                                     <div id="lta_pat_dpjp" class="lta-patient-item-val" title="-">-</div>
                                 </div>
                                 <div class="lta-patient-item">
-                                    <div class="lta-patient-item-lbl"><i class="bi bi-calendar-event me-1 text-warning"></i>Tgl. Masuk</div>
+                                    <div class="lta-patient-item-lbl"><i
+                                            class="bi bi-calendar-event me-1 text-warning"></i>Tgl. Masuk</div>
                                     <div id="lta_pat_tgl_masuk" class="lta-patient-item-val">-</div>
                                 </div>
                             </div>
@@ -928,6 +951,80 @@
                                                 </div>
                                             </div>
 
+                                            {{-- 1-Tap Event Marker RM 15 --}}
+                                            <div class="lta-stepper-box mb-2">
+                                                <div class="small fw-bold text-dark mb-1">Simbol Marker Waktu (1-Tap)
+                                                </div>
+                                                <div class="row g-1 mb-2">
+                                                    <div class="col-4">
+                                                        <button type="button" id="lta_intra_ev_anes"
+                                                            class="w-100 lta-ev-btn"
+                                                            onclick="LtaChart.toggleEvent('intra','anes')">
+                                                            <span style="color:#7c3aed; font-size:15px;">X</span>
+                                                            <span>Anestesi</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <button type="button" id="lta_intra_ev_tube"
+                                                            class="w-100 lta-ev-btn"
+                                                            onclick="LtaChart.toggleEvent('intra','tube')">
+                                                            <span style="color:#d97706; font-size:15px;">T</span>
+                                                            <span>Int / Ekst</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <button type="button" id="lta_intra_ev_op"
+                                                            class="w-100 lta-ev-btn"
+                                                            onclick="LtaChart.toggleEvent('intra','op')">
+                                                            <span style="color:#059669; font-size:14px;">◀O▶</span>
+                                                            <span>Operasi</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <input type="text" id="lta_intra_note"
+                                                    class="form-control form-control-sm" style="min-height: 38px;"
+                                                    placeholder="Catatan menit ini (mis. Induksi, Bayi lahir, Efedrin 10mg)..."
+                                                    oninput="LtaChart.setNote('intra', this.value)">
+                                            </div>
+
+                                            {{-- Gas O2 / N2O / F / E --}}
+                                            <div class="lta-stepper-box mb-2">
+                                                <div class="small fw-bold text-dark mb-1">Gas &amp; Inhalasi (Baris
+                                                    Atas
+                                                    Grafik)</div>
+                                                <div class="row g-1">
+                                                    <div class="col-3">
+                                                        <label class="lta-lbl text-center">O₂</label>
+                                                        <input type="text" id="lta_intra_gas_o2"
+                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
+                                                            style="min-height: 38px;" placeholder="L/m"
+                                                            oninput="LtaChart.setGas('intra','o2',this.value)">
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lta-lbl text-center">N₂O</label>
+                                                        <input type="text" id="lta_intra_gas_n2o"
+                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
+                                                            style="min-height: 38px;" placeholder="L/m"
+                                                            oninput="LtaChart.setGas('intra','n2o',this.value)">
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lta-lbl text-center">F</label>
+                                                        <input type="text" id="lta_intra_gas_f"
+                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
+                                                            style="min-height: 38px;" placeholder="%"
+                                                            oninput="LtaChart.setGas('intra','f',this.value)">
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lta-lbl text-center">E</label>
+                                                        <input type="text" id="lta_intra_gas_e"
+                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
+                                                            style="min-height: 38px;" placeholder="-"
+                                                            oninput="LtaChart.setGas('intra','e',this.value)">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
                                             {{-- TD Sistolik & Diastolik --}}
                                             <div class="lta-stepper-box mb-2">
                                                 <div class="d-flex justify-content-between mb-1">
@@ -1075,78 +1172,7 @@
                                                 </div>
                                             </div>
 
-                                            {{-- Gas O2 / N2O / F / E --}}
-                                            <div class="lta-stepper-box mb-2">
-                                                <div class="small fw-bold text-dark mb-1">Gas &amp; Inhalasi (Baris
-                                                    Atas
-                                                    Grafik)</div>
-                                                <div class="row g-1">
-                                                    <div class="col-3">
-                                                        <label class="lta-lbl text-center">O₂</label>
-                                                        <input type="text" id="lta_intra_gas_o2"
-                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
-                                                            style="min-height: 38px;" placeholder="L/m"
-                                                            oninput="LtaChart.setGas('intra','o2',this.value)">
-                                                    </div>
-                                                    <div class="col-3">
-                                                        <label class="lta-lbl text-center">N₂O</label>
-                                                        <input type="text" id="lta_intra_gas_n2o"
-                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
-                                                            style="min-height: 38px;" placeholder="L/m"
-                                                            oninput="LtaChart.setGas('intra','n2o',this.value)">
-                                                    </div>
-                                                    <div class="col-3">
-                                                        <label class="lta-lbl text-center">F</label>
-                                                        <input type="text" id="lta_intra_gas_f"
-                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
-                                                            style="min-height: 38px;" placeholder="%"
-                                                            oninput="LtaChart.setGas('intra','f',this.value)">
-                                                    </div>
-                                                    <div class="col-3">
-                                                        <label class="lta-lbl text-center">E</label>
-                                                        <input type="text" id="lta_intra_gas_e"
-                                                            class="form-control form-control-sm text-center font-monospace fw-bold"
-                                                            style="min-height: 38px;" placeholder="-"
-                                                            oninput="LtaChart.setGas('intra','e',this.value)">
-                                                    </div>
-                                                </div>
-                                            </div>
 
-                                            {{-- 1-Tap Event Marker RM 15 --}}
-                                            <div class="lta-stepper-box mb-2">
-                                                <div class="small fw-bold text-dark mb-1">Simbol Marker Waktu (1-Tap)
-                                                </div>
-                                                <div class="row g-1 mb-2">
-                                                    <div class="col-4">
-                                                        <button type="button" id="lta_intra_ev_anes"
-                                                            class="w-100 lta-ev-btn"
-                                                            onclick="LtaChart.toggleEvent('intra','anes')">
-                                                            <span style="color:#7c3aed; font-size:15px;">X</span>
-                                                            <span>Anestesi</span>
-                                                        </button>
-                                                    </div>
-                                                    <div class="col-4">
-                                                        <button type="button" id="lta_intra_ev_tube"
-                                                            class="w-100 lta-ev-btn"
-                                                            onclick="LtaChart.toggleEvent('intra','tube')">
-                                                            <span style="color:#d97706; font-size:15px;">T</span>
-                                                            <span>Int / Ekst</span>
-                                                        </button>
-                                                    </div>
-                                                    <div class="col-4">
-                                                        <button type="button" id="lta_intra_ev_op"
-                                                            class="w-100 lta-ev-btn"
-                                                            onclick="LtaChart.toggleEvent('intra','op')">
-                                                            <span style="color:#059669; font-size:14px;">◀O▶</span>
-                                                            <span>Operasi</span>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                                <input type="text" id="lta_intra_note"
-                                                    class="form-control form-control-sm" style="min-height: 38px;"
-                                                    placeholder="Catatan menit ini (mis. Induksi, Bayi lahir, Efedrin 10mg)..."
-                                                    oninput="LtaChart.setNote('intra', this.value)">
-                                            </div>
 
                                             <button type="button" class="btn btn-success w-100 lta-touch-btn fw-bold"
                                                 onclick="ltaSimpanDanLanjutSlot()">
@@ -1398,7 +1424,8 @@
                                                 <option value="">-- Cari Asisten Operator --</option>
                                                 @foreach ($ltaPetugasList as $ptg)
                                                     <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                        ({{ $ptg->nip }})</option>
+                                                        ({{ $ptg->nip }})
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -1407,7 +1434,7 @@
                                             <select id="lta_kd_dokter_anestesi" name="kd_dokter_anestesi"
                                                 class="form-select form-select-sm lta-select2-dokter">
                                                 <option value="">-- Pilih Dokter Anestesi --</option>
-                                                @foreach ($ltaDokterList as $d)
+                                                @foreach ($ltaDokterAnestesiList as $d)
                                                     <option value="{{ $d->kd_dokter }}">{{ $d->nm_dokter }}</option>
                                                 @endforeach
                                             </select>
@@ -1419,7 +1446,8 @@
                                                 <option value="">-- Cari Penata Anestesi --</option>
                                                 @foreach ($ltaPetugasList as $ptg)
                                                     <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                        ({{ $ptg->nip }})</option>
+                                                        ({{ $ptg->nip }})
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -1430,7 +1458,8 @@
                                                 <option value="">-- Cari Asisten Anestesi 1 --</option>
                                                 @foreach ($ltaPetugasList as $ptg)
                                                     <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                        ({{ $ptg->nip }})</option>
+                                                        ({{ $ptg->nip }})
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -1441,7 +1470,8 @@
                                                 <option value="">-- Cari Asisten Anestesi 2 --</option>
                                                 @foreach ($ltaPetugasList as $ptg)
                                                     <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                        ({{ $ptg->nip }})</option>
+                                                        ({{ $ptg->nip }})
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -1452,7 +1482,8 @@
                                                 <option value="">-- Cari Perawat 1 --</option>
                                                 @foreach ($ltaPetugasList as $ptg)
                                                     <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                        ({{ $ptg->nip }})</option>
+                                                        ({{ $ptg->nip }})
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -1463,7 +1494,8 @@
                                                 <option value="">-- Cari Perawat 2 --</option>
                                                 @foreach ($ltaPetugasList as $ptg)
                                                     <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                        ({{ $ptg->nip }})</option>
+                                                        ({{ $ptg->nip }})
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -1545,11 +1577,13 @@
                                             <div class="row g-2">
                                                 <div class="col-6"><label class="lta-lbl">Oksigenasi
                                                         (mnt)</label><input type="text" id="lta_oksigenasi_menit"
-                                                        name="oksigenasi_menit" class="form-control form-control-sm">
+                                                        name="oksigenasi_menit"
+                                                        class="form-control form-control-sm">
                                                 </div>
                                                 <div class="col-6"><label class="lta-lbl">Aliran
-                                                        (L/mnt)</label><input type="text" id="lta_oksigenasi_liter"
-                                                        name="oksigenasi_liter" class="form-control form-control-sm">
+                                                        (L/mnt)</label><input type="text"
+                                                        id="lta_oksigenasi_liter" name="oksigenasi_liter"
+                                                        class="form-control form-control-sm">
                                                 </div>
                                             </div>
                                         </div>
@@ -1568,7 +1602,8 @@
                                                     </select>
                                                 </div>
                                                 <div class="col-6"><label class="lta-lbl">Umum Inhalasi</label>
-                                                    <select id="lta_teknik_umum_inhalasi" name="teknik_umum_inhalasi"
+                                                    <select id="lta_teknik_umum_inhalasi"
+                                                        name="teknik_umum_inhalasi"
                                                         class="form-select form-select-sm">
                                                         <option value="">-</option>
                                                         <option value="semi closed">Semi Closed</option>
@@ -1579,7 +1614,8 @@
                                                 <div class="col-7"><label class="lta-lbl">SR/AR/RK
                                                         (ET/NT/No/Masker)</label><input type="text"
                                                         id="lta_teknik_alat_nafas" name="teknik_alat_nafas"
-                                                        class="form-control form-control-sm" placeholder="ET No. 7.0">
+                                                        class="form-control form-control-sm"
+                                                        placeholder="ET No. 7.0">
                                                 </div>
                                                 <div class="col-5"><label class="lta-lbl">Ventilasi</label>
                                                     <select id="lta_teknik_ventilasi" name="teknik_ventilasi"
@@ -1799,7 +1835,8 @@
                                                         <option value="">-- Cari Perawat RR --</option>
                                                         @foreach ($ltaPetugasList as $ptg)
                                                             <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                                ({{ $ptg->nip }})</option>
+                                                                ({{ $ptg->nip }})
+                                                            </option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -1821,7 +1858,8 @@
                                                         <option value="">-- Cari Perawat Ruangan --</option>
                                                         @foreach ($ltaPetugasList as $ptg)
                                                             <option value="{{ $ptg->nama }}">{{ $ptg->nama }}
-                                                                ({{ $ptg->nip }})</option>
+                                                                ({{ $ptg->nip }})
+                                                            </option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -2434,14 +2472,14 @@
 
             function renderChecklistInputs(containerId, list, prefix) {
                 const html = list.map((it, idx) => `
-                                        <div class="input-group input-group-sm mb-1">
-                                            ${it.custom
+                                            <div class="input-group input-group-sm mb-1">
+                                                ${it.custom
                         ? `<input type="text" class="form-control" id="lta_${prefix}_nm_${idx}" placeholder="${it.nama}" style="max-width:55%;">`
                         : `<span class="input-group-text bg-light text-dark text-start text-truncate" style="width:58%;font-size:11px;" title="${it.nama}">${idx + 1}. ${it.nama}</span>`}
-                                            <input type="text" class="form-control text-center font-monospace" id="lta_${prefix}_qty_${idx}" placeholder="0">
-                                            <span class="input-group-text bg-white text-muted" style="font-size:10.5px;">${it.satuan}</span>
-                                        </div>
-                                    `).join('');
+                                                <input type="text" class="form-control text-center font-monospace" id="lta_${prefix}_qty_${idx}" placeholder="0">
+                                                <span class="input-group-text bg-white text-muted" style="font-size:10.5px;">${it.satuan}</span>
+                                            </div>
+                                        `).join('');
                 $('#' + containerId).html(html);
             }
 
@@ -2591,20 +2629,20 @@
                 const selX = LEFT_W + st.selectedSlot * COL_W;
                 out.push(
                     `<rect x="${selX}" y="0" width="${COL_W}" height="${gridTop + GRID_H}" fill="#2563eb" opacity="0.11"/>`
-                    );
+                );
                 out.push(`<rect x="${selX}" y="0" width="${COL_W}" height="3" fill="#2563eb"/>`);
 
                 // Time row
                 out.push(`<rect x="0" y="0" width="${totalW}" height="26" fill="#f8fafc"/>`);
                 out.push(
                     `<text x="${LEFT_W - 6}" y="17" text-anchor="end" font-size="11" font-weight="700" fill="#475569">JAM</text>`
-                    );
+                );
                 for (let i = 0; i < st.totalSlots; i++) {
                     const cx = LEFT_W + i * COL_W + COL_W / 2;
                     const isSel = i === st.selectedSlot;
                     out.push(
                         `<text x="${cx}" y="17" text-anchor="middle" font-size="11" font-family="monospace" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#1d4ed8' : '#475569'}">${fmtTime(st, i)}</text>`
-                        );
+                    );
                 }
 
                 // Gas rows (Intra-Op)
@@ -2630,17 +2668,17 @@
                         const ry = 26 + rIdx * GAS_ROW_H;
                         out.push(
                             `<line x1="0" y1="${ry}" x2="${totalW - RIGHT_PAD}" y2="${ry}" stroke="#cbd5e1" stroke-width="1"/>`
-                            );
+                        );
                         out.push(
                             `<text x="${LEFT_W - 8}" y="${ry + 17}" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">${g.lbl}</text>`
-                            );
+                        );
                         for (let i = 0; i < st.totalSlots; i++) {
                             const gv = st.slots[i]?.[g.key] || '';
                             if (gv) {
                                 const cx = LEFT_W + i * COL_W + COL_W / 2;
                                 out.push(
                                     `<text x="${cx}" y="${ry + 17}" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="#1d4ed8">${escHtml(gv)}</text>`
-                                    );
+                                );
                             }
                         }
                     });
@@ -2651,10 +2689,10 @@
                 out.push(`<rect x="0" y="${evY}" width="${totalW - RIGHT_PAD}" height="${EV_H}" fill="#f8fafc"/>`);
                 out.push(
                     `<line x1="0" y1="${evY}" x2="${totalW - RIGHT_PAD}" y2="${evY}" stroke="#94a3b8" stroke-width="1.1"/>`
-                    );
+                );
                 out.push(
                     `<text x="${LEFT_W - 6}" y="${evY + 18}" text-anchor="end" font-size="11" font-weight="700" fill="#475569">EVENT</text>`
-                    );
+                );
 
                 // Horizontal lines 0..240
                 for (let v = 0; v <= 240; v += 10) {
@@ -2662,16 +2700,16 @@
                     const major = v % 20 === 0;
                     out.push(
                         `<line x1="${LEFT_W}" y1="${y}" x2="${totalW - RIGHT_PAD}" y2="${y}" stroke="${major ? '#94a3b8' : '#e2e8f0'}" stroke-width="${major ? '1' : '0.7'}" ${major ? '' : 'stroke-dasharray="3 3"'}/>`
-                        );
+                    );
                     if (major) {
                         out.push(
                             `<text x="${LEFT_W - 6}" y="${y + 4}" text-anchor="end" font-size="11.5" font-family="monospace" font-weight="600" fill="#1e293b">${v}</text>`
-                            );
+                        );
                         if (!isIntra && v >= 20 && v <= 220) {
                             const tLbl = 33 + (v - 20) / 20;
                             out.push(
                                 `<text x="${LEFT_W - 38}" y="${y + 4}" text-anchor="end" font-size="11.5" font-family="monospace" font-weight="700" fill="#ea580c">${tLbl}°</text>`
-                                );
+                            );
                         }
                     }
                 }
@@ -2682,7 +2720,7 @@
                     const qtr = i % 3 === 0;
                     out.push(
                         `<line x1="${x}" y1="26" x2="${x}" y2="${gridTop + GRID_H}" stroke="${qtr ? '#94a3b8' : '#cbd5e1'}" stroke-width="${qtr ? '1.2' : '0.75'}"/>`
-                        );
+                    );
                 }
 
                 // Curves
@@ -2695,13 +2733,13 @@
                     const cx = LEFT_W + i * COL_W + COL_W / 2;
                     if (s.events?.anes) out.push(
                         `<line x1="${cx}" y1="${gridTop}" x2="${cx}" y2="${gridTop + GRID_H}" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.55"/>`
-                        );
+                    );
                     if (s.events?.op) out.push(
                         `<line x1="${cx}" y1="${gridTop}" x2="${cx}" y2="${gridTop + GRID_H}" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.55"/>`
-                        );
+                    );
                     if (s.events?.tube) out.push(
                         `<line x1="${cx}" y1="${gridTop}" x2="${cx}" y2="${gridTop + GRID_H}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.55"/>`
-                        );
+                    );
                     if (s.hr !== null) hrPts.push(`${cx},${valToY(s.hr, gridTop)}`);
                     if (s.rr !== null) rrPts.push(`${cx},${valToY(s.rr, gridTop)}`);
                     if (!isIntra && s.temp !== null) tmpPts.push(`${cx},${tempToY(s.temp, gridTop)}`);
@@ -2710,7 +2748,7 @@
                     `<polyline points="${hrPts.join(' ')}" fill="none" stroke="#dc2626" stroke-width="2"/>`);
                 if (rrPts.length > 1) out.push(
                     `<polyline points="${rrPts.join(' ')}" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3"/>`
-                    );
+                );
                 if (!isIntra && tmpPts.length > 1) out.push(
                     `<polyline points="${tmpPts.join(' ')}" fill="none" stroke="#ea580c" stroke-width="2"/>`);
 
@@ -2737,48 +2775,48 @@
                     if (evs.length) {
                         out.push(
                             `<text x="${cx}" y="${evY + 19}" text-anchor="middle" font-size="12" font-weight="800" fill="${evs[0].c}">${evs.map(e => e.t).join(' ')}</text>`
-                            );
+                        );
                     }
 
                     if (s.sbp !== null && s.dbp !== null) {
                         out.push(
                             `<line x1="${cx}" y1="${valToY(s.sbp, gridTop)}" x2="${cx}" y2="${valToY(s.dbp, gridTop)}" stroke="#2563eb" stroke-width="1.8" opacity="0.75"/>`
-                            );
+                        );
                     }
                     if (s.sbp !== null) {
                         const yS = valToY(s.sbp, gridTop);
                         out.push(
                             `<path d="M ${cx - 6} ${yS - 6} L ${cx} ${yS + 1} L ${cx + 6} ${yS - 6}" fill="none" stroke="#2563eb" stroke-width="2.3" stroke-linecap="round"/>`
-                            );
+                        );
                     }
                     if (s.dbp !== null) {
                         const yD = valToY(s.dbp, gridTop);
                         out.push(
                             `<path d="M ${cx - 6} ${yD + 6} L ${cx} ${yD - 1} L ${cx + 6} ${yD + 6}" fill="none" stroke="#2563eb" stroke-width="2.3" stroke-linecap="round"/>`
-                            );
+                        );
                     }
                     if (s.hr !== null) {
                         out.push(
                             `<circle cx="${cx}" cy="${valToY(s.hr, gridTop)}" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>`
-                            );
+                        );
                     }
                     if (s.rr !== null) {
                         out.push(
                             `<circle cx="${cx}" cy="${valToY(s.rr, gridTop)}" r="4.8" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>`
-                            );
+                        );
                     }
                     if (!isIntra && s.temp !== null) {
                         const yT = tempToY(s.temp, gridTop);
                         out.push(
                             `<polygon points="${cx},${yT - 5.5} ${cx + 5.5},${yT} ${cx},${yT + 5.5} ${cx - 5.5},${yT}" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>`
-                            );
+                        );
                     }
                     if (s.note && s.note.trim()) {
                         noteNo++;
                         out.push(`<circle cx="${cx}" cy="${gridTop + GRID_H + 12}" r="8" fill="#1d4ed8"/>`);
                         out.push(
                             `<text x="${cx}" y="${gridTop + GRID_H + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${noteNo}</text>`
-                            );
+                        );
                     }
                 }
 
@@ -2940,12 +2978,12 @@
                         if (!bdg.length && !hasNote) continue;
                         if (hasNote) n++;
                         evItems.push(`
-                                                <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-dark py-0.5 px-2" style="font-size:11px;" onclick="LtaChart.selectSlot('intra', ${i})">
-                                                    <strong class="font-monospace text-primary">${fmtTime(st, i)}</strong>
-                                                    ${bdg.length ? ` <span class="fw-semibold">${bdg.join(', ')}</span>` : ''}
-                                                    ${hasNote ? ` <span class="text-muted">(${n}) ${escHtml(row.note)}</span>` : ''}
-                                                </button>
-                                            `);
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-dark py-0.5 px-2" style="font-size:11px;" onclick="LtaChart.selectSlot('intra', ${i})">
+                                                        <strong class="font-monospace text-primary">${fmtTime(st, i)}</strong>
+                                                        ${bdg.length ? ` <span class="fw-semibold">${bdg.join(', ')}</span>` : ''}
+                                                        ${hasNote ? ` <span class="text-muted">(${n}) ${escHtml(row.note)}</span>` : ''}
+                                                    </button>
+                                                `);
                     }
                     $('#lta_intra_ev_cnt').text(`${evItems.length} catatan`);
                     $('#lta_intra_ev_list').html(evItems.length ? evItems.join('') :
@@ -3689,7 +3727,9 @@
             function ltaFormatTanggalIndo(tgl) {
                 if (!tgl || tgl === '0000-00-00') return '-';
                 if (typeof formatTanggal === 'function') {
-                    try { return formatTanggal(tgl); } catch (e) {}
+                    try {
+                        return formatTanggal(tgl);
+                    } catch (e) {}
                 }
                 const parts = String(tgl).slice(0, 10).split('-');
                 return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : String(tgl);
@@ -3868,7 +3908,8 @@
                 resetFormLta();
                 $('#lta_no_rawat').val(noRawat);
                 $('#lta_pat_nama').text('Memuat data pasien...');
-                $('#lta_pat_no_rm, #lta_pat_tgl_lahir, #lta_pat_ruang, #lta_pat_dpjp, #lta_pat_tgl_masuk').text('-');
+                $('#lta_pat_no_rm, #lta_pat_tgl_lahir, #lta_pat_ruang, #lta_pat_dpjp, #lta_pat_tgl_masuk').text(
+                    '-');
                 $('#lta_pat_no_rawat').text(noRawat);
                 $('#lta_pat_jk_badge, #lta_pat_goldar_badge, #lta_pat_alergi_badge').addClass('d-none');
                 ltaSyncPatientMetaBadges();
@@ -4039,7 +4080,7 @@
                     const nowStr = new Date().toTimeString().slice(0, 5);
                     $('#lta_save_status').html(
                         `<span class="text-success fw-semibold"><i class="bi bi-check-circle me-1"></i>Tersimpan ${nowStr}</span>`
-                        );
+                    );
 
                     // Refresh dropdown riwayat tanpa mereset posisi slot aktif
                     $.get("{{ route('laporan-tindakan-anestesi.get') }}", {
@@ -4053,7 +4094,7 @@
                                 .pemantauan_intra.length : 0;
                             $sel.append(
                                 `<option value="${r.id}">${escHtml(`#${r.id} • ${r.tanggal} (${r.sifat_tindakan || 'Elektif'}) • ${pts} titik grafik`)}</option>`
-                                );
+                            );
                         });
                         if (saved.id) $sel.val(saved.id);
                     });

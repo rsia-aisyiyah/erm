@@ -170,6 +170,10 @@ class RegPeriksa extends Model
     {
         return $this->hasMany(BookingOperasi::class, 'no_rawat', 'no_rawat');
     }
+    public function surgicalSafetyChecklist()
+    {
+        return $this->hasOne(RsiaSurgicalSafetyChecklist::class, 'no_rawat', 'no_rawat');
+    }
     public function operasiSafe()
     {
         return $this->hasOne(RsiaOperasiSafe::class, 'no_rawat', 'no_rawat');

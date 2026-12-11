@@ -209,7 +209,7 @@ Cetak PDF, dan Hapus Jadwal Operasi.
 
 @push('script')
     <script>
-        (function (window, $) {
+        (function(window, $) {
             'use strict';
 
             const printLaporanBaseUrl = "{{ url('/operasi/laporan/cetak') }}";
@@ -218,18 +218,21 @@ Cetak PDF, dan Hapus Jadwal Operasi.
                 if (!item || item.show === false) return '';
 
                 const isDisabled = !!item.disabled;
-                const linkClass = isDirect
-                    ? `dropdown-item operasi-stage-direct ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`.trim()
-                    : `dropdown-item py-1 ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`.trim();
+                const linkClass = isDirect ?
+                    `dropdown-item operasi-stage-direct ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`
+                    .trim() :
+                    `dropdown-item py-1 ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`
+                    .trim();
                 const iconHtml = item.icon ? `<i class="${item.icon}${isDirect ? '' : ' me-1'}"></i>` : '';
                 const checkHtml = item.checked ? ' <i class="bi bi-check-circle-fill text-success ms-1"></i>' : '';
-                const badgeHtml = item.badgeText
-                    ? `<span class="badge ${item.badgeClass || 'bg-light text-secondary border'} ms-auto" style="font-size:9px;">${item.badgeText}</span>`
-                    : '';
+                const badgeHtml = item.badgeText ?
+                    `<span class="badge ${item.badgeClass || 'bg-light text-secondary border'} ms-auto" style="font-size:9px;">${item.badgeText}</span>` :
+                    '';
                 const labelHtml = isDirect ? `<span>${item.label}${checkHtml}</span>` : `${item.label}${checkHtml}`;
 
                 if (isDisabled) {
-                    const tip = item.disabledTitle ? ` title="${String(item.disabledTitle).replace(/"/g, '&quot;')}"` : '';
+                    const tip = item.disabledTitle ? ` title="${String(item.disabledTitle).replace(/"/g, '&quot;')}"` :
+                        '';
                     return `<li${tip} style="cursor:not-allowed;"><a class="${linkClass}" href="javascript:void(0)" aria-disabled="true" tabindex="-1" style="pointer-events:none;">${iconHtml}${labelHtml}${badgeHtml}</a></li>`;
                 }
 
@@ -258,27 +261,28 @@ Cetak PDF, dan Hapus Jadwal Operasi.
 
                 const printUrl = `${printLaporanBaseUrl}/${encodeURIComponent(noRawat.replace(/\//g, '-'))}`;
 
-                const quickItems = [
-                    {
-                        label: 'CPPT (SOAP)',
-                        icon: 'bi bi-journal-medical me-1',
-                        badge: 'Cepat',
-                        onclick: `showModalSoapRanap('${noRawat}')`,
-                    },
-                ];
+                const quickItems = [{
+                    label: 'CPPT (SOAP)',
+                    icon: 'bi bi-journal-medical me-1',
+                    badge: 'Cepat',
+                    onclick: `showModalSoapRanap('${noRawat}')`,
+                }, ];
 
-                const stages = [
-                    {
+                const stages = [{
                         key: 'operasi_anestesi',
                         title: 'Operasi &amp; Anestesi',
                         icon: 'bi-heart-pulse',
                         iconClass: 'is-operasi',
-                        items: [
-                            {
+                        items: [{
                                 label: hasLaporan ? 'Edit Laporan Operasi' : 'Isi Laporan Operasi',
                                 icon: `bi ${hasLaporan ? 'bi-pencil-square text-primary' : 'bi-plus-circle text-primary'}`,
                                 onclick: `bukaModalLaporanOperasi('${noRawat}')`,
                                 checked: hasLaporan,
+                            },
+                            {
+                                label: 'Surgical Safety Checklist',
+                                icon: 'bi bi-shield-check text-primary',
+                                onclick: `showModalSurgicalSafetyChecklist('${noRawat}')`,
                             },
                             {
                                 label: 'Asesmen Pra Anestesi (RM 14c)',
@@ -304,8 +308,7 @@ Cetak PDF, dan Hapus Jadwal Operasi.
                         title: 'Transfusi &amp; Unit Intensif',
                         icon: 'bi-hospital',
                         iconClass: 'is-intensif',
-                        items: [
-                            {
+                        items: [{
                                 label: 'Monitoring Transfusi Darah (RM 60)',
                                 icon: 'bi bi-droplet-half text-danger',
                                 onclick: `showModalMonitoringTransfusi('${noRawat}')`,
@@ -314,32 +317,24 @@ Cetak PDF, dan Hapus Jadwal Operasi.
                                 label: 'Kriteria Masuk ICU (RM 4P1)',
                                 icon: 'bi bi-hospital-fill text-warning',
                                 onclick: `showModalKriteriaMasukIcu('${noRawat}')`,
-                                disabled: !opIcuOk,
-                                badgeText: opIcuOk ? '' : `Usia ${unitIntensif}`,
-                                disabledTitle: `Khusus pasien usia >= 17 tahun (pasien ini kategori ${unitIntensif})`,
                             },
                             {
-                                label: 'Checklist Masuk PICU (RM 4P2)',
+                                label: 'Kriteria Masuk  PICU (RM 4P2)',
                                 icon: 'bi bi-heart-pulse-fill text-info',
                                 onclick: `showModalKriteriaMasukPicu('${noRawat}')`,
-                                disabled: !opPicuOk,
-                                badgeText: opPicuOk ? '' : `Usia ${unitIntensif}`,
-                                disabledTitle: `Khusus pasien usia 29 hari - < 17 tahun (pasien ini kategori ${unitIntensif})`,
+
                             },
                             {
-                                label: 'Checklist Masuk NICU (RM 4P3)',
+                                label: 'Kriteria Masuk  NICU (RM 4P3)',
                                 icon: 'bi bi-bandaid-fill text-warning',
                                 onclick: `showModalKriteriaMasukNicu('${noRawat}')`,
-                                disabled: !opNicuOk,
-                                badgeText: opNicuOk ? '' : `Usia ${unitIntensif}`,
-                                disabledTitle: `Khusus pasien usia 0 - 28 hari (pasien ini kategori ${unitIntensif})`,
+
                             },
                         ],
                     },
                 ];
 
-                const directItems = [
-                    {
+                const directItems = [{
                         label: 'Edit Jadwal Operasi',
                         icon: 'bi bi-calendar2-week text-warning',
                         onclick: `bukaModalEditBooking(${rowIndex})`,
@@ -349,7 +344,8 @@ Cetak PDF, dan Hapus Jadwal Operasi.
                         label: 'Audit Log Jadwal Operasi',
                         icon: 'bi bi-clock-history text-secondary',
                         onclick: `showAuditLog({ table: 'booking_operasi', no_rawat: '${noRawat}' }, { no_rawat: '${noRawat}', title: 'Jadwal Operasi (booking_operasi)' })`,
-                        show: typeof window.ERM_CAN_ACCESS_AUDIT === 'undefined' ? true : !!window.ERM_CAN_ACCESS_AUDIT,
+                        show: typeof window.ERM_CAN_ACCESS_AUDIT === 'undefined' ? true : !!window
+                            .ERM_CAN_ACCESS_AUDIT,
                     },
                     {
                         label: hasLaporan ? 'Laporan Operasi' : 'Isi Laporan Operasi',
@@ -494,42 +490,51 @@ Cetak PDF, dan Hapus Jadwal Operasi.
                 buildButton: buildButtonOperasi,
             };
 
-            $(document).on('mouseenter', '.operasi-stage-menu .operasi-stage-item', function () {
+            $(document).on('mouseenter', '.operasi-stage-menu .operasi-stage-item', function() {
                 if (window.innerWidth < 992) return;
                 const $item = $(this);
-                $item.siblings('.operasi-stage-item').removeClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded', 'false');
+                $item.siblings('.operasi-stage-item').removeClass('is-sub-open').children(
+                    '.operasi-stage-toggle').attr('aria-expanded', 'false');
                 $item.addClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded', 'true');
                 positionOperasiSubmenu($item);
             });
 
-            $(document).on('click', '.operasi-stage-menu .operasi-stage-toggle', function (e) {
+            $(document).on('click', '.operasi-stage-menu .operasi-stage-toggle', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
                 const $item = $(this).closest('.operasi-stage-item');
                 const isOpen = $item.hasClass('is-sub-open');
-                $item.siblings('.operasi-stage-item').removeClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded', 'false');
+                $item.siblings('.operasi-stage-item').removeClass('is-sub-open').children(
+                    '.operasi-stage-toggle').attr('aria-expanded', 'false');
                 if (!isOpen) {
-                    $item.addClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded', 'true');
+                    $item.addClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded',
+                        'true');
                     positionOperasiSubmenu($item);
                 } else {
-                    $item.removeClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded', 'false');
+                    $item.removeClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded',
+                        'false');
                 }
             });
 
-            $(document).on('mouseenter', '.operasi-stage-menu .operasi-stage-direct, .operasi-stage-menu .operasi-stage-quick', function () {
-                if (window.innerWidth < 992) return;
-                $(this).closest('.operasi-stage-menu').find('.operasi-stage-item').removeClass('is-sub-open').children('.operasi-stage-toggle').attr('aria-expanded', 'false');
-            });
+            $(document).on('mouseenter',
+                '.operasi-stage-menu .operasi-stage-direct, .operasi-stage-menu .operasi-stage-quick',
+                function() {
+                    if (window.innerWidth < 992) return;
+                    $(this).closest('.operasi-stage-menu').find('.operasi-stage-item').removeClass('is-sub-open')
+                        .children('.operasi-stage-toggle').attr('aria-expanded', 'false');
+                });
 
-            $(document).on('click', '.operasi-stage-menu .operasi-submenu .dropdown-item, .operasi-stage-menu .operasi-stage-quick, .operasi-stage-menu .operasi-stage-direct', function () {
-                const $dropdown = $(this).closest('.operasi-stage-dropdown');
-                const toggleBtn = $dropdown.find('> button[data-bs-toggle="dropdown"]')[0];
-                if (toggleBtn) {
-                    bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
-                }
-            });
+            $(document).on('click',
+                '.operasi-stage-menu .operasi-submenu .dropdown-item, .operasi-stage-menu .operasi-stage-quick, .operasi-stage-menu .operasi-stage-direct',
+                function() {
+                    const $dropdown = $(this).closest('.operasi-stage-dropdown');
+                    const toggleBtn = $dropdown.find('> button[data-bs-toggle="dropdown"]')[0];
+                    if (toggleBtn) {
+                        bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
+                    }
+                });
 
-            $(document).on('hide.bs.dropdown', '.operasi-stage-dropdown', function () {
+            $(document).on('hide.bs.dropdown', '.operasi-stage-dropdown', function() {
                 $(this).find('.operasi-stage-item').removeClass('is-sub-open');
                 $(this).find('.operasi-stage-toggle').attr('aria-expanded', 'false');
                 $(this).find('.operasi-submenu').removeAttr('style');

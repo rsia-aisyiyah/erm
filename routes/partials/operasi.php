@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\OperasiController;
+use App\Http\Controllers\RsiaSurgicalSafetyChecklistController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->prefix('operasi')->name('operasi.')->group(function () {
@@ -18,5 +19,14 @@ Route::middleware(['auth'])->prefix('operasi')->name('operasi.')->group(function
     Route::delete('/laporan/hapus', [OperasiController::class, 'hapusLaporan'])->name('laporan.hapus');
     Route::get('/laporan/cetak/{no_rawat}', [OperasiController::class, 'cetakLaporan'])->name('laporan.cetak');
     Route::get('/pasien/cari', [OperasiController::class, 'cariPasien'])->name('pasien.cari');
+
+    Route::prefix('surgical-safety-checklist')->name('ssc.')->group(function () {
+        Route::get('/detail', [RsiaSurgicalSafetyChecklistController::class, 'show'])->name('detail');
+        Route::post('/sign-in', [RsiaSurgicalSafetyChecklistController::class, 'saveSignIn'])->name('sign-in.simpan');
+        Route::post('/time-out', [RsiaSurgicalSafetyChecklistController::class, 'saveTimeOut'])->name('time-out.simpan');
+        Route::post('/sign-out', [RsiaSurgicalSafetyChecklistController::class, 'saveSignOut'])->name('sign-out.simpan');
+        Route::delete('/hapus', [RsiaSurgicalSafetyChecklistController::class, 'destroy'])->name('hapus');
+        Route::get('/cetak/{no_rawat}', [RsiaSurgicalSafetyChecklistController::class, 'cetak'])->name('cetak');
+    });
 });
 

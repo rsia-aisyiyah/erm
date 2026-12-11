@@ -205,6 +205,7 @@
         #modalKriteriaMasukNicu .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 32px;
         }
+
         #modalKriteriaMasukNicu .kmn-cppt-picker {
             border: 1px solid #fde68a;
             background: #fffbeb;
@@ -258,7 +259,7 @@
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
                             <h5 class="mb-0 fw-bold" style="font-size:15.5px;">
-                                CHECKLIST PASIEN MASUK NICU
+                                KRITERIA PASIEN MASUK NICU
                             </h5>
                             <span class="kmn-unit-pill">NICU</span>
                             <span class="badge bg-light text-dark font-monospace" style="font-size:10.5px;">RM
@@ -272,8 +273,8 @@
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     @if ($kmnCanAudit)
-                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold" onclick="kmnBukaAuditLog()"
-                            title="Riwayat Audit Perubahan Data NICU">
+                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold"
+                            onclick="kmnBukaAuditLog()" title="Riwayat Audit Perubahan Data NICU">
                             <i class="bi bi-shield-check me-1"></i> Log Audit
                         </button>
                     @endif
@@ -404,7 +405,8 @@
                         <div class="p-3">
                             <div class="row g-3">
                                 <div class="col-md-7">
-                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
+                                    <div
+                                        class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
                                         <label for="kmn_kondisi_pasien" class="form-label fw-bold small mb-0">
                                             Bersama ini kami hadapkan pasien dengan kondisi:
                                         </label>
@@ -412,7 +414,8 @@
                                             id="kmn_sumber_kondisi_badge" style="font-size:10px;"></span>
                                     </div>
                                     <div class="kmn-cppt-picker d-none" id="kmn_cppt_picker_box">
-                                        <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
+                                        <div
+                                            class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
                                             <span class="fw-bold small text-warning-emphasis">
                                                 <i class="bi bi-ui-radios me-1"></i>
                                                 Pilih Item Pemeriksaan CPPT untuk Ditarik:
@@ -429,8 +432,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <textarea id="kmn_kondisi_pasien" name="kondisi_pasien" rows="4"
-                                        class="form-control form-control-sm"
+                                    <textarea id="kmn_kondisi_pasien" name="kondisi_pasien" rows="4" class="form-control form-control-sm"
                                         placeholder="Default kosong — ketik kondisi pasien atau klik 'Pilih dari CPPT' untuk menarik dari item pemeriksaan..."></textarea>
                                 </div>
                                 <div class="col-md-5">
@@ -441,8 +443,7 @@
                                         <span class="badge bg-success bg-opacity-10 text-success border d-none"
                                             id="kmn_sumber_diagnosis_badge" style="font-size:10px;"></span>
                                     </div>
-                                    <textarea id="kmn_diagnosis_medis" name="diagnosis_medis" rows="4"
-                                        class="form-control form-control-sm"
+                                    <textarea id="kmn_diagnosis_medis" name="diagnosis_medis" rows="4" class="form-control form-control-sm"
                                         placeholder="Otomatis ditarik dari pemeriksaan / asesmen (dapat disunting)..."></textarea>
                                 </div>
                             </div>
@@ -463,9 +464,10 @@
                                             class="form-control form-control-sm" value="{{ date('Y-m-d') }}">
                                     </div>
                                     <div class="col-md-2 col-6">
-                                        <label for="kmn_jam" class="form-label small fw-semibold mb-1">Jam (WIB)</label>
-                                        <input type="time" id="kmn_jam" name="jam" class="form-control form-control-sm"
-                                            value="{{ date('H:i') }}">
+                                        <label for="kmn_jam" class="form-label small fw-semibold mb-1">Jam
+                                            (WIB)</label>
+                                        <input type="time" id="kmn_jam" name="jam"
+                                            class="form-control form-control-sm" value="{{ date('H:i') }}">
                                     </div>
                                     <div class="col-md-4 col-12">
                                         <label for="kmn_kd_dokter_pengaju" class="form-label small fw-semibold mb-1">
@@ -485,7 +487,7 @@
                                         </label>
                                         <input type="text" id="kmn_pengisi_display"
                                             class="form-control form-control-sm bg-white text-dark fw-semibold"
-                                            value="{{ $kmnLoginNama ? ($kmnLoginNama . ($kmnLoginNik ? ' (' . $kmnLoginNik . ')' : '')) : '-' }}"
+                                            value="{{ $kmnLoginNama ? $kmnLoginNama . ($kmnLoginNik ? ' (' . $kmnLoginNik . ')' : '') : '-' }}"
                                             readonly disabled
                                             title="Otomatis dari akun yang login dan tidak dapat diubah">
                                     </div>
@@ -531,8 +533,10 @@
                                                                 class="badge bg-white text-warning-emphasis border">{{ count($grpItems) }}</span>
                                                         </div>
                                                         @foreach ($grpItems as $item)
-                                                            <label class="kmn-check-item" for="kmn_chk_{{ $item['kode_kriteria'] }}">
-                                                                <input type="checkbox" class="form-check-input kmn-chk-input"
+                                                            <label class="kmn-check-item"
+                                                                for="kmn_chk_{{ $item['kode_kriteria'] }}">
+                                                                <input type="checkbox"
+                                                                    class="form-check-input kmn-chk-input"
                                                                     id="kmn_chk_{{ $item['kode_kriteria'] }}"
                                                                     data-kelompok="{{ $item['kelompok'] }}"
                                                                     value="{{ $item['kode_kriteria'] }}"
@@ -572,8 +576,7 @@
                                     Keterangan <span class="text-muted fw-normal">(Catatan klinis / instruksi DPJP
                                         Intensif)</span>
                                 </label>
-                                <textarea id="kmn_keterangan" name="keterangan" rows="3"
-                                    class="form-control form-control-sm"
+                                <textarea id="kmn_keterangan" name="keterangan" rows="3" class="form-control form-control-sm"
                                     placeholder="Tuliskan keterangan klinis, keputusan masuk/observasi, instruksi awal, atau catatan khusus bayi..."></textarea>
                             </div>
 
@@ -581,7 +584,8 @@
                             <div class="p-3 rounded-3 border bg-light">
                                 <div class="row g-2 align-items-end">
                                     <div class="col-md-2 col-6">
-                                        <label for="kmn_tanggal_persetujuan" class="form-label small fw-semibold mb-1">
+                                        <label for="kmn_tanggal_persetujuan"
+                                            class="form-label small fw-semibold mb-1">
                                             Tgl. Persetujuan
                                         </label>
                                         <input type="date" id="kmn_tanggal_persetujuan" name="tanggal_persetujuan"
@@ -607,7 +611,8 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 col-12">
-                                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-semibold"
+                                        <button type="button"
+                                            class="btn btn-outline-primary btn-sm w-100 fw-semibold"
                                             id="kmn_btn_set_default_pj" onclick="kmnSimpanDefaultPj()"
                                             title="Simpan dokter terpilih sebagai default PJ NICU (dinamis tersimpan di database)">
                                             <i class="bi bi-star-fill me-1 text-warning"></i>
@@ -633,7 +638,8 @@
                         Tutup
                     </button>
                     <button type="button" class="btn btn-outline-primary btn-sm fw-bold" id="kmn_btn_cetak_footer"
-                        onclick="kmnCetakPdf()" disabled title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
+                        onclick="kmnCetakPdf()" disabled
+                        title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
                         <i class="bi bi-printer-fill me-1"></i> Cetak Dokumen RM 4P3
                     </button>
                     <button type="button" class="btn btn-success btn-sm fw-bold px-4" id="kmn_btn_simpan_footer"
@@ -648,7 +654,7 @@
 
 @push('script')
     <script>
-        (function (window, $) {
+        (function(window, $) {
             'use strict';
 
             const kmnState = {
@@ -698,7 +704,7 @@
                     width: '100%',
                     placeholder: '-- Pilih Dokter PJ NICU --',
                     allowClear: true,
-                }).on('change', function () {
+                }).on('change', function() {
                     kmnSyncYthPjLabel();
                 });
                 kmnState.select2Ready = true;
@@ -736,11 +742,13 @@
                 $list.empty();
 
                 if (kmnState.cpptList.length === 0) {
-                    $list.html('<div class="small text-muted fst-italic py-2 text-center">Belum ada data pemeriksaan CPPT pada pasien ini.</div>');
+                    $list.html(
+                        '<div class="small text-muted fst-italic py-2 text-center">Belum ada data pemeriksaan CPPT pada pasien ini.</div>'
+                        );
                     return;
                 }
 
-                kmnState.cpptList.forEach(function (item, idx) {
+                kmnState.cpptList.forEach(function(item, idx) {
                     const radioId = `kmn_cppt_radio_${idx}`;
                     const $row = $(`
                         <label class="kmn-cppt-option" for="${radioId}">
@@ -757,7 +765,7 @@
                         </label>
                     `);
 
-                    $row.find('input[type="radio"]').on('change', function () {
+                    $row.find('input[type="radio"]').on('change', function() {
                         $('#kmn_cppt_list .kmn-cppt-option').removeClass('is-selected');
                         $row.addClass('is-selected');
                         $('#kmn_kondisi_pasien').val(item.teks_kondisi || '');
@@ -793,14 +801,15 @@
                 $('#kmn_usia_saat_masuk').val('');
 
                 $('#kmn_riwayat_select').empty().append('<option value="">-- Pengajuan Baru --</option>').val('');
-                $('#kmn_info_no_rm, #kmn_info_nama, #kmn_info_tgl_lahir, #kmn_info_usia, #kmn_info_jk, #kmn_info_no_rawat, #kmn_info_ruang_asal, #kmn_info_alamat').text('-');
+                $('#kmn_info_no_rm, #kmn_info_nama, #kmn_info_tgl_lahir, #kmn_info_usia, #kmn_info_jk, #kmn_info_no_rawat, #kmn_info_ruang_asal, #kmn_info_alamat')
+                    .text('-');
                 $('#kmn_header_subinfo').text('Memuat data pasien...');
 
                 $('#kmn_sumber_kondisi_badge, #kmn_sumber_diagnosis_badge').addClass('d-none').text('');
                 $('#kmn_kondisi_pasien, #kmn_diagnosis_medis, #kmn_keterangan').val('');
 
-                const nowDate = '{{ date("Y-m-d") }}';
-                const nowTime = '{{ date("H:i") }}';
+                const nowDate = '{{ date('Y-m-d') }}';
+                const nowTime = '{{ date('H:i') }}';
                 $('#kmn_tanggal, #kmn_tanggal_persetujuan').val(nowDate);
                 $('#kmn_jam, #kmn_jam_persetujuan').val(nowTime);
 
@@ -825,14 +834,14 @@
 
             function kmnGetCheckedItems() {
                 const selected = [];
-                $('#modalKriteriaMasukNicu .kmn-chk-input:checked').each(function () {
+                $('#modalKriteriaMasukNicu .kmn-chk-input:checked').each(function() {
                     selected.push($(this).val());
                 });
                 return selected;
             }
 
             function kmnUpdateCheckState() {
-                $('#modalKriteriaMasukNicu .kmn-chk-input').each(function () {
+                $('#modalKriteriaMasukNicu .kmn-chk-input').each(function() {
                     $(this).closest('.kmn-check-item').toggleClass('is-checked', this.checked);
                 });
 
@@ -856,9 +865,9 @@
                 const hasRecord = !!(rec && rec.id);
                 const $printBtns = $('#kmn_btn_cetak, #kmn_btn_cetak_bar, #kmn_btn_cetak_footer');
                 $printBtns.prop('disabled', !hasRecord)
-                    .attr('title', hasRecord
-                        ? 'Cetak dokumen Checklist Pasien Masuk NICU (RM 4P3)'
-                        : 'Simpan formulir terlebih dahulu untuk mencetak dokumen');
+                    .attr('title', hasRecord ?
+                        'Cetak dokumen Checklist Pasien Masuk NICU (RM 4P3)' :
+                        'Simpan formulir terlebih dahulu untuk mencetak dokumen');
 
                 if (!hasRecord) {
                     $('#kmn_btn_hapus').addClass('d-none');
@@ -868,7 +877,8 @@
 
                 const ownerNik = String(rec.nip_petugas || '').trim();
                 const ownerNama = String(rec.nm_petugas || rec.petugas?.nama || ownerNik || 'pengisi awal').trim();
-                const canDelete = kmnState.currentUser.nik !== '' && ownerNik !== '' && ownerNik === kmnState.currentUser.nik;
+                const canDelete = kmnState.currentUser.nik !== '' && ownerNik !== '' && ownerNik === kmnState
+                    .currentUser.nik;
 
                 $('#kmn_btn_hapus').toggleClass('d-none', !canDelete);
                 $('#kmn_hapus_locked_badge').toggleClass('d-none', canDelete);
@@ -883,7 +893,8 @@
                 $('#kmn_info_nama').text(pasien.nm_pasien || '-');
                 $('#kmn_info_tgl_lahir').text(kmnFormatTanggalId(pasien.tgl_lahir));
                 $('#kmn_info_usia').text(pasien.usia_label || '-');
-                $('#kmn_info_jk').text(pasien.jk === 'L' ? 'Laki-laki (L)' : (pasien.jk === 'P' ? 'Perempuan (P)' : '-'));
+                $('#kmn_info_jk').text(pasien.jk === 'L' ? 'Laki-laki (L)' : (pasien.jk === 'P' ? 'Perempuan (P)' :
+                    '-'));
                 $('#kmn_info_no_rawat').text(pasien.no_rawat || kmnState.noRawat);
                 $('#kmn_info_ruang_asal').text(pasien.ruang_asal || '-');
                 $('#kmn_info_alamat').text(pasien.alamat || '-');
@@ -896,12 +907,14 @@
             function kmnPopulateRiwayatSelect(records, activeId) {
                 const $sel = $('#kmn_riwayat_select');
                 $sel.empty().append('<option value="">-- Pengajuan Baru --</option>');
-                (records || []).forEach(function (rec, idx) {
+                (records || []).forEach(function(rec, idx) {
                     const tgl = kmnFormatTanggalId(rec.tanggal);
                     const jam = rec.jam ? String(rec.jam).slice(0, 5) : '';
                     const pengisi = rec.nm_petugas || rec.petugas?.nama || rec.nip_petugas || '-';
-                    const jml = rec.jumlah_kriteria ?? (Array.isArray(rec.kriteria_dipilih) ? rec.kriteria_dipilih.length : 0);
-                    const label = `#${records.length - idx} • NICU (${jml} kriteria) • ${tgl} ${jam} • ${pengisi}`;
+                    const jml = rec.jumlah_kriteria ?? (Array.isArray(rec.kriteria_dipilih) ? rec
+                        .kriteria_dipilih.length : 0);
+                    const label =
+                        `#${records.length - idx} • NICU (${jml} kriteria) • ${tgl} ${jam} • ${pengisi}`;
                     $sel.append(new Option(label, rec.id));
                 });
                 $sel.val(activeId ? String(activeId) : '');
@@ -916,22 +929,24 @@
                 $('#kmn_no_rawat').val(rec.no_rawat || kmnState.noRawat);
                 $('#kmn_usia_saat_masuk').val(rec.usia_saat_masuk || (kmnState.pasien?.usia_label || ''));
 
-                $('#kmn_tanggal').val(rec.tanggal ? String(rec.tanggal).slice(0, 10) : '{{ date("Y-m-d") }}');
-                $('#kmn_jam').val(rec.jam ? String(rec.jam).slice(0, 5) : '{{ date("H:i") }}');
+                $('#kmn_tanggal').val(rec.tanggal ? String(rec.tanggal).slice(0, 10) : '{{ date('Y-m-d') }}');
+                $('#kmn_jam').val(rec.jam ? String(rec.jam).slice(0, 5) : '{{ date('H:i') }}');
                 $('#kmn_kondisi_pasien').val(rec.kondisi_pasien || '');
                 $('#kmn_diagnosis_medis').val(rec.diagnosis_medis || '');
                 kmnSetSelectVal('#kmn_kd_dokter_pengaju', rec.kd_dokter_pengaju || '');
 
                 $('#modalKriteriaMasukNicu .kmn-chk-input').prop('checked', false);
                 const chosen = Array.isArray(rec.kriteria_dipilih) ? rec.kriteria_dipilih : [];
-                chosen.forEach(function (key) {
+                chosen.forEach(function(key) {
                     $(`#kmn_chk_${key}`).prop('checked', true);
                 });
                 kmnUpdateCheckState();
 
                 $('#kmn_keterangan').val(rec.keterangan || '');
-                $('#kmn_tanggal_persetujuan').val(rec.tanggal_persetujuan ? String(rec.tanggal_persetujuan).slice(0, 10) : (rec.tanggal || '{{ date("Y-m-d") }}'));
-                $('#kmn_jam_persetujuan').val(rec.jam_persetujuan ? String(rec.jam_persetujuan).slice(0, 5) : (rec.jam ? String(rec.jam).slice(0, 5) : '{{ date("H:i") }}'));
+                $('#kmn_tanggal_persetujuan').val(rec.tanggal_persetujuan ? String(rec.tanggal_persetujuan).slice(0,
+                    10) : (rec.tanggal || '{{ date('Y-m-d') }}'));
+                $('#kmn_jam_persetujuan').val(rec.jam_persetujuan ? String(rec.jam_persetujuan).slice(0, 5) : (rec.jam ?
+                    String(rec.jam).slice(0, 5) : '{{ date('H:i') }}'));
                 kmnSetSelectVal('#kmn_kd_dokter_pj', rec.kd_dokter_pj || '');
                 kmnSyncYthPjLabel();
 
@@ -950,8 +965,8 @@
                 $('#kmn_no_rawat').val(kmnState.noRawat);
                 $('#kmn_usia_saat_masuk').val(pre.usia_saat_masuk || kmnState.pasien?.usia_label || '');
 
-                $('#kmn_tanggal').val(pre.tanggal || '{{ date("Y-m-d") }}');
-                $('#kmn_jam').val(pre.jam || '{{ date("H:i") }}');
+                $('#kmn_tanggal').val(pre.tanggal || '{{ date('Y-m-d') }}');
+                $('#kmn_jam').val(pre.jam || '{{ date('H:i') }}');
                 $('#kmn_kondisi_pasien').val('');
                 $('#kmn_sumber_kondisi_badge').addClass('d-none').text('');
                 $('#kmn_cppt_picker_box').addClass('d-none');
@@ -964,8 +979,8 @@
                 kmnUpdateCheckState();
 
                 $('#kmn_keterangan').val('');
-                $('#kmn_tanggal_persetujuan').val(pre.tanggal || '{{ date("Y-m-d") }}');
-                $('#kmn_jam_persetujuan').val(pre.jam || '{{ date("H:i") }}');
+                $('#kmn_tanggal_persetujuan').val(pre.tanggal || '{{ date('Y-m-d') }}');
+                $('#kmn_jam_persetujuan').val(pre.jam || '{{ date('H:i') }}');
 
                 if (kmnState.defaultPj?.kd_dokter) {
                     kmnSetSelectVal('#kmn_kd_dokter_pj', kmnState.defaultPj.kd_dokter);
@@ -983,7 +998,7 @@
                     kmnModeBaru();
                     return;
                 }
-                const found = kmnState.records.find(function (r) {
+                const found = kmnState.records.find(function(r) {
                     return String(r.id) === String(id);
                 });
                 if (found) {
@@ -995,7 +1010,7 @@
                 if (!kmnState.noRawat) return $.Deferred().resolve().promise();
                 return $.get("{{ route('kriteria-masuk-nicu.tarik-data') }}", {
                     no_rawat: kmnState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kmnState.pasien = res.pasien || null;
                     kmnState.prefill = res.prefill || null;
                     if (res.default_pj) {
@@ -1017,9 +1032,9 @@
                         Swal.fire({
                             icon: 'success',
                             title: 'Daftar CPPT & Asesmen Diperbarui',
-                            text: kmnState.cpptList.length > 0
-                                ? 'Silakan pilih item pemeriksaan CPPT yang ingin ditarik ke kondisi pasien.'
-                                : 'Diagnosis medis diperbarui. Belum ada data CPPT untuk pasien ini.',
+                            text: kmnState.cpptList.length > 0 ?
+                                'Silakan pilih item pemeriksaan CPPT yang ingin ditarik ke kondisi pasien.' :
+                                'Diagnosis medis diperbarui. Belum ada data CPPT untuk pasien ini.',
                             timer: 1800,
                             showConfirmButton: false,
                         });
@@ -1030,7 +1045,7 @@
             function kmnLoadRiwayat(selectId) {
                 return $.get("{{ route('kriteria-masuk-nicu.get') }}", {
                     no_rawat: kmnState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kmnState.records = Array.isArray(res) ? res : (res ? [res] : []);
                     if (selectId) {
                         const rec = kmnState.records.find(r => String(r.id) === String(selectId));
@@ -1059,12 +1074,12 @@
                 $('#kmn_header_subinfo').text('Memuat data pasien...');
                 $('#modalKriteriaMasukNicu').modal('show');
 
-                kmnTarikDataAwal(false).always(function () {
+                kmnTarikDataAwal(false).always(function() {
                     kmnLoadRiwayat();
                 });
             }
 
-            $(document).on('hidden.bs.modal', '#modalKriteriaMasukNicu', function () {
+            $(document).on('hidden.bs.modal', '#modalKriteriaMasukNicu', function() {
                 kmnResetModal();
             });
 
@@ -1115,7 +1130,7 @@
                     url: "{{ route('kriteria-masuk-nicu.simpan') }}",
                     type: 'POST',
                     data: payload,
-                    success: function (res) {
+                    success: function(res) {
                         Swal.fire({
                             icon: 'success',
                             title: 'Tersimpan!',
@@ -1126,7 +1141,7 @@
                         const savedId = res.data?.id || '';
                         kmnLoadRiwayat(savedId);
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         let msg = xhr.responseJSON?.message || 'Gagal menyimpan data.';
                         if (xhr.responseJSON?.errors) {
                             const firstKey = Object.keys(xhr.responseJSON.errors)[0];
@@ -1134,7 +1149,7 @@
                         }
                         Swal.fire('Gagal Menyimpan', msg, 'error');
                     },
-                    complete: function () {
+                    complete: function() {
                         $btns.prop('disabled', false);
                     },
                 });
@@ -1145,7 +1160,8 @@
                 const nmDokter = $('#kmn_kd_dokter_pj option:selected').text() || '';
 
                 if (!kdDokter) {
-                    Swal.fire('Perhatian', 'Pilih dokter PJ NICU terlebih dahulu sebelum menjadikannya default.', 'warning');
+                    Swal.fire('Perhatian', 'Pilih dokter PJ NICU terlebih dahulu sebelum menjadikannya default.',
+                        'warning');
                     return;
                 }
 
@@ -1156,13 +1172,13 @@
                     showCancelButton: true,
                     confirmButtonText: 'Ya, Simpan Default',
                     cancelButtonText: 'Batal',
-                }).then(function (result) {
+                }).then(function(result) {
                     if (!result.isConfirmed) return;
 
                     $.post("{{ route('kriteria-masuk-nicu.setting-pj') }}", {
                         _token: "{{ csrf_token() }}",
                         kd_dokter: kdDokter,
-                    }).done(function (res) {
+                    }).done(function(res) {
                         kmnState.defaultPj = {
                             kd_dokter: res.data?.kd_dokter || kdDokter,
                             nm_dokter: res.data?.nm_dokter || nmDokter,
@@ -1176,8 +1192,9 @@
                             timer: 1800,
                             showConfirmButton: false,
                         });
-                    }).fail(function (xhr) {
-                        Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menyimpan pengaturan default PJ NICU.', 'error');
+                    }).fail(function(xhr) {
+                        Swal.fire('Gagal', xhr.responseJSON?.message ||
+                            'Gagal menyimpan pengaturan default PJ NICU.', 'error');
                     });
                 });
             }
@@ -1194,7 +1211,7 @@
                     confirmButtonColor: '#dc2626',
                     confirmButtonText: 'Ya, Hapus',
                     cancelButtonText: 'Batal',
-                }).then(function (result) {
+                }).then(function(result) {
                     if (!result.isConfirmed) return;
 
                     $.ajax({
@@ -1204,7 +1221,7 @@
                             _token: "{{ csrf_token() }}",
                             id: id,
                         },
-                        success: function (res) {
+                        success: function(res) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Terhapus',
@@ -1214,8 +1231,9 @@
                             });
                             kmnLoadRiwayat();
                         },
-                        error: function (xhr) {
-                            Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menghapus data.', 'error');
+                        error: function(xhr) {
+                            Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menghapus data.',
+                                'error');
                         },
                     });
                 });

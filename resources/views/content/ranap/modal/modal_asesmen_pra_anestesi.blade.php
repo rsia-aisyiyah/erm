@@ -1,6 +1,7 @@
 @php
     $apaDokterList = \App\Models\Dokter::with('spesialis')
         ->where('status', '1')
+        ->where('kd_sps', 'S0002')
         ->orderBy('nm_dokter', 'asc')
         ->get(['kd_dokter', 'nm_dokter', 'kd_sps']);
     $apaPegawaiLogin = session()->get('pegawai');

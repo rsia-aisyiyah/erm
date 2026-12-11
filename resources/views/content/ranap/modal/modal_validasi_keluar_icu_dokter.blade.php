@@ -25,9 +25,9 @@
     </style>
 @endpush
 
-{{-- MODAL 1: DAFTAR NOTIFIKASI VALIDASI CHECKLIST KELUAR ICU / PICU / NICU UNTUK DOKTER --}}
-<div class="modal fade" id="modalNotifikasiValidasiKeluarIcu" tabindex="-1" aria-hidden="true"
-    data-bs-backdrop="static" data-bs-keyboard="false">
+{{-- MODAL 1: DAFTAR NOTIFIKASI VALIDASI KRITERIA KELUAR ICU / PICU / NICU UNTUK DOKTER --}}
+<div class="modal fade" id="modalNotifikasiValidasiKeluarIcu" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+    data-bs-keyboard="false">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg" style="height: 90vh;">
             <div class="modal-header text-white flex-shrink-0"
@@ -38,10 +38,12 @@
                         Notifikasi Validasi Checklist Pasien Keluar ICU / PICU / NICU (RM 4Q1 / 4Q2 / 4Q3)
                     </h6>
                     <small class="text-white-50 d-block" style="font-size: 11px;">
-                        Daftar pengajuan pasien keluar ICU, PICU, dan NICU yang memerlukan telaah &amp; validasi Dokter PJ / DPJP
+                        Daftar pengajuan pasien keluar ICU, PICU, dan NICU yang memerlukan telaah &amp; validasi Dokter
+                        PJ / DPJP
                     </small>
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" title="Tutup"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                    title="Tutup"></button>
             </div>
 
             <div class="modal-body bg-light overflow-auto p-3">
@@ -78,7 +80,8 @@
                             <option value="sudah">Sudah divalidasi</option>
                         </select>
                     </div>
-                    <button type="button" class="btn btn-success btn-sm fw-semibold" onclick="kkiLoadNotifikasiDokter()">
+                    <button type="button" class="btn btn-success btn-sm fw-semibold"
+                        onclick="kkiLoadNotifikasiDokter()">
                         <i class="bi bi-search me-1"></i> Cari
                     </button>
                 </div>
@@ -91,9 +94,9 @@
     </div>
 </div>
 
-{{-- MODAL 2: DETAIL CHECKLIST KELUAR ICU / PICU / NICU & FORM VALIDASI DOKTER --}}
-<div class="modal fade" id="modalDetailValidasiKeluarIcu" tabindex="-1" aria-hidden="true"
-    data-bs-backdrop="static" data-bs-keyboard="false">
+{{-- MODAL 2: DETAIL KRITERIA KELUAR ICU / PICU / NICU & FORM VALIDASI DOKTER --}}
+<div class="modal fade" id="modalDetailValidasiKeluarIcu" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+    data-bs-keyboard="false">
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg">
             <div class="modal-header text-white" id="kki_val_modal_hdr"
@@ -111,9 +114,11 @@
                     @endif
                     <button type="button" class="btn btn-light btn-sm fw-bold text-dark" id="kki_val_btn_cetak"
                         onclick="kkiCetakDariNotif()">
-                        <i class="bi bi-printer-fill me-1 text-primary"></i> <span id="kki_val_btn_cetak_lbl">Cetak RM 4Q1</span>
+                        <i class="bi bi-printer-fill me-1 text-primary"></i> <span id="kki_val_btn_cetak_lbl">Cetak RM
+                            4Q1</span>
                     </button>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" title="Tutup"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        title="Tutup"></button>
                 </div>
             </div>
 
@@ -131,11 +136,16 @@
                                 </div>
                                 <h6 class="fw-bold text-dark mb-1" id="kki_val_nm_pasien">-</h6>
                                 <div class="row g-1 small" style="font-size:11.5px;">
-                                    <div class="col-6 text-muted">No. RM: <strong class="text-dark font-monospace" id="kki_val_no_rm">-</strong></div>
-                                    <div class="col-6 text-muted">No. Rawat: <strong class="text-dark font-monospace" id="kki_val_no_rawat">-</strong></div>
-                                    <div class="col-6 text-muted">Usia / JK: <strong class="text-dark" id="kki_val_usia_jk">-</strong></div>
-                                    <div class="col-6 text-muted">Ruang Asal: <strong class="text-dark" id="kki_val_ruang_asal">-</strong></div>
-                                    <div class="col-12 text-muted">Alamat: <strong class="text-dark fw-normal" id="kki_val_alamat">-</strong></div>
+                                    <div class="col-6 text-muted">No. RM: <strong class="text-dark font-monospace"
+                                            id="kki_val_no_rm">-</strong></div>
+                                    <div class="col-6 text-muted">No. Rawat: <strong class="text-dark font-monospace"
+                                            id="kki_val_no_rawat">-</strong></div>
+                                    <div class="col-6 text-muted">Usia / JK: <strong class="text-dark"
+                                            id="kki_val_usia_jk">-</strong></div>
+                                    <div class="col-6 text-muted">Ruang Asal: <strong class="text-dark"
+                                            id="kki_val_ruang_asal">-</strong></div>
+                                    <div class="col-12 text-muted">Alamat: <strong class="text-dark fw-normal"
+                                            id="kki_val_alamat">-</strong></div>
                                 </div>
                             </div>
                         </div>
@@ -145,7 +155,8 @@
                         <div class="card border-0 shadow-sm h-100 border-start border-primary border-4">
                             <div class="card-body p-2.5">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-bold text-primary text-uppercase" id="kki_val_ringkasan_lbl" style="font-size:10.5px;">
+                                    <span class="small fw-bold text-primary text-uppercase" id="kki_val_ringkasan_lbl"
+                                        style="font-size:10.5px;">
                                         <i class="bi bi-info-circle me-1"></i> Ringkasan Pengajuan Keluar ICU
                                     </span>
                                     <span id="kki_val_status_badge"></span>
@@ -178,7 +189,8 @@
                             <div class="card-header bg-white py-1.5 px-3 fw-bold small text-dark">
                                 <i class="bi bi-clipboard2-pulse text-primary me-1"></i> Diagnosis Medis
                             </div>
-                            <div class="card-body p-2.5 small" id="kki_val_diagnosis" style="white-space:pre-line;">-</div>
+                            <div class="card-body p-2.5 small" id="kki_val_diagnosis" style="white-space:pre-line;">-
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -186,7 +198,8 @@
                             <div class="card-header bg-white py-1.5 px-3 fw-bold small text-dark">
                                 <i class="bi bi-chat-left-text text-warning me-1"></i> Keterangan Tambahan
                             </div>
-                            <div class="card-body p-2.5 small" id="kki_val_keterangan" style="white-space:pre-line;">-</div>
+                            <div class="card-body p-2.5 small" id="kki_val_keterangan" style="white-space:pre-line;">
+                                -</div>
                         </div>
                     </div>
                 </div>
@@ -206,7 +219,8 @@
 
                 <!-- Panel Validasi Dokter -->
                 <div class="card border-0 shadow-sm">
-                    <div class="card-header bg-success bg-opacity-10 border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
+                    <div
+                        class="card-header bg-success bg-opacity-10 border-bottom py-2 px-3 d-flex justify-content-between align-items-center">
                         <span class="fw-bold small text-success" id="kki_val_panel_hdr">
                             <i class="bi bi-patch-check-fill me-1"></i> Validasi &amp; Persetujuan Dokter PJ / DPJP
                         </span>
@@ -216,13 +230,16 @@
                             <div class="alert alert-success border-success mb-0 d-flex align-items-start gap-3">
                                 <i class="bi bi-check-circle-fill fs-3 text-success"></i>
                                 <div class="flex-grow-1 small">
-                                    <div class="fw-bold text-success mb-1" id="kki_val_verified_title">Checklist Pasien Keluar Telah Divalidasi Dokter</div>
+                                    <div class="fw-bold text-success mb-1" id="kki_val_verified_title">Checklist
+                                        Pasien Keluar Telah Divalidasi Dokter</div>
                                     <div>
                                         Dokter Validator: <strong id="kki_val_verified_nama">-</strong>
-                                        &bull; Waktu: <strong class="font-monospace" id="kki_val_verified_waktu">-</strong>
+                                        &bull; Waktu: <strong class="font-monospace"
+                                            id="kki_val_verified_waktu">-</strong>
                                     </div>
                                     <div class="mt-1 text-muted">
-                                        Catatan Dokter: <strong class="text-dark" id="kki_val_verified_catatan">-</strong>
+                                        Catatan Dokter: <strong class="text-dark"
+                                            id="kki_val_verified_catatan">-</strong>
                                     </div>
                                 </div>
                             </div>
@@ -239,11 +256,14 @@
                             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                                 <small class="text-muted">
                                     <i class="bi bi-shield-lock text-success me-1"></i>
-                                    Validasi dicatat atas nama <strong>{{ session()->get('pegawai')->nama ?? '-' }}</strong> dan terekam di Audit Log.
+                                    Validasi dicatat atas nama
+                                    <strong>{{ session()->get('pegawai')->nama ?? '-' }}</strong> dan terekam di Audit
+                                    Log.
                                 </small>
                                 <button type="button" class="btn btn-success btn-sm fw-bold px-4 shadow-sm"
                                     id="kki_val_btn_submit" onclick="kkiSubmitValidasiDokter()">
-                                    <i class="bi bi-check2-circle me-1"></i> <span id="kki_val_btn_submit_lbl">Validasi &amp; Setujui Keluar</span>
+                                    <i class="bi bi-check2-circle me-1"></i> <span
+                                        id="kki_val_btn_submit_lbl">Validasi &amp; Setujui Keluar</span>
                                 </button>
                             </div>
                         </div>
@@ -265,7 +285,7 @@
 
 @push('script')
     <script>
-        (function (window, $) {
+        (function(window, $) {
             'use strict';
 
             const KKI_UNIT_META = {
@@ -342,32 +362,44 @@
                 };
                 const targetUnits = selectedUnit === 'ALL' ? ['ICU', 'PICU', 'NICU'] : [selectedUnit];
 
-                const reqs = targetUnits.map(function (u) {
+                const reqs = targetUnits.map(function(u) {
                     return $.get(KKI_UNIT_META[u].notifUrl, params)
-                        .then(function (res) {
-                            return { unit: u, res: res };
-                        }, function () {
-                            return { unit: u, res: { data: [], unvalidated_count: null } };
+                        .then(function(res) {
+                            return {
+                                unit: u,
+                                res: res
+                            };
+                        }, function() {
+                            return {
+                                unit: u,
+                                res: {
+                                    data: [],
+                                    unvalidated_count: null
+                                }
+                            };
                         });
                 });
 
-                $.when.apply($, reqs).done(function () {
+                $.when.apply($, reqs).done(function() {
                     const results = reqs.length === 1 ? [arguments[0]] : Array.prototype.slice.call(arguments);
                     let merged = [];
                     let latestCount = null;
 
-                    results.forEach(function (entry) {
+                    results.forEach(function(entry) {
                         if (!entry || !entry.res) return;
-                        if (entry.res.unvalidated_count !== null && entry.res.unvalidated_count !== undefined) {
+                        if (entry.res.unvalidated_count !== null && entry.res.unvalidated_count !==
+                            undefined) {
                             latestCount = entry.res.unvalidated_count;
                         }
                         const list = Array.isArray(entry.res.data) ? entry.res.data : [];
-                        list.forEach(function (it) {
-                            merged.push(Object.assign({}, it, { _unit: entry.unit }));
+                        list.forEach(function(it) {
+                            merged.push(Object.assign({}, it, {
+                                _unit: entry.unit
+                            }));
                         });
                     });
 
-                    merged.sort(function (a, b) {
+                    merged.sort(function(a, b) {
                         const dtA = `${a.tanggal || ''} ${a.jam || ''}`;
                         const dtB = `${b.tanggal || ''} ${b.jam || ''}`;
                         if (dtA !== dtB) return dtB.localeCompare(dtA);
@@ -390,21 +422,23 @@
                         return;
                     }
 
-                    kkiNotifItems.forEach(function (item) {
+                    kkiNotifItems.forEach(function(item) {
                         const unit = item._unit || 'ICU';
                         const meta = KKI_UNIT_META[unit] || KKI_UNIT_META.ICU;
                         const pasien = item.reg_periksa?.pasien || {};
                         const nmPasien = pasien.nm_pasien || '-';
                         const noRm = item.reg_periksa?.no_rkm_medis || '-';
-                        const kamar = item.reg_periksa?.kamar_inap?.[0]?.kamar?.bangsal?.nm_bangsal || meta.label;
+                        const kamar = item.reg_periksa?.kamar_inap?.[0]?.kamar?.bangsal?.nm_bangsal ||
+                            meta.label;
                         const tgl = kkiNotifFmtDate(item.tanggal);
                         const jam = item.jam ? String(item.jam).slice(0, 5) : '';
                         const ppa = item.nm_petugas || item.petugas?.nama || item.nip_petugas || '-';
-                        const jmlKriteria = Array.isArray(item.details) ? item.details.length : (Array.isArray(item.kriteria_dipilih) ? item.kriteria_dipilih.length : 0);
+                        const jmlKriteria = Array.isArray(item.details) ? item.details.length : (Array
+                            .isArray(item.kriteria_dipilih) ? item.kriteria_dipilih.length : 0);
                         const isVal = item.status_validasi_dokter === 'Telah Divalidasi Dokter';
-                        const badge = isVal
-                            ? '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Tervalidasi</span>'
-                            : '<span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>Menunggu Validasi</span>';
+                        const badge = isVal ?
+                            '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Tervalidasi</span>' :
+                            '<span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>Menunggu Validasi</span>';
 
                         $box.append(`
                             <div class="col-md-6">
@@ -471,11 +505,18 @@
                 $('#kki_val_record_id').val(item.id);
                 $('#kki_val_record_unit').val(u);
                 $('#kki_val_modal_hdr').css('background', meta.headerBg);
-                $('#kki_val_modal_title').html(`<i class="bi bi-clipboard2-check-fill me-2"></i>Detail Checklist Pasien Keluar ${meta.label} &amp; Validasi Dokter (${meta.rm})`);
+                $('#kki_val_modal_title').html(
+                    `<i class="bi bi-clipboard2-check-fill me-2"></i>Detail Checklist Pasien Keluar ${meta.label} &amp; Validasi Dokter (${meta.rm})`
+                    );
                 $('#kki_val_btn_cetak_lbl').text(`Cetak ${meta.rm}`);
-                $('#kki_val_ringkasan_lbl').html(`<i class="bi bi-info-circle me-1"></i> Ringkasan Pengajuan Keluar ${meta.label}`);
-                $('#kki_val_kriteria_hdr').html(`<i class="bi bi-ui-checks text-success me-1"></i> Kriteria Keluar ${meta.label} yang Terpenuhi / Dipilih`);
-                $('#kki_val_panel_hdr').html(`<i class="bi bi-patch-check-fill me-1"></i> Validasi &amp; Persetujuan Dokter PJ ${meta.label} / DPJP`);
+                $('#kki_val_ringkasan_lbl').html(
+                    `<i class="bi bi-info-circle me-1"></i> Ringkasan Pengajuan Keluar ${meta.label}`);
+                $('#kki_val_kriteria_hdr').html(
+                    `<i class="bi bi-ui-checks text-success me-1"></i> Kriteria Keluar ${meta.label} yang Terpenuhi / Dipilih`
+                    );
+                $('#kki_val_panel_hdr').html(
+                    `<i class="bi bi-patch-check-fill me-1"></i> Validasi &amp; Persetujuan Dokter PJ ${meta.label} / DPJP`
+                    );
                 $('#kki_val_verified_title').text(`Checklist Pasien Keluar ${meta.label} Telah Divalidasi Dokter`);
                 $('#kki_val_btn_submit_lbl').text(`Validasi & Setujui Keluar ${meta.label}`);
 
@@ -491,9 +532,9 @@
                 $('#kki_val_kesimpulan').text(item.kesimpulan || `Pasien dapat dipindahkan dari ${meta.label}`);
                 $('#kki_val_ruang_tujuan').text(item.dipindahkan_ke_ruang || '-');
                 $('#kki_val_status_badge').html(
-                    isVal
-                        ? '<span class="badge bg-success">Telah Divalidasi Dokter</span>'
-                        : '<span class="badge bg-warning text-dark">Belum Divalidasi</span>'
+                    isVal ?
+                    '<span class="badge bg-success">Telah Divalidasi Dokter</span>' :
+                    '<span class="badge bg-warning text-dark">Belum Divalidasi</span>'
                 );
 
                 $('#kki_val_diagnosis').text(item.diagnosis_medis || '-');
@@ -503,7 +544,7 @@
                 $('#kki_val_jml_kriteria').text(`${details.length} Kriteria`);
 
                 const grouped = {};
-                details.forEach(function (d) {
+                details.forEach(function(d) {
                     const grp = d.kelompok || 'LAIN-LAIN';
                     if (!grouped[grp]) grouped[grp] = [];
                     let text = d.uraian_kriteria || d.kode_kriteria;
@@ -519,7 +560,7 @@
                     $kList.html('<div class="text-muted small fst-italic">Belum ada kriteria tercatat.</div>');
                 } else {
                     let html = '<div class="row g-2">';
-                    Object.keys(grouped).forEach(function (grp) {
+                    Object.keys(grouped).forEach(function(grp) {
                         html += `
                             <div class="col-md-6">
                                 <div class="p-2 rounded-2 border bg-light h-100">
@@ -563,20 +604,22 @@
                 $.post(url, {
                     _token: "{{ csrf_token() }}",
                     catatan_validasi_dokter: $('#kki_val_input_catatan').val(),
-                }).done(function (res) {
+                }).done(function(res) {
                     Swal.fire({
                         icon: 'success',
                         title: 'Tervalidasi!',
-                        text: res.message || `Checklist Pasien Keluar ${meta.label} berhasil divalidasi.`,
+                        text: res.message ||
+                            `Checklist Pasien Keluar ${meta.label} berhasil divalidasi.`,
                         timer: 1800,
                         showConfirmButton: false,
                     });
                     kkiUpdateAlertCount(res?.unvalidated_count ?? 0);
                     $('#modalDetailValidasiKeluarIcu').modal('hide');
                     kkiLoadNotifikasiDokter();
-                }).fail(function (xhr) {
-                    Swal.fire('Gagal Validasi', xhr.responseJSON?.message || `Gagal memvalidasi checklist keluar ${meta.label}.`, 'error');
-                }).always(function () {
+                }).fail(function(xhr) {
+                    Swal.fire('Gagal Validasi', xhr.responseJSON?.message ||
+                        `Gagal memvalidasi checklist keluar ${meta.label}.`, 'error');
+                }).always(function() {
                     $btn.prop('disabled', false);
                 });
             }

@@ -63,7 +63,7 @@ Portal **Electronic Medical Record (ERM)** berbasis web dan *mobile/tablet-respo
   - **ICU (`RM 4P1`) & Keluar ICU (`RM 4Q1`):** Usia `≥ 17 tahun`
   - Dropdown aksi di **Rawat Inap**, **UGD**, dan tombol cepat **Kamar Operasi** otomatis *enable/disable* sesuai kriteria usia pasien.
 - **Kriteria Masuk ICU (`RM 4P1`):** Model triase radio button (Prioritas 1/2/3, default Prioritas 1), struktur master & detail relasional (`rsia_master_kriteria_icu` & `rsia_kriteria_masuk_icu_detail`) yang *scalable*, tarik otomatis Kondisi Pasien dari CPPT Ranap & Diagnosis Medis dari Asesmen Medis, default PJ ICU dinamis (`rsia_erm_settings`), serta cetak PDF resmi.
-- **Checklist Masuk PICU (`RM 4P2`) & NICU (`RM 4P3`):** Kriteria Mayor/Minor & kesimpulan prioritas (PICU), serta 6 kategori 3 kolom (NICU), lengkap dengan cetak PDF dan default PJ dinamis.
+- **Kriteria Masuk  PICU (`RM 4P2`) & NICU (`RM 4P3`):** Kriteria Mayor/Minor & kesimpulan prioritas (PICU), serta 6 kategori 3 kolom (NICU), lengkap dengan cetak PDF dan default PJ dinamis.
 - **Checklist Pasien Keluar ICU (`RM 4Q1`):**
   - 6 kelompok kriteria klinis 3 kolom (`KESADARAN`, `SIRKULASI`, `PERNAPASAN`, `LAIN-LAIN`, `LABORATORIUM`) + `Kondisi lain` (termasuk input bebas `Lainnya`) berbasis master & detail relasional.
   - **Diagnosis Medis** bersifat *free text* dilengkapi pemilih radio (*pilih salah satu*) khusus bagian **Asesmen (A)** dari CPPT pasien.

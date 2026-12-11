@@ -1,10 +1,12 @@
-<div class="modal fade" id="modalCatatanEdukasiPasien" tabindex="-1" aria-labelledby="exampleModalLabel"
-    aria-hidden="true" style="background-color: rgb(0 0 0 / 49%)">
+<div class="modal fade" id="modalCatatanEdukasiPasien" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+    style="background-color: rgb(0 0 0 / 49%)">
     <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white py-2">
-                <h5 class="modal-title fs-6 fw-bold" id="exampleModalLabel"><i class="bi bi-journal-bookmark me-1"></i> Edukasi Pasien &amp; Keluarga Rawat Inap (RM 20, RM 23 &amp; RM 24)</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title fs-6 fw-bold" id="exampleModalLabel"><i class="bi bi-journal-bookmark me-1"></i>
+                    Edukasi Pasien &amp; Keluarga Rawat Inap (RM 20, RM 23 &amp; RM 24)</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
             <div class="modal-body p-3">
                 <!-- IDENTITAS PASIEN -->
@@ -64,17 +66,20 @@
                 <!-- NAV TABS RM 20, RM 23 & RM 24 -->
                 <ul class="nav nav-pills mb-2" id="tabEdukasi" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active fw-bold py-1 px-3" id="tab-rm20-tab" data-bs-toggle="pill" data-bs-target="#tab-rm20" type="button" role="tab" onclick="switchFormJenis('RM 20')">
+                        <button class="nav-link active fw-bold py-1 px-3" id="tab-rm20-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-rm20" type="button" role="tab" onclick="switchFormJenis('RM 20')">
                             <i class="bi bi-clipboard2-pulse me-1"></i> Form RM 20 (Assesmen &amp; Rencana Edukasi)
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold py-1 px-3" id="tab-rm23-tab" data-bs-toggle="pill" data-bs-target="#tab-rm23" type="button" role="tab" onclick="switchFormJenis('RM 23')">
+                        <button class="nav-link fw-bold py-1 px-3" id="tab-rm23-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-rm23" type="button" role="tab" onclick="switchFormJenis('RM 23')">
                             <i class="bi bi-people-fill me-1"></i> Form RM 23 (Edukasi Multidisiplin PPA)
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold py-1 px-3" id="tab-rm24-tab" data-bs-toggle="pill" data-bs-target="#tab-rm24" type="button" role="tab" onclick="switchFormJenis('RM 24')">
+                        <button class="nav-link fw-bold py-1 px-3" id="tab-rm24-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-rm24" type="button" role="tab" onclick="switchFormJenis('RM 24')">
                             <i class="bi bi-card-text me-1"></i> Form RM 24 (Edukasi Pasien Terbuka)
                         </button>
                     </li>
@@ -107,7 +112,8 @@
                             </x-input-group>
                         </div>
                         <div class="col-lg-2 col-md-4 text-end">
-                            <button type="button" class="btn btn-outline-success btn-sm w-100 fw-bold" onclick="setDefaultRm20(true)">
+                            <button type="button" class="btn btn-outline-success btn-sm w-100 fw-bold"
+                                onclick="setDefaultRm20(true)">
                                 <i class="bi bi-magic me-1"></i> Set Standar Normal
                             </button>
                         </div>
@@ -116,14 +122,16 @@
                     <!-- BAGIAN A: PENGKAJIAN KEBUTUHAN PENDIDIKAN -->
                     <div class="p-2 border rounded bg-light mb-3">
                         <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
-                            <span class="fw-bold text-primary fs-6"><i class="bi bi-card-checklist me-1"></i> A. PENGKAJIAN KEBUTUHAN PENDIDIKAN</span>
+                            <span class="fw-bold text-primary fs-6"><i class="bi bi-card-checklist me-1"></i> A.
+                                PENGKAJIAN KEBUTUHAN PENDIDIKAN</span>
                         </div>
 
                         <div class="row gy-2">
                             <!-- 1. Agama -->
                             <div class="col-lg-4 col-md-6">
                                 <label class="form-label small fw-bold mb-1">1. Agama &amp; Keyakinan :</label>
-                                <input type="text" class="form-control form-control-sm" name="agama_keyakinan" id="rm20_agama" placeholder="Agama pasien..." />
+                                <input type="text" class="form-control form-control-sm" name="agama_keyakinan"
+                                    id="rm20_agama" placeholder="Agama pasien..." />
                             </div>
 
                             <!-- 2. Bahasa Sehari-hari -->
@@ -133,7 +141,8 @@
                                     <div class="col-md-3 col-sm-6">
                                         <div class="input-group">
                                             <span class="input-group-text py-0" style="font-size: 11px;">Indo</span>
-                                            <select class="form-select form-select-sm py-0" name="bahasa_indonesia" id="rm20_bahasa_indonesia">
+                                            <select class="form-select form-select-sm py-0" name="bahasa_indonesia"
+                                                id="rm20_bahasa_indonesia">
                                                 <option value="Aktif" selected>Aktif</option>
                                                 <option value="Pasif">Pasif</option>
                                                 <option value="-">-</option>
@@ -142,8 +151,11 @@
                                     </div>
                                     <div class="col-md-3 col-sm-6">
                                         <div class="input-group">
-                                            <input type="text" class="form-control form-control-sm py-0" name="bahasa_daerah" id="rm20_bahasa_daerah" value="Jawa" placeholder="Daerah..." />
-                                            <select class="form-select form-select-sm py-0" name="bahasa_daerah_status" id="rm20_bahasa_daerah_status">
+                                            <input type="text" class="form-control form-control-sm py-0"
+                                                name="bahasa_daerah" id="rm20_bahasa_daerah" value="Jawa"
+                                                placeholder="Daerah..." />
+                                            <select class="form-select form-select-sm py-0"
+                                                name="bahasa_daerah_status" id="rm20_bahasa_daerah_status">
                                                 <option value="Aktif" selected>Aktif</option>
                                                 <option value="Pasif">Pasif</option>
                                                 <option value="-">-</option>
@@ -152,8 +164,10 @@
                                     </div>
                                     <div class="col-md-3 col-sm-6">
                                         <div class="input-group">
-                                            <span class="input-group-text py-0" style="font-size: 11px;">Inggris</span>
-                                            <select class="form-select form-select-sm py-0" name="bahasa_inggris" id="rm20_bahasa_inggris">
+                                            <span class="input-group-text py-0"
+                                                style="font-size: 11px;">Inggris</span>
+                                            <select class="form-select form-select-sm py-0" name="bahasa_inggris"
+                                                id="rm20_bahasa_inggris">
                                                 <option value="-" selected>-</option>
                                                 <option value="Aktif">Aktif</option>
                                                 <option value="Pasif">Pasif</option>
@@ -162,8 +176,10 @@
                                     </div>
                                     <div class="col-md-3 col-sm-6">
                                         <div class="input-group">
-                                            <input type="text" class="form-control form-control-sm py-0" name="bahasa_lain" id="rm20_bahasa_lain" placeholder="Lain..." />
-                                            <select class="form-select form-select-sm py-0" name="bahasa_lain_status" id="rm20_bahasa_lain_status">
+                                            <input type="text" class="form-control form-control-sm py-0"
+                                                name="bahasa_lain" id="rm20_bahasa_lain" placeholder="Lain..." />
+                                            <select class="form-select form-select-sm py-0" name="bahasa_lain_status"
+                                                id="rm20_bahasa_lain_status">
                                                 <option value="-" selected>-</option>
                                                 <option value="Aktif">Aktif</option>
                                                 <option value="Pasif">Pasif</option>
@@ -180,28 +196,40 @@
                                         <label class="form-label small fw-bold mb-1">3. Perlu Penerjemah :</label>
                                         <div class="d-flex align-items-center gap-2">
                                             <div class="form-check form-check-inline m-0">
-                                                <input class="form-check-input" type="radio" name="perlu_penerjemah" id="rm20_penerjemah_tidak" value="Tidak" checked>
-                                                <label class="form-check-label small" for="rm20_penerjemah_tidak">Tidak</label>
+                                                <input class="form-check-input" type="radio"
+                                                    name="perlu_penerjemah" id="rm20_penerjemah_tidak" value="Tidak"
+                                                    checked>
+                                                <label class="form-check-label small"
+                                                    for="rm20_penerjemah_tidak">Tidak</label>
                                             </div>
                                             <div class="form-check form-check-inline m-0">
-                                                <input class="form-check-input" type="radio" name="perlu_penerjemah" id="rm20_penerjemah_ya" value="Ya">
-                                                <label class="form-check-label small" for="rm20_penerjemah_ya">Ya</label>
+                                                <input class="form-check-input" type="radio"
+                                                    name="perlu_penerjemah" id="rm20_penerjemah_ya" value="Ya">
+                                                <label class="form-check-label small"
+                                                    for="rm20_penerjemah_ya">Ya</label>
                                             </div>
-                                            <input type="text" class="form-control form-control-sm py-0" name="penerjemah_bahasa" id="rm20_penerjemah_bahasa" placeholder="Bahasa..." disabled style="height: 28px;" />
+                                            <input type="text" class="form-control form-control-sm py-0"
+                                                name="penerjemah_bahasa" id="rm20_penerjemah_bahasa"
+                                                placeholder="Bahasa..." disabled style="height: 28px;" />
                                         </div>
                                     </div>
                                     <div class="col-6">
                                         <label class="form-label small fw-bold mb-1">4. Bahasa Isyarat :</label>
                                         <div class="d-flex align-items-center gap-2">
                                             <div class="form-check form-check-inline m-0">
-                                                <input class="form-check-input" type="radio" name="bahasa_isyarat" id="rm20_isyarat_tidak" value="Tidak" checked>
-                                                <label class="form-check-label small" for="rm20_isyarat_tidak">Tidak</label>
+                                                <input class="form-check-input" type="radio" name="bahasa_isyarat"
+                                                    id="rm20_isyarat_tidak" value="Tidak" checked>
+                                                <label class="form-check-label small"
+                                                    for="rm20_isyarat_tidak">Tidak</label>
                                             </div>
                                             <div class="form-check form-check-inline m-0">
-                                                <input class="form-check-input" type="radio" name="bahasa_isyarat" id="rm20_isyarat_ya" value="Ya">
+                                                <input class="form-check-input" type="radio" name="bahasa_isyarat"
+                                                    id="rm20_isyarat_ya" value="Ya">
                                                 <label class="form-check-label small" for="rm20_isyarat_ya">Ya</label>
                                             </div>
-                                            <input type="text" class="form-control form-control-sm py-0" name="bahasa_isyarat_ket" id="rm20_isyarat_ket" placeholder="Keterangan..." disabled style="height: 28px;" />
+                                            <input type="text" class="form-control form-control-sm py-0"
+                                                name="bahasa_isyarat_ket" id="rm20_isyarat_ket"
+                                                placeholder="Keterangan..." disabled style="height: 28px;" />
                                         </div>
                                     </div>
                                 </div>
@@ -212,23 +240,30 @@
                                 <label class="form-label small fw-bold mb-1">5. Cara Belajar yang Disukai :</label>
                                 <div class="d-flex flex-wrap gap-2">
                                     <div class="form-check form-check-sm">
-                                        <input class="form-check-input rm20-cara" type="checkbox" name="cara_belajar[]" id="rm20_cara_baca" value="Membaca">
+                                        <input class="form-check-input rm20-cara" type="checkbox"
+                                            name="cara_belajar[]" id="rm20_cara_baca" value="Membaca">
                                         <label class="form-check-label small" for="rm20_cara_baca">Membaca</label>
                                     </div>
                                     <div class="form-check form-check-sm">
-                                        <input class="form-check-input rm20-cara" type="checkbox" name="cara_belajar[]" id="rm20_cara_diskusi" value="Diskusi" checked>
+                                        <input class="form-check-input rm20-cara" type="checkbox"
+                                            name="cara_belajar[]" id="rm20_cara_diskusi" value="Diskusi" checked>
                                         <label class="form-check-label small" for="rm20_cara_diskusi">Diskusi</label>
                                     </div>
                                     <div class="form-check form-check-sm">
-                                        <input class="form-check-input rm20-cara" type="checkbox" name="cara_belajar[]" id="rm20_cara_audio" value="Audio visual / gambar" checked>
-                                        <label class="form-check-label small" for="rm20_cara_audio">Audio visual / gambar</label>
+                                        <input class="form-check-input rm20-cara" type="checkbox"
+                                            name="cara_belajar[]" id="rm20_cara_audio" value="Audio visual / gambar"
+                                            checked>
+                                        <label class="form-check-label small" for="rm20_cara_audio">Audio visual /
+                                            gambar</label>
                                     </div>
                                     <div class="form-check form-check-sm">
-                                        <input class="form-check-input rm20-cara" type="checkbox" name="cara_belajar[]" id="rm20_cara_tulis" value="Menulis">
+                                        <input class="form-check-input rm20-cara" type="checkbox"
+                                            name="cara_belajar[]" id="rm20_cara_tulis" value="Menulis">
                                         <label class="form-check-label small" for="rm20_cara_tulis">Menulis</label>
                                     </div>
                                     <div class="form-check form-check-sm">
-                                        <input class="form-check-input rm20-cara" type="checkbox" name="cara_belajar[]" id="rm20_cara_demo" value="Demonstrasi">
+                                        <input class="form-check-input rm20-cara" type="checkbox"
+                                            name="cara_belajar[]" id="rm20_cara_demo" value="Demonstrasi">
                                         <label class="form-check-label small" for="rm20_cara_demo">Demonstrasi</label>
                                     </div>
                                 </div>
@@ -238,40 +273,62 @@
                             <div class="col-lg-6 col-md-12">
                                 <label class="form-label small fw-bold mb-1">6. Tingkat Pendidikan Pasien :</label>
                                 <div class="d-flex flex-wrap gap-2 mb-2">
-                                    <div class="form-check"><input class="form-check-input" type="radio" name="tingkat_pendidikan" id="rm20_pnd_tk" value="TK"><label class="form-check-label small" for="rm20_pnd_tk">TK</label></div>
-                                    <div class="form-check"><input class="form-check-input" type="radio" name="tingkat_pendidikan" id="rm20_pnd_sd" value="SD"><label class="form-check-label small" for="rm20_pnd_sd">SD</label></div>
-                                    <div class="form-check"><input class="form-check-input" type="radio" name="tingkat_pendidikan" id="rm20_pnd_smp" value="SMP"><label class="form-check-label small" for="rm20_pnd_smp">SMP</label></div>
-                                    <div class="form-check"><input class="form-check-input" type="radio" name="tingkat_pendidikan" id="rm20_pnd_sma" value="SMA" checked><label class="form-check-label small" for="rm20_pnd_sma">SMA</label></div>
-                                    <div class="form-check"><input class="form-check-input" type="radio" name="tingkat_pendidikan" id="rm20_pnd_akademi" value="Akademi"><label class="form-check-label small" for="rm20_pnd_akademi">Akademi</label></div>
-                                    <div class="form-check"><input class="form-check-input" type="radio" name="tingkat_pendidikan" id="rm20_pnd_sarjana" value="Sarjana"><label class="form-check-label small" for="rm20_pnd_sarjana">Sarjana</label></div>
-                                    <div class="form-check"><input class="form-check-input" type="radio" name="tingkat_pendidikan" id="rm20_pnd_lainnya" value="Lainnya"><label class="form-check-label small" for="rm20_pnd_lainnya">Lainnya</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="radio"
+                                            name="tingkat_pendidikan" id="rm20_pnd_tk" value="TK"><label
+                                            class="form-check-label small" for="rm20_pnd_tk">TK</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="radio"
+                                            name="tingkat_pendidikan" id="rm20_pnd_sd" value="SD"><label
+                                            class="form-check-label small" for="rm20_pnd_sd">SD</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="radio"
+                                            name="tingkat_pendidikan" id="rm20_pnd_smp" value="SMP"><label
+                                            class="form-check-label small" for="rm20_pnd_smp">SMP</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="radio"
+                                            name="tingkat_pendidikan" id="rm20_pnd_sma" value="SMA" checked><label
+                                            class="form-check-label small" for="rm20_pnd_sma">SMA</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="radio"
+                                            name="tingkat_pendidikan" id="rm20_pnd_akademi" value="Akademi"><label
+                                            class="form-check-label small" for="rm20_pnd_akademi">Akademi</label>
+                                    </div>
+                                    <div class="form-check"><input class="form-check-input" type="radio"
+                                            name="tingkat_pendidikan" id="rm20_pnd_sarjana" value="Sarjana"><label
+                                            class="form-check-label small" for="rm20_pnd_sarjana">Sarjana</label>
+                                    </div>
+                                    <div class="form-check"><input class="form-check-input" type="radio"
+                                            name="tingkat_pendidikan" id="rm20_pnd_lainnya" value="Lainnya"><label
+                                            class="form-check-label small" for="rm20_pnd_lainnya">Lainnya</label>
+                                    </div>
                                 </div>
 
                                 <div class="row g-2">
                                     <div class="col-6">
                                         <label class="form-label small fw-bold mb-1">7. Mampu Membaca :</label>
-                                        <select class="form-select form-select-sm" name="mampu_membaca" id="rm20_mampu_membaca">
+                                        <select class="form-select form-select-sm" name="mampu_membaca"
+                                            id="rm20_mampu_membaca">
                                             <option value="Ya" selected>Ya</option>
                                             <option value="Tidak">Tidak</option>
                                         </select>
                                     </div>
                                     <div class="col-6">
                                         <label class="form-label small fw-bold mb-1">8. Hambatan Emosi :</label>
-                                        <select class="form-select form-select-sm" name="hambatan_emosi" id="rm20_hambatan_emosi">
+                                        <select class="form-select form-select-sm" name="hambatan_emosi"
+                                            id="rm20_hambatan_emosi">
                                             <option value="Tidak" selected>Tidak</option>
                                             <option value="Ya">Ya</option>
                                         </select>
                                     </div>
                                     <div class="col-6">
                                         <label class="form-label small fw-bold mb-1">9. Kesediaan Terima Info :</label>
-                                        <select class="form-select form-select-sm" name="kesediaan_menerima" id="rm20_kesediaan_menerima">
+                                        <select class="form-select form-select-sm" name="kesediaan_menerima"
+                                            id="rm20_kesediaan_menerima">
                                             <option value="Ya" selected>Ya</option>
                                             <option value="Tidak">Tidak</option>
                                         </select>
                                     </div>
                                     <div class="col-6">
-                                        <label class="form-label small fw-bold mb-1">10. Keterbatasan Fisik/Kognitif :</label>
-                                        <select class="form-select form-select-sm" name="keterbatasan_fisik" id="rm20_keterbatasan_fisik">
+                                        <label class="form-label small fw-bold mb-1">10. Keterbatasan Fisik/Kognitif
+                                            :</label>
+                                        <select class="form-select form-select-sm" name="keterbatasan_fisik"
+                                            id="rm20_keterbatasan_fisik">
                                             <option value="Tidak" selected>Tidak</option>
                                             <option value="Ya">Ya</option>
                                         </select>
@@ -282,45 +339,107 @@
                             <!-- 11. Kebutuhan Pendidikan (11 Poin) -->
                             <div class="col-lg-6 col-md-12">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <label class="form-label small fw-bold mb-0">11. Kebutuhan Pendidikan yang Diperlukan :</label>
-                                    <button type="button" class="btn btn-link btn-sm py-0 text-decoration-none fw-bold" onclick="toggleAllKebutuhan(true)">Pilih Semua</button>
+                                    <label class="form-label small fw-bold mb-0">11. Kebutuhan Pendidikan yang
+                                        Diperlukan :</label>
+                                    <button type="button"
+                                        class="btn btn-link btn-sm py-0 text-decoration-none fw-bold"
+                                        onclick="toggleAllKebutuhan(true)">Pilih Semua</button>
                                 </div>
                                 <div class="p-2 border rounded bg-white" style="max-height: 180px; overflow-y: auto;">
                                     <div class="row g-1">
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_1" value="Hak dan kewajiban pasien" checked><label class="form-check-label small" for="rm20_keb_1">Hak dan kewajiban pasien</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_1"
+                                                    value="Hak dan kewajiban pasien" checked><label
+                                                    class="form-check-label small" for="rm20_keb_1">Hak dan kewajiban
+                                                    pasien</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_2" value="Orientasi ruangan" checked><label class="form-check-label small" for="rm20_keb_2">Orientasi ruangan</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_2"
+                                                    value="Orientasi ruangan" checked><label
+                                                    class="form-check-label small" for="rm20_keb_2">Orientasi
+                                                    ruangan</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_3" value="Kondisi medis, diagnosis pasti, asuhan & pengobatan" checked><label class="form-check-label small" for="rm20_keb_3">Kondisi medis, diagnosis pasti, asuhan & pengobatan</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_3"
+                                                    value="Kondisi medis, diagnosis pasti, asuhan & pengobatan"
+                                                    checked><label class="form-check-label small"
+                                                    for="rm20_keb_3">Kondisi medis, diagnosis pasti, asuhan &
+                                                    pengobatan</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_4" value="Penggunaan obat yang efektif dan aman (potensi efek samping dan interaksi)" checked><label class="form-check-label small" for="rm20_keb_4">Penggunaan obat yang efektif &amp; aman</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_4"
+                                                    value="Penggunaan obat yang efektif dan aman (potensi efek samping dan interaksi)"
+                                                    checked><label class="form-check-label small"
+                                                    for="rm20_keb_4">Penggunaan obat yang efektif &amp; aman</label>
+                                            </div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_5" value="Penggunaan peralatan medis yang efektif dan aman" checked><label class="form-check-label small" for="rm20_keb_5">Penggunaan peralatan medis yang efektif dan aman</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_5"
+                                                    value="Penggunaan peralatan medis yang efektif dan aman"
+                                                    checked><label class="form-check-label small"
+                                                    for="rm20_keb_5">Penggunaan peralatan medis yang efektif dan
+                                                    aman</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_6" value="Diet dan nutrisi" checked><label class="form-check-label small" for="rm20_keb_6">Diet dan nutrisi</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_6"
+                                                    value="Diet dan nutrisi" checked><label
+                                                    class="form-check-label small" for="rm20_keb_6">Diet dan
+                                                    nutrisi</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_7" value="Rehabilitasi medik" checked><label class="form-check-label small" for="rm20_keb_7">Rehabilitasi medik</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_7"
+                                                    value="Rehabilitasi medik" checked><label
+                                                    class="form-check-label small" for="rm20_keb_7">Rehabilitasi
+                                                    medik</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_8" value="Manajemen nyeri" checked><label class="form-check-label small" for="rm20_keb_8">Manajemen nyeri</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_8"
+                                                    value="Manajemen nyeri" checked><label
+                                                    class="form-check-label small" for="rm20_keb_8">Manajemen
+                                                    nyeri</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_9" value="Pencegahan dan pengendalian infeksi" checked><label class="form-check-label small" for="rm20_keb_9">Pencegahan dan pengendalian infeksi</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_9"
+                                                    value="Pencegahan dan pengendalian infeksi" checked><label
+                                                    class="form-check-label small" for="rm20_keb_9">Pencegahan dan
+                                                    pengendalian infeksi</label></div>
                                         </div>
                                         <div class="col-12">
-                                            <div class="form-check form-check-sm"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_10" value="Pemenuhan kebutuhan kesehatan berkelanjutan" checked><label class="form-check-label small" for="rm20_keb_10">Pemenuhan kebutuhan kesehatan berkelanjutan</label></div>
+                                            <div class="form-check form-check-sm"><input
+                                                    class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                    name="kebutuhan_edukasi[]" id="rm20_keb_10"
+                                                    value="Pemenuhan kebutuhan kesehatan berkelanjutan" checked><label
+                                                    class="form-check-label small" for="rm20_keb_10">Pemenuhan
+                                                    kebutuhan kesehatan berkelanjutan</label></div>
                                         </div>
                                         <div class="col-12">
                                             <div class="d-flex align-items-center gap-2">
-                                                <div class="form-check form-check-sm mb-0"><input class="form-check-input rm20-kebutuhan" type="checkbox" name="kebutuhan_edukasi[]" id="rm20_keb_11" value="Lain-lain"><label class="form-check-label small" for="rm20_keb_11">Lain-lain</label></div>
-                                                <input type="text" class="form-control form-control-sm py-0" name="kebutuhan_edukasi_lain" id="rm20_kebutuhan_edukasi_lain" placeholder="Sebutkan..." disabled style="height: 26px;" />
+                                                <div class="form-check form-check-sm mb-0"><input
+                                                        class="form-check-input rm20-kebutuhan" type="checkbox"
+                                                        name="kebutuhan_edukasi[]" id="rm20_keb_11"
+                                                        value="Lain-lain"><label class="form-check-label small"
+                                                        for="rm20_keb_11">Lain-lain</label></div>
+                                                <input type="text" class="form-control form-control-sm py-0"
+                                                    name="kebutuhan_edukasi_lain" id="rm20_kebutuhan_edukasi_lain"
+                                                    placeholder="Sebutkan..." disabled style="height: 26px;" />
                                             </div>
                                         </div>
                                     </div>
@@ -332,22 +451,27 @@
                     <!-- BAGIAN B: PERENCANAAN PEMBERIAN EDUKASI -->
                     <div class="p-2 border rounded bg-light mb-2">
                         <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
-                            <span class="fw-bold text-success fs-6"><i class="bi bi-calendar-check me-1"></i> B. PERENCANAAN PEMBERIAN EDUKASI</span>
+                            <span class="fw-bold text-success fs-6"><i class="bi bi-calendar-check me-1"></i> B.
+                                PERENCANAAN PEMBERIAN EDUKASI</span>
                             <div>
                                 <span class="small fw-bold me-2">Rencana Pelaksanaan :</span>
                                 <div class="form-check form-check-inline mb-0">
-                                    <input class="form-check-input" type="radio" name="rencana_pelaksanaan" id="rm20_rencana_individu" value="Individu" checked>
+                                    <input class="form-check-input" type="radio" name="rencana_pelaksanaan"
+                                        id="rm20_rencana_individu" value="Individu" checked>
                                     <label class="form-check-label small" for="rm20_rencana_individu">Individu</label>
                                 </div>
                                 <div class="form-check form-check-inline mb-0">
-                                    <input class="form-check-input" type="radio" name="rencana_pelaksanaan" id="rm20_rencana_kolaboratif" value="Kolaboratif">
-                                    <label class="form-check-label small" for="rm20_rencana_kolaboratif">Kolaboratif</label>
+                                    <input class="form-check-input" type="radio" name="rencana_pelaksanaan"
+                                        id="rm20_rencana_kolaboratif" value="Kolaboratif">
+                                    <label class="form-check-label small"
+                                        for="rm20_rencana_kolaboratif">Kolaboratif</label>
                                 </div>
                             </div>
                         </div>
 
                         <div class="table-responsive" style="max-height: 260px; overflow-y: auto;">
-                            <table class="table table-bordered table-sm table-hover bg-white mb-0" id="tableRencanaRm20" style="font-size: 11px;">
+                            <table class="table table-bordered table-sm table-hover bg-white mb-0"
+                                id="tableRencanaRm20" style="font-size: 11px;">
                                 <thead class="table-secondary text-center sticky-top">
                                     <tr>
                                         <th width="32%">Kebutuhan Edukasi</th>
@@ -366,7 +490,8 @@
                 </form>
 
                 <!-- FORM CATATAN EDUKASI (RM 23 & RM 24) -->
-                <form id="formCatatanEdukasiPasien" class="border p-3 rounded bg-white shadow-sm mb-3" style="display: none;">
+                <form id="formCatatanEdukasiPasien" class="border p-3 rounded bg-white shadow-sm mb-3"
+                    style="display: none;">
                     <input type="hidden" name="jenis_form" id="jenis_form" value="RM 23" />
                     <input type="hidden" name="ttd_pasien" id="edukasi_ttd_pasien" value="" />
 
@@ -381,7 +506,8 @@
                         <div class="col-lg-2 col-md-6">
                             <x-input-group>
                                 <x-input-group-text for="durasi" label="Durasi"></x-input-group-text>
-                                <input type="text" class="form-control" name="durasi" id="durasi" placeholder="misal: 10 Menit" value="10 Menit" />
+                                <input type="text" class="form-control" name="durasi" id="durasi"
+                                    placeholder="misal: 10 Menit" value="10 Menit" />
                             </x-input-group>
                         </div>
                         <div class="col-lg-4 col-md-6">
@@ -394,32 +520,44 @@
                         <div class="col-lg-3 col-md-6">
                             <x-input-group>
                                 <x-input-group-text for="nama_penerima" label="Penerima" />
-                                <input type="text" class="form-control" name="nama_penerima" id="nama_penerima" placeholder="Nama Pasien / Keluarga" />
+                                <input type="text" class="form-control" name="nama_penerima" id="nama_penerima"
+                                    placeholder="Nama Pasien / Keluarga" />
                             </x-input-group>
                         </div>
                     </div>
 
                     <!-- AREA KONTEN MATERI (DINAMIS UNTUK RM 23 vs RM 24) -->
                     <div id="sectionRm23" class="mb-3 p-2 bg-light rounded border">
-                        <label class="form-label fw-bold text-primary mb-1"><i class="bi bi-diagram-3 me-1"></i> Pilih Disiplin Profesi (PPA) :</label>
+                        <label class="form-label fw-bold text-primary mb-1"><i class="bi bi-diagram-3 me-1"></i> Pilih
+                            Disiplin Profesi (PPA) :</label>
                         <div class="d-flex flex-wrap gap-2 mb-2">
-                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_dpjp" value="DPJP" autocomplete="off" checked onchange="renderChecklistMateri()">
-                            <label class="btn btn-outline-primary btn-sm" for="disiplin_dpjp"><i class="bi bi-person-badge"></i> DPJP (Dokter)</label>
+                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_dpjp"
+                                value="DPJP" autocomplete="off" checked onchange="renderChecklistMateri()">
+                            <label class="btn btn-outline-primary btn-sm" for="disiplin_dpjp"><i
+                                    class="bi bi-person-badge"></i> DPJP (Dokter)</label>
 
-                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_farmasi" value="Farmasi" autocomplete="off" onchange="renderChecklistMateri()">
-                            <label class="btn btn-outline-primary btn-sm" for="disiplin_farmasi"><i class="bi bi-capsule"></i> Farmasi</label>
+                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_farmasi"
+                                value="Farmasi" autocomplete="off" onchange="renderChecklistMateri()">
+                            <label class="btn btn-outline-primary btn-sm" for="disiplin_farmasi"><i
+                                    class="bi bi-capsule"></i> Farmasi</label>
 
-                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_perawat" value="Perawat/Bidan" autocomplete="off" onchange="renderChecklistMateri()">
-                            <label class="btn btn-outline-primary btn-sm" for="disiplin_perawat"><i class="bi bi-heart-pulse"></i> Perawat / Bidan</label>
+                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_perawat"
+                                value="Perawat/Bidan" autocomplete="off" onchange="renderChecklistMateri()">
+                            <label class="btn btn-outline-primary btn-sm" for="disiplin_perawat"><i
+                                    class="bi bi-heart-pulse"></i> Perawat / Bidan</label>
 
-                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_nutrisionis" value="Nutrisionis" autocomplete="off" onchange="renderChecklistMateri()">
-                            <label class="btn btn-outline-primary btn-sm" for="disiplin_nutrisionis"><i class="bi bi-egg-fried"></i> Nutrisionis (Gizi)</label>
+                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_nutrisionis"
+                                value="Nutrisionis" autocomplete="off" onchange="renderChecklistMateri()">
+                            <label class="btn btn-outline-primary btn-sm" for="disiplin_nutrisionis"><i
+                                    class="bi bi-egg-fried"></i> Nutrisionis (Gizi)</label>
 
-                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_nyeri" value="Manajemen Nyeri" autocomplete="off" onchange="renderChecklistMateri()">
-                            <label class="btn btn-outline-primary btn-sm" for="disiplin_nyeri"><i class="bi bi-shield-plus"></i> Manajemen Nyeri</label>
+                            <input type="radio" class="btn-check" name="disiplin" id="disiplin_nyeri"
+                                value="Manajemen Nyeri" autocomplete="off" onchange="renderChecklistMateri()">
+                            <label class="btn btn-outline-primary btn-sm" for="disiplin_nyeri"><i
+                                    class="bi bi-shield-plus"></i> Manajemen Nyeri</label>
                         </div>
 
-                        <!-- CHECKLIST MATERI PER DISIPLIN -->
+                        <!-- KRITERIA MATERI PER DISIPLIN -->
                         <div class="p-2 border rounded bg-white mb-2" id="containerChecklistMateri">
                             <!-- Injected by JS -->
                         </div>
@@ -430,35 +568,45 @@
                         <label for="materi" class="form-label fw-bold text-secondary mb-1">
                             <span id="labelMateri">Materi Edukasi Tambahan / Keterangan Khusus :</span>
                         </label>
-                        <textarea class="form-control" name="materi" id="materi" rows="2" placeholder="Ketik rincian atau materi edukasi yang disampaikan..."></textarea>
+                        <textarea class="form-control" name="materi" id="materi" rows="2"
+                            placeholder="Ketik rincian atau materi edukasi yang disampaikan..."></textarea>
                     </div>
 
                     <!-- METODE -->
                     <div class="mb-2 p-2 bg-light rounded border">
-                        <label class="form-label fw-bold d-block mb-1 text-primary"><i class="bi bi-chat-dots me-1"></i> Metode Pembelajaran (Dapat Dipilih Lebih Dari 1) :</label>
+                        <label class="form-label fw-bold d-block mb-1 text-primary"><i
+                                class="bi bi-chat-dots me-1"></i> Metode Pembelajaran (Dapat Dipilih Lebih Dari 1)
+                            :</label>
                         <div class="d-flex flex-wrap gap-3">
                             <div class="form-check">
-                                <input class="form-check-input check-metode" type="checkbox" name="metode[]" id="metode_diskusi" value="Diskusi / Wawancara" checked>
-                                <label class="form-check-label fw-semibold" for="metode_diskusi">a. Diskusi / Wawancara</label>
+                                <input class="form-check-input check-metode" type="checkbox" name="metode[]"
+                                    id="metode_diskusi" value="Diskusi / Wawancara" checked>
+                                <label class="form-check-label fw-semibold" for="metode_diskusi">a. Diskusi /
+                                    Wawancara</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input check-metode" type="checkbox" name="metode[]" id="metode_simulasi" value="Simulasi (S)">
+                                <input class="form-check-input check-metode" type="checkbox" name="metode[]"
+                                    id="metode_simulasi" value="Simulasi (S)">
                                 <label class="form-check-label" for="metode_simulasi">b. Simulasi (S)</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input check-metode" type="checkbox" name="metode[]" id="metode_demo" value="Demonstrasi (Demo)">
+                                <input class="form-check-input check-metode" type="checkbox" name="metode[]"
+                                    id="metode_demo" value="Demonstrasi (Demo)">
                                 <label class="form-check-label" for="metode_demo">c. Demonstrasi (Demo)</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input check-metode" type="checkbox" name="metode[]" id="metode_ceramah" value="Ceramah">
+                                <input class="form-check-input check-metode" type="checkbox" name="metode[]"
+                                    id="metode_ceramah" value="Ceramah">
                                 <label class="form-check-label" for="metode_ceramah">d. Ceramah</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input check-metode" type="checkbox" name="metode[]" id="metode_observasi" value="Observasi (O)">
+                                <input class="form-check-input check-metode" type="checkbox" name="metode[]"
+                                    id="metode_observasi" value="Observasi (O)">
                                 <label class="form-check-label" for="metode_observasi">e. Observasi (O)</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input check-metode" type="checkbox" name="metode[]" id="metode_pl" value="Praktek Langsung (PL)">
+                                <input class="form-check-input check-metode" type="checkbox" name="metode[]"
+                                    id="metode_pl" value="Praktek Langsung (PL)">
                                 <label class="form-check-label" for="metode_pl">f. Praktek Langsung (PL)</label>
                             </div>
                         </div>
@@ -468,87 +616,118 @@
                     <div class="row gy-2 mb-2">
                         <div class="col-lg-6 col-md-12">
                             <div class="p-2 border rounded bg-light h-100">
-                                <label class="form-label fw-bold mb-1 text-danger"><i class="bi bi-exclamation-triangle me-1"></i> Hambatan (Dapat Dipilih Lebih Dari 1) :</label>
+                                <label class="form-label fw-bold mb-1 text-danger"><i
+                                        class="bi bi-exclamation-triangle me-1"></i> Hambatan (Dapat Dipilih Lebih Dari
+                                    1) :</label>
                                 <div class="row g-1">
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_tidak_ada" value="Tidak Ada" checked>
-                                            <label class="form-check-label small fw-bold" for="hambatan_tidak_ada">Tidak Ada</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_tidak_ada" value="Tidak Ada" checked>
+                                            <label class="form-check-label small fw-bold"
+                                                for="hambatan_tidak_ada">Tidak Ada</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_bahasa" value="Bahasa">
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_bahasa" value="Bahasa">
                                             <label class="form-check-label small" for="hambatan_bahasa">Bahasa</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_harapan" value="Kehilangan Harapan">
-                                            <label class="form-check-label small" for="hambatan_harapan">Kehilangan Harapan</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_harapan" value="Kehilangan Harapan">
+                                            <label class="form-check-label small" for="hambatan_harapan">Kehilangan
+                                                Harapan</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_keuangan" value="Masalah Keuangan">
-                                            <label class="form-check-label small" for="hambatan_keuangan">Masalah Keuangan</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_keuangan" value="Masalah Keuangan">
+                                            <label class="form-check-label small" for="hambatan_keuangan">Masalah
+                                                Keuangan</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_kesalahan" value="Kesalahan">
-                                            <label class="form-check-label small" for="hambatan_kesalahan">Kesalahan</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_kesalahan" value="Kesalahan">
+                                            <label class="form-check-label small"
+                                                for="hambatan_kesalahan">Kesalahan</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_budaya" value="Faktor Budaya">
-                                            <label class="form-check-label small" for="hambatan_budaya">Faktor Budaya</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_budaya" value="Faktor Budaya">
+                                            <label class="form-check-label small" for="hambatan_budaya">Faktor
+                                                Budaya</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_sensori" value="Kelemahan Sensori">
-                                            <label class="form-check-label small" for="hambatan_sensori">Kelemahan Sensori</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_sensori" value="Kelemahan Sensori">
+                                            <label class="form-check-label small" for="hambatan_sensori">Kelemahan
+                                                Sensori</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_pede" value="Tidak Percaya Diri">
-                                            <label class="form-check-label small" for="hambatan_pede">Tidak Percaya Diri</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_pede" value="Tidak Percaya Diri">
+                                            <label class="form-check-label small" for="hambatan_pede">Tidak Percaya
+                                                Diri</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_menyangkal" value="Menyangkal">
-                                            <label class="form-check-label small" for="hambatan_menyangkal">Menyangkal</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_menyangkal" value="Menyangkal">
+                                            <label class="form-check-label small"
+                                                for="hambatan_menyangkal">Menyangkal</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_cemas" value="Kecemasan/ketakutan">
-                                            <label class="form-check-label small" for="hambatan_cemas">Kecemasan/ketakutan</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_cemas" value="Kecemasan/ketakutan">
+                                            <label class="form-check-label small"
+                                                for="hambatan_cemas">Kecemasan/ketakutan</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_kognitif" value="Kelemahan Kognitif">
-                                            <label class="form-check-label small" for="hambatan_kognitif">Kelemahan Kognitif</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_kognitif" value="Kelemahan Kognitif">
+                                            <label class="form-check-label small" for="hambatan_kognitif">Kelemahan
+                                                Kognitif</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_tertarik" value="Tidak tertarik/tidak berminat">
-                                            <label class="form-check-label small" for="hambatan_tertarik">Tidak Tertarik</label>
+                                            <input class="form-check-input check-hambatan" type="checkbox"
+                                                name="hambatan[]" id="hambatan_tertarik"
+                                                value="Tidak tertarik/tidak berminat">
+                                            <label class="form-check-label small" for="hambatan_tertarik">Tidak
+                                                Tertarik</label>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="d-flex align-items-center gap-2 mt-1">
                                             <div class="form-check mb-0">
-                                                <input class="form-check-input check-hambatan" type="checkbox" name="hambatan[]" id="hambatan_lain_chk" value="Lain-lain">
-                                                <label class="form-check-label small" for="hambatan_lain_chk">Lain-lain</label>
+                                                <input class="form-check-input check-hambatan" type="checkbox"
+                                                    name="hambatan[]" id="hambatan_lain_chk" value="Lain-lain">
+                                                <label class="form-check-label small"
+                                                    for="hambatan_lain_chk">Lain-lain</label>
                                             </div>
-                                            <input type="text" id="hambatan_lain" name="hambatan_lain" class="form-control form-control-sm py-0" placeholder="Sebutkan hambatan lain..." disabled style="height: 28px;" />
+                                            <input type="text" id="hambatan_lain" name="hambatan_lain"
+                                                class="form-control form-control-sm py-0"
+                                                placeholder="Sebutkan hambatan lain..." disabled
+                                                style="height: 28px;" />
                                         </div>
                                     </div>
                                 </div>
@@ -556,51 +735,74 @@
                         </div>
                         <div class="col-lg-6 col-md-12">
                             <div class="p-2 border rounded bg-light h-100">
-                                <label class="form-label fw-bold mb-1 text-success"><i class="bi bi-tools me-1"></i> Intervensi Mengatasi Hambatan (Dapat Dipilih Lebih Dari 1) :</label>
+                                <label class="form-label fw-bold mb-1 text-success"><i class="bi bi-tools me-1"></i>
+                                    Intervensi Mengatasi Hambatan (Dapat Dipilih Lebih Dari 1) :</label>
                                 <div class="row g-1">
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-intervensi" type="checkbox" name="intervensi[]" id="intervensi_tidak_ada" value="Tidak Ada" checked>
-                                            <label class="form-check-label small fw-bold" for="intervensi_tidak_ada">Tidak Ada</label>
+                                            <input class="form-check-input check-intervensi" type="checkbox"
+                                                name="intervensi[]" id="intervensi_tidak_ada" value="Tidak Ada"
+                                                checked>
+                                            <label class="form-check-label small fw-bold"
+                                                for="intervensi_tidak_ada">Tidak Ada</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-intervensi" type="checkbox" name="intervensi[]" id="intervensi_penerjemah" value="Menyediakan Penerjemah">
-                                            <label class="form-check-label small" for="intervensi_penerjemah">Menyediakan Penerjemah</label>
+                                            <input class="form-check-input check-intervensi" type="checkbox"
+                                                name="intervensi[]" id="intervensi_penerjemah"
+                                                value="Menyediakan Penerjemah">
+                                            <label class="form-check-label small"
+                                                for="intervensi_penerjemah">Menyediakan Penerjemah</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-intervensi" type="checkbox" name="intervensi[]" id="intervensi_budaya" value="Melakukan pendekatan secara budaya/agama">
-                                            <label class="form-check-label small" for="intervensi_budaya">Pendekatan Budaya/Agama</label>
+                                            <input class="form-check-input check-intervensi" type="checkbox"
+                                                name="intervensi[]" id="intervensi_budaya"
+                                                value="Melakukan pendekatan secara budaya/agama">
+                                            <label class="form-check-label small" for="intervensi_budaya">Pendekatan
+                                                Budaya/Agama</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-intervensi" type="checkbox" name="intervensi[]" id="intervensi_ulangi" value="Mengulangi materi">
-                                            <label class="form-check-label small" for="intervensi_ulangi">Mengulangi Materi</label>
+                                            <input class="form-check-input check-intervensi" type="checkbox"
+                                                name="intervensi[]" id="intervensi_ulangi" value="Mengulangi materi">
+                                            <label class="form-check-label small" for="intervensi_ulangi">Mengulangi
+                                                Materi</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-intervensi" type="checkbox" name="intervensi[]" id="intervensi_keluarga" value="Melibatkan keluarga terdekat">
-                                            <label class="form-check-label small" for="intervensi_keluarga">Melibatkan Keluarga</label>
+                                            <input class="form-check-input check-intervensi" type="checkbox"
+                                                name="intervensi[]" id="intervensi_keluarga"
+                                                value="Melibatkan keluarga terdekat">
+                                            <label class="form-check-label small" for="intervensi_keluarga">Melibatkan
+                                                Keluarga</label>
                                         </div>
                                     </div>
                                     <div class="col-6 col-md-4">
                                         <div class="form-check">
-                                            <input class="form-check-input check-intervensi" type="checkbox" name="intervensi[]" id="intervensi_rolemodel" value="Melakukan pendekatan dengan cara memakai role model untuk merubah perilaku">
-                                            <label class="form-check-label small" for="intervensi_rolemodel">Memakai Role Model</label>
+                                            <input class="form-check-input check-intervensi" type="checkbox"
+                                                name="intervensi[]" id="intervensi_rolemodel"
+                                                value="Melakukan pendekatan dengan cara memakai role model untuk merubah perilaku">
+                                            <label class="form-check-label small" for="intervensi_rolemodel">Memakai
+                                                Role Model</label>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="d-flex align-items-center gap-2 mt-1">
                                             <div class="form-check mb-0">
-                                                <input class="form-check-input check-intervensi" type="checkbox" name="intervensi[]" id="intervensi_lain_chk" value="Lain-lain">
-                                                <label class="form-check-label small" for="intervensi_lain_chk">Lain-lain</label>
+                                                <input class="form-check-input check-intervensi" type="checkbox"
+                                                    name="intervensi[]" id="intervensi_lain_chk" value="Lain-lain">
+                                                <label class="form-check-label small"
+                                                    for="intervensi_lain_chk">Lain-lain</label>
                                             </div>
-                                            <input type="text" id="intervensi_lain" name="intervensi_lain" class="form-control form-control-sm py-0" placeholder="Sebutkan intervensi lain..." disabled style="height: 28px;" />
+                                            <input type="text" id="intervensi_lain" name="intervensi_lain"
+                                                class="form-control form-control-sm py-0"
+                                                placeholder="Sebutkan intervensi lain..." disabled
+                                                style="height: 28px;" />
                                         </div>
                                     </div>
                                 </div>
@@ -612,33 +814,47 @@
                     <div class="row gy-2">
                         <div class="col-lg-6 col-md-12">
                             <div class="p-2 border rounded bg-light h-100">
-                                <label class="form-label fw-bold mb-1 text-primary"><i class="bi bi-check2-circle me-1"></i> Evaluasi Pemahaman Pasien / Keluarga :</label>
+                                <label class="form-label fw-bold mb-1 text-primary"><i
+                                        class="bi bi-check2-circle me-1"></i> Evaluasi Pemahaman Pasien / Keluarga
+                                    :</label>
                                 <x-input-group>
-                                    <x-radio-group name="evaluasi"
-                                        :radios="[
-                                            'evaluasi1' => ['value' => 'Tidak mengerti', 'label' => 'Tidak Mengerti'],
-                                            'evaluasi2' => ['value' => 'Mengerti, tidak mampu menjelaskan/melakukan', 'label' => 'Mengerti, Tidak Mampu Menjelaskan'],
-                                            'evaluasi3' => ['value' => 'Mengerti, mampu menjelaskan/melakukan', 'label' => 'Mengerti & Mampu Menjelaskan/Melakukan', 'checked' => true],
-                                        ]" />
+                                    <x-radio-group name="evaluasi" :radios="[
+                                        'evaluasi1' => ['value' => 'Tidak mengerti', 'label' => 'Tidak Mengerti'],
+                                        'evaluasi2' => [
+                                            'value' => 'Mengerti, tidak mampu menjelaskan/melakukan',
+                                            'label' => 'Mengerti, Tidak Mampu Menjelaskan',
+                                        ],
+                                        'evaluasi3' => [
+                                            'value' => 'Mengerti, mampu menjelaskan/melakukan',
+                                            'label' => 'Mengerti & Mampu Menjelaskan/Melakukan',
+                                            'checked' => true,
+                                        ],
+                                    ]" />
                                 </x-input-group>
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-12">
                             <div class="p-2 border rounded bg-light h-100 d-flex flex-column justify-content-between">
                                 <div>
-                                    <label class="form-label fw-bold mb-1"><i class="bi bi-pen me-1"></i> Bukti Tanda Tangan Pasien / Keluarga :</label>
+                                    <label class="form-label fw-bold mb-1"><i class="bi bi-pen me-1"></i> Bukti Tanda
+                                        Tangan Pasien / Keluarga :</label>
                                     <div class="d-flex align-items-center gap-2">
-                                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="openSignatureModalEdukasi()">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                                            onclick="openSignatureModalEdukasi()">
                                             <i class="bi bi-pencil-square"></i> Bubuhkan Tanda Tangan
                                         </button>
-                                        <button type="button" class="btn btn-outline-danger btn-sm" id="btnHapusTtdEdukasi" onclick="clearSignatureEdukasi()" style="display: none;">
+                                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                            id="btnHapusTtdEdukasi" onclick="clearSignatureEdukasi()"
+                                            style="display: none;">
                                             <i class="bi bi-trash"></i> Hapus TTD
                                         </button>
                                     </div>
                                 </div>
-                                <div id="previewTtdEdukasiWrapper" class="mt-2 text-center border p-1 rounded bg-white" style="display: none;">
+                                <div id="previewTtdEdukasiWrapper"
+                                    class="mt-2 text-center border p-1 rounded bg-white" style="display: none;">
                                     <span class="text-muted d-block small mb-1">Preview Tanda Tangan Tersimpan:</span>
-                                    <img id="previewTtdEdukasiImg" src="" height="50" style="max-width: 120px;" />
+                                    <img id="previewTtdEdukasiImg" src="" height="50"
+                                        style="max-width: 120px;" />
                                 </div>
                             </div>
                         </div>
@@ -648,16 +864,21 @@
 
                 <!-- TABEL RIWAYAT EDUKASI -->
                 <div class="d-flex justify-content-between align-items-center mb-1 mt-2">
-                    <span class="fw-bold fs-6 text-dark"><i class="bi bi-table me-1"></i> Riwayat Pelaksanaan Edukasi Pasien :</span>
+                    <span class="fw-bold fs-6 text-dark"><i class="bi bi-table me-1"></i> Riwayat Pelaksanaan Edukasi
+                        Pasien :</span>
                     <div class="btn-group btn-group-sm" role="group">
-                        <button type="button" class="btn btn-outline-primary active" id="filterTableSemua" onclick="filterTableCatatan('Semua')">Semua</button>
-                        <button type="button" class="btn btn-outline-primary" id="filterTableRm23" onclick="filterTableCatatan('RM 23')">RM 23</button>
-                        <button type="button" class="btn btn-outline-primary" id="filterTableRm24" onclick="filterTableCatatan('RM 24')">RM 24</button>
+                        <button type="button" class="btn btn-outline-primary active" id="filterTableSemua"
+                            onclick="filterTableCatatan('Semua')">Semua</button>
+                        <button type="button" class="btn btn-outline-primary" id="filterTableRm23"
+                            onclick="filterTableCatatan('RM 23')">RM 23</button>
+                        <button type="button" class="btn btn-outline-primary" id="filterTableRm24"
+                            onclick="filterTableCatatan('RM 24')">RM 24</button>
                     </div>
                 </div>
 
                 <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
-                    <table class="table table-striped table-hover table-bordered table-sm" id="tableCatatanEdukasiPasien" style="font-size: 11.5px;">
+                    <table class="table table-striped table-hover table-bordered table-sm"
+                        id="tableCatatanEdukasiPasien" style="font-size: 11.5px;">
                         <thead class="table-dark sticky-top">
                             <tr>
                                 <th width="3%">#</th>
@@ -683,29 +904,38 @@
             <!-- MODAL FOOTER DENGAN TOMBOL CETAK RM 20, RM 23, RM 24 & BUNDLING -->
             <div class="modal-footer d-flex justify-content-between">
                 <div class="d-flex gap-2 flex-wrap align-items-center">
-                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakRm20" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
-                        <button type="button" class="btn btn-success btn-sm fw-bold" id="btnCetakRm20" onclick="cetakCatatanEdukasi('rm20')" disabled style="pointer-events: none;">
+                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakRm20" tabindex="0"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
+                        <button type="button" class="btn btn-success btn-sm fw-bold" id="btnCetakRm20"
+                            onclick="cetakCatatanEdukasi('rm20')" disabled style="pointer-events: none;">
                             <i class="bi bi-printer-fill me-1"></i> Cetak RM 20
                         </button>
                     </span>
-                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakRm23" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
-                        <button type="button" class="btn btn-warning btn-sm fw-bold" id="btnCetakRm23" onclick="cetakCatatanEdukasi('rm23')" disabled style="pointer-events: none;">
+                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakRm23" tabindex="0"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
+                        <button type="button" class="btn btn-warning btn-sm fw-bold" id="btnCetakRm23"
+                            onclick="cetakCatatanEdukasi('rm23')" disabled style="pointer-events: none;">
                             <i class="bi bi-printer-fill me-1"></i> Cetak RM 23 (Multidisiplin)
                         </button>
                     </span>
-                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakRm24" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
-                        <button type="button" class="btn btn-info btn-sm text-white fw-bold" id="btnCetakRm24" onclick="cetakCatatanEdukasi('rm24')" disabled style="pointer-events: none;">
+                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakRm24" tabindex="0"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
+                        <button type="button" class="btn btn-info btn-sm text-white fw-bold" id="btnCetakRm24"
+                            onclick="cetakCatatanEdukasi('rm24')" disabled style="pointer-events: none;">
                             <i class="bi bi-printer-fill me-1"></i> Cetak RM 24 (Edukasi Pasien)
                         </button>
                     </span>
-                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakBundle" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
-                        <button type="button" class="btn btn-dark btn-sm fw-bold" id="btnCetakBundle" onclick="cetakCatatanEdukasi('bundle')" disabled style="pointer-events: none;">
+                    <span class="d-inline-block wrapper-tooltip-btn" id="wrapperCetakBundle" tabindex="0"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="Belum Ada Data Tersimpan">
+                        <button type="button" class="btn btn-dark btn-sm fw-bold" id="btnCetakBundle"
+                            onclick="cetakCatatanEdukasi('bundle')" disabled style="pointer-events: none;">
                             <i class="bi bi-collection-fill me-1"></i> Cetak Bundling (Paket Edukasi)
                         </button>
                     </span>
                 </div>
                 <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-primary btn-sm fw-bold" id="btnSimpanCatatanEdukasi" onclick="handleSimpanEdukasi()">
+                    <button type="button" class="btn btn-primary btn-sm fw-bold" id="btnSimpanCatatanEdukasi"
+                        onclick="handleSimpanEdukasi()">
                         <i class="bi bi-save me-1"></i> Simpan Asesmen (RM 20)
                     </button>
                     <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
@@ -718,24 +948,32 @@
 </div>
 
 <!-- SUB-MODAL CANVAS TANDA TANGAN PASIEN/KELUARGA -->
-<div class="modal fade" id="modalSignatureEdukasi" tabindex="-1" aria-hidden="true" style="background-color: rgba(0,0,0,0.6); z-index: 1060;">
+<div class="modal fade" id="modalSignatureEdukasi" tabindex="-1" aria-hidden="true"
+    style="background-color: rgba(0,0,0,0.6); z-index: 1060;">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content shadow-lg">
             <div class="modal-header bg-dark text-white py-2">
-                <h6 class="modal-title mb-0"><i class="bi bi-pen me-1"></i> Tanda Tangan Pasien / Keluarga (Edukasi)</h6>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h6 class="modal-title mb-0"><i class="bi bi-pen me-1"></i> Tanda Tangan Pasien / Keluarga (Edukasi)
+                </h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
             <div class="modal-body text-center p-3">
-                <p class="text-muted small mb-2">Silakan bubuhkan tanda tangan pasien/keluarga pada area kotak di bawah ini:</p>
-                <div style="border: 2px dashed #0d6efd; border-radius: 8px; display: inline-block; background-color: #fafafa;">
-                    <canvas id="canvasSignatureEdukasi" width="400" height="200" style="touch-action: none; cursor: crosshair;"></canvas>
+                <p class="text-muted small mb-2">Silakan bubuhkan tanda tangan pasien/keluarga pada area kotak di
+                    bawah ini:</p>
+                <div
+                    style="border: 2px dashed #0d6efd; border-radius: 8px; display: inline-block; background-color: #fafafa;">
+                    <canvas id="canvasSignatureEdukasi" width="400" height="200"
+                        style="touch-action: none; cursor: crosshair;"></canvas>
                 </div>
             </div>
             <div class="modal-footer py-1 d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-danger btn-sm" onclick="resetCanvasEdukasi()"><i class="bi bi-arrow-counterclockwise"></i> Reset Garis</button>
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="resetCanvasEdukasi()"><i
+                        class="bi bi-arrow-counterclockwise"></i> Reset Garis</button>
                 <div class="d-flex gap-2">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="applySignatureEdukasi()"><i class="bi bi-check2"></i> Gunakan Tanda Tangan</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="applySignatureEdukasi()"><i
+                            class="bi bi-check2"></i> Gunakan Tanda Tangan</button>
                 </div>
             </div>
         </div>
@@ -1156,12 +1394,16 @@
         let hasDataRm24 = false;
 
         function refreshAllPrintButtons() {
-            updatePrintButtonState('btnCetakRm20', 'wrapperCetakRm20', hasDataRm20, 'Klik untuk Cetak Form RM 20 (Assesmen & Rencana)');
-            updatePrintButtonState('btnCetakRm23', 'wrapperCetakRm23', hasDataRm23, 'Klik untuk Cetak Form RM 23 (Edukasi Multidisiplin)');
-            updatePrintButtonState('btnCetakRm24', 'wrapperCetakRm24', hasDataRm24, 'Klik untuk Cetak Form RM 24 (Edukasi Pasien Terbuka)');
+            updatePrintButtonState('btnCetakRm20', 'wrapperCetakRm20', hasDataRm20,
+                'Klik untuk Cetak Form RM 20 (Assesmen & Rencana)');
+            updatePrintButtonState('btnCetakRm23', 'wrapperCetakRm23', hasDataRm23,
+                'Klik untuk Cetak Form RM 23 (Edukasi Multidisiplin)');
+            updatePrintButtonState('btnCetakRm24', 'wrapperCetakRm24', hasDataRm24,
+                'Klik untuk Cetak Form RM 24 (Edukasi Pasien Terbuka)');
 
             let hasAnyData = hasDataRm20 || hasDataRm23 || hasDataRm24;
-            updatePrintButtonState('btnCetakBundle', 'wrapperCetakBundle', hasAnyData, 'Klik untuk Cetak Bundling Seluruh Paket Edukasi Tersimpan');
+            updatePrintButtonState('btnCetakBundle', 'wrapperCetakBundle', hasAnyData,
+                'Klik untuk Cetak Bundling Seluruh Paket Edukasi Tersimpan');
         }
 
         function updatePrintButtonState(btnId, wrapperId, isEnabled, activeTitle) {
@@ -1173,7 +1415,8 @@
                 btn.attr('title', activeTitle);
             } else {
                 btn.prop('disabled', true).css('pointer-events', 'none');
-                wrapper.attr('title', 'Belum Ada Data Tersimpan').attr('data-bs-original-title', 'Belum Ada Data Tersimpan');
+                wrapper.attr('title', 'Belum Ada Data Tersimpan').attr('data-bs-original-title',
+                'Belum Ada Data Tersimpan');
                 btn.attr('title', 'Belum Ada Data Tersimpan');
             }
             if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
@@ -1201,7 +1444,8 @@
                     $('#rm20_tanggal').val(data.tanggal);
                     $('#rm20_ruang').val(data.ruang);
                     $('#rm20_nip').val(data.nip);
-                    $('#rm20_nama').val(data.petugas ? data.petugas.nama : (data.pegawai ? data.pegawai.nama : data.nip));
+                    $('#rm20_nama').val(data.petugas ? data.petugas.nama : (data.pegawai ? data.pegawai.nama : data
+                        .nip));
                     $('#rm20_agama').val(data.agama_keyakinan || '');
                     $('#rm20_bahasa_indonesia').val(data.bahasa_indonesia || 'Aktif');
                     $('#rm20_bahasa_daerah').val(data.bahasa_daerah || 'Jawa');
@@ -1232,7 +1476,8 @@
                     });
 
                     if (data.tingkat_pendidikan) {
-                        $(`input[name="tingkat_pendidikan"][value="${data.tingkat_pendidikan}"]`).prop('checked', true);
+                        $(`input[name="tingkat_pendidikan"][value="${data.tingkat_pendidikan}"]`).prop('checked',
+                            true);
                     }
 
                     $('#rm20_mampu_membaca').val(data.mampu_membaca || 'Ya');
@@ -1247,7 +1492,8 @@
                             let hasLain = kebText.includes('Lain-lain') || data.kebutuhan_edukasi_lain;
                             $(this).prop('checked', !!hasLain);
                             if (hasLain) {
-                                $('#rm20_kebutuhan_edukasi_lain').removeAttr('disabled').val(data.kebutuhan_edukasi_lain || '');
+                                $('#rm20_kebutuhan_edukasi_lain').removeAttr('disabled').val(data
+                                    .kebutuhan_edukasi_lain || '');
                             }
                         } else {
                             $(this).prop('checked', kebText.includes(v.split(' ')[0]));
@@ -1488,17 +1734,22 @@
                 const lama = (kamar_inap || []).map((item) => item.lama).join('');
 
                 formPasienCatatanEdukasi.find('input[name=no_rawat]').val(no_rawat);
-                formPasienCatatanEdukasi.find('input[name=nm_pasien]').val(`${response.no_rkm_medis} - ${response.pasien.nm_pasien} (${response.pasien.jk})`);
-                formPasienCatatanEdukasi.find('input[name=tgl_lahir]').val(`${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
-                formPasienCatatanEdukasi.find('input[name=umur]').val(`${response.umurdaftar} ${response.sttsumur}`);
+                formPasienCatatanEdukasi.find('input[name=nm_pasien]').val(
+                    `${response.no_rkm_medis} - ${response.pasien.nm_pasien} (${response.pasien.jk})`);
+                formPasienCatatanEdukasi.find('input[name=tgl_lahir]').val(
+                    `${formatTanggal(response.pasien.tgl_lahir)} / ${response.umurdaftar} ${response.sttsumur}`);
+                formPasienCatatanEdukasi.find('input[name=umur]').val(
+                `${response.umurdaftar} ${response.sttsumur}`);
                 formPasienCatatanEdukasi.find('input[name=p_jawab]').val(response.p_jawab);
                 formPasienCatatanEdukasi.find('input[name=kamar]').val(bangsal);
                 formPasienCatatanEdukasi.find('input[name=diagnosa_awal]').val(diagnosa);
                 formPasienCatatanEdukasi.find('input[name=dokter]').val(dokter ? dokter.nm_dokter : '-');
-                formPasienCatatanEdukasi.find('input[name=lama]').val(`${hitungLamaHari(response.tgl_registrasi)} Hari`);
+                formPasienCatatanEdukasi.find('input[name=lama]').val(
+                    `${hitungLamaHari(response.tgl_registrasi)} Hari`);
 
                 $('#rm20_ruang').val(bangsal);
-                formCatatanEdukasiPasien.find('input[name=nama_penerima]').val(response.p_jawab || response.pasien.nm_pasien);
+                formCatatanEdukasiPasien.find('input[name=nama_penerima]').val(response.p_jawab || response.pasien
+                    .nm_pasien);
 
                 loadAsesmenRm20(no_rawat);
                 renderCatatanEdukasiPasien(no_rawat);
@@ -1537,7 +1788,9 @@
             }
 
             if (!filtered || !filtered.length) {
-                tableCatatanEdukasiPasien.find('tbody').html(`<tr><td colspan="11" class="text-center text-muted py-3">Belum ada data catatan edukasi pasien</td></tr>`);
+                tableCatatanEdukasiPasien.find('tbody').html(
+                    `<tr><td colspan="11" class="text-center text-muted py-3">Belum ada data catatan edukasi pasien</td></tr>`
+                    );
                 return;
             }
 
@@ -1549,7 +1802,8 @@
                     if (!ttdUrl.startsWith('data:image') && !ttdUrl.startsWith('http')) {
                         ttdUrl = '{{ asset('storage') }}/' + ttdUrl.replace(/^\/+/, '');
                     }
-                    ttdHtml = `<img src="${ttdUrl}" height="28" style="max-width: 60px;" alt="TTD" /><br><span style="font-size: 9px;">${item.nama_penerima || ''}</span>`;
+                    ttdHtml =
+                        `<img src="${ttdUrl}" height="28" style="max-width: 60px;" alt="TTD" /><br><span style="font-size: 9px;">${item.nama_penerima || ''}</span>`;
                 }
 
                 let materiClean = (item.materi || '').replace(/\n/g, '<br>');
@@ -1716,7 +1970,9 @@
                 return;
             }
             if (tipe === 'bundle' && (!hasDataRm20 && !hasDataRm23 && !hasDataRm24)) {
-                Swal.fire('Informasi', 'Belum ada satupun data edukasi (RM 20, RM 23, atau RM 24) yang tersimpan untuk dicetak bundling.', 'warning');
+                Swal.fire('Informasi',
+                    'Belum ada satupun data edukasi (RM 20, RM 23, atau RM 24) yang tersimpan untuk dicetak bundling.',
+                    'warning');
                 return;
             }
 
@@ -1732,7 +1988,8 @@
 
         $('#modalCatatanEdukasiPasien').on('shown.bs.modal', function() {
             if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
-                var tooltipTriggerList = [].slice.call(document.querySelectorAll('#modalCatatanEdukasiPasien [data-bs-toggle="tooltip"]'));
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                    '#modalCatatanEdukasiPasien [data-bs-toggle="tooltip"]'));
                 tooltipTriggerList.map(function(tooltipTriggerEl) {
                     return bootstrap.Tooltip.getOrCreateInstance(tooltipTriggerEl);
                 });

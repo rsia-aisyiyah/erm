@@ -269,7 +269,8 @@
 @endpush
 
 {{-- MODAL UTAMA MONITORING TRANSFUSI DARAH (RM.60) --}}
-<div class="modal fade" id="modalMonitoringTransfusiDarah" tabindex="-1" aria-labelledby="modalMonitoringTransfusiLabel" aria-hidden="true">
+<div class="modal fade" id="modalMonitoringTransfusiDarah" tabindex="-1" aria-labelledby="modalMonitoringTransfusiLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content">
             <!-- Modal Header -->
@@ -282,7 +283,8 @@
                         Pencatatan pemberian kantong darah dan pemantauan klinis berkala
                     </small>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
 
             <!-- Modal Body -->
@@ -297,7 +299,8 @@
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                     <span class="transfusi-patient-title" id="info_transfusi_nm_pasien">-</span>
-                                    <span class="badge border py-1 px-2" id="info_transfusi_badge_jk" style="font-size: 11px; display: none;"></span>
+                                    <span class="badge border py-1 px-2" id="info_transfusi_badge_jk"
+                                        style="font-size: 11px; display: none;"></span>
                                 </div>
                                 <div class="text-muted small mt-0.5">
                                     No. Rawat: <strong class="text-dark" id="info_transfusi_no_rawat">-</strong>
@@ -308,9 +311,11 @@
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge bg-danger text-white py-1.5 px-2" style="font-size: 11px;">
-                                <i class="bi bi-droplet-fill me-1"></i> Gol. Darah: <span id="info_transfusi_gol_darah">-</span>
+                                <i class="bi bi-droplet-fill me-1"></i> Gol. Darah: <span
+                                    id="info_transfusi_gol_darah">-</span>
                             </span>
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle py-1.5 px-2" style="font-size: 11px;">
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle py-1.5 px-2"
+                                style="font-size: 11px;">
                                 <i class="bi bi-shield-plus me-1"></i> Form RM.60
                             </span>
                         </div>
@@ -319,19 +324,23 @@
                     <!-- Grid Informasi Detail Pasien Sesuai Request -->
                     <div class="transfusi-info-grid">
                         <div class="transfusi-info-item">
-                            <span class="transfusi-info-label"><i class="bi bi-gender-ambiguous text-danger"></i> Jenis Kelamin</span>
+                            <span class="transfusi-info-label"><i class="bi bi-gender-ambiguous text-danger"></i> Jenis
+                                Kelamin</span>
                             <span class="transfusi-info-val" id="info_transfusi_jk">-</span>
                         </div>
                         <div class="transfusi-info-item">
-                            <span class="transfusi-info-label"><i class="bi bi-calendar-heart text-danger"></i> Tanggal Lahir</span>
+                            <span class="transfusi-info-label"><i class="bi bi-calendar-heart text-danger"></i> Tanggal
+                                Lahir</span>
                             <span class="transfusi-info-val" id="info_transfusi_tgl_lahir">-</span>
                         </div>
                         <div class="transfusi-info-item">
-                            <span class="transfusi-info-label"><i class="bi bi-hourglass-split text-danger"></i> Usia Saat Dirawat</span>
+                            <span class="transfusi-info-label"><i class="bi bi-hourglass-split text-danger"></i> Usia
+                                Saat Dirawat</span>
                             <span class="transfusi-info-val" id="info_transfusi_usia_rawat">-</span>
                         </div>
                         <div class="transfusi-info-item">
-                            <span class="transfusi-info-label"><i class="bi bi-person-badge text-danger"></i> Dokter DPJP</span>
+                            <span class="transfusi-info-label"><i class="bi bi-person-badge text-danger"></i> Dokter
+                                DPJP</span>
                             <span class="transfusi-info-val text-primary" id="info_transfusi_dpjp">-</span>
                         </div>
                         <div class="transfusi-info-item" style="grid-column: span 2;">
@@ -339,7 +348,8 @@
                             <span class="transfusi-info-val" id="info_transfusi_alamat">-</span>
                         </div>
                         <div class="transfusi-info-item" style="grid-column: span 2;">
-                            <span class="transfusi-info-label"><i class="bi bi-clipboard2-pulse text-danger"></i> Diagnosis Awal</span>
+                            <span class="transfusi-info-label"><i class="bi bi-clipboard2-pulse text-danger"></i>
+                                Diagnosis Awal</span>
                             <span class="transfusi-info-val text-dark" id="info_transfusi_diagnosa_awal">-</span>
                         </div>
                     </div>
@@ -357,18 +367,23 @@
                         <span class="badge bg-secondary rounded-pill" id="badge_total_kantong">0 Kantong</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="cetakPdfTransfusi()" title="Cetak Lembar Monitoring Transfusi Darah (RM.60) ke PDF">
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="cetakPdfTransfusi()"
+                            title="Cetak Lembar Monitoring Transfusi Darah (RM.60) ke PDF">
                             <i class="bi bi-printer me-1"></i> Cetak PDF
                         </button>
                         @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="lihatAuditLogTransfusi()" title="Lihat Rekam Jejak / Log Perubahan Transfusi Pasien Ini">
-                            <i class="bi bi-clock-history me-1"></i> Log Perubahan
-                        </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                                onclick="lihatAuditLogTransfusi()"
+                                title="Lihat Rekam Jejak / Log Perubahan Transfusi Pasien Ini">
+                                <i class="bi bi-clock-history me-1"></i> Log Perubahan
+                            </button>
                         @endif
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadRiwayatTransfusi($('#info_transfusi_no_rawat').text())">
+                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                            onclick="loadRiwayatTransfusi($('#info_transfusi_no_rawat').text())">
                             <i class="bi bi-arrow-clockwise me-1"></i> Refresh
                         </button>
-                        <button type="button" class="btn btn-primary btn-sm fw-bold px-3 shadow-sm" onclick="bukaModalFormKantong()">
+                        <button type="button" class="btn btn-primary btn-sm fw-bold px-3 shadow-sm"
+                            onclick="bukaModalFormKantong()">
                             <i class="bi bi-plus-circle me-1"></i> Tambah Kantong Darah Baru
                         </button>
                     </div>
@@ -386,7 +401,9 @@
             <!-- Modal Footer -->
             <div class="modal-footer justify-content-between py-2 px-3 bg-white border-top">
                 <div class="small text-muted">
-                    <i class="bi bi-person-check text-primary me-1"></i>Petugas login: <strong class="text-dark">{{ session()->get('pegawai')->nama ?? '-' }}</strong> ({{ session()->get('pegawai')->nik ?? '-' }})
+                    <i class="bi bi-person-check text-primary me-1"></i>Petugas login: <strong
+                        class="text-dark">{{ session()->get('pegawai')->nama ?? '-' }}</strong>
+                    ({{ session()->get('pegawai')->nik ?? '-' }})
                 </div>
                 <div>
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
@@ -397,14 +414,16 @@
 </div>
 
 {{-- MODAL FORM KANTONG DARAH (MASTER) --}}
-<div class="modal fade" id="modalFormKantongTransfusi" data-bs-focus="false" tabindex="-1" aria-labelledby="modalFormKantongTransfusiLabel" aria-hidden="true">
+<div class="modal fade" id="modalFormKantongTransfusi" data-bs-focus="false" tabindex="-1"
+    aria-labelledby="modalFormKantongTransfusiLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow">
             <div class="modal-header bg-danger text-white py-2 px-3">
                 <h5 class="modal-title fs-6 fw-bold" id="modalFormKantongTransfusiLabel">
                     <i class="bi bi-droplet-fill me-1"></i> Registrasi Kantong Darah (Transfusi)
                 </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
             <div class="modal-body p-3">
                 <form id="formKantongTransfusi" autocomplete="off">
@@ -413,15 +432,21 @@
 
                     <div class="row g-2">
                         <div class="col-md-3 col-6">
-                            <label class="form-label small fw-bold mb-1">Transfusi Ke- <span class="text-danger">*</span></label>
-                            <input type="number" min="1" name="transfusi_ke" id="kantong_transfusi_ke" class="form-control form-control-sm  fw-bold" value="1" required>
+                            <label class="form-label small fw-bold mb-1">Transfusi Ke- <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" min="1" name="transfusi_ke" id="kantong_transfusi_ke"
+                                class="form-control form-control-sm  fw-bold" value="1" required>
                         </div>
                         <div class="col-md-5 col-6">
-                            <label class="form-label small fw-bold mb-1">Nomor Kantong Darah <span class="text-danger">*</span></label>
-                            <input type="text" name="no_kantong" id="kantong_no_kantong" class="form-control form-control-sm  fw-bold" placeholder="Nomor barcode / kantong" required>
+                            <label class="form-label small fw-bold mb-1">Nomor Kantong Darah <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="no_kantong" id="kantong_no_kantong"
+                                class="form-control form-control-sm  fw-bold" placeholder="Nomor barcode / kantong"
+                                required>
                         </div>
                         <div class="col-md-4 col-12">
-                            <label class="form-label small fw-bold mb-1">Status Transfusi <span class="text-danger">*</span></label>
+                            <label class="form-label small fw-bold mb-1">Status Transfusi <span
+                                    class="text-danger">*</span></label>
                             <select name="status" id="kantong_status" class="form-select form-select-sm" required>
                                 <option value="Berjalan">Berjalan (Sedang Transfusi)</option>
                                 <option value="Selesai">Selesai</option>
@@ -430,8 +455,10 @@
                         </div>
 
                         <div class="col-md-6 col-12">
-                            <label class="form-label small fw-bold mb-1">Jenis Darah / Komponen <span class="text-danger">*</span></label>
-                            <input list="list_jenis_darah_master" name="jenis_darah" id="kantong_jenis_darah" class="form-control form-control-sm" placeholder="Contoh: PRC / WB / TC" required>
+                            <label class="form-label small fw-bold mb-1">Jenis Darah / Komponen <span
+                                    class="text-danger">*</span></label>
+                            <input list="list_jenis_darah_master" name="jenis_darah" id="kantong_jenis_darah"
+                                class="form-control form-control-sm" placeholder="Contoh: PRC / WB / TC" required>
                             <datalist id="list_jenis_darah_master">
                                 <option value="PRC (Packed Red Cells)">
                                 <option value="WB (Whole Blood)">
@@ -442,18 +469,22 @@
                             </datalist>
                         </div>
                         <div class="col-md-3 col-6">
-                            <label class="form-label small fw-bold mb-1">Golongan Darah <span class="text-danger">*</span></label>
-                            <select name="golongan_darah" id="kantong_golongan_darah" class="form-select form-select-sm" required>
+                            <label class="form-label small fw-bold mb-1">Golongan Darah <span
+                                    class="text-danger">*</span></label>
+                            <select name="golongan_darah" id="kantong_golongan_darah"
+                                class="form-select form-select-sm" required>
                                 <option value="-">-</option>
                                 <option value="A">A</option>
                                 <option value="B">B</option>
                                 <option value="AB">AB</option>
                                 <option value="O">O</option>
                             </select>
-                            <small class="text-muted d-block mt-0.5" id="info_gol_darah_status_pasien" style="font-size: 10px;"></small>
+                            <small class="text-muted d-block mt-0.5" id="info_gol_darah_status_pasien"
+                                style="font-size: 10px;"></small>
                         </div>
                         <div class="col-md-3 col-6">
-                            <label class="form-label small fw-bold mb-1">Rhesus <span class="text-danger">*</span></label>
+                            <label class="form-label small fw-bold mb-1">Rhesus <span
+                                    class="text-danger">*</span></label>
                             <select name="rhesus" id="kantong_rhesus" class="form-select form-select-sm" required>
                                 <option value="+">Positif (+)</option>
                                 <option value="-">Negatif (-)</option>
@@ -463,24 +494,31 @@
 
                         <div class="col-md-4 col-12">
                             <label class="form-label small mb-1">Tgl. Kadaluarsa Darah</label>
-                            <input type="date" name="tgl_kadaluarsa" id="kantong_tgl_kadaluarsa" class="form-control form-control-sm">
+                            <input type="date" name="tgl_kadaluarsa" id="kantong_tgl_kadaluarsa"
+                                class="form-control form-control-sm">
                         </div>
                         <div class="col-md-4 col-12">
                             <label class="form-label small mb-1">Waktu Penyerahan BDRS/UTD</label>
-                            <input type="datetime-local" name="waktu_penyerahan" id="kantong_waktu_penyerahan" class="form-control form-control-sm" placeholder="DD-MM-YYYY HH:mm">
+                            <input type="datetime-local" name="waktu_penyerahan" id="kantong_waktu_penyerahan"
+                                class="form-control form-control-sm" placeholder="DD-MM-YYYY HH:mm">
                         </div>
                         <div class="col-md-4 col-12">
                             <label class="form-label small mb-1">Nama Penerima Darah</label>
-                            <select name="penerima_darah" id="kantong_penerima_darah" class="select2 w-100" data-dropdown-parent="#modalFormKantongTransfusi"></select>
+                            <select name="penerima_darah" id="kantong_penerima_darah" class="select2 w-100"
+                                data-dropdown-parent="#modalFormKantongTransfusi"></select>
                         </div>
 
                         <div class="col-md-6 col-12">
                             <label class="form-label small fw-bold mb-1 text-danger">
-                                <i class="bi bi-clock me-1"></i> Waktu Mulai Transfusi Digantung <span class="text-danger">*</span>
+                                <i class="bi bi-clock me-1"></i> Waktu Mulai Transfusi Digantung <span
+                                    class="text-danger">*</span>
                             </label>
                             <div class="input-group input-group-sm">
-                                <input type="text" name="waktu_transfusi" id="kantong_waktu_transfusi" class="form-control form-control-sm  fw-bold" placeholder="DD-MM-YYYY HH:mm" required>
-                                <button class="btn btn-outline-danger" type="button" onclick="setWaktuMulaiKantongSekarang()">
+                                <input type="text" name="waktu_transfusi" id="kantong_waktu_transfusi"
+                                    class="form-control form-control-sm  fw-bold" placeholder="DD-MM-YYYY HH:mm"
+                                    required>
+                                <button class="btn btn-outline-danger" type="button"
+                                    onclick="setWaktuMulaiKantongSekarang()">
                                     <i class="bi bi-arrow-clockwise"></i> Sekarang
                                 </button>
                             </div>
@@ -489,16 +527,21 @@
                         <div class="col-12 mt-2">
                             <div class="p-2.5 rounded bg-light border p-3">
                                 <div class="fw-bold small text-secondary mb-2">
-                                    <i class="bi bi-people-fill text-primary me-1"></i> Verifikasi Double Check Saat Gantung Kantong Darah:
+                                    <i class="bi bi-people-fill text-primary me-1"></i> Verifikasi Double Check Saat
+                                    Gantung Kantong Darah:
                                 </div>
                                 <div class="row g-2">
                                     <div class="col-md-6 col-12">
-                                        <label class="form-label small mb-1">Perawat Pelaksana 1 <span class="text-danger">*</span></label>
-                                        <select name="petugas_1" id="kantong_petugas_1" class="select2 w-100" data-dropdown-parent="#modalFormKantongTransfusi"></select>
+                                        <label class="form-label small mb-1">Perawat Pelaksana 1 <span
+                                                class="text-danger">*</span></label>
+                                        <select name="petugas_1" id="kantong_petugas_1" class="select2 w-100"
+                                            data-dropdown-parent="#modalFormKantongTransfusi"></select>
                                     </div>
                                     <div class="col-md-6 col-12">
-                                        <label class="form-label small mb-1">Perawat Double Check 2 <span class="text-danger">*</span></label>
-                                        <select name="petugas_2" id="kantong_petugas_2" class="select2 w-100" data-dropdown-parent="#modalFormKantongTransfusi"></select>
+                                        <label class="form-label small mb-1">Perawat Double Check 2 <span
+                                                class="text-danger">*</span></label>
+                                        <select name="petugas_2" id="kantong_petugas_2" class="select2 w-100"
+                                            data-dropdown-parent="#modalFormKantongTransfusi"></select>
                                     </div>
                                 </div>
                             </div>
@@ -506,15 +549,19 @@
 
                         <!-- Status Validasi / Konfirmasi Dokter DPJP (Read-Only, dilakukan oleh DPJP via Notifikasi) -->
                         <div class="col-12 mt-2">
-                            <div class="rounded bg-primary bg-opacity-10 border border-primary border-opacity-25 p-2.5" id="box_status_konfirmasi_dpjp_form">
+                            <div class="rounded bg-primary bg-opacity-10 border border-primary border-opacity-25 p-2.5"
+                                id="box_status_konfirmasi_dpjp_form">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="fw-bold small text-primary">
                                         <i class="bi bi-shield-check me-1"></i> Status Validasi Dokter DPJP
                                     </div>
-                                    <span class="badge bg-warning text-dark" id="badge_status_dpjp_form">Menunggu Konfirmasi DPJP</span>
+                                    <span class="badge bg-warning text-dark" id="badge_status_dpjp_form">Menunggu
+                                        Konfirmasi DPJP</span>
                                 </div>
-                                <div class="small text-muted mt-1" id="ket_status_dpjp_form" style="font-size: 11px;">
-                                    Setelah kantong disimpan, notifikasi otomatis akan dikirim ke akun Dokter DPJP pasien untuk melakukan konfirmasi &amp; validasi elektronik.
+                                <div class="small text-muted mt-1" id="ket_status_dpjp_form"
+                                    style="font-size: 11px;">
+                                    Setelah kantong disimpan, notifikasi otomatis akan dikirim ke akun Dokter DPJP
+                                    pasien untuk melakukan konfirmasi &amp; validasi elektronik.
                                 </div>
                             </div>
                         </div>
@@ -522,12 +569,14 @@
                 </form>
             </div>
             <div class="modal-footer py-2 px-3 bg-light justify-content-between">
-                <button type="button" class="btn btn-outline-danger btn-sm" id="btnHapusKantongForm" onclick="hapusKantongDariForm()" style="display:none;">
+                <button type="button" class="btn btn-outline-danger btn-sm" id="btnHapusKantongForm"
+                    onclick="hapusKantongDariForm()" style="display:none;">
                     <i class="bi bi-trash me-1"></i> Hapus Kantong Ini
                 </button>
                 <div class="d-flex align-items-center gap-2 ms-auto">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="button" class="btn btn-primary btn-sm fw-bold px-3" onclick="simpanKantongTransfusi()">
+                    <button type="button" class="btn btn-primary btn-sm fw-bold px-3"
+                        onclick="simpanKantongTransfusi()">
                         <i class="bi bi-save me-1"></i> Simpan Kantong
                     </button>
                 </div>
@@ -537,7 +586,8 @@
 </div>
 
 {{-- MODAL FORM OBSERVASI BERKALA (DETAIL) --}}
-<div class="modal fade" id="modalFormObservasiTransfusi" data-bs-focus="false" tabindex="-1" aria-labelledby="modalFormObservasiTransfusiLabel" aria-hidden="true">
+<div class="modal fade" id="modalFormObservasiTransfusi" data-bs-focus="false" tabindex="-1"
+    aria-labelledby="modalFormObservasiTransfusiLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow">
             <div class="modal-header bg-dark text-white py-2 px-3">
@@ -547,7 +597,8 @@
                     </h5>
                     <small class="text-white-50" id="obs_header_kantong_info">Kantong: -</small>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
             <div class="modal-body p-3">
                 <form id="formObservasiTransfusi" autocomplete="off">
@@ -558,18 +609,24 @@
                     <div class="row g-2 mb-3">
                         <div class="col-md-5 col-12">
                             <label class="form-label small fw-bold mb-1 text-danger">
-                                <i class="bi bi-calendar-event me-1"></i> Tanggal & Jam Monitoring <span class="text-danger">*</span>
+                                <i class="bi bi-calendar-event me-1"></i> Tanggal & Jam Monitoring <span
+                                    class="text-danger">*</span>
                             </label>
                             <div class="input-group input-group-sm">
-                                <input type="text" name="tgl_monitoring" id="obs_tgl_monitoring" class="form-control form-control-sm  fw-bold" placeholder="DD-MM-YYYY HH:mm:ss" required>
-                                <button class="btn btn-outline-danger" type="button" onclick="setWaktuObservasiSekarang()">
+                                <input type="text" name="tgl_monitoring" id="obs_tgl_monitoring"
+                                    class="form-control form-control-sm  fw-bold" placeholder="DD-MM-YYYY HH:mm:ss"
+                                    required>
+                                <button class="btn btn-outline-danger" type="button"
+                                    onclick="setWaktuObservasiSekarang()">
                                     <i class="bi bi-arrow-clockwise"></i> Sekarang
                                 </button>
                             </div>
                         </div>
                         <div class="col-md-4 col-12">
-                            <label class="form-label small fw-bold mb-1">Periode / Waktu Observasi <span class="text-danger">*</span></label>
-                            <select name="waktu_observasi" id="obs_waktu_observasi" class="form-select form-select-sm fw-bold" required>
+                            <label class="form-label small fw-bold mb-1">Periode / Waktu Observasi <span
+                                    class="text-danger">*</span></label>
+                            <select name="waktu_observasi" id="obs_waktu_observasi"
+                                class="form-select form-select-sm fw-bold" required>
                                 <option value="Sebelum Transfusi">Sebelum Transfusi (Baseline)</option>
                                 <option value="15-30 Menit Transfusi">15 - 30 Menit Transfusi (Kritis)</option>
                                 <option value="2 Jam Transfusi">2 Jam Transfusi</option>
@@ -593,51 +650,58 @@
                     <div class="p-2.5 rounded-3 bg-light border mb-3">
                         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2 p-2">
                             <div class="fw-bold small text-secondary">
-                                <i class="bi bi-heart-pulse-fill text-danger me-1"></i> Tanda-Tanda Vital & Pengukuran Cairan:
+                                <i class="bi bi-heart-pulse-fill text-danger me-1"></i> Tanda-Tanda Vital & Pengukuran
+                                Cairan:
                             </div>
-                            <button type="button" class="btn btn-outline-primary btn-sm py-0.5 px-2" onclick="bukaModalPilihTtvTransfusi()" style="font-size: 11px;">
+                            {{-- <button type="button" class="btn btn-outline-primary btn-sm py-0.5 px-2" onclick="bukaModalPilihTtvTransfusi()" style="font-size: 11px;">
                                 <i class="bi bi-search me-1"></i> Tarik TTV dari CPPT
-                            </button>
+                            </button> --}}
                         </div>
                         <div class="row g-2 p-2">
                             <div class="col-md-2 col-6">
                                 <label class="form-label small mb-1">Suhu (°C)</label>
                                 <div class="input-group input-group-sm">
-                                    <input type="number" step="0.1" name="suhu" id="obs_suhu" class="form-control form-control-sm" placeholder="36.5">
+                                    <input type="number" step="0.1" name="suhu" id="obs_suhu"
+                                        class="form-control form-control-sm" placeholder="36.5">
                                     <span class="input-group-text">°C</span>
                                 </div>
                             </div>
                             <div class="col-md-2 col-6">
                                 <label class="form-label small mb-1">Nadi (x/mnt)</label>
                                 <div class="input-group input-group-sm">
-                                    <input type="text" name="nadi" id="obs_nadi" class="form-control form-control-sm" placeholder="80">
+                                    <input type="text" name="nadi" id="obs_nadi"
+                                        class="form-control form-control-sm" placeholder="80">
                                     <span class="input-group-text">x/m</span>
                                 </div>
                             </div>
                             <div class="col-md-2 col-6">
                                 <label class="form-label small mb-1">Tekanan Darah</label>
                                 <div class="input-group input-group-sm">
-                                    <input type="text" name="tensi" id="obs_tensi" class="form-control form-control-sm" placeholder="120/80">
+                                    <input type="text" name="tensi" id="obs_tensi"
+                                        class="form-control form-control-sm" placeholder="120/80">
                                     <span class="input-group-text">mmHg</span>
                                 </div>
                             </div>
                             <div class="col-md-2 col-6">
                                 <label class="form-label small mb-1">Respirasi (x/mnt)</label>
                                 <div class="input-group input-group-sm">
-                                    <input type="text" name="respirasi" id="obs_respirasi" class="form-control form-control-sm" placeholder="20">
+                                    <input type="text" name="respirasi" id="obs_respirasi"
+                                        class="form-control form-control-sm" placeholder="20">
                                     <span class="input-group-text">x/m</span>
                                 </div>
                             </div>
                             <div class="col-md-2 col-6">
                                 <label class="form-label small mb-1">Volume Urin</label>
                                 <div class="input-group input-group-sm">
-                                    <input type="text" name="volume_urin" id="obs_volume_urin" class="form-control form-control-sm" placeholder="100">
+                                    <input type="text" name="volume_urin" id="obs_volume_urin"
+                                        class="form-control form-control-sm" placeholder="100">
                                     <span class="input-group-text">ml</span>
                                 </div>
                             </div>
                             <div class="col-md-2 col-6">
                                 <label class="form-label small mb-1">Warna Urin</label>
-                                <input type="text" name="warna_urin" id="obs_warna_urin" class="form-control form-control-sm" placeholder="Kuning jernih">
+                                <input type="text" name="warna_urin" id="obs_warna_urin"
+                                    class="form-control form-control-sm" placeholder="Kuning jernih">
                             </div>
                         </div>
                     </div>
@@ -645,44 +709,52 @@
                     <!-- Gejala & Tanda Reaksi Transfusi -->
                     <div class="transfusi-section-card mb-3">
                         <div class="transfusi-section-header">
-                            <span><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Gejala & Tanda Reaksi Transfusi yang Ditemukan (*)</span>
-                            <span class="text-danger small fw-normal"><strong class="text-danger">(**)</strong> Hubungi DPJP Segera</span>
+                            <span><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Gejala & Tanda
+                                Reaksi Transfusi yang Ditemukan (*)</span>
+                            <span class="text-danger small fw-normal"><strong class="text-danger">(**)</strong>
+                                Hubungi DPJP Segera</span>
                         </div>
                         <div class="transfusi-section-body">
                             <div class="row g-2">
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card w-100">
-                                        <input type="checkbox" name="reaksi_urtikaria" id="obs_reaksi_urtikaria" value="1">
+                                        <input type="checkbox" name="reaksi_urtikaria" id="obs_reaksi_urtikaria"
+                                            value="1">
                                         <span class="small">Urtikaria / Biduran</span>
                                     </label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card w-100">
-                                        <input type="checkbox" name="reaksi_demam" id="obs_reaksi_demam" value="1">
+                                        <input type="checkbox" name="reaksi_demam" id="obs_reaksi_demam"
+                                            value="1">
                                         <span class="small">Demam / Menggigil</span>
                                     </label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card w-100">
-                                        <input type="checkbox" name="reaksi_gatal" id="obs_reaksi_gatal" value="1">
+                                        <input type="checkbox" name="reaksi_gatal" id="obs_reaksi_gatal"
+                                            value="1">
                                         <span class="small">Gatal-gatal (Pruritus)</span>
                                     </label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card w-100">
-                                        <input type="checkbox" name="reaksi_takikardi" id="obs_reaksi_takikardi" value="1">
+                                        <input type="checkbox" name="reaksi_takikardi" id="obs_reaksi_takikardi"
+                                            value="1">
                                         <span class="small">Takikardi (Nadi Cepat)</span>
                                     </label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card w-100">
-                                        <input type="checkbox" name="reaksi_nyeri_dada" id="obs_reaksi_nyeri_dada" value="1">
+                                        <input type="checkbox" name="reaksi_nyeri_dada" id="obs_reaksi_nyeri_dada"
+                                            value="1">
                                         <span class="small">Nyeri Dada</span>
                                     </label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card w-100">
-                                        <input type="checkbox" name="reaksi_nyeri_kepala" id="obs_reaksi_nyeri_kepala" value="1">
+                                        <input type="checkbox" name="reaksi_nyeri_kepala"
+                                            id="obs_reaksi_nyeri_kepala" value="1">
                                         <span class="small">Nyeri Kepala / Pusing</span>
                                     </label>
                                 </div>
@@ -690,30 +762,35 @@
                                 <!-- Reaksi Berat (**) -->
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card danger-alert w-100">
-                                        <input type="checkbox" name="reaksi_syok" id="obs_reaksi_syok" value="1">
+                                        <input type="checkbox" name="reaksi_syok" id="obs_reaksi_syok"
+                                            value="1">
                                         <span class="small fw-bold text-danger">Syok (**)</span>
                                     </label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card danger-alert w-100">
-                                        <input type="checkbox" name="reaksi_sesak_napas" id="obs_reaksi_sesak_napas" value="1">
+                                        <input type="checkbox" name="reaksi_sesak_napas" id="obs_reaksi_sesak_napas"
+                                            value="1">
                                         <span class="small fw-bold text-danger">Sesak Napas (**)</span>
                                     </label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <label class="reaksi-check-card danger-alert w-100">
-                                        <input type="checkbox" name="reaksi_hematuria" id="obs_reaksi_hematuria" value="1">
+                                        <input type="checkbox" name="reaksi_hematuria" id="obs_reaksi_hematuria"
+                                            value="1">
                                         <span class="small fw-bold text-danger">Hematuria / Urine Merah (**)</span>
                                     </label>
                                 </div>
 
                                 <div class="col-md-6 mt-2">
                                     <label class="form-label small mb-1">Gejala Reaksi Lainnya</label>
-                                    <textarea name="gejala_lain" id="obs_gejala_lain" rows="2" class="form-control form-control-sm" placeholder="Tuliskan tanda atau keluhan lain jika ada..."></textarea>
+                                    <textarea name="gejala_lain" id="obs_gejala_lain" rows="2" class="form-control form-control-sm"
+                                        placeholder="Tuliskan tanda atau keluhan lain jika ada..."></textarea>
                                 </div>
                                 <div class="col-md-6 mt-2">
                                     <label class="form-label small mb-1">Keterangan Evaluasi / Instruksi Dokter</label>
-                                    <textarea name="keterangan_evaluasi" id="obs_keterangan_evaluasi" rows="2" class="form-control form-control-sm" placeholder="Instruksi penanganan dokter bila ditemukan reaksi..."></textarea>
+                                    <textarea name="keterangan_evaluasi" id="obs_keterangan_evaluasi" rows="2"
+                                        class="form-control form-control-sm" placeholder="Instruksi penanganan dokter bila ditemukan reaksi..."></textarea>
                                 </div>
                             </div>
                         </div>
@@ -723,16 +800,20 @@
                     <div class="row g-2 mb-3">
                         <div class="col-md-6 col-12">
                             <label class="form-label small fw-bold mb-1">Petugas / Perawat Pelaksana Observasi</label>
-                            <select name="nip_petugas" id="obs_nip_petugas" class="select2 w-100" data-dropdown-parent="#modalFormObservasiTransfusi"></select>
+                            <select name="nip_petugas" id="obs_nip_petugas" class="select2 w-100"
+                                data-dropdown-parent="#modalFormObservasiTransfusi"></select>
                         </div>
                         <div class="col-md-6 col-12">
                             <label class="form-label small fw-bold mb-1">Pelaporan ke Dokter DPJP</label>
                             <div class="input-group input-group-sm">
                                 <div class="input-group-text">
-                                    <input class="form-check-input mt-0" type="checkbox" name="lapor_dokter" id="obs_lapor_dokter" value="Sudah" onchange="toggleLaporDokterObs(this.checked)">
+                                    <input class="form-check-input mt-0" type="checkbox" name="lapor_dokter"
+                                        id="obs_lapor_dokter" value="Sudah"
+                                        onchange="toggleLaporDokterObs(this.checked)">
                                 </div>
                                 <span class="input-group-text bg-light text-dark small">Telah Lapor DPJP</span>
-                                <input type="datetime-local" name="waktu_lapor" id="obs_waktu_lapor" class="form-control " placeholder="dd-mm-yyyy hh:ii">
+                                <input type="datetime-local" name="waktu_lapor" id="obs_waktu_lapor"
+                                    class="form-control " placeholder="dd-mm-yyyy hh:ii">
                             </div>
                         </div>
                     </div>
@@ -740,24 +821,29 @@
                     <!-- Switch Sinkron CPPT -->
                     <div class="p-2.5 rounded-3 bg-light border">
                         <div class="form-check form-switch mb-0">
-                            <input class="form-check-input" type="checkbox" name="sinkron_cppt" id="obs_sinkron_cppt" value="1" checked>
+                            <input class="form-check-input" type="checkbox" name="sinkron_cppt"
+                                id="obs_sinkron_cppt" value="1" checked>
                             <label class="form-check-label small fw-bold text-dark" for="obs_sinkron_cppt">
-                                <i class="bi bi-journal-medical text-primary me-1"></i> Salin dan sinkronkan hasil observasi ini ke CPPT Ranap (SOAP)
+                                <i class="bi bi-journal-medical text-primary me-1"></i> Salin dan sinkronkan hasil
+                                observasi ini ke CPPT Ranap (SOAP)
                             </label>
                             <div class="text-muted small" style="font-size: 11px;">
-                                Menyimpan ringkasan S-O-A-P monitoring transfusi ke lembar CPPT agar terbaca langsung oleh Dokter DPJP.
+                                Menyimpan ringkasan S-O-A-P monitoring transfusi ke lembar CPPT agar terbaca langsung
+                                oleh Dokter DPJP.
                             </div>
                         </div>
                     </div>
                 </form>
             </div>
             <div class="modal-footer py-2 px-3 bg-light justify-content-between">
-                <button type="button" class="btn btn-outline-danger btn-sm" id="btnHapusObsForm" onclick="hapusObservasiDariForm()" style="display:none;">
+                <button type="button" class="btn btn-outline-danger btn-sm" id="btnHapusObsForm"
+                    onclick="hapusObservasiDariForm()" style="display:none;">
                     <i class="bi bi-trash me-1"></i> Hapus Observasi Ini
                 </button>
                 <div class="d-flex align-items-center gap-2 ms-auto">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="button" class="btn btn-primary btn-sm fw-bold px-3" onclick="simpanObservasiTransfusi()">
+                    <button type="button" class="btn btn-primary btn-sm fw-bold px-3"
+                        onclick="simpanObservasiTransfusi()">
                         <i class="bi bi-save me-1"></i> Simpan Observasi
                     </button>
                 </div>
@@ -767,7 +853,8 @@
 </div>
 
 {{-- MODAL PILIH TTV DARI CPPT RANAP --}}
-<div class="modal fade" id="modalPilihTtvTransfusi" data-bs-focus="false" tabindex="-1" aria-labelledby="modalPilihTtvTransfusiLabel" aria-hidden="true">
+<div class="modal fade" id="modalPilihTtvTransfusi" data-bs-focus="false" tabindex="-1"
+    aria-labelledby="modalPilihTtvTransfusiLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content border-0 shadow">
             <div class="modal-header bg-light py-2 px-3">
@@ -793,7 +880,8 @@
                         </thead>
                         <tbody id="tbodyPemeriksaanRanapTransfusi">
                             <tr>
-                                <td colspan="8" class="text-center text-muted py-3">Memuat data pemeriksaan CPPT...</td>
+                                <td colspan="8" class="text-center text-muted py-3">Memuat data pemeriksaan CPPT...
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -840,7 +928,9 @@
                     dataType: 'json',
                     delay: 250,
                     data: function(params) {
-                        return { q: params.term };
+                        return {
+                            q: params.term
+                        };
                     },
                     processResults: function(data) {
                         return {
@@ -882,7 +972,11 @@
             $('#info_transfusi_gol_darah').text('-');
 
             getRegPeriksa(no_rawat).done((response) => {
-                const { pasien, tgl_registrasi, dokter } = response;
+                const {
+                    pasien,
+                    tgl_registrasi,
+                    dokter
+                } = response;
 
                 let umurObj = (pasien && pasien.tgl_lahir) ? hitungUmurDaftar(pasien.tgl_lahir, tgl_registrasi) : {
                     tahun: 0,
@@ -931,7 +1025,8 @@
 
                 let tglLahirFormatted = '-';
                 if (pasien?.tgl_lahir) {
-                    tglLahirFormatted = (typeof formatTanggal === 'function') ? formatTanggal(pasien.tgl_lahir) : (typeof splitTanggal === 'function' ? splitTanggal(pasien.tgl_lahir) : pasien.tgl_lahir);
+                    tglLahirFormatted = (typeof formatTanggal === 'function') ? formatTanggal(pasien.tgl_lahir) : (
+                        typeof splitTanggal === 'function' ? splitTanggal(pasien.tgl_lahir) : pasien.tgl_lahir);
                 }
                 $('#info_transfusi_tgl_lahir').text(tglLahirFormatted);
                 $('#info_transfusi_usia_rawat').text(umurText);
@@ -973,7 +1068,9 @@
             $.ajax({
                 url: "{{ route('transfusi-darah.get') }}",
                 type: 'GET',
-                data: { no_rawat: no_rawat },
+                data: {
+                    no_rawat: no_rawat
+                },
                 dataType: 'json',
                 success: function(data) {
                     daftarMasterTransfusi = data || [];
@@ -1133,44 +1230,57 @@
 
                 // Status kantong badge
                 let statusBadge = '<span class="badge bg-primary">Berjalan</span>';
-                if (kantong.status === 'Selesai') statusBadge = '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Selesai</span>';
-                if (kantong.status === 'Dihentikan Reaksi') statusBadge = '<span class="badge bg-danger"><i class="bi bi-exclamation-triangle me-1"></i>Dihentikan (Reaksi)</span>';
+                if (kantong.status === 'Selesai') statusBadge =
+                    '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Selesai</span>';
+                if (kantong.status === 'Dihentikan Reaksi') statusBadge =
+                    '<span class="badge bg-danger"><i class="bi bi-exclamation-triangle me-1"></i>Dihentikan (Reaksi)</span>';
 
                 // Format Waktu
-                const tglMulai = kantong.waktu_transfusi ? (typeof moment === 'function' ? moment(kantong.waktu_transfusi).format('DD-MM-YYYY HH:mm') : kantong.waktu_transfusi) : '-';
-                const tglExpired = kantong.tgl_kadaluarsa ? (typeof moment === 'function' ? moment(kantong.tgl_kadaluarsa).format('DD-MM-YYYY') : kantong.tgl_kadaluarsa) : '-';
+                const tglMulai = kantong.waktu_transfusi ? (typeof moment === 'function' ? moment(kantong
+                    .waktu_transfusi).format('DD-MM-YYYY HH:mm') : kantong.waktu_transfusi) : '-';
+                const tglExpired = kantong.tgl_kadaluarsa ? (typeof moment === 'function' ? moment(kantong
+                    .tgl_kadaluarsa).format('DD-MM-YYYY') : kantong.tgl_kadaluarsa) : '-';
                 const p1 = kantong.petugas1?.nama || kantong.petugas_1 || '-';
                 const p2 = kantong.petugas2?.nama || kantong.petugas_2 || '-';
 
                 // Render Baris Observasi
                 let obsRows = '';
                 if (details.length === 0) {
-                    obsRows = `<tr><td colspan="7" class="text-center text-muted py-3">Belum ada baris observasi untuk kantong ini. Klik tombol <strong>+ Input Observasi</strong> di kanan atas kartu.</td></tr>`;
+                    obsRows =
+                        `<tr><td colspan="7" class="text-center text-muted py-3">Belum ada baris observasi untuk kantong ini. Klik tombol <strong>+ Input Observasi</strong> di kanan atas kartu.</td></tr>`;
                 } else {
                     details.forEach(function(obs, idx) {
-                        const tglMon = obs.tgl_monitoring ? (typeof moment === 'function' ? moment(obs.tgl_monitoring).format('DD-MM-YYYY HH:mm:ss') : obs.tgl_monitoring) : '-';
-                        const tglIn = obs.created_at ? (typeof moment === 'function' ? moment(obs.created_at).format('DD-MM-YYYY HH:mm') : obs.created_at) : '-';
+                        const tglMon = obs.tgl_monitoring ? (typeof moment === 'function' ? moment(obs
+                            .tgl_monitoring).format('DD-MM-YYYY HH:mm:ss') : obs.tgl_monitoring) : '-';
+                        const tglIn = obs.created_at ? (typeof moment === 'function' ? moment(obs
+                            .created_at).format('DD-MM-YYYY HH:mm') : obs.created_at) : '-';
 
                         // Vitals
                         let vitals = [];
                         if (obs.tensi) vitals.push(`<span class="badge-vital">TD: ${obs.tensi}</span>`);
                         if (obs.nadi) vitals.push(`<span class="badge-vital">N: ${obs.nadi}x/m</span>`);
                         if (obs.suhu) vitals.push(`<span class="badge-vital">S: ${obs.suhu}°C</span>`);
-                        if (obs.respirasi) vitals.push(`<span class="badge-vital">RR: ${obs.respirasi}x/m</span>`);
-                        if (obs.volume_urin) vitals.push(`<span class="badge-vital">Urin: ${obs.volume_urin}ml</span>`);
-                        let vitalHtml = vitals.length > 0 ? vitals.join('') : '<span class="text-muted">-</span>';
+                        if (obs.respirasi) vitals.push(
+                            `<span class="badge-vital">RR: ${obs.respirasi}x/m</span>`);
+                        if (obs.volume_urin) vitals.push(
+                            `<span class="badge-vital">Urin: ${obs.volume_urin}ml</span>`);
+                        let vitalHtml = vitals.length > 0 ? vitals.join('') :
+                            '<span class="text-muted">-</span>';
 
                         // Reaksi
                         let hasReaksi = (
-                            obs.reaksi_urtikaria == '1' || obs.reaksi_demam == '1' || obs.reaksi_gatal == '1' ||
-                            obs.reaksi_takikardi == '1' || obs.reaksi_nyeri_dada == '1' || obs.reaksi_nyeri_kepala == '1' ||
-                            obs.reaksi_syok == '1' || obs.reaksi_sesak_napas == '1' || obs.reaksi_hematuria == '1' ||
+                            obs.reaksi_urtikaria == '1' || obs.reaksi_demam == '1' || obs
+                            .reaksi_gatal == '1' ||
+                            obs.reaksi_takikardi == '1' || obs.reaksi_nyeri_dada == '1' || obs
+                            .reaksi_nyeri_kepala == '1' ||
+                            obs.reaksi_syok == '1' || obs.reaksi_sesak_napas == '1' || obs
+                            .reaksi_hematuria == '1' ||
                             (obs.gejala_lain && obs.gejala_lain.trim() !== '')
                         );
 
-                        let reaksiBadge = hasReaksi 
-                            ? '<span class="badge bg-danger text-white"><i class="bi bi-exclamation-triangle-fill me-1"></i>Ada Reaksi</span>'
-                            : '<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle me-1"></i>Aman</span>';
+                        let reaksiBadge = hasReaksi ?
+                            '<span class="badge bg-danger text-white"><i class="bi bi-exclamation-triangle-fill me-1"></i>Ada Reaksi</span>' :
+                            '<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle me-1"></i>Aman</span>';
 
                         const perawatObs = obs.petugas?.nama || obs.nip_petugas || '-';
 
@@ -1178,7 +1288,8 @@
                         let badgeClass = 'bg-secondary';
                         if (obs.waktu_observasi === 'Sebelum Transfusi') badgeClass = 'bg-info text-dark';
                         else if (obs.waktu_observasi === '15-30 Menit Transfusi') badgeClass = 'bg-primary';
-                        else if (obs.waktu_observasi === '2 Jam Transfusi') badgeClass = 'bg-warning text-dark';
+                        else if (obs.waktu_observasi === '2 Jam Transfusi') badgeClass =
+                            'bg-warning text-dark';
                         else if (obs.waktu_observasi === '2 Jam Pasca Transfusi') badgeClass = 'bg-success';
 
                         obsRows += `
@@ -1209,14 +1320,19 @@
 
                 // Tracker Status Tahapan
                 const pillSebelum = stages.includes('Sebelum Transfusi') ? 'is-done' : 'is-active';
-                const pill15m = stages.includes('15-30 Menit Transfusi') ? 'is-done' : (stages.includes('Sebelum Transfusi') ? 'is-active' : '');
-                const pill2h = stages.includes('2 Jam Transfusi') ? 'is-done' : (stages.includes('15-30 Menit Transfusi') ? 'is-active' : '');
-                const pill2hPost = stages.includes('2 Jam Pasca Transfusi') ? 'is-done' : (stages.includes('2 Jam Transfusi') ? 'is-active' : '');
+                const pill15m = stages.includes('15-30 Menit Transfusi') ? 'is-done' : (stages.includes(
+                    'Sebelum Transfusi') ? 'is-active' : '');
+                const pill2h = stages.includes('2 Jam Transfusi') ? 'is-done' : (stages.includes(
+                    '15-30 Menit Transfusi') ? 'is-active' : '');
+                const pill2hPost = stages.includes('2 Jam Pasca Transfusi') ? 'is-done' : (stages.includes(
+                    '2 Jam Transfusi') ? 'is-active' : '');
 
                 // Status konfirmasi dokter badge
-                let dokterBadge = '<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle"><i class="bi bi-clock me-1"></i>Belum Konfirmasi DPJP</span>';
+                let dokterBadge =
+                    '<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle"><i class="bi bi-clock me-1"></i>Belum Konfirmasi DPJP</span>';
                 if (kantong.status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter') {
-                    dokterBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle-fill me-1"></i>Dikonfirmasi DPJP</span>';
+                    dokterBadge =
+                        '<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle-fill me-1"></i>Dikonfirmasi DPJP</span>';
                 }
 
                 html += `
@@ -1242,8 +1358,8 @@
                                     <i class="bi bi-printer"></i>
                                 </button>
                                 ${window.ERM_CAN_ACCESS_AUDIT ? `<button type="button" class="btn btn-outline-info btn-sm py-1 px-2" onclick="lihatAuditLogTransfusi(${kantong.id})" title="Log Perubahan Kantong Ini">
-                                    <i class="bi bi-clock-history"></i>
-                                </button>` : ''}
+                                                <i class="bi bi-clock-history"></i>
+                                            </button>` : ''}
                                 <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2" onclick="konfirmasiHapusKantong(${kantong.id})" title="Hapus Kantong">
                                     <i class="bi bi-trash"></i>
                                 </button>
@@ -1266,22 +1382,22 @@
                             </div>
                         </div>
                         ${kantong.status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter' ? `
-                            <div class="px-3 py-1.5 bg-success-subtle border-bottom small text-success d-flex align-items-center flex-wrap gap-2">
-                                <span><i class="bi bi-patch-check-fill me-1"></i> Dikonfirmasi DPJP: <strong>${kantong.dokter_konfirmasi?.nm_dokter || $('#info_transfusi_dpjp').text()}</strong> (${kantong.waktu_konfirmasi_dokter ? moment(kantong.waktu_konfirmasi_dokter).format('DD-MM-YYYY HH:mm') : '-'})</span>
-                                ${kantong.catatan_dokter ? `<span class="text-dark">&bull; Catatan: <em>"${kantong.catatan_dokter}"</em></span>` : ''}
-                            </div>
-                        ` : ''}
+                                        <div class="px-3 py-1.5 bg-success-subtle border-bottom small text-success d-flex align-items-center flex-wrap gap-2">
+                                            <span><i class="bi bi-patch-check-fill me-1"></i> Dikonfirmasi DPJP: <strong>${kantong.dokter_konfirmasi?.nm_dokter || $('#info_transfusi_dpjp').text()}</strong> (${kantong.waktu_konfirmasi_dokter ? moment(kantong.waktu_konfirmasi_dokter).format('DD-MM-YYYY HH:mm') : '-'})</span>
+                                            ${kantong.catatan_dokter ? `<span class="text-dark">&bull; Catatan: <em>"${kantong.catatan_dokter}"</em></span>` : ''}
+                                        </div>
+                                    ` : ''}
 
                         <!-- Timeline Tracker Tahapan -->
                         <div class="tahap-tracker">
-                            <span class="text-muted fw-bold me-1">Tahapan RM.60:</span>
-                            <span class="tahap-pill ${pillSebelum}"><i class="bi ${stages.includes('Sebelum Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i> 1. Sebelum Transfusi</span>
+                            <span class="text-muted fw-bold me-1">Tahapan Monitoring:</span>
+                            <span class="tahap-pill ${pillSebelum}"><i class="bi ${stages.includes('Sebelum Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i>Sebelum Transfusi</span>
                             <i class="bi bi-arrow-right text-muted small"></i>
-                            <span class="tahap-pill ${pill15m}"><i class="bi ${stages.includes('15-30 Menit Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i> 2. 15-30 Menit</span>
+                            <span class="tahap-pill ${pill15m}"><i class="bi ${stages.includes('15-30 Menit Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i>15-30 Menit</span>
                             <i class="bi bi-arrow-right text-muted small"></i>
-                            <span class="tahap-pill ${pill2h}"><i class="bi ${stages.includes('2 Jam Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i> 3. 2 Jam Transfusi</span>
+                            <span class="tahap-pill ${pill2h}"><i class="bi ${stages.includes('2 Jam Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i>2 Jam Transfusi</span>
                             <i class="bi bi-arrow-right text-muted small"></i>
-                            <span class="tahap-pill ${pill2hPost}"><i class="bi ${stages.includes('2 Jam Pasca Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i> 4. 2 Jam Pasca</span>
+                            <span class="tahap-pill ${pill2hPost}"><i class="bi ${stages.includes('2 Jam Pasca Transfusi') ? 'bi-check-circle-fill text-success' : 'bi-circle'}"></i> 2 Jam Pasca</span>
                         </div>
 
                         <!-- Tabel Observasi (Detail) -->
@@ -1322,7 +1438,8 @@
             if (transfusiKe) {
                 $('#kantong_transfusi_ke').val(transfusiKe);
             } else {
-                const nextKe = daftarMasterTransfusi.length > 0 ? (Math.max(...daftarMasterTransfusi.map(k => k.transfusi_ke || 1)) + 1) : 1;
+                const nextKe = daftarMasterTransfusi.length > 0 ? (Math.max(...daftarMasterTransfusi.map(k => k
+                    .transfusi_ke || 1)) + 1) : 1;
                 $('#kantong_transfusi_ke').val(nextKe);
             }
 
@@ -1333,9 +1450,11 @@
             const validGol = ['A', 'B', 'AB', 'O', '-'].includes(golStatusPasien) ? golStatusPasien : '-';
             $('#kantong_golongan_darah').val(validGol);
             if (validGol !== '-') {
-                $('#info_gol_darah_status_pasien').html(`<i class="bi bi-check-circle text-success"></i> Dari status pasien (${validGol})`);
+                $('#info_gol_darah_status_pasien').html(
+                    `<i class="bi bi-check-circle text-success"></i> Dari status pasien (${validGol})`);
             } else {
-                $('#info_gol_darah_status_pasien').html(`<i class="bi bi-info-circle"></i> Status pasien belum tercatat (-)`);
+                $('#info_gol_darah_status_pasien').html(
+                    `<i class="bi bi-info-circle"></i> Status pasien belum tercatat (-)`);
             }
 
             $('#kantong_rhesus').val('+');
@@ -1346,7 +1465,9 @@
                 .removeClass('bg-success text-white')
                 .addClass('bg-warning text-dark')
                 .text('Menunggu Konfirmasi DPJP');
-            $('#ket_status_dpjp_form').html('Setelah kantong disimpan, notifikasi otomatis akan dikirim ke akun Dokter DPJP pasien untuk melakukan konfirmasi &amp; validasi elektronik.');
+            $('#ket_status_dpjp_form').html(
+                'Setelah kantong disimpan, notifikasi otomatis akan dikirim ke akun Dokter DPJP pasien untuk melakukan konfirmasi &amp; validasi elektronik.'
+            );
 
             $('#btnHapusKantongForm').hide();
 
@@ -1375,7 +1496,9 @@
             $('#kantong_jenis_darah').val(kantong.jenis_darah);
 
             const golStatusPasien = (dataPasienTransfusi?.gol_darah || '-').trim();
-            const golKantong = (kantong.golongan_darah && kantong.golongan_darah !== '-') ? kantong.golongan_darah : (['A', 'B', 'AB', 'O', '-'].includes(golStatusPasien) ? golStatusPasien : '-');
+            const golKantong = (kantong.golongan_darah && kantong.golongan_darah !== '-') ? kantong.golongan_darah : (['A',
+                'B', 'AB', 'O', '-'
+            ].includes(golStatusPasien) ? golStatusPasien : '-');
             $('#kantong_golongan_darah').val(golKantong);
             $('#info_gol_darah_status_pasien').html(`Status pasien: <strong>${golStatusPasien}</strong>`);
 
@@ -1402,7 +1525,8 @@
             // Status Read-Only Validasi Dokter DPJP
             const isConfirmed = kantong.status_konfirmasi_dokter === 'Telah Dikonfirmasi Dokter';
             if (isConfirmed) {
-                const tglKonf = kantong.waktu_konfirmasi_dokter ? moment(kantong.waktu_konfirmasi_dokter).format('DD-MM-YYYY HH:mm:ss') : '-';
+                const tglKonf = kantong.waktu_konfirmasi_dokter ? moment(kantong.waktu_konfirmasi_dokter).format(
+                    'DD-MM-YYYY HH:mm:ss') : '-';
                 const drKonf = kantong.dokter_konfirmasi?.nm_dokter || $('#info_transfusi_dpjp').text();
                 $('#badge_status_dpjp_form')
                     .removeClass('bg-warning text-dark')
@@ -1417,13 +1541,17 @@
                     .removeClass('bg-success text-white')
                     .addClass('bg-warning text-dark')
                     .text('Menunggu Konfirmasi DPJP');
-                $('#ket_status_dpjp_form').html('Validasi konfirmasi dilakukan oleh Dokter DPJP melalui notifikasi monitoring transfusi darah.');
+                $('#ket_status_dpjp_form').html(
+                    'Validasi konfirmasi dilakukan oleh Dokter DPJP melalui notifikasi monitoring transfusi darah.');
             }
 
             // Petugas & Penerima Darah
-            initSelect2PetugasGeneric('#kantong_penerima_darah', '#modalFormKantongTransfusi', kantong.penerima_darah, kantong.penerima?.nama || kantong.penerima_darah);
-            initSelect2PetugasGeneric('#kantong_petugas_1', '#modalFormKantongTransfusi', kantong.petugas_1, kantong.petugas1?.nama);
-            initSelect2PetugasGeneric('#kantong_petugas_2', '#modalFormKantongTransfusi', kantong.petugas_2, kantong.petugas2?.nama);
+            initSelect2PetugasGeneric('#kantong_penerima_darah', '#modalFormKantongTransfusi', kantong.penerima_darah,
+                kantong.penerima?.nama || kantong.penerima_darah);
+            initSelect2PetugasGeneric('#kantong_petugas_1', '#modalFormKantongTransfusi', kantong.petugas_1, kantong
+                .petugas1?.nama);
+            initSelect2PetugasGeneric('#kantong_petugas_2', '#modalFormKantongTransfusi', kantong.petugas_2, kantong
+                .petugas2?.nama);
 
             $('#btnHapusKantongForm').show();
             $('#modalFormKantongTransfusi').modal('show');
@@ -1457,14 +1585,18 @@
             Swal.fire({
                 title: 'Menyimpan Kantong Darah...',
                 allowOutsideClick: false,
-                didOpen: () => { Swal.showLoading(); }
+                didOpen: () => {
+                    Swal.showLoading();
+                }
             });
 
             $.ajax({
                 url: "{{ route('transfusi-darah.kantong.simpan') }}",
                 type: 'POST',
                 data: formData,
-                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 dataType: 'json',
                 success: function(res) {
                     if (res.success) {
@@ -1478,11 +1610,19 @@
                         });
                         loadRiwayatTransfusi($('#info_transfusi_no_rawat').text());
                     } else {
-                        Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: res.message
+                        });
                     }
                 },
                 error: function(xhr) {
-                    Swal.fire({ icon: 'error', title: 'Error', text: xhr.responseJSON?.message || 'Gagal menyimpan kantong darah.' });
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: xhr.responseJSON?.message || 'Gagal menyimpan kantong darah.'
+                    });
                 }
             });
         }
@@ -1513,25 +1653,49 @@
         }
 
         function eksekusiHapusKantong(id) {
-            Swal.fire({ title: 'Menghapus...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+            Swal.fire({
+                title: 'Menghapus...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
 
             $.ajax({
                 url: "{{ route('transfusi-darah.kantong.hapus') }}",
                 type: 'DELETE',
-                data: { id: id },
-                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                data: {
+                    id: id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 dataType: 'json',
                 success: function(res) {
                     if (res.success) {
                         $('#modalFormKantongTransfusi').modal('hide');
-                        Swal.fire({ icon: 'success', title: 'Terhapus', text: res.message, timer: 1500, showConfirmButton: false });
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Terhapus',
+                            text: res.message,
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
                         loadRiwayatTransfusi($('#info_transfusi_no_rawat').text());
                     } else {
-                        Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: res.message
+                        });
                     }
                 },
                 error: function(xhr) {
-                    Swal.fire({ icon: 'error', title: 'Error', text: xhr.responseJSON?.message || 'Gagal menghapus kantong.' });
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: xhr.responseJSON?.message || 'Gagal menghapus kantong.'
+                    });
                 }
             });
         }
@@ -1548,7 +1712,9 @@
             $('#formObservasiTransfusi')[0].reset();
 
             // Set Header Info
-            $('#obs_header_kantong_info').html(`Transfusi Ke-<strong>${kantong.transfusi_ke}</strong> (Kantong: <strong>#${kantong.no_kantong}</strong> - ${kantong.jenis_darah})`);
+            $('#obs_header_kantong_info').html(
+                `Transfusi Ke-<strong>${kantong.transfusi_ke}</strong> (Kantong: <strong>#${kantong.no_kantong}</strong> - ${kantong.jenis_darah})`
+            );
 
             // Auto aktif waktu sekarang
             setWaktuObservasiSekarang();
@@ -1593,7 +1759,9 @@
             $.ajax({
                 url: "{{ route('transfusi-darah.get') }}",
                 type: 'GET',
-                data: { detail_id: detailId },
+                data: {
+                    detail_id: detailId
+                },
                 dataType: 'json',
                 success: function(obs) {
                     if (!obs) return;
@@ -1603,7 +1771,9 @@
 
                     const kantong = obs.transfusi;
                     if (kantong) {
-                        $('#obs_header_kantong_info').html(`Transfusi Ke-<strong>${kantong.transfusi_ke}</strong> (Kantong: <strong>#${kantong.no_kantong}</strong> - ${kantong.jenis_darah})`);
+                        $('#obs_header_kantong_info').html(
+                            `Transfusi Ke-<strong>${kantong.transfusi_ke}</strong> (Kantong: <strong>#${kantong.no_kantong}</strong> - ${kantong.jenis_darah})`
+                        );
                     }
 
                     if (obs.tgl_monitoring) {
@@ -1642,7 +1812,8 @@
                     }
 
                     // Petugas
-                    initSelect2PetugasGeneric('#obs_nip_petugas', '#modalFormObservasiTransfusi', obs.nip_petugas, obs.petugas?.nama);
+                    initSelect2PetugasGeneric('#obs_nip_petugas', '#modalFormObservasiTransfusi', obs
+                        .nip_petugas, obs.petugas?.nama);
 
                     $('#btnHapusObsForm').show();
                     $('#modalFormObservasiTransfusi').modal('show');
@@ -1665,14 +1836,18 @@
             Swal.fire({
                 title: 'Menyimpan Observasi...',
                 allowOutsideClick: false,
-                didOpen: () => { Swal.showLoading(); }
+                didOpen: () => {
+                    Swal.showLoading();
+                }
             });
 
             $.ajax({
                 url: "{{ route('transfusi-darah.observasi.simpan') }}",
                 type: 'POST',
                 data: formData,
-                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 dataType: 'json',
                 success: function(res) {
                     if (res.success) {
@@ -1686,11 +1861,19 @@
                         });
                         loadRiwayatTransfusi($('#info_transfusi_no_rawat').text());
                     } else {
-                        Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: res.message
+                        });
                     }
                 },
                 error: function(xhr) {
-                    Swal.fire({ icon: 'error', title: 'Error', text: xhr.responseJSON?.message || 'Gagal menyimpan observasi.' });
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: xhr.responseJSON?.message || 'Gagal menyimpan observasi.'
+                    });
                 }
             });
         }
@@ -1721,25 +1904,49 @@
         }
 
         function eksekusiHapusObservasi(id) {
-            Swal.fire({ title: 'Menghapus...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+            Swal.fire({
+                title: 'Menghapus...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
 
             $.ajax({
                 url: "{{ route('transfusi-darah.observasi.hapus') }}",
                 type: 'DELETE',
-                data: { id: id },
-                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                data: {
+                    id: id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 dataType: 'json',
                 success: function(res) {
                     if (res.success) {
                         $('#modalFormObservasiTransfusi').modal('hide');
-                        Swal.fire({ icon: 'success', title: 'Terhapus', text: res.message, timer: 1500, showConfirmButton: false });
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Terhapus',
+                            text: res.message,
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
                         loadRiwayatTransfusi($('#info_transfusi_no_rawat').text());
                     } else {
-                        Swal.fire({ icon: 'error', title: 'Gagal', text: res.message });
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: res.message
+                        });
                     }
                 },
                 error: function(xhr) {
-                    Swal.fire({ icon: 'error', title: 'Error', text: xhr.responseJSON?.message || 'Gagal menghapus observasi.' });
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: xhr.responseJSON?.message || 'Gagal menghapus observasi.'
+                    });
                 }
             });
         }
@@ -1751,14 +1958,18 @@
             const no_rawat = $('#info_transfusi_no_rawat').text();
             if (!no_rawat) return;
 
-            $('#tbodyPemeriksaanRanapTransfusi').html('<tr><td colspan="8" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-danger me-1"></div> Mengambil data TTV CPPT...</td></tr>');
+            $('#tbodyPemeriksaanRanapTransfusi').html(
+                '<tr><td colspan="8" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-danger me-1"></div> Mengambil data TTV CPPT...</td></tr>'
+            );
             $('#modalPilihTtvTransfusi').modal('show');
 
             if (typeof getPemeriksaanRanap === 'function') {
                 getPemeriksaanRanap(no_rawat).done((response) => {
                     const rows = Array.isArray(response) ? response : [];
                     if (!rows.length) {
-                        $('#tbodyPemeriksaanRanapTransfusi').html('<tr><td colspan="8" class="text-center text-muted py-3">Belum ada catatan pemeriksaan CPPT Ranap.</td></tr>');
+                        $('#tbodyPemeriksaanRanapTransfusi').html(
+                            '<tr><td colspan="8" class="text-center text-muted py-3">Belum ada catatan pemeriksaan CPPT Ranap.</td></tr>'
+                        );
                         return;
                     }
 
@@ -1769,7 +1980,8 @@
                         const tensi = item.tensi || '-';
                         const respirasi = item.respirasi || '-';
                         const petugas = item.petugas?.nama || item.nip || '-';
-                        const tgl = (typeof splitTanggal === 'function') ? splitTanggal(item.tgl_perawatan) : item.tgl_perawatan;
+                        const tgl = (typeof splitTanggal === 'function') ? splitTanggal(item
+                            .tgl_perawatan) : item.tgl_perawatan;
 
                         html += `
                             <tr>
@@ -1792,7 +2004,8 @@
                     $('#tbodyPemeriksaanRanapTransfusi').html(html);
                 });
             } else {
-                $('#tbodyPemeriksaanRanapTransfusi').html('<tr><td colspan="8" class="text-center text-danger py-3">Fungsi CPPT tidak tersedia.</td></tr>');
+                $('#tbodyPemeriksaanRanapTransfusi').html(
+                    '<tr><td colspan="8" class="text-center text-danger py-3">Fungsi CPPT tidak tersedia.</td></tr>');
             }
         }
 
@@ -1830,7 +2043,9 @@
 
             let titleMeta = 'Log Transfusi Darah (RM.60)';
             if (transfusiId) {
-                params.keys = { id: parseInt(transfusiId) };
+                params.keys = {
+                    id: parseInt(transfusiId)
+                };
                 params.table = 'rsia_transfusi_darah';
                 titleMeta = `Log Transfusi Kantong ID #${transfusiId}`;
             }

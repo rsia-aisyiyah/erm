@@ -261,7 +261,7 @@
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
                             <h5 class="mb-0 fw-bold" style="font-size:15.5px;">
-                                CHECKLIST PASIEN KELUAR NEONATUS INTENSIVE CARE UNIT (NICU)
+                                KRITERIA PASIEN KELUAR NEONATUS INTENSIVE CARE UNIT (NICU)
                             </h5>
                             <span class="badge bg-light text-warning-emphasis fw-bold" style="font-size:10.5px;">KELUAR
                                 NICU</span>
@@ -276,8 +276,8 @@
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     @if ($kknCanAudit)
-                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold" onclick="kknBukaAuditLog()"
-                            title="Riwayat Audit Perubahan Data">
+                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold"
+                            onclick="kknBukaAuditLog()" title="Riwayat Audit Perubahan Data">
                             <i class="bi bi-shield-check me-1"></i> Log Audit
                         </button>
                     @endif
@@ -429,13 +429,12 @@
                                 Diagnosis Medis <span class="text-muted fw-normal">(Free text — dapat diisi bebas atau
                                     dipilih dari Asesmen CPPT)</span>
                             </label>
-                            <textarea id="kkn_diagnosis_medis" name="diagnosis_medis" rows="3"
-                                class="form-control form-control-sm"
+                            <textarea id="kkn_diagnosis_medis" name="diagnosis_medis" rows="3" class="form-control form-control-sm"
                                 placeholder="Tuliskan diagnosis medis pasien atau klik 'Pilih dari CPPT (Asesmen)' di atas..."></textarea>
                         </div>
                     </div>
 
-                    <!-- BAGIAN 2: CHECKLIST KRITERIA KELUAR NICU (3 KOLOM RM 4Q3) -->
+                    <!-- BAGIAN 2: KRITERIA KRITERIA KELUAR NICU (3 KOLOM RM 4Q3) -->
                     <div class="kkn-card">
                         <div class="kkn-card-hdr">
                             <h6 class="kkn-card-title">
@@ -447,8 +446,8 @@
                                     id="kkn_badge_count_checked" style="font-size:11px;">
                                     0 kriteria dipilih (minimal 1 wajib)
                                 </span>
-                                <button type="button" class="btn btn-outline-secondary btn-sm" id="kkn_btn_reset_chk"
-                                    style="font-size:11px;" onclick="kknClearAllChecks()">
+                                <button type="button" class="btn btn-outline-secondary btn-sm"
+                                    id="kkn_btn_reset_chk" style="font-size:11px;" onclick="kknClearAllChecks()">
                                     Reset Checklist
                                 </button>
                             </div>
@@ -463,9 +462,11 @@
                                                 @foreach ($grp['items'] as $kode => $uraian)
                                                     <label class="kkn-check-item" for="kkn_chk_{{ $kode }}">
                                                         <input type="checkbox" class="form-check-input kkn-chk-input"
-                                                            id="kkn_chk_{{ $kode }}" value="{{ $kode }}"
+                                                            id="kkn_chk_{{ $kode }}"
+                                                            value="{{ $kode }}"
                                                             onchange="kknUpdateCheckState()">
-                                                        <span class="small text-dark" style="font-size:12px;line-height:1.38;">
+                                                        <span class="small text-dark"
+                                                            style="font-size:12px;line-height:1.38;">
                                                             {{ $uraian }}
                                                         </span>
                                                     </label>
@@ -492,7 +493,8 @@
                                                         style="font-size:12px;line-height:1.38;">
                                                         {{ $uraian }}
                                                         @if ($isLainnya)
-                                                            <input type="text" id="kkn_kondisi_lain_teks" name="kondisi_lain_teks"
+                                                            <input type="text" id="kkn_kondisi_lain_teks"
+                                                                name="kondisi_lain_teks"
                                                                 class="form-control form-control-sm mt-2 d-none"
                                                                 placeholder="Sebutkan kondisi lainnya..."
                                                                 onclick="event.stopPropagation()">
@@ -526,8 +528,7 @@
                                     <label for="kkn_keterangan" class="form-label fw-bold small mb-1">
                                         Keterangan:
                                     </label>
-                                    <textarea id="kkn_keterangan" name="keterangan" rows="3"
-                                        class="form-control form-control-sm"
+                                    <textarea id="kkn_keterangan" name="keterangan" rows="3" class="form-control form-control-sm"
                                         placeholder="Tuliskan keterangan klinis tambahan saat pasien akan keluar dari NICU..."></textarea>
                                 </div>
                                 <div class="col-md-6">
@@ -568,9 +569,10 @@
                                             class="form-control form-control-sm" value="{{ date('Y-m-d') }}">
                                     </div>
                                     <div class="col-md-2 col-6">
-                                        <label for="kkn_jam" class="form-label small fw-semibold mb-1">Jam (WIB)</label>
-                                        <input type="time" id="kkn_jam" name="jam" class="form-control form-control-sm"
-                                            value="{{ date('H:i') }}">
+                                        <label for="kkn_jam" class="form-label small fw-semibold mb-1">Jam
+                                            (WIB)</label>
+                                        <input type="time" id="kkn_jam" name="jam"
+                                            class="form-control form-control-sm" value="{{ date('H:i') }}">
                                     </div>
                                     <div class="col-md-4 col-12">
                                         <label for="kkn_kd_dokter_pj" class="form-label small fw-semibold mb-1">
@@ -590,7 +592,7 @@
                                         </label>
                                         <input type="text" id="kkn_pengisi_display"
                                             class="form-control form-control-sm bg-white text-dark fw-semibold"
-                                            value="{{ $kknLoginNama ? ($kknLoginNama . ($kknLoginNik ? ' (' . $kknLoginNik . ')' : '')) : '-' }}"
+                                            value="{{ $kknLoginNama ? $kknLoginNama . ($kknLoginNik ? ' (' . $kknLoginNik . ')' : '') : '-' }}"
                                             readonly disabled
                                             title="Otomatis dari akun yang login; hanya pembuat yang dapat mengubah atau menghapus">
                                     </div>
@@ -614,11 +616,12 @@
                         Tutup
                     </button>
                     <button type="button" class="btn btn-outline-primary btn-sm fw-bold" id="kkn_btn_cetak_footer"
-                        onclick="kknCetakPdf()" disabled title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
+                        onclick="kknCetakPdf()" disabled
+                        title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
                         <i class="bi bi-printer-fill me-1"></i> Cetak Dokumen RM 4Q3
                     </button>
-                    <button type="button" class="btn btn-warning text-dark btn-sm fw-bold px-4" id="kkn_btn_simpan_footer"
-                        onclick="kknSimpanData()">
+                    <button type="button" class="btn btn-warning text-dark btn-sm fw-bold px-4"
+                        id="kkn_btn_simpan_footer" onclick="kknSimpanData()">
                         <i class="bi bi-save2-fill me-1"></i> Simpan Formulir
                     </button>
                 </div>
@@ -629,7 +632,7 @@
 
 @push('script')
     <script>
-        (function (window, $) {
+        (function(window, $) {
             'use strict';
 
             const kknState = {
@@ -638,7 +641,10 @@
                 pasien: null,
                 prefill: null,
                 cpptList: [],
-                defaultPj: { kd_dokter: '', nm_dokter: 'dr. Sutrisno' },
+                defaultPj: {
+                    kd_dokter: '',
+                    nm_dokter: 'dr. Sutrisno'
+                },
                 currentUser: {
                     nik: @json($kknLoginNik),
                     nama: @json($kknLoginNama),
@@ -701,11 +707,13 @@
                 $list.empty();
 
                 if (kknState.cpptList.length === 0) {
-                    $list.html('<div class="small text-muted fst-italic py-2 text-center">Belum ada data Asesmen (A) pada CPPT pasien ini.</div>');
+                    $list.html(
+                        '<div class="small text-muted fst-italic py-2 text-center">Belum ada data Asesmen (A) pada CPPT pasien ini.</div>'
+                        );
                     return;
                 }
 
-                kknState.cpptList.forEach(function (item, idx) {
+                kknState.cpptList.forEach(function(item, idx) {
                     const radioId = `kkn_cppt_radio_${idx}`;
                     const $row = $(`
                         <label class="kkn-cppt-option" for="${radioId}">
@@ -722,7 +730,7 @@
                         </label>
                     `);
 
-                    $row.find('input[type="radio"]').on('change', function () {
+                    $row.find('input[type="radio"]').on('change', function() {
                         $('#kkn_cppt_list .kkn-cppt-option').removeClass('is-selected');
                         $row.addClass('is-selected');
                         $('#kkn_diagnosis_medis').val(item.asesmen || '');
@@ -743,14 +751,14 @@
 
             function kknGetCheckedItems() {
                 const selected = [];
-                $('#modalKriteriaKeluarNicu .kkn-chk-input:checked').each(function () {
+                $('#modalKriteriaKeluarNicu .kkn-chk-input:checked').each(function() {
                     selected.push($(this).val());
                 });
                 return selected;
             }
 
             function kknUpdateCheckState() {
-                $('#modalKriteriaKeluarNicu .kkn-chk-input').each(function () {
+                $('#modalKriteriaKeluarNicu .kkn-chk-input').each(function() {
                     $(this).closest('.kkn-check-item').toggleClass('is-checked', this.checked);
                 });
 
@@ -844,9 +852,9 @@
                 const hasRecord = !!(rec && rec.id);
                 $('#kkn_btn_cetak, #kkn_btn_cetak_bar, #kkn_btn_cetak_footer')
                     .prop('disabled', !hasRecord)
-                    .attr('title', hasRecord
-                        ? 'Cetak Checklist Pasien Keluar NICU (RM 4Q3)'
-                        : 'Simpan formulir terlebih dahulu untuk mencetak dokumen');
+                    .attr('title', hasRecord ?
+                        'Cetak Checklist Pasien Keluar NICU (RM 4Q3)' :
+                        'Simpan formulir terlebih dahulu untuk mencetak dokumen');
 
                 if (!hasRecord) {
                     $('#kkn_btn_hapus').addClass('d-none');
@@ -856,7 +864,8 @@
 
                 const ownerNik = String(rec.nip_petugas || '').trim();
                 const ownerNama = String(rec.nm_petugas || rec.petugas?.nama || ownerNik || 'PPA pembuat').trim();
-                const isOwner = kknState.currentUser.nik !== '' && ownerNik !== '' && ownerNik === kknState.currentUser.nik;
+                const isOwner = kknState.currentUser.nik !== '' && ownerNik !== '' && ownerNik === kknState.currentUser
+                    .nik;
 
                 $('#kkn_btn_hapus').toggleClass('d-none', !isOwner);
                 kknSetReadOnlyMode(!isOwner, ownerNama);
@@ -868,7 +877,8 @@
                 $('#kkn_info_nama').text(pasien.nm_pasien || '-');
                 $('#kkn_info_tgl_lahir').text(kknFormatTanggalId(pasien.tgl_lahir));
                 $('#kkn_info_usia').text(pasien.usia_label || '-');
-                $('#kkn_info_jk').text(pasien.jk === 'L' ? 'Laki-laki (L)' : (pasien.jk === 'P' ? 'Perempuan (P)' : '-'));
+                $('#kkn_info_jk').text(pasien.jk === 'L' ? 'Laki-laki (L)' : (pasien.jk === 'P' ? 'Perempuan (P)' :
+                    '-'));
                 $('#kkn_info_no_rawat').text(pasien.no_rawat || kknState.noRawat);
                 $('#kkn_info_ruang_asal').text(pasien.ruang_asal || '-');
                 $('#kkn_info_alamat').text(pasien.alamat || '-');
@@ -881,11 +891,12 @@
             function kknPopulateRiwayatSelect(records, activeId) {
                 const $sel = $('#kkn_riwayat_select');
                 $sel.empty().append('<option value="">-- Pengajuan Keluar Baru --</option>');
-                (records || []).forEach(function (rec, idx) {
+                (records || []).forEach(function(rec, idx) {
                     const tgl = kknFormatTanggalId(rec.tanggal);
                     const jam = rec.jam ? String(rec.jam).slice(0, 5) : '';
                     const pengisi = rec.nm_petugas || rec.petugas?.nama || rec.nip_petugas || '-';
-                    const st = rec.status_validasi_dokter === 'Telah Divalidasi Dokter' ? '[Tervalidasi]' : '[Menunggu Dokter]';
+                    const st = rec.status_validasi_dokter === 'Telah Divalidasi Dokter' ? '[Tervalidasi]' :
+                        '[Menunggu Dokter]';
                     const label = `#${records.length - idx} • ${tgl} ${jam} • ${pengisi} • ${st}`;
                     $sel.append(new Option(label, rec.id));
                 });
@@ -903,13 +914,13 @@
                 $('#kkn_id').val(rec.id || '');
                 $('#kkn_no_rawat').val(rec.no_rawat || kknState.noRawat);
                 $('#kkn_usia_saat_keluar').val(rec.usia_saat_keluar || (kknState.pasien?.usia_label || ''));
-                $('#kkn_tanggal').val(rec.tanggal ? String(rec.tanggal).slice(0, 10) : '{{ date("Y-m-d") }}');
-                $('#kkn_jam').val(rec.jam ? String(rec.jam).slice(0, 5) : '{{ date("H:i") }}');
+                $('#kkn_tanggal').val(rec.tanggal ? String(rec.tanggal).slice(0, 10) : '{{ date('Y-m-d') }}');
+                $('#kkn_jam').val(rec.jam ? String(rec.jam).slice(0, 5) : '{{ date('H:i') }}');
                 $('#kkn_diagnosis_medis').val(rec.diagnosis_medis || '');
 
                 $('#modalKriteriaKeluarNicu .kkn-chk-input').prop('checked', false);
                 const chosen = Array.isArray(rec.kriteria_dipilih) ? rec.kriteria_dipilih : [];
-                chosen.forEach(function (kode) {
+                chosen.forEach(function(kode) {
                     $(`#kkn_chk_${kode}`).prop('checked', true);
                 });
                 $('#kkn_kondisi_lain_teks').val(rec.kondisi_lain_teks || '');
@@ -936,8 +947,8 @@
                 $('#kkn_riwayat_select').val('');
                 $('#kkn_no_rawat').val(kknState.noRawat);
                 $('#kkn_usia_saat_keluar').val(pre.usia_saat_keluar || kknState.pasien?.usia_label || '');
-                $('#kkn_tanggal').val(pre.tanggal || '{{ date("Y-m-d") }}');
-                $('#kkn_jam').val(pre.jam || '{{ date("H:i") }}');
+                $('#kkn_tanggal').val(pre.tanggal || '{{ date('Y-m-d') }}');
+                $('#kkn_jam').val(pre.jam || '{{ date('H:i') }}');
                 $('#kkn_diagnosis_medis').val('');
                 $('#kkn_cppt_list input[type="radio"]').prop('checked', false);
                 $('#kkn_cppt_list .kkn-cppt-option').removeClass('is-selected');
@@ -966,8 +977,10 @@
                 $('#kkn_id').val('');
                 $('#kkn_no_rawat').val('');
                 $('#kkn_usia_saat_keluar').val('');
-                $('#kkn_riwayat_select').empty().append('<option value="">-- Pengajuan Keluar Baru --</option>').val('');
-                $('#kkn_info_no_rm, #kkn_info_nama, #kkn_info_tgl_lahir, #kkn_info_usia, #kkn_info_jk, #kkn_info_no_rawat, #kkn_info_ruang_asal, #kkn_info_alamat').text('-');
+                $('#kkn_riwayat_select').empty().append('<option value="">-- Pengajuan Keluar Baru --</option>').val(
+                '');
+                $('#kkn_info_no_rm, #kkn_info_nama, #kkn_info_tgl_lahir, #kkn_info_usia, #kkn_info_jk, #kkn_info_no_rawat, #kkn_info_ruang_asal, #kkn_info_alamat')
+                    .text('-');
                 $('#kkn_header_subinfo').text('Memuat data pasien...');
 
                 $('#kkn_cppt_picker_box').addClass('d-none');
@@ -976,8 +989,8 @@
 
                 $('#kkn_diagnosis_medis, #kkn_kondisi_lain_teks, #kkn_keterangan, #kkn_dipindahkan_ke_ruang').val('');
                 $('#kkn_kesimpulan').val('Pasien dapat dipindahkan dari NICU');
-                $('#kkn_tanggal').val('{{ date("Y-m-d") }}');
-                $('#kkn_jam').val('{{ date("H:i") }}');
+                $('#kkn_tanggal').val('{{ date('Y-m-d') }}');
+                $('#kkn_jam').val('{{ date('H:i') }}');
                 $('#kkn_kd_dokter_pj').val('').trigger('change');
 
                 kknClearAllChecks();
@@ -994,7 +1007,7 @@
                     kknModeBaru();
                     return;
                 }
-                const found = kknState.records.find(function (r) {
+                const found = kknState.records.find(function(r) {
                     return String(r.id) === String(id);
                 });
                 if (found) {
@@ -1006,7 +1019,7 @@
                 if (!kknState.noRawat) return $.Deferred().resolve().promise();
                 return $.get("{{ route('kriteria-keluar-nicu.tarik-data') }}", {
                     no_rawat: kknState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kknState.pasien = res.pasien || null;
                     kknState.prefill = res.prefill || null;
                     if (res.default_pj) {
@@ -1020,7 +1033,7 @@
             function kknLoadRiwayat(selectId) {
                 return $.get("{{ route('kriteria-keluar-nicu.get') }}", {
                     no_rawat: kknState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kknState.records = Array.isArray(res) ? res : (res ? [res] : []);
                     if (selectId) {
                         const rec = kknState.records.find(r => String(r.id) === String(selectId));
@@ -1049,12 +1062,12 @@
                 $('#kkn_header_subinfo').text('Memuat data pasien...');
                 $('#modalKriteriaKeluarNicu').modal('show');
 
-                kknTarikDataAwal().always(function () {
+                kknTarikDataAwal().always(function() {
                     kknLoadRiwayat();
                 });
             }
 
-            $(document).on('hidden.bs.modal', '#modalKriteriaKeluarNicu', function () {
+            $(document).on('hidden.bs.modal', '#modalKriteriaKeluarNicu', function() {
                 kknResetModal();
             });
 
@@ -1064,11 +1077,13 @@
 
                 if (kriteriaDipilih.length === 0) {
                     $('#kkn_err_checklist').removeClass('d-none');
-                    Swal.fire('Checklist Belum Dipilih', 'Minimal pilih 1 checklist kriteria keluar NICU sebelum menyimpan.', 'warning');
+                    Swal.fire('Checklist Belum Dipilih',
+                        'Minimal pilih 1 checklist kriteria keluar NICU sebelum menyimpan.', 'warning');
                     return;
                 }
                 if (!kdPj) {
-                    Swal.fire('Perhatian', 'Dokter Penanggung Jawab NICU wajib dipilih agar notifikasi validasi terkirim.', 'warning');
+                    Swal.fire('Perhatian',
+                        'Dokter Penanggung Jawab NICU wajib dipilih agar notifikasi validasi terkirim.', 'warning');
                     return;
                 }
 
@@ -1095,7 +1110,7 @@
                     url: "{{ route('kriteria-keluar-nicu.simpan') }}",
                     type: 'POST',
                     data: payload,
-                    success: function (res) {
+                    success: function(res) {
                         Swal.fire({
                             icon: 'success',
                             title: 'Tersimpan!',
@@ -1106,7 +1121,7 @@
                         const savedId = res.data?.id || '';
                         kknLoadRiwayat(savedId);
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         let msg = xhr.responseJSON?.message || 'Gagal menyimpan data.';
                         if (xhr.responseJSON?.errors) {
                             const firstKey = Object.keys(xhr.responseJSON.errors)[0];
@@ -1114,7 +1129,7 @@
                         }
                         Swal.fire('Gagal Menyimpan', msg, 'error');
                     },
-                    complete: function () {
+                    complete: function() {
                         $btns.prop('disabled', false);
                     },
                 });
@@ -1132,7 +1147,7 @@
                     confirmButtonColor: '#dc2626',
                     confirmButtonText: 'Ya, Hapus',
                     cancelButtonText: 'Batal',
-                }).then(function (result) {
+                }).then(function(result) {
                     if (!result.isConfirmed) return;
 
                     $.ajax({
@@ -1142,7 +1157,7 @@
                             _token: "{{ csrf_token() }}",
                             id: id,
                         },
-                        success: function (res) {
+                        success: function(res) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Terhapus',
@@ -1152,8 +1167,9 @@
                             });
                             kknLoadRiwayat();
                         },
-                        error: function (xhr) {
-                            Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menghapus data.', 'error');
+                        error: function(xhr) {
+                            Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menghapus data.',
+                                'error');
                         },
                     });
                 });

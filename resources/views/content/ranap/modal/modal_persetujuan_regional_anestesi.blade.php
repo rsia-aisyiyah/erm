@@ -697,7 +697,7 @@
                 dataType: 'JSON',
                 success: function(response) {
                     let opt = '<option value="">-- Pilih Dokter Anestesi --</option>';
-                    response.forEach(function(d) {
+                    response.filter(d => d.kd_sps === 'S0002' || d.kd_dokter === selectedKd).forEach(function(d) {
                         let sps = d.spesialis ? ` (${d.spesialis.nm_sps})` : '';
                         let isSel = (d.kd_dokter === selectedKd) ? 'selected' : '';
                         opt += `<option value="${d.kd_dokter}" ${isSel}>${d.nm_dokter}${sps}</option>`;

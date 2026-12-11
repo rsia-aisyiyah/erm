@@ -20,8 +20,8 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
 @push('style')
     <style>
         /* ======================================================
-                                                                                                                       MULTI-LEVEL STAGE DROPDOWN MENU RANAP (#tb_ranap)
-                                                                                                                       ====================================================== */
+                                                                                                                                                                                                                               MULTI-LEVEL STAGE DROPDOWN MENU RANAP (#tb_ranap)
+                                                                                                                                                                                                                               ====================================================== */
         .ranap-stage-menu {
             min-width: 245px !important;
             padding: 6px !important;
@@ -232,7 +232,7 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
 
 @push('script')
     <script>
-        (function (window, $) {
+        (function(window, $) {
             'use strict';
 
             const userDepartemen = "{{ session()->get('pegawai')->departemen }}";
@@ -251,7 +251,8 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                 if (useAltIcon) {
                     return '<i class="bi bi-check-circle text-success ms-1"></i>';
                 }
-                return typeof cekList === 'function' ? cekList(val) : '<i class="bi bi-check-circle text-success ms-1"></i>';
+                return typeof cekList === 'function' ? cekList(val) :
+                    '<i class="bi bi-check-circle text-success ms-1"></i>';
             }
 
             function resolveUnitIntensifByAge(tglLahir, umurDaftar, sttsUmur) {
@@ -290,19 +291,23 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                 if (item.rawHtml) return item.rawHtml;
 
                 const isDisabled = !!item.disabled;
-                const linkClass = isDirect
-                    ? `dropdown-item ranap-stage-direct ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`.trim()
-                    : `dropdown-item py-1 ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`.trim();
+                const linkClass = isDirect ?
+                    `dropdown-item ranap-stage-direct ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`
+                    .trim() :
+                    `dropdown-item py-1 ${item.className || ''} ${isDisabled ? 'disabled text-muted opacity-50' : ''}`
+                    .trim();
                 const iconHtml = item.icon ? `<i class="${item.icon}${isDirect ? '' : ' me-1'}"></i>` : '';
-                const checkHtml = item.checked !== undefined ? ` ${renderCheckIcon(item.checked, item.altCheckIcon)}` : '';
-                const badgeHtml = item.badgeText
-                    ? `<span class="badge ${item.badgeClass || 'bg-light text-secondary border'} ms-auto" style="font-size:9px;">${item.badgeText}</span>`
-                    : '';
+                const checkHtml = item.checked !== undefined ? ` ${renderCheckIcon(item.checked, item.altCheckIcon)}` :
+                    '';
+                const badgeHtml = item.badgeText ?
+                    `<span class="badge ${item.badgeClass || 'bg-light text-secondary border'} ms-auto" style="font-size:9px;">${item.badgeText}</span>` :
+                    '';
                 const attrs = item.extraAttrs ? ` ${item.extraAttrs}` : '';
                 const labelHtml = isDirect ? `<span>${item.label}${checkHtml}</span>` : `${item.label}${checkHtml}`;
 
                 if (isDisabled) {
-                    const tip = item.disabledTitle ? ` title="${String(item.disabledTitle).replace(/"/g, '&quot;')}"` : '';
+                    const tip = item.disabledTitle ? ` title="${String(item.disabledTitle).replace(/"/g, '&quot;')}"` :
+                        '';
                     return `<li${tip} style="cursor:not-allowed;"><a class="${linkClass}" href="javascript:void(0)" aria-disabled="true" tabindex="-1" style="pointer-events:none;"${attrs}>${iconHtml}${labelHtml}${badgeHtml}</a></li>`;
                 }
 
@@ -316,36 +321,41 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
              * diinginkan atau di array `direct` untuk menu langsung 1 klik!
              */
             function getConfig(ctx) {
-                const { data, row, noRawat, noRm, kdSps, isDokter, unitIntensif } = ctx;
+                const {
+                    data,
+                    row,
+                    noRawat,
+                    noRm,
+                    kdSps,
+                    isDokter,
+                    unitIntensif
+                } = ctx;
                 const isIcuEligible = !unitIntensif || unitIntensif === 'ICU';
                 const isPicuEligible = !unitIntensif || unitIntensif === 'PICU';
                 const isNicuEligible = !unitIntensif || unitIntensif === 'NICU';
 
                 return {
                     // 1) TOMBOL CEPAT PALING ATAS
-                    quick: [
-                        {
-                            label: 'CPPT (SOAP)',
-                            icon: 'bi bi-journal-medical me-1',
-                            badge: 'Cepat',
-                            onclick: `showModalSoapRanap('${noRawat}')`,
-                            extraAttrs: `data-kd-dokter="${row.reg_periksa.kd_dokter}"`,
-                        },
-                    ],
+                    quick: [{
+                        label: 'CPPT (SOAP)',
+                        icon: 'bi bi-journal-medical me-1',
+                        badge: 'Cepat',
+                        onclick: `showModalSoapRanap('${noRawat}')`,
+                        extraAttrs: `data-kd-dokter="${row.reg_periksa.kd_dokter}"`,
+                    }, ],
 
                     // 2) STAGE BERTINGKAT (SUBMENU)
-                    stages: [
-                        {
+                    stages: [{
                             key: 'asesmen',
                             title: 'Asesmen & Skrining',
                             icon: 'bi-clipboard2-pulse',
                             iconClass: 'is-asesmen',
-                            items: [
-                                {
+                            items: [{
                                     label: 'Asesmen Medis IGD',
                                     icon: 'bi bi-hospital text-danger',
                                     onclick: `modalAsmedUgd('${noRawat}')`,
-                                    checked: row.asmed_igd || (row.reg_periksa ? row.reg_periksa.asmed_igd : null),
+                                    checked: row.asmed_igd || (row.reg_periksa ? row.reg_periksa.asmed_igd :
+                                        null),
                                 },
                                 {
                                     label: 'Asesmen Medis Anak',
@@ -395,9 +405,9 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     show: kdSps === 'S0001',
                                 },
                                 {
-                                    rawHtml: typeof renderListsAsesmenNyeri === 'function'
-                                        ? renderListsAsesmenNyeri(data.pasien.tgl_lahir, data.tgl_registrasi, noRawat)
-                                        : '',
+                                    rawHtml: typeof renderListsAsesmenNyeri === 'function' ?
+                                        renderListsAsesmenNyeri(data.pasien.tgl_lahir, data.tgl_registrasi,
+                                            noRawat) : '',
                                 },
                                 {
                                     label: 'Asesmen Awal Geriatri',
@@ -418,8 +428,7 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             title: 'Asuhan & Penunjang',
                             icon: 'bi-journal-medical',
                             iconClass: 'is-asuhan',
-                            items: [
-                                {
+                            items: [{
                                     label: 'CPPT (SOAP)',
                                     icon: 'bi bi-journal-medical text-primary',
                                     className: 'fw-bold text-primary',
@@ -467,18 +476,24 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             title: 'Tindakan Operasi & Anestesi',
                             icon: 'bi-heart-pulse-fill',
                             iconClass: 'is-asesmen',
-                            items: [
-                                {
+                            items: [{
                                     label: 'Permintaan Jadwal Operasi',
                                     icon: 'bi bi-calendar2-plus text-danger',
                                     onclick: `showModalPermintaanOperasi('${noRawat}')`,
-                                    checked: Array.isArray(row.booking_operasi) && row.booking_operasi.length > 0,
+                                    checked: Array.isArray(row.booking_operasi) && row.booking_operasi.length >
+                                        0,
                                 },
                                 {
                                     label: 'Laporan Operasi',
                                     icon: 'bi bi-file-earmark-medical-fill text-primary',
                                     onclick: `bukaModalLaporanOperasi('${noRawat}')`,
                                     checked: row.reg_periksa?.laporan_operasi,
+                                },
+                                {
+                                    label: 'Surgical Safety Checklist',
+                                    icon: 'bi bi-shield-check text-primary',
+                                    onclick: `showModalSurgicalSafetyChecklist('${noRawat}')`,
+                                    checked: !!row.surgical_safety_checklist,
                                 },
                                 {
                                     label: 'Asesmen Pra Anestesi & Sedasi (RM 14c)',
@@ -507,8 +522,7 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             title: 'Terapi Obat & Gizi',
                             icon: 'bi-capsule-pill',
                             iconClass: 'is-obat',
-                            items: [
-                                {
+                            items: [{
                                     label: 'Permintaan Obat Harian (Ranap)',
                                     icon: 'bi bi-cart-plus text-success',
                                     onclick: `modalPermintaanObatRanap('${noRawat}')`,
@@ -536,8 +550,7 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             title: 'Gizi',
                             icon: 'bi-cookie',
                             iconClass: 'is-gizi',
-                            items: [
-                                {
+                            items: [{
                                     label: 'Form Skrining Gizi',
                                     icon: 'bi bi-clipboard2-check text-success',
                                     onclick: `showModalSkriningGizi('${noRawat}')`,
@@ -551,70 +564,58 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                             ]
                         },
                         {
-                            key: 'pulang',
-                            title: 'Transfer & Obat Pulang',
-                            icon: 'bi-arrow-left-right',
-                            iconClass: 'is-pulang',
-                            items: [
-                                {
-                                    label: 'Transfer Pasien Antar Ruang',
-                                    icon: 'bi bi-arrow-left-right text-primary',
-                                    onclick: `showModalTransferPasien('${noRawat}')`,
-                                },
-                                {
+                            key: 'icu',
+                            title: 'Intensif Care',
+                            icon: 'bi-file-medical-fill',
+                            iconClass: 'is-asesmen',
+                            items: [{
                                     label: 'Kriteria Masuk ICU (RM 4P1)',
                                     icon: 'bi bi-hospital-fill text-danger',
                                     onclick: `showModalKriteriaMasukIcu('${noRawat}')`,
-                                    disabled: !isIcuEligible,
-                                    disabledTitle: `Khusus pasien usia ≥ 17 tahun (pasien ini kategori ${unitIntensif})`,
-                                    badgeText: unitIntensif ? (isIcuEligible ? 'Sesuai Usia' : '≥17 Th') : '',
-                                    badgeClass: isIcuEligible ? 'bg-danger-subtle text-danger border border-danger-subtle' : 'bg-light text-secondary border',
+
                                 },
                                 {
                                     label: 'Kriteria Masuk PICU (RM 4P2)',
                                     icon: 'bi bi-heart-pulse-fill text-info',
                                     onclick: `showModalKriteriaMasukPicu('${noRawat}')`,
-                                    disabled: !isPicuEligible,
-                                    disabledTitle: `Khusus pasien usia 29 hari – <17 tahun (pasien ini kategori ${unitIntensif})`,
-                                    badgeText: unitIntensif ? (isPicuEligible ? 'Sesuai Usia' : '29 Hr–<17 Th') : '',
-                                    badgeClass: isPicuEligible ? 'bg-info-subtle text-info border border-info-subtle' : 'bg-light text-secondary border',
+
                                 },
                                 {
                                     label: 'Kriteria Masuk NICU (RM 4P3)',
                                     icon: 'bi bi-bandaid-fill text-warning',
                                     onclick: `showModalKriteriaMasukNicu('${noRawat}')`,
-                                    disabled: !isNicuEligible,
-                                    disabledTitle: `Khusus pasien usia 0 – 28 hari (pasien ini kategori ${unitIntensif})`,
-                                    badgeText: unitIntensif ? (isNicuEligible ? 'Sesuai Usia' : '0–28 Hr') : '',
-                                    badgeClass: isNicuEligible ? 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' : 'bg-light text-secondary border',
                                 },
                                 {
-                                    label: 'Checklist Keluar ICU (RM 4Q1)',
+                                    label: 'Kriteria Keluar ICU (RM 4Q1)',
                                     icon: 'bi bi-box-arrow-right text-success',
                                     onclick: `showModalKriteriaKeluarIcu('${noRawat}')`,
-                                    disabled: !isIcuEligible,
-                                    disabledTitle: `Khusus pasien ICU usia ≥ 17 tahun (pasien ini kategori ${unitIntensif})`,
-                                    badgeText: unitIntensif ? (isIcuEligible ? 'ICU' : '≥17 Th') : '',
-                                    badgeClass: isIcuEligible ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-light text-secondary border',
+
                                 },
                                 {
-                                    label: 'Checklist Keluar PICU (RM 4Q2)',
+                                    label: 'Kriteria Keluar PICU (RM 4Q2)',
                                     icon: 'bi bi-box-arrow-right text-info',
                                     onclick: `showModalKriteriaKeluarPicu('${noRawat}')`,
-                                    disabled: !isPicuEligible,
-                                    disabledTitle: `Khusus pasien PICU usia 29 hari – <17 tahun (pasien ini kategori ${unitIntensif})`,
-                                    badgeText: unitIntensif ? (isPicuEligible ? 'PICU' : '29 Hr–<17 Th') : '',
-                                    badgeClass: isPicuEligible ? 'bg-info-subtle text-info border border-info-subtle' : 'bg-light text-secondary border',
+
                                 },
                                 {
-                                    label: 'Checklist Keluar NICU (RM 4Q3)',
+                                    label: 'Kriteria Keluar NICU (RM 4Q3)',
                                     icon: 'bi bi-box-arrow-right text-warning',
                                     onclick: `showModalKriteriaKeluarNicu('${noRawat}')`,
-                                    disabled: !isNicuEligible,
-                                    disabledTitle: `Khusus pasien NICU usia 0 – 28 hari (pasien ini kategori ${unitIntensif})`,
-                                    badgeText: unitIntensif ? (isNicuEligible ? 'NICU' : '0–28 Hr') : '',
-                                    badgeClass: isNicuEligible ? 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' : 'bg-light text-secondary border',
+
                                 },
+                            ]
+                        },
+                        {
+                            key: 'pulang',
+                            title: 'Transfer & Obat Pulang',
+                            icon: 'bi-arrow-left-right',
+                            iconClass: 'is-pulang',
+                            items: [{
+                                    label: 'Transfer Pasien Antar Ruang',
+                                    icon: 'bi bi-arrow-left-right text-primary',
+                                    onclick: `showModalTransferPasien('${noRawat}')`,
+                                },
+
                                 {
                                     label: 'Permintaan Resep Pulang',
                                     icon: 'bi bi-prescription2 text-primary',
@@ -659,7 +660,8 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
             }
 
             function buildMenuHtml(data, row) {
-                const tglLahir = data.pasien?.tgl_lahir || row.pasien?.tgl_lahir || row.reg_periksa?.pasien?.tgl_lahir || '';
+                const tglLahir = data.pasien?.tgl_lahir || row.pasien?.tgl_lahir || row.reg_periksa?.pasien
+                    ?.tgl_lahir || '';
                 const umurDaftar = data.umurdaftar ?? row.reg_periksa?.umurdaftar;
                 const sttsUmur = data.sttsumur ?? row.reg_periksa?.sttsumur;
                 const ctx = {
@@ -679,9 +681,11 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                 const quickList = [...cfg.quick, ...extraItems.quick.map((fn) => fn(ctx))];
                 quickList.forEach((q) => {
                     if (!q || q.show === false) return;
-                    const badge = q.badge ? `<span class="badge text-bg-primary" style="font-size:9px;">${q.badge}</span>` : '';
+                    const badge = q.badge ?
+                        `<span class="badge text-bg-primary" style="font-size:9px;">${q.badge}</span>` : '';
                     const attrs = q.extraAttrs ? ` ${q.extraAttrs}` : '';
-                    html += `
+                    html +=
+                        `
                                                                                                                                     <li class="mb-1">
                                                                                                                                         <a class="dropdown-item ranap-stage-quick" href="javascript:void(0)" onclick="${q.onclick}"${attrs}>
                                                                                                                                             <span><i class="${q.icon || ''}"></i> ${q.label}</span>
@@ -696,10 +700,12 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                 // B. Stage Submenus
                 cfg.stages.forEach((st) => {
                     const dynamicSub = (extraItems.stages[st.key] || []).map((fn) => fn(ctx));
-                    const subHtml = [...st.items, ...dynamicSub].map((it) => renderMenuItem(it, false)).join('');
+                    const subHtml = [...st.items, ...dynamicSub].map((it) => renderMenuItem(it, false)).join(
+                        '');
                     if (!subHtml.trim()) return;
 
-                    html += `
+                    html +=
+                        `
                                                                                                                                     <li class="ranap-stage-item" data-stage="${st.key}">
                                                                                                                                         <a class="dropdown-item ranap-stage-toggle" href="javascript:void(0)" role="button" aria-expanded="false">
                                                                                                                                             <span class="stage-left">
@@ -720,7 +726,8 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                 const directList = [...cfg.direct, ...extraItems.direct.map((fn) => fn(ctx))];
                 const directHtml = directList.map((it) => renderMenuItem(it, true)).join('');
                 if (directHtml.trim()) {
-                    html += `
+                    html +=
+                        `
                                                                                                                                     <li><hr class="dropdown-divider my-1"></li>
                                                                                                                                     <li class="ranap-stage-direct-hdr">${cfg.directHeader || 'Dokumen &amp; Riwayat'}</li>
                                                                                                                                     ${directHtml}
@@ -794,7 +801,7 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                 getConfig: getConfig,
                 buildMenu: buildMenuHtml,
                 buildButton: buildButtonHtml,
-                registerItem: function (target, itemFactory) {
+                registerItem: function(target, itemFactory) {
                     if (typeof itemFactory !== 'function') return;
                     if (target === 'quick') {
                         extraItems.quick.push(itemFactory);
@@ -812,42 +819,49 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
             window.buildDropdownButton = buildButtonHtml;
 
             // Delegated Event Handlers
-            $(document).on('mouseenter', '.ranap-stage-menu .ranap-stage-item', function () {
+            $(document).on('mouseenter', '.ranap-stage-menu .ranap-stage-item', function() {
                 if (window.innerWidth < 992) return;
                 const $item = $(this);
-                $item.siblings('.ranap-stage-item').removeClass('is-sub-open').children('.ranap-stage-toggle').attr('aria-expanded', 'false');
+                $item.siblings('.ranap-stage-item').removeClass('is-sub-open').children('.ranap-stage-toggle')
+                    .attr('aria-expanded', 'false');
                 $item.addClass('is-sub-open').children('.ranap-stage-toggle').attr('aria-expanded', 'true');
                 positionSubmenu($item);
             });
 
-            $(document).on('click', '.ranap-stage-menu .ranap-stage-toggle', function (e) {
+            $(document).on('click', '.ranap-stage-menu .ranap-stage-toggle', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
                 const $item = $(this).closest('.ranap-stage-item');
                 const isOpen = $item.hasClass('is-sub-open');
-                $item.siblings('.ranap-stage-item').removeClass('is-sub-open').children('.ranap-stage-toggle').attr('aria-expanded', 'false');
+                $item.siblings('.ranap-stage-item').removeClass('is-sub-open').children('.ranap-stage-toggle')
+                    .attr('aria-expanded', 'false');
                 if (!isOpen) {
                     $item.addClass('is-sub-open').children('.ranap-stage-toggle').attr('aria-expanded', 'true');
                     positionSubmenu($item);
                 } else {
-                    $item.removeClass('is-sub-open').children('.ranap-stage-toggle').attr('aria-expanded', 'false');
+                    $item.removeClass('is-sub-open').children('.ranap-stage-toggle').attr('aria-expanded',
+                        'false');
                 }
             });
 
-            $(document).on('mouseenter', '.ranap-stage-menu .ranap-stage-direct, .ranap-stage-menu .ranap-stage-quick', function () {
-                if (window.innerWidth < 992) return;
-                $(this).closest('.ranap-stage-menu').find('.ranap-stage-item').removeClass('is-sub-open').children('.ranap-stage-toggle').attr('aria-expanded', 'false');
-            });
+            $(document).on('mouseenter', '.ranap-stage-menu .ranap-stage-direct, .ranap-stage-menu .ranap-stage-quick',
+                function() {
+                    if (window.innerWidth < 992) return;
+                    $(this).closest('.ranap-stage-menu').find('.ranap-stage-item').removeClass('is-sub-open')
+                        .children('.ranap-stage-toggle').attr('aria-expanded', 'false');
+                });
 
-            $(document).on('click', '.ranap-stage-menu .ranap-submenu .dropdown-item, .ranap-stage-menu .ranap-stage-quick, .ranap-stage-menu .ranap-stage-direct', function () {
-                const $dropdown = $(this).closest('.ranap-stage-dropdown');
-                const toggleBtn = $dropdown.find('> button[data-bs-toggle="dropdown"]')[0];
-                if (toggleBtn) {
-                    bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
-                }
-            });
+            $(document).on('click',
+                '.ranap-stage-menu .ranap-submenu .dropdown-item, .ranap-stage-menu .ranap-stage-quick, .ranap-stage-menu .ranap-stage-direct',
+                function() {
+                    const $dropdown = $(this).closest('.ranap-stage-dropdown');
+                    const toggleBtn = $dropdown.find('> button[data-bs-toggle="dropdown"]')[0];
+                    if (toggleBtn) {
+                        bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
+                    }
+                });
 
-            $(document).on('hide.bs.dropdown', '.ranap-stage-dropdown', function () {
+            $(document).on('hide.bs.dropdown', '.ranap-stage-dropdown', function() {
                 $(this).find('.ranap-stage-item').removeClass('is-sub-open');
                 $(this).find('.ranap-stage-toggle').attr('aria-expanded', 'false');
                 $(this).find('.ranap-submenu').removeAttr('style');

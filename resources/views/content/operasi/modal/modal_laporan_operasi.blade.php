@@ -6,6 +6,10 @@
         \App\Models\Dokter::where('status', '1')
             ->orderBy('nm_dokter', 'asc')
             ->get(['kd_dokter', 'nm_dokter']);
+    $dokterAnestesiList = \App\Models\Dokter::where('status', '1')
+        ->where('kd_sps', 'S0002')
+        ->orderBy('nm_dokter', 'asc')
+        ->get(['kd_dokter', 'nm_dokter']);
     $pegawaiList =
         $pegawaiList ??
         \App\Models\Petugas::where('status', '1')
@@ -165,7 +169,7 @@
                                     <select class="form-select form-select-sm" id="laporan_dokter_anestesi"
                                         name="dokter_anestesi">
                                         <option value="-">- (Tidak Ada)</option>
-                                        @foreach ($dokterList as $dok)
+                                        @foreach ($dokterAnestesiList as $dok)
                                             <option value="{{ $dok->kd_dokter }}">{{ $dok->nm_dokter }}</option>
                                         @endforeach
                                     </select>

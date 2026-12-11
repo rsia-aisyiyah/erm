@@ -139,6 +139,7 @@
     <!-- Sertakan Modal Booking, Laporan Operasi, CPPT (SOAP), Riwayat, Anestesi, Unit Intensif & Monitoring Transfusi Darah -->
     @include('content.operasi.partials.dropdown_aksi_operasi')
     @include('content.operasi.modal.modal_booking_operasi')
+    @include('content.operasi.modal.modal_surgical_safety_checklist')
     @include('content.operasi.modal.modal_laporan_operasi')
     @include('content.ranap.modal.modal_soap')
     @include('content.ranap.modal.modal_grafik_harian')

@@ -106,6 +106,7 @@
             #modalKriteriaMasukIcu .kmi-patient-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+
             #modalKriteriaMasukIcu .kmi-col-alamat {
                 grid-column: span 1;
             }
@@ -186,59 +187,59 @@
         }
 
         /* Active states per triage priority (dengan fallback umum untuk Prioritas 4+) */
-        #modalKriteriaMasukIcu .kmi-prio-radio:checked + .kmi-prio-card {
+        #modalKriteriaMasukIcu .kmi-prio-radio:checked+.kmi-prio-card {
             border-color: #0d9488;
             background: #f0fdfa;
             box-shadow: 0 4px 14px rgba(13, 148, 136, 0.16);
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio:checked + .kmi-prio-card .kmi-prio-dot {
+        #modalKriteriaMasukIcu .kmi-prio-radio:checked+.kmi-prio-card .kmi-prio-dot {
             border-color: #0d9488;
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio:checked + .kmi-prio-card .kmi-prio-dot::after {
+        #modalKriteriaMasukIcu .kmi-prio-radio:checked+.kmi-prio-card .kmi-prio-dot::after {
             background: #0d9488;
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="1"]:checked + .kmi-prio-card {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="1"]:checked+.kmi-prio-card {
             border-color: #dc2626;
             background: #fef2f2;
             box-shadow: 0 4px 14px rgba(220, 38, 38, 0.16);
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="1"]:checked + .kmi-prio-card .kmi-prio-dot {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="1"]:checked+.kmi-prio-card .kmi-prio-dot {
             border-color: #dc2626;
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="1"]:checked + .kmi-prio-card .kmi-prio-dot::after {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="1"]:checked+.kmi-prio-card .kmi-prio-dot::after {
             background: #dc2626;
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="2"]:checked + .kmi-prio-card {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="2"]:checked+.kmi-prio-card {
             border-color: #d97706;
             background: #fffbeb;
             box-shadow: 0 4px 14px rgba(217, 119, 6, 0.16);
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="2"]:checked + .kmi-prio-card .kmi-prio-dot {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="2"]:checked+.kmi-prio-card .kmi-prio-dot {
             border-color: #d97706;
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="2"]:checked + .kmi-prio-card .kmi-prio-dot::after {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="2"]:checked+.kmi-prio-card .kmi-prio-dot::after {
             background: #d97706;
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="3"]:checked + .kmi-prio-card {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="3"]:checked+.kmi-prio-card {
             border-color: #2563eb;
             background: #eff6ff;
             box-shadow: 0 4px 14px rgba(37, 99, 235, 0.16);
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="3"]:checked + .kmi-prio-card .kmi-prio-dot {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="3"]:checked+.kmi-prio-card .kmi-prio-dot {
             border-color: #2563eb;
         }
 
-        #modalKriteriaMasukIcu .kmi-prio-radio[value="3"]:checked + .kmi-prio-card .kmi-prio-dot::after {
+        #modalKriteriaMasukIcu .kmi-prio-radio[value="3"]:checked+.kmi-prio-card .kmi-prio-dot::after {
             background: #2563eb;
         }
 
@@ -322,6 +323,7 @@
         #modalKriteriaMasukIcu .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 32px;
         }
+
         #modalKriteriaMasukIcu .kmi-cppt-picker {
             border: 1px solid #bae6fd;
             background: #f0f9ff;
@@ -378,7 +380,8 @@
                                 KRITERIA PASIEN MASUK ICU
                             </h5>
                             <span class="kmi-unit-pill unit-icu" id="kmi_header_unit_badge">ICU</span>
-                            <span class="badge bg-light text-dark font-monospace" style="font-size:10.5px;">RM 4P1</span>
+                            <span class="badge bg-light text-dark font-monospace" style="font-size:10.5px;">RM
+                                4P1</span>
                         </div>
                         <small class="text-white-50" id="kmi_header_subinfo" style="font-size:11.5px;">
                             Memuat data pasien...
@@ -415,13 +418,15 @@
 
                     <!-- Toolbar Riwayat & Aksi Cepat -->
                     <div class="kmi-card">
-                        <div class="p-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2 bg-white">
+                        <div
+                            class="p-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2 bg-white">
                             <div class="d-flex align-items-center gap-2 flex-wrap flex-grow-1">
-                                <span class="badge bg-primary bg-opacity-10 text-primary fw-bold" style="font-size:11px;">
+                                <span class="badge bg-primary bg-opacity-10 text-primary fw-bold"
+                                    style="font-size:11px;">
                                     <i class="bi bi-clock-history me-1"></i> Riwayat Pengajuan
                                 </span>
-                                <select id="kmi_riwayat_select" class="form-select form-select-sm" style="max-width:340px;"
-                                    onchange="kmiPilihRiwayat(this.value)">
+                                <select id="kmi_riwayat_select" class="form-select form-select-sm"
+                                    style="max-width:340px;" onchange="kmiPilihRiwayat(this.value)">
                                     <option value="">-- Pengajuan Baru --</option>
                                 </select>
                                 <button type="button" class="btn btn-outline-primary btn-sm fw-semibold"
@@ -429,7 +434,8 @@
                                     <i class="bi bi-plus-circle me-1"></i> Baru
                                 </button>
                                 <button type="button" class="btn btn-primary btn-sm fw-semibold" id="kmi_btn_cetak_bar"
-                                    onclick="kmiCetakPdf()" disabled title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
+                                    onclick="kmiCetakPdf()" disabled
+                                    title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
                                     <i class="bi bi-printer-fill me-1"></i> Cetak RM 4P1
                                 </button>
                                 <button type="button" class="btn btn-outline-danger btn-sm fw-semibold d-none"
@@ -438,7 +444,8 @@
                                 </button>
                                 <span class="badge bg-secondary bg-opacity-10 text-secondary border d-none"
                                     id="kmi_hapus_locked_badge" style="font-size:10.5px;">
-                                    <i class="bi bi-lock-fill me-1"></i><span id="kmi_hapus_locked_text">Hanya pengisi yang dapat menghapus</span>
+                                    <i class="bi bi-lock-fill me-1"></i><span id="kmi_hapus_locked_text">Hanya pengisi
+                                        yang dapat menghapus</span>
                                 </span>
                             </div>
                             <div class="d-flex align-items-center gap-2">
@@ -457,7 +464,8 @@
                             <h6 class="kmi-card-title">
                                 <i class="bi bi-person-vcard-fill text-primary me-1"></i> Identitas Pasien
                             </h6>
-                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle" style="font-size:11px;">
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle"
+                                style="font-size:11px;">
                                 Unit Intensif: ICU
                             </span>
                         </div>
@@ -514,7 +522,8 @@
                         <div class="p-3">
                             <div class="row g-3">
                                 <div class="col-md-7">
-                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
+                                    <div
+                                        class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
                                         <label for="kmi_kondisi_pasien" class="form-label fw-bold small mb-0">
                                             Bersama ini kami hadapkan pasien dengan kondisi:
                                         </label>
@@ -522,7 +531,8 @@
                                             id="kmi_sumber_kondisi_badge" style="font-size:10px;"></span>
                                     </div>
                                     <div class="kmi-cppt-picker d-none" id="kmi_cppt_picker_box">
-                                        <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
+                                        <div
+                                            class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
                                             <span class="fw-bold small text-primary">
                                                 <i class="bi bi-ui-radios me-1"></i>
                                                 Pilih Item Pemeriksaan CPPT untuk Ditarik:
@@ -539,8 +549,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <textarea id="kmi_kondisi_pasien" name="kondisi_pasien" rows="4"
-                                        class="form-control form-control-sm"
+                                    <textarea id="kmi_kondisi_pasien" name="kondisi_pasien" rows="4" class="form-control form-control-sm"
                                         placeholder="Default kosong — ketik kondisi pasien atau klik 'Pilih dari CPPT' untuk menarik dari item pemeriksaan..."></textarea>
                                 </div>
                                 <div class="col-md-5">
@@ -551,8 +560,7 @@
                                         <span class="badge bg-success bg-opacity-10 text-success border d-none"
                                             id="kmi_sumber_diagnosis_badge" style="font-size:10px;"></span>
                                     </div>
-                                    <textarea id="kmi_diagnosis_medis" name="diagnosis_medis" rows="4"
-                                        class="form-control form-control-sm"
+                                    <textarea id="kmi_diagnosis_medis" name="diagnosis_medis" rows="4" class="form-control form-control-sm"
                                         placeholder="Otomatis ditarik dari Asesmen Medis (dapat disunting)..."></textarea>
                                 </div>
                             </div>
@@ -567,12 +575,14 @@
                             <div class="p-3 rounded-3 border bg-light">
                                 <div class="row g-2 align-items-end">
                                     <div class="col-md-2 col-6">
-                                        <label for="kmi_tanggal" class="form-label small fw-semibold mb-1">Tanggal</label>
+                                        <label for="kmi_tanggal"
+                                            class="form-label small fw-semibold mb-1">Tanggal</label>
                                         <input type="date" id="kmi_tanggal" name="tanggal"
                                             class="form-control form-control-sm" value="{{ date('Y-m-d') }}">
                                     </div>
                                     <div class="col-md-2 col-6">
-                                        <label for="kmi_jam" class="form-label small fw-semibold mb-1">Jam (WIB)</label>
+                                        <label for="kmi_jam" class="form-label small fw-semibold mb-1">Jam
+                                            (WIB)</label>
                                         <input type="time" id="kmi_jam" name="jam"
                                             class="form-control form-control-sm" value="{{ date('H:i') }}">
                                     </div>
@@ -594,7 +604,7 @@
                                         </label>
                                         <input type="text" id="kmi_pengisi_display"
                                             class="form-control form-control-sm bg-white text-dark fw-semibold"
-                                            value="{{ $kmiLoginNama ? ($kmiLoginNama . ($kmiLoginNik ? ' (' . $kmiLoginNik . ')' : '')) : '-' }}"
+                                            value="{{ $kmiLoginNama ? $kmiLoginNama . ($kmiLoginNik ? ' (' . $kmiLoginNik . ')' : '') : '-' }}"
                                             readonly disabled
                                             title="Otomatis dari akun yang login dan tidak dapat diubah">
                                     </div>
@@ -603,7 +613,7 @@
                         </div>
                     </div>
 
-                    <!-- BAGIAN 2: PERSETUJUAN PJ ICU — TRIASE PRIORITAS & CHECKLIST -->
+                    <!-- BAGIAN 2: PERSETUJUAN PJ ICU — TRIASE PRIORITAS & KRITERIA -->
                     <div class="kmi-card">
                         <div class="kmi-card-hdr">
                             <h6 class="kmi-card-title">
@@ -627,7 +637,12 @@
                             <div class="kmi-prio-grid mb-3">
                                 @foreach ($kmiCatalog as $prioKey => $prioMeta)
                                     @php
-                                        $badgeColor = $prioKey === 1 ? 'bg-danger' : ($prioKey === 2 ? 'bg-warning text-dark' : 'bg-primary');
+                                        $badgeColor =
+                                            $prioKey === 1
+                                                ? 'bg-danger'
+                                                : ($prioKey === 2
+                                                    ? 'bg-warning text-dark'
+                                                    : 'bg-primary');
                                     @endphp
                                     <div>
                                         <input type="radio" class="kmi-prio-radio" name="kmi_prioritas"
@@ -646,7 +661,8 @@
                                                     {{ count($prioMeta['items']) }} Opsi
                                                 </span>
                                             </div>
-                                            <small class="text-muted fw-semibold" style="font-size:11px;padding-left:26px;">
+                                            <small class="text-muted fw-semibold"
+                                                style="font-size:11px;padding-left:26px;">
                                                 {{ $prioMeta['badge_label'] }}
                                             </small>
                                         </label>
@@ -668,8 +684,7 @@
                                             </p>
                                         </div>
                                         <button type="button" class="btn btn-outline-secondary btn-sm text-nowrap"
-                                            style="font-size:11px;"
-                                            onclick="kmiClearChecks({{ $prioKey }})">
+                                            style="font-size:11px;" onclick="kmiClearChecks({{ $prioKey }})">
                                             Reset Pilihan
                                         </button>
                                     </div>
@@ -679,10 +694,10 @@
                                             <label class="kmi-check-item" for="kmi_chk_{{ $itemKey }}">
                                                 <input type="checkbox" class="form-check-input kmi-chk-input"
                                                     id="kmi_chk_{{ $itemKey }}"
-                                                    data-prioritas="{{ $prioKey }}"
-                                                    value="{{ $itemKey }}"
+                                                    data-prioritas="{{ $prioKey }}" value="{{ $itemKey }}"
                                                     onchange="kmiUpdateCheckState()">
-                                                <span class="small text-dark" style="font-size:12.5px;line-height:1.4;">
+                                                <span class="small text-dark"
+                                                    style="font-size:12.5px;line-height:1.4;">
                                                     {{ $itemLabel }}
                                                 </span>
                                             </label>
@@ -693,7 +708,8 @@
 
                             <div class="alert alert-danger py-2 px-3 mt-2 mb-0 small d-none" id="kmi_err_checklist">
                                 <i class="bi bi-exclamation-triangle-fill me-1"></i>
-                                Minimal pilih <strong>1 checklist kriteria</strong> sesuai prioritas yang dipilih sebelum menyimpan.
+                                Minimal pilih <strong>1 checklist kriteria</strong> sesuai prioritas yang dipilih
+                                sebelum menyimpan.
                             </div>
                         </div>
                     </div>
@@ -717,10 +733,10 @@
                             <!-- Keterangan (Free Text sesuai Kondisi Pasien — menggantikan Kesimpulan) -->
                             <div class="mb-3">
                                 <label for="kmi_keterangan" class="form-label fw-bold small mb-1">
-                                    Keterangan <span class="text-muted fw-normal">(Free text sesuai kondisi pasien / catatan PJ)</span>
+                                    Keterangan <span class="text-muted fw-normal">(Free text sesuai kondisi pasien /
+                                        catatan PJ)</span>
                                 </label>
-                                <textarea id="kmi_keterangan" name="keterangan" rows="3"
-                                    class="form-control form-control-sm"
+                                <textarea id="kmi_keterangan" name="keterangan" rows="3" class="form-control form-control-sm"
                                     placeholder="Tuliskan keterangan klinis, keputusan masuk/observasi, instruksi awal, atau catatan khusus pasien..."></textarea>
                             </div>
 
@@ -728,7 +744,8 @@
                             <div class="p-3 rounded-3 border bg-light">
                                 <div class="row g-2 align-items-end">
                                     <div class="col-md-2 col-6">
-                                        <label for="kmi_tanggal_persetujuan" class="form-label small fw-semibold mb-1">
+                                        <label for="kmi_tanggal_persetujuan"
+                                            class="form-label small fw-semibold mb-1">
                                             Tgl. Persetujuan
                                         </label>
                                         <input type="date" id="kmi_tanggal_persetujuan" name="tanggal_persetujuan"
@@ -743,7 +760,8 @@
                                     </div>
                                     <div class="col-md-5 col-12">
                                         <label for="kmi_kd_dokter_pj" class="form-label small fw-semibold mb-1">
-                                            PJ <span class="kmi-dyn-unit">ICU</span> <span class="text-danger">*</span>
+                                            PJ <span class="kmi-dyn-unit">ICU</span> <span
+                                                class="text-danger">*</span>
                                         </label>
                                         <select id="kmi_kd_dokter_pj" name="kd_dokter_pj"
                                             class="form-select form-select-sm" style="width:100%;">
@@ -754,7 +772,8 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 col-12">
-                                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-semibold"
+                                        <button type="button"
+                                            class="btn btn-outline-primary btn-sm w-100 fw-semibold"
                                             id="kmi_btn_set_default_pj" onclick="kmiSimpanDefaultPj()"
                                             title="Simpan dokter terpilih sebagai default PJ untuk unit ini (dinamis tersimpan di database)">
                                             <i class="bi bi-star-fill me-1 text-warning"></i>
@@ -769,17 +788,20 @@
             </div>
 
             <!-- Footer Modal -->
-            <div class="modal-footer bg-white border-top py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div
+                class="modal-footer bg-white border-top py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <small class="text-muted" style="font-size:11px;">
                     <i class="bi bi-info-circle me-1"></i>
-                    Checklist minimal 1 kriteria wajib dipilih sesuai Prioritas aktif. Default PJ dapat diubah dinamis per unit.
+                    Checklist minimal 1 kriteria wajib dipilih sesuai Prioritas aktif. Default PJ dapat diubah dinamis
+                    per unit.
                 </small>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">
                         Tutup
                     </button>
                     <button type="button" class="btn btn-outline-primary btn-sm fw-bold" id="kmi_btn_cetak_footer"
-                        onclick="kmiCetakPdf()" disabled title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
+                        onclick="kmiCetakPdf()" disabled
+                        title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
                         <i class="bi bi-printer-fill me-1"></i> Cetak Dokumen RM 4P1
                     </button>
                     <button type="button" class="btn btn-success btn-sm fw-bold px-4" id="kmi_btn_simpan_footer"
@@ -794,7 +816,7 @@
 
 @push('script')
     <script>
-        (function (window, $) {
+        (function(window, $) {
             'use strict';
 
             const kmiState = {
@@ -807,9 +829,18 @@
                     nama: @json($kmiLoginNama),
                 },
                 defaultPj: {
-                    ICU: { kd_dokter: '', nm_dokter: 'dr. Sutrisno' },
-                    PICU: { kd_dokter: '', nm_dokter: 'dr. Sutrisno' },
-                    NICU: { kd_dokter: '', nm_dokter: 'dr. Sutrisno' },
+                    ICU: {
+                        kd_dokter: '',
+                        nm_dokter: 'dr. Sutrisno'
+                    },
+                    PICU: {
+                        kd_dokter: '',
+                        nm_dokter: 'dr. Sutrisno'
+                    },
+                    NICU: {
+                        kd_dokter: '',
+                        nm_dokter: 'dr. Sutrisno'
+                    },
                 },
                 select2Ready: false,
             };
@@ -847,7 +878,10 @@
 
             function kmiGetActiveDefaultPj() {
                 const unit = $('#kmi_kategori_unit').val() || 'ICU';
-                return kmiState.defaultPj[unit] || kmiState.defaultPj.ICU || { kd_dokter: '', nm_dokter: 'dr. Sutrisno' };
+                return kmiState.defaultPj[unit] || kmiState.defaultPj.ICU || {
+                    kd_dokter: '',
+                    nm_dokter: 'dr. Sutrisno'
+                };
             }
 
             function kmiFormatTanggalId(ymd) {
@@ -899,9 +933,10 @@
                     $('#modalKriteriaMasukIcu .kmi-prio-radio').first().prop('checked', true);
                 }
 
-                $('#modalKriteriaMasukIcu .kmi-prio-panel').each(function () {
+                $('#modalKriteriaMasukIcu .kmi-prio-panel').each(function() {
                     const $panel = $(this);
-                    const panelPrio = parseInt(String($panel.attr('id') || '').replace('kmi_prio_panel_', ''), 10);
+                    const panelPrio = parseInt(String($panel.attr('id') || '').replace('kmi_prio_panel_', ''),
+                        10);
                     if (panelPrio === p) {
                         $panel.removeClass('d-none');
                     } else {
@@ -932,11 +967,13 @@
                 $list.empty();
 
                 if (kmiState.cpptList.length === 0) {
-                    $list.html('<div class="small text-muted fst-italic py-2 text-center">Belum ada data pemeriksaan CPPT pada pasien ini.</div>');
+                    $list.html(
+                        '<div class="small text-muted fst-italic py-2 text-center">Belum ada data pemeriksaan CPPT pada pasien ini.</div>'
+                        );
                     return;
                 }
 
-                kmiState.cpptList.forEach(function (item, idx) {
+                kmiState.cpptList.forEach(function(item, idx) {
                     const radioId = `kmi_cppt_radio_${idx}`;
                     const $row = $(`
                         <label class="kmi-cppt-option" for="${radioId}">
@@ -953,7 +990,7 @@
                         </label>
                     `);
 
-                    $row.find('input[type="radio"]').on('change', function () {
+                    $row.find('input[type="radio"]').on('change', function() {
                         $('#kmi_cppt_list .kmi-cppt-option').removeClass('is-selected');
                         $row.addClass('is-selected');
                         $('#kmi_kondisi_pasien').val(item.teks_kondisi || '');
@@ -991,14 +1028,15 @@
 
                 $('#kmi_riwayat_select').empty().append('<option value="">-- Pengajuan Baru --</option>').val('');
 
-                $('#kmi_info_no_rm, #kmi_info_nama, #kmi_info_tgl_lahir, #kmi_info_usia, #kmi_info_jk, #kmi_info_no_rawat, #kmi_info_ruang_asal, #kmi_info_alamat').text('-');
+                $('#kmi_info_no_rm, #kmi_info_nama, #kmi_info_tgl_lahir, #kmi_info_usia, #kmi_info_jk, #kmi_info_no_rawat, #kmi_info_ruang_asal, #kmi_info_alamat')
+                    .text('-');
                 $('#kmi_header_subinfo').text('Memuat data pasien...');
 
                 $('#kmi_sumber_kondisi_badge, #kmi_sumber_diagnosis_badge').addClass('d-none').text('');
                 $('#kmi_kondisi_pasien, #kmi_diagnosis_medis, #kmi_keterangan').val('');
 
-                const nowDate = '{{ date("Y-m-d") }}';
-                const nowTime = '{{ date("H:i") }}';
+                const nowDate = '{{ date('Y-m-d') }}';
+                const nowTime = '{{ date('H:i') }}';
                 $('#kmi_tanggal, #kmi_tanggal_persetujuan').val(nowDate);
                 $('#kmi_jam, #kmi_jam_persetujuan').val(nowTime);
 
@@ -1024,14 +1062,14 @@
             function kmiGetCheckedItems() {
                 const prio = parseInt($('input[name="kmi_prioritas"]:checked').val(), 10) || 1;
                 const selected = [];
-                $(`#kmi_prio_panel_${prio} .kmi-chk-input:checked`).each(function () {
+                $(`#kmi_prio_panel_${prio} .kmi-chk-input:checked`).each(function() {
                     selected.push($(this).val());
                 });
                 return selected;
             }
 
             function kmiUpdateCheckState() {
-                $('#modalKriteriaMasukIcu .kmi-chk-input').each(function () {
+                $('#modalKriteriaMasukIcu .kmi-chk-input').each(function() {
                     $(this).closest('.kmi-check-item').toggleClass('is-checked', this.checked);
                 });
 
@@ -1055,9 +1093,9 @@
                 const hasRecord = !!(rec && rec.id);
                 const $printBtns = $('#kmi_btn_cetak, #kmi_btn_cetak_bar, #kmi_btn_cetak_footer');
                 $printBtns.prop('disabled', !hasRecord)
-                    .attr('title', hasRecord
-                        ? 'Cetak dokumen Kriteria Pasien Masuk ICU (RM 4P1)'
-                        : 'Simpan formulir terlebih dahulu untuk mencetak dokumen');
+                    .attr('title', hasRecord ?
+                        'Cetak dokumen Kriteria Pasien Masuk ICU (RM 4P1)' :
+                        'Simpan formulir terlebih dahulu untuk mencetak dokumen');
 
                 if (!hasRecord) {
                     $('#kmi_btn_hapus').addClass('d-none');
@@ -1067,7 +1105,8 @@
 
                 const ownerNik = String(rec.nip_petugas || '').trim();
                 const ownerNama = String(rec.nm_petugas || rec.petugas?.nama || ownerNik || 'pengisi awal').trim();
-                const canDelete = kmiState.currentUser.nik !== '' && ownerNik !== '' && ownerNik === kmiState.currentUser.nik;
+                const canDelete = kmiState.currentUser.nik !== '' && ownerNik !== '' && ownerNik === kmiState
+                    .currentUser.nik;
 
                 $('#kmi_btn_hapus').toggleClass('d-none', !canDelete);
                 $('#kmi_hapus_locked_badge').toggleClass('d-none', canDelete);
@@ -1082,7 +1121,8 @@
                 $('#kmi_info_nama').text(pasien.nm_pasien || '-');
                 $('#kmi_info_tgl_lahir').text(kmiFormatTanggalId(pasien.tgl_lahir));
                 $('#kmi_info_usia').text(pasien.usia_label || '-');
-                $('#kmi_info_jk').text(pasien.jk === 'L' ? 'Laki-laki (L)' : (pasien.jk === 'P' ? 'Perempuan (P)' : '-'));
+                $('#kmi_info_jk').text(pasien.jk === 'L' ? 'Laki-laki (L)' : (pasien.jk === 'P' ? 'Perempuan (P)' :
+                    '-'));
                 $('#kmi_info_no_rawat').text(pasien.no_rawat || kmiState.noRawat);
                 $('#kmi_info_ruang_asal').text(pasien.ruang_asal || '-');
                 $('#kmi_info_alamat').text(pasien.alamat || '-');
@@ -1095,11 +1135,12 @@
             function kmiPopulateRiwayatSelect(records, activeId) {
                 const $sel = $('#kmi_riwayat_select');
                 $sel.empty().append('<option value="">-- Pengajuan Baru --</option>');
-                (records || []).forEach(function (rec, idx) {
+                (records || []).forEach(function(rec, idx) {
                     const tgl = kmiFormatTanggalId(rec.tanggal);
                     const jam = rec.jam ? String(rec.jam).slice(0, 5) : '';
                     const pengisi = rec.nm_petugas || rec.petugas?.nama || rec.nip_petugas || '-';
-                    const label = `#${records.length - idx} • ${rec.kategori_unit || 'ICU'} • Prioritas ${rec.prioritas} • ${tgl} ${jam} • ${pengisi}`;
+                    const label =
+                        `#${records.length - idx} • ${rec.kategori_unit || 'ICU'} • Prioritas ${rec.prioritas} • ${tgl} ${jam} • ${pengisi}`;
                     $sel.append(new Option(label, rec.id));
                 });
                 $sel.val(activeId ? String(activeId) : '');
@@ -1116,8 +1157,8 @@
                 $('#kmi_kategori_unit').val(rec.kategori_unit || 'ICU');
                 kmiUpdateUnitVisuals(false);
 
-                $('#kmi_tanggal').val(rec.tanggal ? String(rec.tanggal).slice(0, 10) : '{{ date("Y-m-d") }}');
-                $('#kmi_jam').val(rec.jam ? String(rec.jam).slice(0, 5) : '{{ date("H:i") }}');
+                $('#kmi_tanggal').val(rec.tanggal ? String(rec.tanggal).slice(0, 10) : '{{ date('Y-m-d') }}');
+                $('#kmi_jam').val(rec.jam ? String(rec.jam).slice(0, 5) : '{{ date('H:i') }}');
                 $('#kmi_kondisi_pasien').val(rec.kondisi_pasien || '');
                 $('#kmi_diagnosis_medis').val(rec.diagnosis_medis || '');
                 kmiSetSelectVal('#kmi_kd_dokter_pengaju', rec.kd_dokter_pengaju || '');
@@ -1127,14 +1168,16 @@
                 kmiOnPrioritasChange(prio, false);
 
                 const chosen = Array.isArray(rec.kriteria_dipilih) ? rec.kriteria_dipilih : [];
-                chosen.forEach(function (key) {
+                chosen.forEach(function(key) {
                     $(`#kmi_chk_${key}`).prop('checked', true);
                 });
                 kmiUpdateCheckState();
 
                 $('#kmi_keterangan').val(rec.keterangan || '');
-                $('#kmi_tanggal_persetujuan').val(rec.tanggal_persetujuan ? String(rec.tanggal_persetujuan).slice(0, 10) : (rec.tanggal || '{{ date("Y-m-d") }}'));
-                $('#kmi_jam_persetujuan').val(rec.jam_persetujuan ? String(rec.jam_persetujuan).slice(0, 5) : (rec.jam ? String(rec.jam).slice(0, 5) : '{{ date("H:i") }}'));
+                $('#kmi_tanggal_persetujuan').val(rec.tanggal_persetujuan ? String(rec.tanggal_persetujuan).slice(0,
+                    10) : (rec.tanggal || '{{ date('Y-m-d') }}'));
+                $('#kmi_jam_persetujuan').val(rec.jam_persetujuan ? String(rec.jam_persetujuan).slice(0, 5) : (rec.jam ?
+                    String(rec.jam).slice(0, 5) : '{{ date('H:i') }}'));
                 kmiSetSelectVal('#kmi_kd_dokter_pj', rec.kd_dokter_pj || '');
 
                 const pengisiNama = rec.nm_petugas || rec.petugas?.nama || '';
@@ -1154,8 +1197,8 @@
                 $('#kmi_usia_saat_masuk').val(pre.usia_saat_masuk || kmiState.pasien?.usia_label || '');
                 $('#kmi_kategori_unit').val(unit);
 
-                $('#kmi_tanggal').val(pre.tanggal || '{{ date("Y-m-d") }}');
-                $('#kmi_jam').val(pre.jam || '{{ date("H:i") }}');
+                $('#kmi_tanggal').val(pre.tanggal || '{{ date('Y-m-d') }}');
+                $('#kmi_jam').val(pre.jam || '{{ date('H:i') }}');
                 $('#kmi_kondisi_pasien').val('');
                 $('#kmi_sumber_kondisi_badge').addClass('d-none').text('');
                 $('#kmi_cppt_picker_box').addClass('d-none');
@@ -1169,8 +1212,8 @@
                 kmiOnPrioritasChange(1, true);
 
                 $('#kmi_keterangan').val('');
-                $('#kmi_tanggal_persetujuan').val(pre.tanggal || '{{ date("Y-m-d") }}');
-                $('#kmi_jam_persetujuan').val(pre.jam || '{{ date("H:i") }}');
+                $('#kmi_tanggal_persetujuan').val(pre.tanggal || '{{ date('Y-m-d') }}');
+                $('#kmi_jam_persetujuan').val(pre.jam || '{{ date('H:i') }}');
 
                 kmiSetPengisiDisplay(kmiState.currentUser.nama, kmiState.currentUser.nik);
                 kmiUpdateUnitVisuals(true);
@@ -1182,7 +1225,7 @@
                     kmiModeBaru();
                     return;
                 }
-                const found = kmiState.records.find(function (r) {
+                const found = kmiState.records.find(function(r) {
                     return String(r.id) === String(id);
                 });
                 if (found) {
@@ -1194,7 +1237,7 @@
                 if (!kmiState.noRawat) return $.Deferred().resolve().promise();
                 return $.get("{{ route('kriteria-masuk-icu.tarik-data') }}", {
                     no_rawat: kmiState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kmiState.pasien = res.pasien || null;
                     kmiState.prefill = res.prefill || null;
                     if (res.default_pj) {
@@ -1216,9 +1259,9 @@
                         Swal.fire({
                             icon: 'success',
                             title: 'Daftar CPPT & Asesmen Diperbarui',
-                            text: kmiState.cpptList.length > 0
-                                ? 'Silakan pilih item pemeriksaan CPPT yang ingin ditarik ke kondisi pasien.'
-                                : 'Diagnosis medis diperbarui. Belum ada data CPPT untuk pasien ini.',
+                            text: kmiState.cpptList.length > 0 ?
+                                'Silakan pilih item pemeriksaan CPPT yang ingin ditarik ke kondisi pasien.' :
+                                'Diagnosis medis diperbarui. Belum ada data CPPT untuk pasien ini.',
                             timer: 1800,
                             showConfirmButton: false,
                         });
@@ -1229,7 +1272,7 @@
             function kmiLoadRiwayat(selectId) {
                 return $.get("{{ route('kriteria-masuk-icu.get') }}", {
                     no_rawat: kmiState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kmiState.records = Array.isArray(res) ? res : (res ? [res] : []);
                     if (selectId) {
                         const rec = kmiState.records.find(r => String(r.id) === String(selectId));
@@ -1258,13 +1301,13 @@
                 $('#kmi_header_subinfo').text('Memuat data pasien...');
                 $('#modalKriteriaMasukIcu').modal('show');
 
-                kmiTarikDataAwal(false).always(function () {
+                kmiTarikDataAwal(false).always(function() {
                     kmiLoadRiwayat();
                 });
             }
 
             // Reset semua komponen otomatis setiap kali modal ditutup agar bersih saat dibuka berikutnya
-            $(document).on('hidden.bs.modal', '#modalKriteriaMasukIcu', function () {
+            $(document).on('hidden.bs.modal', '#modalKriteriaMasukIcu', function() {
                 kmiResetModal();
             });
 
@@ -1318,7 +1361,7 @@
                     url: "{{ route('kriteria-masuk-icu.simpan') }}",
                     type: 'POST',
                     data: payload,
-                    success: function (res) {
+                    success: function(res) {
                         Swal.fire({
                             icon: 'success',
                             title: 'Tersimpan!',
@@ -1329,7 +1372,7 @@
                         const savedId = res.data?.id || '';
                         kmiLoadRiwayat(savedId);
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         let msg = xhr.responseJSON?.message || 'Gagal menyimpan data.';
                         if (xhr.responseJSON?.errors) {
                             const firstKey = Object.keys(xhr.responseJSON.errors)[0];
@@ -1337,7 +1380,7 @@
                         }
                         Swal.fire('Gagal Menyimpan', msg, 'error');
                     },
-                    complete: function () {
+                    complete: function() {
                         $btns.prop('disabled', false);
                     },
                 });
@@ -1349,7 +1392,8 @@
                 const nmDokter = $('#kmi_kd_dokter_pj option:selected').text() || '';
 
                 if (!kdDokter) {
-                    Swal.fire('Perhatian', `Pilih dokter PJ ${unit} terlebih dahulu sebelum menjadikannya default.`, 'warning');
+                    Swal.fire('Perhatian', `Pilih dokter PJ ${unit} terlebih dahulu sebelum menjadikannya default.`,
+                        'warning');
                     return;
                 }
 
@@ -1360,14 +1404,14 @@
                     showCancelButton: true,
                     confirmButtonText: 'Ya, Simpan Default',
                     cancelButtonText: 'Batal',
-                }).then(function (result) {
+                }).then(function(result) {
                     if (!result.isConfirmed) return;
 
                     $.post("{{ route('kriteria-masuk-icu.setting-pj') }}", {
                         _token: "{{ csrf_token() }}",
                         unit: unit,
                         kd_dokter: kdDokter,
-                    }).done(function (res) {
+                    }).done(function(res) {
                         kmiState.defaultPj[unit] = {
                             kd_dokter: res.data?.kd_dokter || kdDokter,
                             nm_dokter: res.data?.nm_dokter || nmDokter,
@@ -1381,8 +1425,9 @@
                             timer: 1800,
                             showConfirmButton: false,
                         });
-                    }).fail(function (xhr) {
-                        Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menyimpan pengaturan default PJ.', 'error');
+                    }).fail(function(xhr) {
+                        Swal.fire('Gagal', xhr.responseJSON?.message ||
+                            'Gagal menyimpan pengaturan default PJ.', 'error');
                     });
                 });
             }
@@ -1399,7 +1444,7 @@
                     confirmButtonColor: '#dc2626',
                     confirmButtonText: 'Ya, Hapus',
                     cancelButtonText: 'Batal',
-                }).then(function (result) {
+                }).then(function(result) {
                     if (!result.isConfirmed) return;
 
                     $.ajax({
@@ -1409,7 +1454,7 @@
                             _token: "{{ csrf_token() }}",
                             id: id,
                         },
-                        success: function (res) {
+                        success: function(res) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Terhapus',
@@ -1419,8 +1464,9 @@
                             });
                             kmiLoadRiwayat();
                         },
-                        error: function (xhr) {
-                            Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menghapus data.', 'error');
+                        error: function(xhr) {
+                            Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menghapus data.',
+                                'error');
                         },
                     });
                 });

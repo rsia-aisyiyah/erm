@@ -397,6 +397,7 @@
         #modalKriteriaMasukPicu .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 32px;
         }
+
         #modalKriteriaMasukPicu .kmp-cppt-picker {
             border: 1px solid #bae6fd;
             background: #f0f9ff;
@@ -450,7 +451,7 @@
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
                             <h5 class="mb-0 fw-bold" style="font-size:15.5px;">
-                                CHECKLIST PASIEN MASUK PICU
+                                KRITERIA PASIEN MASUK PICU
                             </h5>
                             <span class="kmp-unit-pill">PICU</span>
                             <span class="badge bg-light text-dark font-monospace" style="font-size:10.5px;">RM
@@ -464,8 +465,8 @@
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     @if ($kmpCanAudit)
-                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold" onclick="kmpBukaAuditLog()"
-                            title="Riwayat Audit Perubahan Data PICU">
+                        <button type="button" class="btn btn-outline-light btn-sm fw-semibold"
+                            onclick="kmpBukaAuditLog()" title="Riwayat Audit Perubahan Data PICU">
                             <i class="bi bi-shield-check me-1"></i> Log Audit
                         </button>
                     @endif
@@ -593,7 +594,8 @@
                         <div class="p-3">
                             <div class="row g-3">
                                 <div class="col-md-7">
-                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
+                                    <div
+                                        class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
                                         <label for="kmp_kondisi_pasien" class="form-label fw-bold small mb-0">
                                             Bersama ini kami hadapkan pasien dengan kondisi:
                                         </label>
@@ -601,7 +603,8 @@
                                             id="kmp_sumber_kondisi_badge" style="font-size:10px;"></span>
                                     </div>
                                     <div class="kmp-cppt-picker d-none" id="kmp_cppt_picker_box">
-                                        <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
+                                        <div
+                                            class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
                                             <span class="fw-bold small text-primary">
                                                 <i class="bi bi-ui-radios me-1"></i>
                                                 Pilih Item Pemeriksaan CPPT untuk Ditarik:
@@ -618,8 +621,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <textarea id="kmp_kondisi_pasien" name="kondisi_pasien" rows="4"
-                                        class="form-control form-control-sm"
+                                    <textarea id="kmp_kondisi_pasien" name="kondisi_pasien" rows="4" class="form-control form-control-sm"
                                         placeholder="Default kosong — ketik kondisi pasien atau klik 'Pilih dari CPPT' untuk menarik dari item pemeriksaan..."></textarea>
                                 </div>
                                 <div class="col-md-5">
@@ -630,8 +632,7 @@
                                         <span class="badge bg-success bg-opacity-10 text-success border d-none"
                                             id="kmp_sumber_diagnosis_badge" style="font-size:10px;"></span>
                                     </div>
-                                    <textarea id="kmp_diagnosis_medis" name="diagnosis_medis" rows="4"
-                                        class="form-control form-control-sm"
+                                    <textarea id="kmp_diagnosis_medis" name="diagnosis_medis" rows="4" class="form-control form-control-sm"
                                         placeholder="Otomatis ditarik dari pemeriksaan / asesmen (dapat disunting)..."></textarea>
                                 </div>
                             </div>
@@ -654,8 +655,8 @@
                                     <div class="col-md-2 col-6">
                                         <label for="kmp_jam" class="form-label small fw-semibold mb-1">Jam
                                             (WIB)</label>
-                                        <input type="time" id="kmp_jam" name="jam" class="form-control form-control-sm"
-                                            value="{{ date('H:i') }}">
+                                        <input type="time" id="kmp_jam" name="jam"
+                                            class="form-control form-control-sm" value="{{ date('H:i') }}">
                                     </div>
                                     <div class="col-md-4 col-12">
                                         <label for="kmp_kd_dokter_pengaju" class="form-label small fw-semibold mb-1">
@@ -733,10 +734,12 @@
                                 <div class="row g-2">
                                     @foreach ($kmpCatalog['mayor'] as $item)
                                         <div class="col-md-6">
-                                            <label class="kmp-check-item h-100" for="kmp_chk_{{ $item['kode_kriteria'] }}">
+                                            <label class="kmp-check-item h-100"
+                                                for="kmp_chk_{{ $item['kode_kriteria'] }}">
                                                 <input type="checkbox" class="form-check-input kmp-chk-input"
                                                     id="kmp_chk_{{ $item['kode_kriteria'] }}" data-kelompok="MAYOR"
-                                                    value="{{ $item['kode_kriteria'] }}" onchange="kmpUpdateCheckState()">
+                                                    value="{{ $item['kode_kriteria'] }}"
+                                                    onchange="kmpUpdateCheckState()">
                                                 <span class="small text-dark fw-semibold"
                                                     style="font-size:12.5px;line-height:1.4;">
                                                     {{ $item['uraian_kriteria'] }}
@@ -772,9 +775,11 @@
                                                         class="badge bg-white text-primary border">{{ count($kmpCatalog['minor_groups']['JALAN NAFAS']) }}</span>
                                                 </div>
                                                 @foreach ($kmpCatalog['minor_groups']['JALAN NAFAS'] as $item)
-                                                    <label class="kmp-check-item" for="kmp_chk_{{ $item['kode_kriteria'] }}">
+                                                    <label class="kmp-check-item"
+                                                        for="kmp_chk_{{ $item['kode_kriteria'] }}">
                                                         <input type="checkbox" class="form-check-input kmp-chk-input"
-                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}" data-kelompok="MINOR"
+                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}"
+                                                            data-kelompok="MINOR"
                                                             value="{{ $item['kode_kriteria'] }}"
                                                             onchange="kmpUpdateCheckState()">
                                                         <span class="small text-dark"
@@ -795,9 +800,11 @@
                                                         class="badge bg-white text-primary border">{{ count($kmpCatalog['minor_groups']['PERNAFASAN']) }}</span>
                                                 </div>
                                                 @foreach ($kmpCatalog['minor_groups']['PERNAFASAN'] as $item)
-                                                    <label class="kmp-check-item" for="kmp_chk_{{ $item['kode_kriteria'] }}">
+                                                    <label class="kmp-check-item"
+                                                        for="kmp_chk_{{ $item['kode_kriteria'] }}">
                                                         <input type="checkbox" class="form-check-input kmp-chk-input"
-                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}" data-kelompok="MINOR"
+                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}"
+                                                            data-kelompok="MINOR"
                                                             value="{{ $item['kode_kriteria'] }}"
                                                             onchange="kmpUpdateCheckState()">
                                                         <span class="small text-dark"
@@ -813,17 +820,21 @@
                                         @if (!empty($kmpCatalog['minor_groups']['SIRKULASI']))
                                             <div>
                                                 <div class="kmp-subgrp-hdr">
-                                                    <span><i class="bi bi-activity me-1"></i>Circulation/Sirkulasi</span>
+                                                    <span><i
+                                                            class="bi bi-activity me-1"></i>Circulation/Sirkulasi</span>
                                                     <span
                                                         class="badge bg-white text-primary border">{{ count($kmpCatalog['minor_groups']['SIRKULASI']) }}</span>
                                                 </div>
                                                 @foreach ($kmpCatalog['minor_groups']['SIRKULASI'] as $item)
-                                                    <label class="kmp-check-item" for="kmp_chk_{{ $item['kode_kriteria'] }}">
+                                                    <label class="kmp-check-item"
+                                                        for="kmp_chk_{{ $item['kode_kriteria'] }}">
                                                         <input type="checkbox" class="form-check-input kmp-chk-input"
-                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}" data-kelompok="MINOR"
+                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}"
+                                                            data-kelompok="MINOR"
                                                             value="{{ $item['kode_kriteria'] }}"
                                                             onchange="kmpUpdateCheckState()">
-                                                        <div class="small text-dark" style="font-size:12.2px;line-height:1.38;">
+                                                        <div class="small text-dark"
+                                                            style="font-size:12.2px;line-height:1.38;">
                                                             <div>{{ $item['uraian_kriteria'] }}</div>
                                                             @if ($item['kode_kriteria'] === 'picu_minor_sirk_nadi')
                                                                 <table class="kmp-ref-table">
@@ -844,7 +855,8 @@
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
-                                                                <div class="text-muted" style="font-size:11px;line-height:1.35;">
+                                                                <div class="text-muted"
+                                                                    style="font-size:11px;line-height:1.35;">
                                                                     Disertai <em>capillary refill time</em> &gt;3 detik,
                                                                     produksi urine &lt;0,5 ml/KgBB/jam, tekanan darah
                                                                     sistolik &lt; persentil 5 sesuai usia atau &lt; 2
@@ -873,12 +885,15 @@
                                                         class="badge bg-white text-primary border">{{ count($kmpCatalog['minor_groups']['KRITERIA LAIN']) }}</span>
                                                 </div>
                                                 @foreach ($kmpCatalog['minor_groups']['KRITERIA LAIN'] as $item)
-                                                    <label class="kmp-check-item" for="kmp_chk_{{ $item['kode_kriteria'] }}">
+                                                    <label class="kmp-check-item"
+                                                        for="kmp_chk_{{ $item['kode_kriteria'] }}">
                                                         <input type="checkbox" class="form-check-input kmp-chk-input"
-                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}" data-kelompok="MINOR"
+                                                            id="kmp_chk_{{ $item['kode_kriteria'] }}"
+                                                            data-kelompok="MINOR"
                                                             value="{{ $item['kode_kriteria'] }}"
                                                             onchange="kmpUpdateCheckState()">
-                                                        <div class="small text-dark" style="font-size:12.2px;line-height:1.38;">
+                                                        <div class="small text-dark"
+                                                            style="font-size:12.2px;line-height:1.38;">
                                                             <div>
                                                                 {{ $item['uraian_kriteria'] }}@if ($item['kode_kriteria'] === 'picu_minor_lain_elektrolit')
                                                                     :
@@ -935,8 +950,9 @@
                                     @foreach ($kmpKesimpulanOptions as $idx => $opt)
                                         @php $optId = 'kmp_kes_' . $idx; @endphp
                                         <div>
-                                            <input type="radio" class="kmp-kes-radio" name="kmp_kesimpulan_prioritas"
-                                                id="{{ $optId }}" value="{{ $opt }}" {{ $idx === 0 ? 'checked' : '' }}
+                                            <input type="radio" class="kmp-kes-radio"
+                                                name="kmp_kesimpulan_prioritas" id="{{ $optId }}"
+                                                value="{{ $opt }}" {{ $idx === 0 ? 'checked' : '' }}
                                                 onchange="kmpUpdateCheckState()">
                                             <label class="kmp-kes-card" for="{{ $optId }}">
                                                 <span class="kmp-kes-dot"></span>
@@ -953,8 +969,7 @@
                                     Keterangan <span class="text-muted fw-normal">(Catatan klinis / instruksi DPJP
                                         Intensif)</span>
                                 </label>
-                                <textarea id="kmp_keterangan" name="keterangan" rows="3"
-                                    class="form-control form-control-sm"
+                                <textarea id="kmp_keterangan" name="keterangan" rows="3" class="form-control form-control-sm"
                                     placeholder="Tuliskan keterangan klinis, keputusan masuk/observasi, instruksi awal, atau catatan khusus pasien..."></textarea>
                             </div>
 
@@ -962,7 +977,8 @@
                             <div class="p-3 rounded-3 border bg-light">
                                 <div class="row g-2 align-items-end">
                                     <div class="col-md-2 col-6">
-                                        <label for="kmp_tanggal_persetujuan" class="form-label small fw-semibold mb-1">
+                                        <label for="kmp_tanggal_persetujuan"
+                                            class="form-label small fw-semibold mb-1">
                                             Tgl. Persetujuan
                                         </label>
                                         <input type="date" id="kmp_tanggal_persetujuan" name="tanggal_persetujuan"
@@ -988,7 +1004,8 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 col-12">
-                                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-semibold"
+                                        <button type="button"
+                                            class="btn btn-outline-primary btn-sm w-100 fw-semibold"
                                             id="kmp_btn_set_default_pj" onclick="kmpSimpanDefaultPj()"
                                             title="Simpan dokter terpilih sebagai default PJ PICU (dinamis tersimpan di database)">
                                             <i class="bi bi-star-fill me-1 text-warning"></i>
@@ -1014,7 +1031,8 @@
                         Tutup
                     </button>
                     <button type="button" class="btn btn-outline-primary btn-sm fw-bold" id="kmp_btn_cetak_footer"
-                        onclick="kmpCetakPdf()" disabled title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
+                        onclick="kmpCetakPdf()" disabled
+                        title="Simpan formulir terlebih dahulu untuk mencetak dokumen">
                         <i class="bi bi-printer-fill me-1"></i> Cetak Dokumen RM 4P2
                     </button>
                     <button type="button" class="btn btn-success btn-sm fw-bold px-4" id="kmp_btn_simpan_footer"
@@ -1029,7 +1047,7 @@
 
 @push('script')
     <script>
-        (function (window, $) {
+        (function(window, $) {
             'use strict';
 
             const kmpState = {
@@ -1079,7 +1097,7 @@
                     width: '100%',
                     placeholder: '-- Pilih Dokter PJ PICU --',
                     allowClear: true,
-                }).on('change', function () {
+                }).on('change', function() {
                     kmpSyncYthPjLabel();
                 });
                 kmpState.select2Ready = true;
@@ -1117,11 +1135,13 @@
                 $list.empty();
 
                 if (kmpState.cpptList.length === 0) {
-                    $list.html('<div class="small text-muted fst-italic py-2 text-center">Belum ada data pemeriksaan CPPT pada pasien ini.</div>');
+                    $list.html(
+                        '<div class="small text-muted fst-italic py-2 text-center">Belum ada data pemeriksaan CPPT pada pasien ini.</div>'
+                        );
                     return;
                 }
 
-                kmpState.cpptList.forEach(function (item, idx) {
+                kmpState.cpptList.forEach(function(item, idx) {
                     const radioId = `kmp_cppt_radio_${idx}`;
                     const $row = $(`
                         <label class="kmp-cppt-option" for="${radioId}">
@@ -1138,7 +1158,7 @@
                         </label>
                     `);
 
-                    $row.find('input[type="radio"]').on('change', function () {
+                    $row.find('input[type="radio"]').on('change', function() {
                         $('#kmp_cppt_list .kmp-cppt-option').removeClass('is-selected');
                         $row.addClass('is-selected');
                         $('#kmp_kondisi_pasien').val(item.teks_kondisi || '');
@@ -1211,7 +1231,7 @@
                 let mayorCount = 0;
                 let minorCount = 0;
 
-                $('#modalKriteriaMasukPicu .kmp-chk-input:checked').each(function () {
+                $('#modalKriteriaMasukPicu .kmp-chk-input:checked').each(function() {
                     selected.push($(this).val());
                     if ($(this).data('kelompok') === 'MAYOR') {
                         mayorCount++;
@@ -1229,7 +1249,7 @@
             }
 
             function kmpUpdateCheckState() {
-                $('#modalKriteriaMasukPicu .kmp-chk-input').each(function () {
+                $('#modalKriteriaMasukPicu .kmp-chk-input').each(function() {
                     const $lbl = $(this).closest('.kmp-check-item');
                     const isMayor = $(this).data('kelompok') === 'MAYOR';
                     $lbl.toggleClass('is-mayor-checked', this.checked && isMayor);
@@ -1308,7 +1328,7 @@
             function kmpPopulateRiwayatSelect(records, activeId) {
                 const $sel = $('#kmp_riwayat_select');
                 $sel.empty().append('<option value="">-- Pengajuan Baru --</option>');
-                (records || []).forEach(function (rec, idx) {
+                (records || []).forEach(function(rec, idx) {
                     const tgl = kmpFormatTanggalId(rec.tanggal);
                     const jam = rec.jam ? String(rec.jam).slice(0, 5) : '';
                     const pengisi = rec.nm_petugas || rec.petugas?.nama || rec.nip_petugas || '-';
@@ -1338,7 +1358,7 @@
 
                 $('#modalKriteriaMasukPicu .kmp-chk-input').prop('checked', false);
                 const chosen = Array.isArray(rec.kriteria_dipilih) ? rec.kriteria_dipilih : [];
-                chosen.forEach(function (key) {
+                chosen.forEach(function(key) {
                     $(`#kmp_chk_${key}`).prop('checked', true);
                 });
 
@@ -1409,7 +1429,7 @@
                     kmpModeBaru();
                     return;
                 }
-                const found = kmpState.records.find(function (r) {
+                const found = kmpState.records.find(function(r) {
                     return String(r.id) === String(id);
                 });
                 if (found) {
@@ -1421,7 +1441,7 @@
                 if (!kmpState.noRawat) return $.Deferred().resolve().promise();
                 return $.get("{{ route('kriteria-masuk-picu.tarik-data') }}", {
                     no_rawat: kmpState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kmpState.pasien = res.pasien || null;
                     kmpState.prefill = res.prefill || null;
                     if (res.default_pj) {
@@ -1443,9 +1463,9 @@
                         Swal.fire({
                             icon: 'success',
                             title: 'Daftar CPPT & Asesmen Diperbarui',
-                            text: kmpState.cpptList.length > 0
-                                ? 'Silakan pilih item pemeriksaan CPPT yang ingin ditarik ke kondisi pasien.'
-                                : 'Diagnosis medis diperbarui. Belum ada data CPPT untuk pasien ini.',
+                            text: kmpState.cpptList.length > 0 ?
+                                'Silakan pilih item pemeriksaan CPPT yang ingin ditarik ke kondisi pasien.' :
+                                'Diagnosis medis diperbarui. Belum ada data CPPT untuk pasien ini.',
                             timer: 1800,
                             showConfirmButton: false,
                         });
@@ -1456,7 +1476,7 @@
             function kmpLoadRiwayat(selectId) {
                 return $.get("{{ route('kriteria-masuk-picu.get') }}", {
                     no_rawat: kmpState.noRawat,
-                }).done(function (res) {
+                }).done(function(res) {
                     kmpState.records = Array.isArray(res) ? res : (res ? [res] : []);
                     if (selectId) {
                         const rec = kmpState.records.find(r => String(r.id) === String(selectId));
@@ -1485,12 +1505,12 @@
                 $('#kmp_header_subinfo').text('Memuat data pasien...');
                 $('#modalKriteriaMasukPicu').modal('show');
 
-                kmpTarikDataAwal(false).always(function () {
+                kmpTarikDataAwal(false).always(function() {
                     kmpLoadRiwayat();
                 });
             }
 
-            $(document).on('hidden.bs.modal', '#modalKriteriaMasukPicu', function () {
+            $(document).on('hidden.bs.modal', '#modalKriteriaMasukPicu', function() {
                 kmpResetModal();
             });
 
@@ -1547,7 +1567,7 @@
                     url: "{{ route('kriteria-masuk-picu.simpan') }}",
                     type: 'POST',
                     data: payload,
-                    success: function (res) {
+                    success: function(res) {
                         Swal.fire({
                             icon: 'success',
                             title: 'Tersimpan!',
@@ -1558,7 +1578,7 @@
                         const savedId = res.data?.id || '';
                         kmpLoadRiwayat(savedId);
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         let msg = xhr.responseJSON?.message || 'Gagal menyimpan data.';
                         if (xhr.responseJSON?.errors) {
                             const firstKey = Object.keys(xhr.responseJSON.errors)[0];
@@ -1566,7 +1586,7 @@
                         }
                         Swal.fire('Gagal Menyimpan', msg, 'error');
                     },
-                    complete: function () {
+                    complete: function() {
                         $btns.prop('disabled', false);
                     },
                 });
@@ -1589,13 +1609,13 @@
                     showCancelButton: true,
                     confirmButtonText: 'Ya, Simpan Default',
                     cancelButtonText: 'Batal',
-                }).then(function (result) {
+                }).then(function(result) {
                     if (!result.isConfirmed) return;
 
                     $.post("{{ route('kriteria-masuk-picu.setting-pj') }}", {
                         _token: "{{ csrf_token() }}",
                         kd_dokter: kdDokter,
-                    }).done(function (res) {
+                    }).done(function(res) {
                         kmpState.defaultPj = {
                             kd_dokter: res.data?.kd_dokter || kdDokter,
                             nm_dokter: res.data?.nm_dokter || nmDokter,
@@ -1609,7 +1629,7 @@
                             timer: 1800,
                             showConfirmButton: false,
                         });
-                    }).fail(function (xhr) {
+                    }).fail(function(xhr) {
                         Swal.fire('Gagal', xhr.responseJSON?.message ||
                             'Gagal menyimpan pengaturan default PJ PICU.', 'error');
                     });
@@ -1628,7 +1648,7 @@
                     confirmButtonColor: '#dc2626',
                     confirmButtonText: 'Ya, Hapus',
                     cancelButtonText: 'Batal',
-                }).then(function (result) {
+                }).then(function(result) {
                     if (!result.isConfirmed) return;
 
                     $.ajax({
@@ -1638,7 +1658,7 @@
                             _token: "{{ csrf_token() }}",
                             id: id,
                         },
-                        success: function (res) {
+                        success: function(res) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Terhapus',
@@ -1648,7 +1668,7 @@
                             });
                             kmpLoadRiwayat();
                         },
-                        error: function (xhr) {
+                        error: function(xhr) {
                             Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menghapus data.',
                                 'error');
                         },
