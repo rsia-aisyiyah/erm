@@ -408,6 +408,14 @@
                 </div>
             </div>
 
+            <!-- Info Masa Berlaku Rujukan FKTP BPJS -->
+            <div class="col-12 mt-1">
+                <span class="badge rounded-pill bg-light text-secondary border d-none px-3 py-1.5"
+                    id="ermHdrRujukanBadge" role="button" onclick="loadErmRujukanBpjs(true)"
+                    title="Masa berlaku rujukan FKTP BPJS (klik untuk refresh)"
+                    style="font-size: 11px; cursor: pointer;"></span>
+            </div>
+
         </div>
 
         <div class="col-12 col-xl-6">

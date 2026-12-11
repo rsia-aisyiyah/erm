@@ -39,37 +39,24 @@
         box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
     }
 
-    /* Highlight Sebaris Penuh: Satu Tone Blue-Slate Lembut agar Senada dengan UI ERM */
+    /* Highlight Sebaris Penuh: Hijau Eksklusif Hanya untuk CPPT Saya */
     #tbSoap tbody tr.erm-row-own {
-        background: #eef4ff !important;
-    }
-    #tbSoap tbody tr.erm-row-own td {
-        border-color: #c7d9fc !important;
-    }
-    #tbSoap tbody tr.erm-row-own td:first-child {
-        background: #e0ebff !important;
-        border-left: 3.5px solid #2563eb !important;
-    }
-    #tbSoap tbody tr.erm-row-own .erm-soap-item,
-    #tbSoap tbody tr.erm-row-own .erm-ttv-chip {
-        background: rgba(255, 255, 255, 0.86);
-        border-color: #d4e3fd;
+        background: #ecfdf5 !important;
     }
 
-    #tbSoap tbody tr.erm-row-dokter {
-        background: #f5f8fe !important;
+    #tbSoap tbody tr.erm-row-own td {
+        border-color: #a7f3d0 !important;
     }
-    #tbSoap tbody tr.erm-row-dokter td {
-        border-color: #dbe7fa !important;
+
+    #tbSoap tbody tr.erm-row-own td:first-child {
+        background: #d1fae5 !important;
+        border-left: 4px solid #16a34a !important;
     }
-    #tbSoap tbody tr.erm-row-dokter td:first-child {
-        background: #eaf1fc !important;
-        border-left: 3px solid #60a5fa !important;
-    }
-    #tbSoap tbody tr.erm-row-dokter .erm-soap-item,
-    #tbSoap tbody tr.erm-row-dokter .erm-ttv-chip {
+
+    #tbSoap tbody tr.erm-row-own .erm-soap-item,
+    #tbSoap tbody tr.erm-row-own .erm-ttv-chip {
         background: rgba(255, 255, 255, 0.88);
-        border-color: #e2ecfb;
+        border-color: #bbf7d0;
     }
 
     #tbSoap tbody td {
@@ -246,14 +233,37 @@
         flex-shrink: 0;
     }
 
-    .erm-soap-letter.is-s { background: #0284c7; }
-    .erm-soap-letter.is-o { background: #059669; }
-    .erm-soap-letter.is-a { background: #d97706; }
-    .erm-soap-letter.is-p { background: #4f46e5; }
-    .erm-soap-letter.is-i { background: #0f766e; }
-    .erm-soap-letter.is-d { background: #dc2626; }
-    .erm-soap-letter.is-m { background: #7c3aed; }
-    .erm-soap-letter.is-e { background: #2563eb; }
+    .erm-soap-letter.is-s {
+        background: #0284c7;
+    }
+
+    .erm-soap-letter.is-o {
+        background: #059669;
+    }
+
+    .erm-soap-letter.is-a {
+        background: #d97706;
+    }
+
+    .erm-soap-letter.is-p {
+        background: #4f46e5;
+    }
+
+    .erm-soap-letter.is-i {
+        background: #0f766e;
+    }
+
+    .erm-soap-letter.is-d {
+        background: #dc2626;
+    }
+
+    .erm-soap-letter.is-m {
+        background: #7c3aed;
+    }
+
+    .erm-soap-letter.is-e {
+        background: #2563eb;
+    }
 
     .erm-soap-body {
         font-size: 12px;
@@ -348,18 +358,22 @@
             </select>
         </div>
         <div class="col-12 col-md-5 col-lg-3 d-flex gap-1">
-            <button type="button" class="btn btn-success btn-sm flex-grow-1 text-nowrap" id="cariCppt" onclick="cariSoap()">
+            <button type="button" class="btn btn-success btn-sm flex-grow-1 text-nowrap" id="cariCppt"
+                onclick="cariSoap()">
                 <i class="bi bi-search me-1"></i> Cari SOAP
             </button>
-            <button type="button" class="btn btn-outline-primary btn-sm text-nowrap" id="btnFilterCpptSaya" onclick="toggleFilterCpptSaya()" title="Tampilkan hanya CPPT yang saya tulis">
+            <button type="button" class="btn btn-outline-primary btn-sm text-nowrap" id="btnFilterCpptSaya"
+                onclick="toggleFilterCpptSaya()" title="Tampilkan hanya CPPT yang saya tulis">
                 <i class="bi bi-person-check me-1"></i>CPPT Saya
             </button>
         </div>
         <div class="col-12 col-md-12 col-lg-2 text-lg-end">
             @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
-            <button type="button" class="btn btn-outline-danger btn-sm" id="btnLihatTrashSoap" onclick="bukaModalSampahSoap()" title="Lihat pemeriksaan ranap yang telah dihapus (Audit Log)">
-                <i class="bi bi-trash3 me-1"></i> Data Sampah <span class="badge bg-danger ms-1" id="badgeCountSampah">0</span>
-            </button>
+                <button type="button" class="btn btn-outline-danger btn-sm" id="btnLihatTrashSoap"
+                    onclick="bukaModalSampahSoap()" title="Lihat pemeriksaan ranap yang telah dihapus (Audit Log)">
+                    <i class="bi bi-trash3 me-1"></i> Data Sampah <span class="badge bg-danger ms-1"
+                        id="badgeCountSampah">0</span>
+                </button>
             @endif
         </div>
     </div>
@@ -433,7 +447,7 @@
                 $('#spo2').val(response.spo2);
                 $('#gcs').val(response.gcs);
 
-                $.map(response.grafik_harian, function(grafik) {
+                $.map(response.grafik_harian, function (grafik) {
                     if (response.tgl_perawatan == grafik.tgl_perawatan && response.jam_rawat == grafik.jam_rawat) {
                         $('#o2').val(grafik.o2);
                     }
@@ -507,218 +521,220 @@
                     },
                 },
                 columns: [{
-                        data: null,
-                        render: function(data, type, row, meta) {
-                            if (row.sbar) {
-                                return renderBtnActionSbar(row.sbar)
-                            }
-                            if (row.adime) {
-                                return '';
-                            }
-                            // Tombol & Status Stempel ASO (Automatic Stop Order)
-                            const userJbtn = "{{ session()->get('pegawai')->jbtn }}".toLowerCase();
-                            const userDep = "{{ session()->get('pegawai')->departemen }}".toLowerCase();
-                            const userNik = "{{ session()->get('pegawai')->nik }}".toLowerCase();
-                            const userNama = "{{ session()->get('pegawai')->nama }}".toLowerCase();
+                    data: null,
+                    render: function (data, type, row, meta) {
+                        if (row.sbar) {
+                            return renderBtnActionSbar(row.sbar)
+                        }
+                        if (row.adime) {
+                            return '';
+                        }
+                        // Tombol & Status Stempel ASO (Automatic Stop Order)
+                        const userJbtn = "{{ session()->get('pegawai')->jbtn }}".toLowerCase();
+                        const userDep = "{{ session()->get('pegawai')->departemen }}".toLowerCase();
+                        const userNik = "{{ session()->get('pegawai')->nik }}".toLowerCase();
+                        const userNama = "{{ session()->get('pegawai')->nama }}".toLowerCase();
 
-                            const isUserApoteker = (
-                                userJbtn.includes("apoteker") ||
-                                userJbtn.includes("farmasi") ||
-                                userJbtn.includes("kefarmasian") ||
-                                userJbtn.includes("ttk") ||
-                                userDep.includes("farmasi") ||
-                                userDep === "far" ||
-                                userDep === "dpm1" ||
-                                userNama.includes("farm") ||
-                                userNama.includes("apt") ||
-                                userNik === "direksi"
-                            );
+                        const isUserApoteker = (
+                            userJbtn.includes("apoteker") ||
+                            userJbtn.includes("farmasi") ||
+                            userJbtn.includes("kefarmasian") ||
+                            userJbtn.includes("ttk") ||
+                            userDep.includes("farmasi") ||
+                            userDep === "far" ||
+                            userDep === "dpm1" ||
+                            userNama.includes("farm") ||
+                            userNama.includes("apt") ||
+                            userNik === "direksi"
+                        );
 
-                            const depStr = typeof row.petugas?.pegawai?.departemen === 'object' ?
-                                JSON.stringify(row.petugas?.pegawai?.departemen || '').toLowerCase() :
-                                String(row.petugas?.pegawai?.departemen || '').toLowerCase();
+                        const depStr = typeof row.petugas?.pegawai?.departemen === 'object' ?
+                            JSON.stringify(row.petugas?.pegawai?.departemen || '').toLowerCase() :
+                            String(row.petugas?.pegawai?.departemen || '').toLowerCase();
 
-                            const jbtnStr = typeof row.petugas?.pegawai?.jbtn === 'object' ?
-                                JSON.stringify(row.petugas?.pegawai?.jbtn || '').toLowerCase() :
-                                String(row.petugas?.pegawai?.jbtn || '').toLowerCase();
+                        const jbtnStr = typeof row.petugas?.pegawai?.jbtn === 'object' ?
+                            JSON.stringify(row.petugas?.pegawai?.jbtn || '').toLowerCase() :
+                            String(row.petugas?.pegawai?.jbtn || '').toLowerCase();
 
-                            const namaPetugasStr = String(row.petugas?.nama || row.petugas?.pegawai?.nama || '').toLowerCase();
+                        const namaPetugasStr = String(row.petugas?.nama || row.petugas?.pegawai?.nama || '').toLowerCase();
 
-                            const isSoapApoteker = (
-                                jbtnStr.includes('apoteker') ||
-                                jbtnStr.includes('farmasi') ||
-                                jbtnStr.includes('kefarmasian') ||
-                                jbtnStr.includes('ttk') ||
-                                depStr.includes('farmasi') ||
-                                depStr.includes('far') ||
-                                depStr.includes('dpm1') ||
-                                namaPetugasStr.includes('farm') ||
-                                namaPetugasStr.includes('apt') ||
-                                (row.petugas && ['J018', 'J019', 'J032', 'J067'].includes(row.petugas.kd_jbtn))
-                            );
+                        const isSoapApoteker = (
+                            jbtnStr.includes('apoteker') ||
+                            jbtnStr.includes('farmasi') ||
+                            jbtnStr.includes('kefarmasian') ||
+                            jbtnStr.includes('ttk') ||
+                            depStr.includes('farmasi') ||
+                            depStr.includes('far') ||
+                            depStr.includes('dpm1') ||
+                            namaPetugasStr.includes('farm') ||
+                            namaPetugasStr.includes('apt') ||
+                            (row.petugas && ['J018', 'J019', 'J032', 'J067'].includes(row.petugas.kd_jbtn))
+                        );
 
-                            let buttonHtml = '<span class="d-none">' + row.tgl_perawatan + ' ' + row.jam_rawat + '</span>';
-                            buttonHtml += '<div class="erm-cppt-actions">';
+                        let buttonHtml = '<span class="d-none">' + row.tgl_perawatan + ' ' + row.jam_rawat + '</span>';
+                        buttonHtml += '<div class="erm-cppt-actions">';
 
-                            // Edit Button (Blue)
-                            buttonHtml += `<button type="button" class="btn btn-primary btn-sm" title="Edit SOAP" onclick="ambilSoap('${row.no_rawat}','${row.tgl_perawatan}', '${row.jam_rawat}')"><i class="bi bi-pencil-square"></i></button>`;
+                        // Edit Button (Blue)
+                        buttonHtml += `<button type="button" class="btn btn-primary btn-sm" title="Edit SOAP" onclick="ambilSoap('${row.no_rawat}','${row.tgl_perawatan}', '${row.jam_rawat}')"><i class="bi bi-pencil-square"></i></button>`;
 
-                            // Delete Button (Red)
-                            if (row.nip === "{{ session()->get('pegawai')->nik }}" || "{{ session()->get('pegawai')->nik }}" === "direksi") {
-                                buttonHtml += `<button type="button" class="btn btn-danger btn-sm" title="Hapus SOAP" onclick="hapusSoap('${row.no_rawat}','${row.tgl_perawatan}', '${row.jam_rawat}')"><i class="bi bi-trash3-fill"></i></button>`;
-                            }
+                        // Delete Button (Red)
+                        if (row.nip === "{{ session()->get('pegawai')->nik }}" || "{{ session()->get('pegawai')->nik }}" === "direksi") {
+                            buttonHtml += `<button type="button" class="btn btn-danger btn-sm" title="Hapus SOAP" onclick="hapusSoap('${row.no_rawat}','${row.tgl_perawatan}', '${row.jam_rawat}')"><i class="bi bi-trash3-fill"></i></button>`;
+                        }
 
-                            // ASO Button (Yellow/Green)
-                            if (isSoapApoteker || row.aso) {
-                                if (row.aso) {
-                                    buttonHtml +=
-                                        `<button type="button" class="btn btn-warning btn-sm text-dark position-relative" title="ASO Aktif (Di-stempel oleh ${row.aso.petugas?.nama || row.aso.nip_apoteker} pada ${formatTanggal(row.aso.tgl_aso)}) - Klik untuk batalkan" ${isUserApoteker ? `onclick="batalAso('${row.no_rawat}','${row.tgl_perawatan}','${row.jam_rawat}')"` : 'disabled'}><i class="bi bi-clock-history"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle"><span class="visually-hidden">Aktif</span></span></button>`;
-                                } else if (isUserApoteker) {
-                                    buttonHtml += `<button type="button" class="btn btn-outline-warning btn-sm text-dark" title="Stempel Automatic Stop Order (ASO)" onclick="stempelAso('${row.no_rawat}','${row.tgl_perawatan}','${row.jam_rawat}')"><i class="bi bi-clock-history"></i></button>`;
-                                }
-                            }
-
-                            buttonHtml += '</div>';
-                            return buttonHtml;
-                        },
-                        name: 'tgl_perawatan',
-                        width: '56px'
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, row, meta) {
-
-                            if (row.sbar) {
-                                return renderVerifikasiSbar(row)
-                            }
-
-                            if (row.adime) {
-                                return renderInfoAdime(row)
-                            }
-
-                            let o2Val = '';
-                            if (Array.isArray(row.grafik_harian)) {
-                                row.grafik_harian.forEach(function(grafik) {
-                                    if (row.tgl_perawatan === grafik.tgl_perawatan && row.jam_rawat === grafik.jam_rawat && grafik.o2) {
-                                        o2Val = grafik.o2;
-                                    }
-                                });
-                            }
-
-                            const alergiRaw = (row.alergi || '-').toString().trim();
-                            const alergiLower = alergiRaw.toLowerCase();
-                            const hasAlergi = alergiRaw !== '' && alergiRaw !== '-' && alergiLower !== 'tidak ada' && alergiLower !== 'tidak';
-
-                            let html = `<div class="erm-cppt-meta-box">
-                                <div class="erm-cppt-time-pill">
-                                    <i class="bi bi-calendar-event"></i>
-                                    <span>${formatTanggal(row.tgl_perawatan)} &bull; ${row.jam_rawat}</span>
-                                </div>
-                                <div class="erm-ttv-grid">
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">Tensi</span><span class="ttv-val">${row.tensi || '-'} <small class="fw-normal text-muted">mmHg</small></span></div>
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">Nadi</span><span class="ttv-val">${row.nadi || '-'} <small class="fw-normal text-muted">/mnt</small></span></div>
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">Suhu</span><span class="ttv-val">${row.suhu_tubuh || '-'} <small class="fw-normal text-muted">&deg;C</small></span></div>
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">SpO2</span><span class="ttv-val">${row.spo2 || '-'} <small class="fw-normal text-muted">%</small></span></div>
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">Respirasi</span><span class="ttv-val">${row.respirasi || '-'} <small class="fw-normal text-muted">/mnt</small></span></div>
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">GCS</span><span class="ttv-val">${row.gcs || '-'}</span></div>
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">TB / BB</span><span class="ttv-val">${row.tinggi || '-'} cm / ${row.berat || '-'} kg</span></div>
-                                    <div class="erm-ttv-chip"><span class="ttv-lbl">Kesadaran</span><span class="ttv-val">${row.kesadaran || '-'}</span></div>
-                                    ${o2Val ? `<div class="erm-ttv-chip is-full"><span class="ttv-lbl">Oksigen (O2)</span><span class="ttv-val">${o2Val}</span></div>` : ''}
-                                    <div class="erm-ttv-chip is-full ${hasAlergi ? 'is-alergi-alert' : ''}">
-                                        <span class="ttv-lbl">${hasAlergi ? '<i class="bi bi-exclamation-triangle-fill me-1"></i>' : ''}Alergi</span>
-                                        <span class="ttv-val">${alergiRaw}</span>
-                                    </div>
-                                </div>`;
-
-                            if (Array.isArray(row.log) && row.log.length > 0) {
-                                const matchingLogs = row.log.filter((item) => item.tgl_perawatan === row.tgl_perawatan && item.jam_rawat === row.jam_rawat);
-                                if (matchingLogs.length > 0) {
-                                    const lastLog = matchingLogs.reduce((prev, curr) => {
-                                        if (!prev) return curr;
-                                        const timePrev = prev.waktu ? new Date(prev.waktu).getTime() : 0;
-                                        const timeCurr = curr.waktu ? new Date(curr.waktu).getTime() : 0;
-                                        return timeCurr >= timePrev ? curr : prev;
-                                    }, matchingLogs[0]);
-
-                                    const totalEdit = matchingLogs.length;
-                                    const countBadge = totalEdit > 1 ? `<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size:9.5px;">${totalEdit}x</span>` : '';
-
-                                    if (window.ERM_CAN_ACCESS_AUDIT) {
-                                        html += `<div class="erm-cppt-log-pill mt-1" data-no_rawat="${lastLog.no_rawat}" data-tgl_perawatan="${lastLog.tgl_perawatan}" data-jam_rawat="${lastLog.jam_rawat}" onclick="getTrackerLog('pemeriksaan_ranap',this)" role="button" title="Terakhir diubah oleh ${lastLog.pegawai?.nama ?? '-'}. Klik untuk melihat ${totalEdit} riwayat perubahan">
-                                            <i class="bi bi-clock-history me-1"></i>Terakhir diubah oleh <strong>${lastLog.pegawai?.nama ?? '-'}</strong> &bull; ${formatTanggal(lastLog.waktu)}${countBadge}
-                                        </div>`;
-                                    }
-                                }
-                            }
-
-                            html += '</div>';
-                            return html;
-                        },
-                        name: 'ttv',
-                        width: '215px'
-                    },
-                    {
-                        data: null,
-                        render: function(data, type, row, meta) {
-
-                            if (row.sbar !== null) {
-                                return renderSbar(row)
-                            }
-
-                            if (row.adime !== null) {
-                                return renderAdime(row)
-                            }
-
-                            const namaPetugas = row.petugas?.nama ?? '-';
-                            const loggedNik = "{{ session()->get('pegawai')->nik }}";
-                            const isOwnRow = String(row.nip || '') === loggedNik;
-                            const isDokterRow = isCpptDokterRow(row);
-                            const roleBadge = isOwnRow
-                                ? '<span class="badge bg-primary text-white ms-1" style="font-size:9.5px;">CPPT Saya</span>'
-                                : (isDokterRow ? '<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size:9.5px;">Dokter</span>' : '');
-                            let asoBanner = '';
+                        // ASO Button (Yellow/Green)
+                        if (isSoapApoteker || row.aso) {
                             if (row.aso) {
-                                asoBanner = `<div class="alert alert-warning py-1.5 px-2.5 mb-2 border-warning border rounded-2" style="font-size:11.5px;">
-                                    <i class="bi bi-clock-history me-1 text-danger"></i>
-                                    <strong>AUTOMATIC STOP ORDER (ASO)</strong> &bull; Distempel oleh <b>${row.aso.petugas?.nama || row.aso.nip_apoteker}</b> pada <b>${formatTanggal(row.aso.tgl_aso)}</b>
-                                    ${row.aso.catatan_aso ? `<div class="fst-italic text-dark mt-1">Catatan: "${row.aso.catatan_aso}"</div>` : ''}
-                                </div>`;
+                                buttonHtml +=
+                                    `<button type="button" class="btn btn-warning btn-sm text-dark position-relative" title="ASO Aktif (Di-stempel oleh ${row.aso.petugas?.nama || row.aso.nip_apoteker} pada ${formatTanggal(row.aso.tgl_aso)}) - Klik untuk batalkan" ${isUserApoteker ? `onclick="batalAso('${row.no_rawat}','${row.tgl_perawatan}','${row.jam_rawat}')"` : 'disabled'}><i class="bi bi-clock-history"></i><span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle"><span class="visually-hidden">Aktif</span></span></button>`;
+                            } else if (isUserApoteker) {
+                                buttonHtml += `<button type="button" class="btn btn-outline-warning btn-sm text-dark" title="Stempel Automatic Stop Order (ASO)" onclick="stempelAso('${row.no_rawat}','${row.tgl_perawatan}','${row.jam_rawat}')"><i class="bi bi-clock-history"></i></button>`;
                             }
+                        }
 
-                            return `
-                                <div class="erm-cppt-note-header">
-                                    <div class="erm-cppt-author">
-                                        <i class="bi bi-person-circle fs-6"></i>
-                                        <span>${namaPetugas}</span>
-                                        ${roleBadge}
-                                    </div>
-                                    <span class="badge text-bg-primary bg-opacity-10 text-primary border border-primary-subtle" style="font-size:10px;">CPPT SOAP</span>
-                                </div>
-                                ${asoBanner}
-                                <div class="erm-soap-blocks">
-                                    <div class="erm-soap-item">
-                                        <div class="erm-soap-tag"><span class="erm-soap-letter is-s">S</span>Subjek</div>
-                                        <div class="erm-soap-body">${stringPemeriksaan(row.keluhan)}</div>
-                                    </div>
-                                    <div class="erm-soap-item">
-                                        <div class="erm-soap-tag"><span class="erm-soap-letter is-o">O</span>Objek</div>
-                                        <div class="erm-soap-body">${stringPemeriksaan(row.pemeriksaan)}</div>
-                                    </div>
-                                    <div class="erm-soap-item">
-                                        <div class="erm-soap-tag"><span class="erm-soap-letter is-a">A</span>Asesmen</div>
-                                        <div class="erm-soap-body">${stringPemeriksaan(row.penilaian)}</div>
-                                    </div>
-                                    <div class="erm-soap-item">
-                                        <div class="erm-soap-tag"><span class="erm-soap-letter is-p">P</span>Plan</div>
-                                        <div class="erm-soap-body">${stringPemeriksaan(row.rtl)}</div>
-                                    </div>
-                                </div>
-                            `;
-                        },
-                        name: 'soap',
+                        buttonHtml += '</div>';
+                        return buttonHtml;
                     },
+                    name: 'tgl_perawatan',
+                    width: '56px'
+                },
+                {
+                    data: null,
+                    render: function (data, type, row, meta) {
+
+                        if (row.sbar) {
+                            return renderVerifikasiSbar(row)
+                        }
+
+                        if (row.adime) {
+                            return renderInfoAdime(row)
+                        }
+
+                        let o2Val = '';
+                        if (Array.isArray(row.grafik_harian)) {
+                            row.grafik_harian.forEach(function (grafik) {
+                                if (row.tgl_perawatan === grafik.tgl_perawatan && row.jam_rawat === grafik.jam_rawat && grafik.o2) {
+                                    o2Val = grafik.o2;
+                                }
+                            });
+                        }
+
+                        const alergiRaw = (row.alergi || '-').toString().trim();
+                        const alergiLower = alergiRaw.toLowerCase();
+                        const hasAlergi = alergiRaw !== '' && alergiRaw !== '-' && alergiLower !== 'tidak ada' && alergiLower !== 'tidak';
+
+                        let html = `<div class="erm-cppt-meta-box">
+                                        <div class="erm-cppt-time-pill">
+                                            <i class="bi bi-calendar-event"></i>
+                                            <span>${formatTanggal(row.tgl_perawatan)} &bull; ${row.jam_rawat}</span>
+                                        </div>
+                                        <div class="erm-ttv-grid">
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">Tensi</span><span class="ttv-val">${row.tensi || '-'} <small class="fw-normal text-muted">mmHg</small></span></div>
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">Nadi</span><span class="ttv-val">${row.nadi || '-'} <small class="fw-normal text-muted">/mnt</small></span></div>
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">Suhu</span><span class="ttv-val">${row.suhu_tubuh || '-'} <small class="fw-normal text-muted">&deg;C</small></span></div>
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">SpO2</span><span class="ttv-val">${row.spo2 || '-'} <small class="fw-normal text-muted">%</small></span></div>
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">Respirasi</span><span class="ttv-val">${row.respirasi || '-'} <small class="fw-normal text-muted">/mnt</small></span></div>
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">GCS</span><span class="ttv-val">${row.gcs || '-'}</span></div>
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">TB / BB</span><span class="ttv-val">${row.tinggi || '-'} cm / ${row.berat || '-'} kg</span></div>
+                                            <div class="erm-ttv-chip"><span class="ttv-lbl">Kesadaran</span><span class="ttv-val">${row.kesadaran || '-'}</span></div>
+                                            ${o2Val ? `<div class="erm-ttv-chip is-full"><span class="ttv-lbl">Oksigen (O2)</span><span class="ttv-val">${o2Val}</span></div>` : ''}
+                                            <div class="erm-ttv-chip is-full ${hasAlergi ? 'is-alergi-alert' : ''}">
+                                                <span class="ttv-lbl">${hasAlergi ? '<i class="bi bi-exclamation-triangle-fill me-1"></i>' : ''}Alergi</span>
+                                                <span class="ttv-val">${alergiRaw}</span>
+                                            </div>
+                                        </div>`;
+
+                        if (Array.isArray(row.log) && row.log.length > 0) {
+                            const matchingLogs = row.log.filter((item) => item.tgl_perawatan === row.tgl_perawatan && item.jam_rawat === row.jam_rawat);
+                            if (matchingLogs.length > 0) {
+                                const lastLog = matchingLogs.reduce((prev, curr) => {
+                                    if (!prev) return curr;
+                                    const timePrev = prev.waktu ? new Date(prev.waktu).getTime() : 0;
+                                    const timeCurr = curr.waktu ? new Date(curr.waktu).getTime() : 0;
+                                    return timeCurr >= timePrev ? curr : prev;
+                                }, matchingLogs[0]);
+
+                                const totalEdit = matchingLogs.length;
+                                const countBadge = totalEdit > 1 ? `<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size:9.5px;">${totalEdit}x</span>` : '';
+
+                                if (window.ERM_CAN_ACCESS_AUDIT) {
+                                    html += `<div class="erm-cppt-log-pill mt-1" data-no_rawat="${lastLog.no_rawat}" data-tgl_perawatan="${lastLog.tgl_perawatan}" data-jam_rawat="${lastLog.jam_rawat}" onclick="getTrackerLog('pemeriksaan_ranap',this)" role="button" title="Terakhir diubah oleh ${lastLog.pegawai?.nama ?? '-'}. Klik untuk melihat ${totalEdit} riwayat perubahan">
+                                                    <i class="bi bi-clock-history me-1"></i>Terakhir diubah oleh <strong>${lastLog.pegawai?.nama ?? '-'}</strong> &bull; ${formatTanggal(lastLog.waktu)}${countBadge}
+                                                </div>`;
+                                }
+                            }
+                        }
+
+                        html += '</div>';
+                        return html;
+                    },
+                    name: 'ttv',
+                    width: '215px'
+                },
+                {
+                    data: null,
+                    render: function (data, type, row, meta) {
+
+                        if (row.sbar !== null) {
+                            return renderSbar(row)
+                        }
+
+                        if (row.adime !== null) {
+                            return renderAdime(row)
+                        }
+
+                        const namaPetugas = row.petugas?.nama ?? '-';
+                        const loggedNik = "{{ session()->get('pegawai')->nik }}";
+                        const isOwnRow = String(row.nip || '') === loggedNik;
+                        const isDokterRow = isCpptDokterRow(row);
+                        const roleBadge = isDokterRow
+                            ? (isOwnRow
+                                ? '<span class="badge bg-success text-white ms-1" style="font-size:9.5px;">Dokter</span>'
+                                : '<span class="badge bg-success-subtle text-success border border-success-subtle ms-1" style="font-size:9.5px;">Dokter</span>')
+                            : (isOwnRow ? '<span class="badge bg-success text-white ms-1" style="font-size:9.5px;">Saya</span>' : '');
+                        let asoBanner = '';
+                        if (row.aso) {
+                            asoBanner = `<div class="alert alert-warning py-1.5 px-2.5 mb-2 border-warning border rounded-2" style="font-size:11.5px;">
+                                            <i class="bi bi-clock-history me-1 text-danger"></i>
+                                            <strong>AUTOMATIC STOP ORDER (ASO)</strong> &bull; Distempel oleh <b>${row.aso.petugas?.nama || row.aso.nip_apoteker}</b> pada <b>${formatTanggal(row.aso.tgl_aso)}</b>
+                                            ${row.aso.catatan_aso ? `<div class="fst-italic text-dark mt-1">Catatan: "${row.aso.catatan_aso}"</div>` : ''}
+                                        </div>`;
+                        }
+
+                        return `
+                                        <div class="erm-cppt-note-header">
+                                            <div class="erm-cppt-author">
+                                                <i class="bi bi-person-circle fs-6"></i>
+                                                <span>${namaPetugas}</span>
+                                                ${roleBadge}
+                                            </div>
+                                            <span class="badge text-bg-primary bg-opacity-10 text-primary border border-primary-subtle" style="font-size:10px;">CPPT SOAP</span>
+                                        </div>
+                                        ${asoBanner}
+                                        <div class="erm-soap-blocks">
+                                            <div class="erm-soap-item">
+                                                <div class="erm-soap-tag"><span class="erm-soap-letter is-s">S</span>Subjek</div>
+                                                <div class="erm-soap-body">${stringPemeriksaan(row.keluhan)}</div>
+                                            </div>
+                                            <div class="erm-soap-item">
+                                                <div class="erm-soap-tag"><span class="erm-soap-letter is-o">O</span>Objek</div>
+                                                <div class="erm-soap-body">${stringPemeriksaan(row.pemeriksaan)}</div>
+                                            </div>
+                                            <div class="erm-soap-item">
+                                                <div class="erm-soap-tag"><span class="erm-soap-letter is-a">A</span>Asesmen</div>
+                                                <div class="erm-soap-body">${stringPemeriksaan(row.penilaian)}</div>
+                                            </div>
+                                            <div class="erm-soap-item">
+                                                <div class="erm-soap-tag"><span class="erm-soap-letter is-p">P</span>Plan</div>
+                                                <div class="erm-soap-body">${stringPemeriksaan(row.rtl)}</div>
+                                            </div>
+                                        </div>
+                                    `;
+                    },
+                    name: 'soap',
+                },
                 ],
-                "createdRow": function(tr, row) {
+                "createdRow": function (tr, row) {
                     const loggedNik = "{{ session()->get('pegawai')->nik }}";
                     const rowNip = String(row.nip || row.sbar?.nip || row.adime?.nip || '');
                     if (rowNip && rowNip === loggedNik) {
@@ -746,7 +762,7 @@
             return jbtn.includes('dokter');
         }
 
-        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+        $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
             if (settings.nTable.id !== 'tbSoap' || !window._filterCpptSayaOnly) {
                 return true;
             }
@@ -792,7 +808,7 @@
                             'jam_rawat': jam,
                         },
                         method: 'DELETE',
-                        success: function(response) {
+                        success: function (response) {
                             if (response) {
                                 Swal.fire({
                                     icon: 'success',
@@ -905,15 +921,15 @@
                 : formInfoPasien.find('input[name=dokter_dpjp]').val();
 
             tulba = `<div class="alert alert-success py-1.5 px-2 mb-0" role="alert" style="font-size:10.5px;line-height:1.35;">
-                <i class="bi bi-check-circle-fill me-1"></i>Ditulis &amp; dibaca oleh <strong>${data.petugas?.nama ?? '-'}</strong><br>
-                <span class="text-muted">${formatTanggal(data.tgl_perawatan)} ${data.jam_rawat}</span>
-            </div>`;
+                        <i class="bi bi-check-circle-fill me-1"></i>Ditulis &amp; dibaca oleh <strong>${data.petugas?.nama ?? '-'}</strong><br>
+                        <span class="text-muted">${formatTanggal(data.tgl_perawatan)} ${data.jam_rawat}</span>
+                    </div>`;
 
             let konfirmasi = isConfirmed
                 ? `<div class="alert alert-success py-1.5 px-2 mb-0" role="alert" style="font-size:10.5px;line-height:1.35;">
-                    <i class="bi bi-check2-all me-1"></i>Terkonfirmasi oleh <strong>${data.petugas?.nama ?? '-'}</strong><br>
-                    <span class="text-muted">${formatTanggal(data.sbar.konfirmasi.tgl_konfirmasi)} ${data.sbar.konfirmasi.jam_konfirmasi}</span>
-                </div>`
+                            <i class="bi bi-check2-all me-1"></i>Terkonfirmasi oleh <strong>${data.petugas?.nama ?? '-'}</strong><br>
+                            <span class="text-muted">${formatTanggal(data.sbar.konfirmasi.tgl_konfirmasi)} ${data.sbar.konfirmasi.jam_konfirmasi}</span>
+                        </div>`
                 : '';
 
             if (verified) {
@@ -922,15 +938,15 @@
                 const qrId = `qr-${data.no_rawat}-${data.tgl_perawatan}-${data.jam_rawat}`;
 
                 qrDiv = `
-                    <div class="d-flex align-items-center gap-2 p-2 bg-light border rounded-2 mt-1">
-                        <div id="${qrId}" class="flex-shrink-0"></div>
-                        <div style="font-size:10.5px;line-height:1.35;">
-                            <div class="badge text-bg-success mb-1">Terverifikasi Dokter</div>
-                            <div class="fw-bold text-dark">${data.verifikasi.petugas.nama}</div>
-                            <div class="text-muted">${data.verifikasi.tgl_verif} ${data.verifikasi.jam_verif}</div>
-                        </div>
-                    </div>
-                `;
+                            <div class="d-flex align-items-center gap-2 p-2 bg-light border rounded-2 mt-1">
+                                <div id="${qrId}" class="flex-shrink-0"></div>
+                                <div style="font-size:10.5px;line-height:1.35;">
+                                    <div class="badge text-bg-success mb-1">Terverifikasi Dokter</div>
+                                    <div class="fw-bold text-dark">${data.verifikasi.petugas.nama}</div>
+                                    <div class="text-muted">${data.verifikasi.tgl_verif} ${data.verifikasi.jam_verif}</div>
+                                </div>
+                            </div>
+                        `;
                 setTimeout(() => {
                     const qrElement = document.getElementById(qrId);
                     if (qrElement) {
@@ -945,32 +961,32 @@
             } else {
                 if (kdDokter === isDokterKonsul) {
                     btn = `<button type="button" class="btn btn-sm btn-warning w-100 fw-semibold" onclick="verifikasiSoap('${data.no_rawat}', '${data.tgl_perawatan}', '${data.jam_rawat}')">
-                        <i class="bi bi-patch-check me-1"></i> Verifikasi SBAR
-                    </button>`;
+                                <i class="bi bi-patch-check me-1"></i> Verifikasi SBAR
+                            </button>`;
                 }
 
                 isVerified = `<div class="alert alert-warning py-1.5 px-2 mb-0" role="alert" style="font-size:10.5px;">
-                    <i class="bi bi-exclamation-triangle-fill me-1"></i>Belum verifikasi Dokter
-                </div>`;
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>Belum verifikasi Dokter
+                        </div>`;
             }
 
             return `
-                <div class="erm-cppt-meta-box">
-                    <div class="erm-cppt-time-pill" style="background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9;">
-                        <i class="bi bi-chat-left-text"></i>
-                        <span>${formatTanggal(data.tgl_perawatan)} &bull; ${data.jam_rawat}</span>
-                    </div>
-                    <div class="erm-ttv-chip is-full">
-                        <span class="ttv-lbl">Konsul Ke</span>
-                        <span class="ttv-val">${dokterKonsulNama}</span>
-                    </div>
-                    ${btn}
-                    ${isVerified}
-                    ${tulba}
-                    ${konfirmasi}
-                    ${qrDiv}
-                </div>
-            `;
+                        <div class="erm-cppt-meta-box">
+                            <div class="erm-cppt-time-pill" style="background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9;">
+                                <i class="bi bi-chat-left-text"></i>
+                                <span>${formatTanggal(data.tgl_perawatan)} &bull; ${data.jam_rawat}</span>
+                            </div>
+                            <div class="erm-ttv-chip is-full">
+                                <span class="ttv-lbl">Konsul Ke</span>
+                                <span class="ttv-val">${dokterKonsulNama}</span>
+                            </div>
+                            ${btn}
+                            ${isVerified}
+                            ${tulba}
+                            ${konfirmasi}
+                            ${qrDiv}
+                        </div>
+                    `;
         }
 
 
@@ -989,93 +1005,93 @@
 
             const btnKonfirm = (isPetugas && !isConfirmed)
                 ? `<button type="button" class="btn btn-warning btn-sm py-0 px-2" style="font-size:11px;" onclick="konfirmasiSbar('${data.no_rawat}', '${data.tgl_perawatan}', '${data.jam_rawat}')">
-                    <i class="bi bi-check2-circle me-1"></i>Konfirmasi
-                </button>`
+                            <i class="bi bi-check2-circle me-1"></i>Konfirmasi
+                        </button>`
                 : '';
 
             const content = `
-                <div class="erm-cppt-note-header">
-                    <div class="erm-cppt-author">
-                        <i class="bi bi-person-circle fs-6" style="color:#7c3aed;"></i>
-                        <span>${stringPemeriksaan(data.sbar.pegawai.nama)}</span>
-                        ${btnKonfirm}
-                    </div>
-                    <span class="badge border" style="font-size:10px;background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe !important;">SBAR</span>
-                </div>
-                <div class="erm-soap-blocks">
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-s">S</span>Situation</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(data.keluhan)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-o">B</span>Background</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(data.pemeriksaan)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-a">A</span>Assessment</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(data.penilaian)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-p">R</span>Recommend</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(data.rtl)}</div>
-                    </div>
-                </div>
-            `;
+                        <div class="erm-cppt-note-header">
+                            <div class="erm-cppt-author">
+                                <i class="bi bi-person-circle fs-6" style="color:#7c3aed;"></i>
+                                <span>${stringPemeriksaan(data.sbar.pegawai.nama)}</span>
+                                ${btnKonfirm}
+                            </div>
+                            <span class="badge border" style="font-size:10px;background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe !important;">SBAR</span>
+                        </div>
+                        <div class="erm-soap-blocks">
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-s">S</span>Situation</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(data.keluhan)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-o">B</span>Background</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(data.pemeriksaan)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-a">A</span>Assessment</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(data.penilaian)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-p">R</span>Recommend</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(data.rtl)}</div>
+                            </div>
+                        </div>
+                    `;
 
             return renderTextWithStempel(content, isConfirmed);
         }
 
         function renderAdime(row) {
             return `
-                <div class="erm-cppt-note-header">
-                    <div class="erm-cppt-author">
-                        <i class="bi bi-clipboard2-check fs-6 text-warning"></i>
-                        <span>${row.petugas?.nama ?? 'Ahli Gizi'}</span>
-                    </div>
-                    <span class="badge text-bg-warning text-dark" style="font-size:10px;">ADIME GIZI</span>
-                </div>
-                <div class="erm-soap-blocks">
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-a">A</span>Asesmen</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(row.keluhan)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-d">D</span>Diagnosis</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(row.pemeriksaan)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-i">I</span>Intervensi</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(row.penilaian)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-m">M</span>Monitoring</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(row.rtl)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-e">E</span>Evaluasi</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(row.evaluasi)}</div>
-                    </div>
-                    <div class="erm-soap-item">
-                        <div class="erm-soap-tag"><span class="erm-soap-letter is-p">In</span>Instruksi</div>
-                        <div class="erm-soap-body">${stringPemeriksaan(row.instruksi)}</div>
-                    </div>
-                </div>
-            `;
+                        <div class="erm-cppt-note-header">
+                            <div class="erm-cppt-author">
+                                <i class="bi bi-clipboard2-check fs-6 text-warning"></i>
+                                <span>${row.petugas?.nama ?? 'Ahli Gizi'}</span>
+                            </div>
+                            <span class="badge text-bg-warning text-dark" style="font-size:10px;">ADIME GIZI</span>
+                        </div>
+                        <div class="erm-soap-blocks">
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-a">A</span>Asesmen</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(row.keluhan)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-d">D</span>Diagnosis</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(row.pemeriksaan)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-i">I</span>Intervensi</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(row.penilaian)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-m">M</span>Monitoring</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(row.rtl)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-e">E</span>Evaluasi</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(row.evaluasi)}</div>
+                            </div>
+                            <div class="erm-soap-item">
+                                <div class="erm-soap-tag"><span class="erm-soap-letter is-p">In</span>Instruksi</div>
+                                <div class="erm-soap-body">${stringPemeriksaan(row.instruksi)}</div>
+                            </div>
+                        </div>
+                    `;
         }
 
         function renderInfoAdime(row) {
             return `
-                <div class="erm-cppt-meta-box">
-                    <div class="erm-cppt-time-pill" style="background:#fffbeb;border-color:#fde68a;color:#b45309;">
-                        <i class="bi bi-calendar-event"></i>
-                        <span>${formatTanggal(row.tgl_perawatan)} &bull; ${row.jam_rawat}</span>
-                    </div>
-                    <div class="erm-ttv-chip is-full">
-                        <span class="ttv-lbl">Petugas Gizi</span>
-                        <span class="ttv-val">${row.petugas?.nama ?? '-'}</span>
-                    </div>
-                </div>
-            `;
+                        <div class="erm-cppt-meta-box">
+                            <div class="erm-cppt-time-pill" style="background:#fffbeb;border-color:#fde68a;color:#b45309;">
+                                <i class="bi bi-calendar-event"></i>
+                                <span>${formatTanggal(row.tgl_perawatan)} &bull; ${row.jam_rawat}</span>
+                            </div>
+                            <div class="erm-ttv-chip is-full">
+                                <span class="ttv-lbl">Petugas Gizi</span>
+                                <span class="ttv-val">${row.petugas?.nama ?? '-'}</span>
+                            </div>
+                        </div>
+                    `;
         }
 
 
@@ -1086,10 +1102,10 @@
 
             if (kdPetugas === petugas) {
                 return `<span class="d-none">${data.tgl_perawatan} ${data.jam_rawat}</span>
-                    <div class="erm-cppt-actions">
-                        <button type="button" class="btn btn-sm btn-primary" title="Edit SBAR" onclick="getSbar('${data.no_rawat}', '${data.tgl_perawatan}', '${data.jam_rawat}')"><i class="bi bi-pencil-square"></i></button>
-                        <button type="button" class="btn btn-sm btn-danger" title="Hapus SBAR" onclick="deleteSbar('${data.no_rawat}', '${data.tgl_perawatan}', '${data.jam_rawat}')"><i class="bi bi-trash3-fill"></i></button>
-                    </div>`;
+                            <div class="erm-cppt-actions">
+                                <button type="button" class="btn btn-sm btn-primary" title="Edit SBAR" onclick="getSbar('${data.no_rawat}', '${data.tgl_perawatan}', '${data.jam_rawat}')"><i class="bi bi-pencil-square"></i></button>
+                                <button type="button" class="btn btn-sm btn-danger" title="Hapus SBAR" onclick="deleteSbar('${data.no_rawat}', '${data.tgl_perawatan}', '${data.jam_rawat}')"><i class="bi bi-trash3-fill"></i></button>
+                            </div>`;
             }
 
             return '';

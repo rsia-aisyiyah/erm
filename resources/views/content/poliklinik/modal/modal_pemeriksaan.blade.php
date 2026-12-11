@@ -525,7 +525,6 @@
                                 <span id="ermCekBpjsText">Cek Status BPJS</span>
                             </button>
                             <span class="badge rounded-pill d-none" id="ermHdrBpjsStatusBadge" role="button" onclick="cekStatusBpjsDariHeader()" title="Klik untuk refresh / lihat detail kepesertaan BPJS" style="font-size: 10.5px; cursor: pointer;"></span>
-                            <span class="badge rounded-pill bg-light text-secondary border d-none" id="ermHdrRujukanBadge" role="button" onclick="loadErmRujukanBpjs(true)" title="Masa berlaku rujukan FKTP BPJS (klik untuk refresh)" style="font-size: 10.5px; cursor: pointer;"></span>
                             <span class="badge rounded-pill bg-light text-secondary border" id="ermHdrAlergiBadge" role="button" onclick="focusInputAlergiResep()" title="Klik untuk melihat / mengubah riwayat alergi pasien" style="font-size: 10.5px; cursor: pointer;">
                                 <i class="bi bi-shield-exclamation me-1" id="ermHdrAlergiIcon"></i>Alergi: <span id="ermHdrAlergiText">Tidak ada</span>
                             </span>
