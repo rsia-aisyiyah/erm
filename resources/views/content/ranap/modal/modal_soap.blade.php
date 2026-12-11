@@ -2073,6 +2073,9 @@
 
             $('#modalSoapRanap').modal('toggle')
 
+            if (typeof setDefaultRentangTanggalCppt === 'function') {
+                setDefaultRentangTanggalCppt(no_rawat);
+            }
             tbSoapRanap(no_rawat);
             buildGrafik(no_rawat);
             appendDataGrafikHarian(no_rawat);

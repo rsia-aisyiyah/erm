@@ -1663,7 +1663,7 @@
                             const satuan = items.data_barang?.kode_satuan?.satuan || items
                                 .data_barang?.kode_sat || '';
                             const aturan = items.aturan_pakai ?
-                                `<span class="badge bg-light text-dark border ms-1">${items.aturan_pakai}</span>` :
+                                `<span class="badge bg-light text-dark border ms-1" style="font-size: 0.88em;">${items.aturan_pakai}</span>` :
                                 '';
                             return `<li class="mb-1">${items.data_barang?.nama_brng || items.kode_brng} <strong class="text-primary">@${items.jml} ${satuan}</strong> ${aturan}</li>`;
                         }).join('');
@@ -1676,12 +1676,12 @@
                                     .kode_brng || '';
                                 const dosis = itemsObat.kandungan ?
                                     `(${itemsObat.kandungan} mg)` : '';
-                                return `<span class="badge text-bg-success mb-1">${nmBrng} ${dosis}</span>`;
+                                return `<span class="badge text-bg-success mb-1" style="font-size: 0.88em;">${nmBrng} ${dosis}</span>`;
                             }).join(' ');
 
                             const metode = items.metode?.nm_racik || 'Racikan';
                             const aturan = items.aturan_pakai ?
-                                `<span class="badge bg-light text-dark border ms-1">${items.aturan_pakai}</span>` :
+                                `<span class="badge bg-light text-dark border ms-1" style="font-size: 0.88em;">${items.aturan_pakai}</span>` :
                                 '';
                             return `<li class="mb-2">
                                         <strong>${items.nama_racik}</strong> @${items.jml_dr} ${metode} ${aturan}<br/>
@@ -1697,15 +1697,15 @@
 
                     const isRanap = item.status === 'ranap';
                     const badgeStatus = isRanap ?
-                        '<span class="badge text-white ms-1" style="background-color: #6f42c1; font-size:10px;"><i class="bi bi-hospital me-1"></i>Ranap</span>' :
-                        '<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size:10px;"><i class="bi bi-person-walking me-1"></i>Ralan</span>';
+                        '<span class="badge text-white ms-1" style="background-color: #6f42c1; font-size: 0.88em;"><i class="bi bi-hospital me-1"></i>Ranap</span>' :
+                        '<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size: 0.88em;"><i class="bi bi-person-walking me-1"></i>Ralan</span>';
 
                     const unitNama = isRanap ?
                         (item.reg_periksa?.kamar_inap?.[0]?.kamar?.bangsal?.nm_bangsal || 'Rawat Inap') :
                         (item.reg_periksa?.poliklinik?.nm_poli || 'Rawat Jalan');
 
                     const dokterNama = item.dokter?.nm_dokter ?
-                        `<small class="text-muted d-block text-truncate" style="font-size:11px;" title="${item.dokter.nm_dokter}"><i class="bi bi-person-fill"></i> ${item.dokter.nm_dokter}</small>` :
+                        `<small class="text-muted d-block text-truncate" style="font-size: 0.92em;" title="${item.dokter.nm_dokter}"><i class="bi bi-person-fill"></i> ${item.dokter.nm_dokter}</small>` :
                         '';
 
                     rows.push(`<tr>
@@ -1714,14 +1714,14 @@
                                 <span class="fw-bold text-dark">${formatTanggal(item.tgl_peresepan)}</span>
                                 ${badgeStatus}
                             </div>
-                            <span class="badge bg-secondary-subtle text-secondary font-monospace mb-1" style="font-size:10px;">No. ${item.no_resep}</span>
-                            <small class="text-dark d-block fw-semibold text-truncate" style="font-size:11px;">${unitNama}</small>
+                            <span class="badge bg-secondary-subtle text-secondary font-monospace mb-1" style="font-size: 0.88em;">No. ${item.no_resep}</span>
+                            <small class="text-dark d-block fw-semibold text-truncate" style="font-size: 0.92em;">${unitNama}</small>
                             ${dokterNama}
                         </td>
-                        <td class="align-middle"><ul class="ps-3 mb-0" style="font-size:12px;">${resepDokter || '<span class="text-muted fst-italic">-</span>'}</ul></td>
-                        <td class="align-middle"><ul class="ps-3 mb-0" style="font-size:12px;">${resepRacikan || '<span class="text-muted fst-italic">-</span>'}</ul></td>
+                        <td class="align-middle"><ul class="ps-3 mb-0">${resepDokter || '<span class="text-muted fst-italic">-</span>'}</ul></td>
+                        <td class="align-middle"><ul class="ps-3 mb-0">${resepRacikan || '<span class="text-muted fst-italic">-</span>'}</ul></td>
                         <td width="13%" class="align-middle text-center">
-                            <button style="font-size:11.5px" class="btn btn-warning btn-sm shadow-xs fw-semibold" onclick="copyResep('${item.no_resep}')" type="button" title="Copy resep ini ke form aktif">
+                            <button style="font-size: var(--table-font-size, 11px);" class="btn btn-warning btn-sm shadow-xs fw-semibold" onclick="copyResep('${item.no_resep}')" type="button" title="Copy resep ini ke form aktif">
                                 <i class="bi bi-clipboard-check-fill me-1"></i> Copy Resep
                             </button>
                         </td>

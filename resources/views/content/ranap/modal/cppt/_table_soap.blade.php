@@ -393,6 +393,28 @@
             autoclose: true,
         })
 
+        function setDefaultRentangTanggalCppt(no_rawat) {
+            const now = new Date();
+            const todayStr = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
+            let tglAwalStr = todayStr;
+
+            if (typeof no_rawat === 'string') {
+                const match = no_rawat.trim().match(/^(\d{4})\/(\d{2})\/(\d{2})\//);
+                if (match) {
+                    tglAwalStr = `${match[3]}-${match[2]}-${match[1]}`;
+                }
+            }
+
+            const $tgl1 = $('.tglSoap1_soap');
+            const $tgl2 = $('.tglSoap2_soap');
+            $tgl1.val(tglAwalStr);
+            $tgl2.val(todayStr);
+            if (typeof $tgl1.datepicker === 'function') {
+                $tgl1.datepicker('setDate', tglAwalStr);
+                $tgl2.datepicker('setDate', todayStr);
+            }
+        }
+
 
         function ambilSoap(no_rawat, tgl, jam) {
             getDetailPemeriksaanRanap(no_rawat, tgl, jam).done((response) => {
