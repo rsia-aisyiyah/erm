@@ -41,22 +41,22 @@
 
     /* Highlight Sebaris Penuh: Hijau Eksklusif Hanya untuk CPPT Saya */
     #tbSoap tbody tr.erm-row-own {
-        background: #ecfdf5 !important;
+        background: #dcfce7 !important;
     }
 
     #tbSoap tbody tr.erm-row-own td {
-        border-color: #a7f3d0 !important;
+        border-color: #86efac !important;
     }
 
     #tbSoap tbody tr.erm-row-own td:first-child {
-        background: #d1fae5 !important;
-        border-left: 4px solid #16a34a !important;
+        background: #bbf7d0 !important;
+        border-left: 5px solid #15803d !important;
     }
 
     #tbSoap tbody tr.erm-row-own .erm-soap-item,
     #tbSoap tbody tr.erm-row-own .erm-ttv-chip {
-        background: rgba(255, 255, 255, 0.88);
-        border-color: #bbf7d0;
+        background: rgba(255, 255, 255, 0.9);
+        border-color: #86efac;
     }
 
     #tbSoap tbody td {
@@ -320,6 +320,19 @@
 
         #tbSoap tbody td:last-child {
             border-bottom: 0 !important;
+        }
+
+        #tbSoap tbody tr.erm-row-own {
+            border: 1.5px solid #22c55e !important;
+            border-left: 5px solid #15803d !important;
+        }
+
+        #tbSoap tbody tr.erm-row-own td {
+            border-bottom-color: #86efac !important;
+        }
+
+        #tbSoap tbody tr.erm-row-own td:first-child {
+            background: #bbf7d0 !important;
         }
 
         .erm-cppt-actions {
