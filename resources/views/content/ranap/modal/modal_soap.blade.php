@@ -1971,6 +1971,7 @@
         })
 
         function showModalSoapRanap(no_rawat) {
+            window._ermRanapLatestAlergi = '';
             var formInfoPasien = $('#formInfoPasien')
 
             const formInfoPasienResep = $('#formInfoPasienResep')

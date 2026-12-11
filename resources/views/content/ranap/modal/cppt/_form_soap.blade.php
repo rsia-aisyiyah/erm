@@ -357,6 +357,12 @@
                             buildGrafik(no_rawat)
                             setEws(no_rawat, 'ranap', formSoapRanap.find('input[name=spesialis]').val())
                             formSoapRanap.trigger('reset');
+                            if (window._ermRanapLatestAlergi) {
+                                formSoapRanap.find('#alergi').val(window._ermRanapLatestAlergi);
+                                if (typeof syncModalSoapRanapAlergi === 'function') {
+                                    syncModalSoapRanapAlergi(window._ermRanapLatestAlergi);
+                                }
+                            }
                             formSoapRanap.find('select[name=kesadaran]').val('Compos Mentis').change();
                             formSoapRanap.find('input[name=tgl_perawatan_ubah]').val('{{ date('d-m-Y') }}');
                             formSoapRanap.find('input[name=nik]').val('{{ session()->get('pegawai')->nik }}');
@@ -481,6 +487,12 @@
                             setEws(no_rawat, 'ranap', formSoapRanap.find('input[name=spesialis]').val())
                             getInstance.show();
                             formSoapRanap.trigger('reset');
+                            if (window._ermRanapLatestAlergi) {
+                                formSoapRanap.find('#alergi').val(window._ermRanapLatestAlergi);
+                                if (typeof syncModalSoapRanapAlergi === 'function') {
+                                    syncModalSoapRanapAlergi(window._ermRanapLatestAlergi);
+                                }
+                            }
                             $('#btn-ubah').css('display', 'none')
                             $('#btn-reset').css('display', 'none')
                         })

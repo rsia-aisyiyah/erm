@@ -430,6 +430,12 @@
         }
 
 
+        function isValidErmAlergi(val) {
+            const a = String(val || '').trim();
+            const aLower = a.toLowerCase();
+            return Boolean(a && a !== '-' && aLower !== 'tidak ada' && aLower !== 'tidak' && aLower !== 'none');
+        }
+
         function ambilSoap(no_rawat, tgl, jam) {
             getDetailPemeriksaanRanap(no_rawat, tgl, jam).done((response) => {
                 formSoapRanap.find('#cekJam').prop('checked', true)
@@ -454,7 +460,10 @@
                 })
 
                 $('#kesadaran select').val(response.kesadaran);
-                $('#alergi').val(response.alergi);
+                const alergiToUse = isValidErmAlergi(response.alergi)
+                    ? String(response.alergi).trim()
+                    : (window._ermRanapLatestAlergi || response.alergi || '-');
+                $('#alergi').val(alergiToUse);
                 $('#asesmen').val(response.penilaian);
                 $('#plan').val(response.rtl);
                 $('#instruksi').val(response.instruksi);
@@ -476,7 +485,7 @@
                     }
                 }
                 if (typeof syncModalSoapRanapAlergi === 'function') {
-                    syncModalSoapRanapAlergi(response.alergi);
+                    syncModalSoapRanapAlergi(alergiToUse);
                 }
                 bootstrap.Tab.getOrCreateInstance(tabSoapRanap).show()
             })
@@ -744,27 +753,20 @@
                     }
                 },
                 "drawCallback": function () {
-                    const $alergiInput = $('#formSoapRanap #alergi');
-                    if (!$alergiInput.length) return;
-                    const isEditMode = Boolean($('#formSoapRanap input[name=tgl_perawatan]').val());
-                    const currentVal = String($alergiInput.val() || '').trim();
-                    const currentLower = currentVal.toLowerCase();
-                    const isDefaultEmpty = !currentVal || currentVal === '-' || currentLower === 'tidak ada' || currentLower === 'tidak';
-                    if (isEditMode || !isDefaultEmpty) return;
-
                     const rowsData = this.api().rows().data().toArray();
-                    const rowWithAlergi = rowsData.find((r) => {
-                        const a = String(r?.alergi || '').trim();
-                        const aLower = a.toLowerCase();
-                        return a && a !== '-' && aLower !== 'tidak ada' && aLower !== 'tidak' && aLower !== 'none';
-                    });
-
+                    const rowWithAlergi = rowsData.find((r) => isValidErmAlergi(r?.alergi));
                     if (rowWithAlergi) {
-                        const alergiVal = String(rowWithAlergi.alergi).trim();
-                        $alergiInput.val(alergiVal);
-                        if (typeof syncModalSoapRanapAlergi === 'function') {
-                            syncModalSoapRanapAlergi(alergiVal);
-                        }
+                        window._ermRanapLatestAlergi = String(rowWithAlergi.alergi).trim();
+                    }
+
+                    const $alergiInput = $('#formSoapRanap #alergi');
+                    if (!$alergiInput.length || !window._ermRanapLatestAlergi) return;
+                    const isEditMode = Boolean($('#formSoapRanap input[name=tgl_perawatan]').val());
+                    if (isEditMode || isValidErmAlergi($alergiInput.val())) return;
+
+                    $alergiInput.val(window._ermRanapLatestAlergi);
+                    if (typeof syncModalSoapRanapAlergi === 'function') {
+                        syncModalSoapRanapAlergi(window._ermRanapLatestAlergi);
                     }
                 },
                 "language": {
