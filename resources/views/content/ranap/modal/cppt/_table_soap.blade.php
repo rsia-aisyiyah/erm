@@ -743,6 +743,30 @@
                         $(tr).addClass('erm-row-dokter');
                     }
                 },
+                "drawCallback": function () {
+                    const $alergiInput = $('#formSoapRanap #alergi');
+                    if (!$alergiInput.length) return;
+                    const isEditMode = Boolean($('#formSoapRanap input[name=tgl_perawatan]').val());
+                    const currentVal = String($alergiInput.val() || '').trim();
+                    const currentLower = currentVal.toLowerCase();
+                    const isDefaultEmpty = !currentVal || currentVal === '-' || currentLower === 'tidak ada' || currentLower === 'tidak';
+                    if (isEditMode || !isDefaultEmpty) return;
+
+                    const rowsData = this.api().rows().data().toArray();
+                    const rowWithAlergi = rowsData.find((r) => {
+                        const a = String(r?.alergi || '').trim();
+                        const aLower = a.toLowerCase();
+                        return a && a !== '-' && aLower !== 'tidak ada' && aLower !== 'tidak' && aLower !== 'none';
+                    });
+
+                    if (rowWithAlergi) {
+                        const alergiVal = String(rowWithAlergi.alergi).trim();
+                        $alergiInput.val(alergiVal);
+                        if (typeof syncModalSoapRanapAlergi === 'function') {
+                            syncModalSoapRanapAlergi(alergiVal);
+                        }
+                    }
+                },
                 "language": {
                     "zeroRecords": "Tidak ada data  data pemeriksaan",
                     "infoEmpty": "Tidak ada data data pemeriksaan",
