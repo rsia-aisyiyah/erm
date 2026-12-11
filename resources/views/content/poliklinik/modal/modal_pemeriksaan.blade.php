@@ -10,20 +10,28 @@
         background: #ffffff;
         border-bottom: 1px solid #e2e8f0;
         padding: 10px 16px;
-        gap: 10px;
+        gap: 12px;
         flex-wrap: wrap;
         position: sticky;
         top: 0;
         z-index: 30;
     }
 
+    @media (min-width: 992px) {
+        #modalSoapRalan .erm-modal-header {
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
     #modalSoapRalan .erm-patient-strip {
         display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 6px 12px;
+        align-items: flex-start;
+        flex-wrap: nowrap;
+        gap: 10px;
         min-width: 0;
-        flex: 1 1 auto;
+        flex: 1 1 0%;
     }
 
     #modalSoapRalan .erm-patient-avatar {
@@ -85,6 +93,42 @@
         flex-wrap: wrap;
         gap: 6px;
         flex-shrink: 0;
+    }
+
+    #modalSoapRalan .btn-erm-satusehat {
+        border-color: #00877a;
+        color: #007a6c;
+        background-color: transparent;
+    }
+    #modalSoapRalan .btn-erm-satusehat:hover,
+    #modalSoapRalan .btn-erm-satusehat:focus {
+        background-color: #00877a;
+        border-color: #00877a;
+        color: #ffffff;
+    }
+
+    #modalSoapRalan .btn-erm-icare {
+        border-color: #0ea5e9;
+        color: #0284c7;
+        background-color: transparent;
+    }
+    #modalSoapRalan .btn-erm-icare:hover,
+    #modalSoapRalan .btn-erm-icare:focus {
+        background-color: #0284c7;
+        border-color: #0284c7;
+        color: #ffffff;
+    }
+
+    #modalSoapRalan .btn-erm-ssrme-emergency {
+        background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+        border-color: #b91c1c;
+        color: #ffffff;
+    }
+    #modalSoapRalan .btn-erm-ssrme-emergency:hover,
+    #modalSoapRalan .btn-erm-ssrme-emergency:focus {
+        background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%);
+        border-color: #991b1b;
+        color: #ffffff;
     }
 
     #modalSoapRalan .modal-body {
@@ -472,7 +516,7 @@
                     <div class="erm-patient-avatar">
                         <i class="bi bi-person-vcard"></i>
                     </div>
-                    <div class="min-w-0">
+                    <div class="min-w-0 flex-grow-1">
                         <div class="d-flex align-items-center flex-wrap gap-2">
                             <span class="erm-patient-name text-truncate" id="ermHdrNmPasien">PEMERIKSAAN &amp; RESEP</span>
                             <span class="badge rounded-pill text-bg-secondary d-none" id="ermHdrPenjab" role="button" onclick="cekStatusBpjsDariHeader()" title="Klik untuk cek status kepesertaan BPJS Kesehatan" style="font-size: 10.5px; cursor: pointer;"></span>
@@ -481,6 +525,7 @@
                                 <span id="ermCekBpjsText">Cek Status BPJS</span>
                             </button>
                             <span class="badge rounded-pill d-none" id="ermHdrBpjsStatusBadge" role="button" onclick="cekStatusBpjsDariHeader()" title="Klik untuk refresh / lihat detail kepesertaan BPJS" style="font-size: 10.5px; cursor: pointer;"></span>
+                            <span class="badge rounded-pill bg-light text-secondary border d-none" id="ermHdrRujukanBadge" role="button" onclick="loadErmRujukanBpjs(true)" title="Masa berlaku rujukan FKTP BPJS (klik untuk refresh)" style="font-size: 10.5px; cursor: pointer;"></span>
                             <span class="badge rounded-pill bg-light text-secondary border" id="ermHdrAlergiBadge" role="button" onclick="focusInputAlergiResep()" title="Klik untuk melihat / mengubah riwayat alergi pasien" style="font-size: 10.5px; cursor: pointer;">
                                 <i class="bi bi-shield-exclamation me-1" id="ermHdrAlergiIcon"></i>Alergi: <span id="ermHdrAlergiText">Tidak ada</span>
                             </span>
@@ -496,20 +541,22 @@
                     </div>
                 </div>
                 <div class="erm-header-actions">
-                    <button type="button" id="btnToggleDetailPasienHdr" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center gap-1" onclick="toggleDetailPasienSoap()" aria-expanded="false" aria-controls="collapseSoapIdentitas" title="Tampilkan / sembunyikan detail lengkap identitas pasien">
-                        <span class="erm-detail-dot" id="ermDetailStatusDot"></span>
-                        <i class="bi bi-person-lines-fill"></i>
-                        <span id="ermDetailStatusText">Detail Pasien</span>
-                        <i class="bi bi-chevron-down ms-1" id="ermDetailChevron" style="font-size: 10px;"></i>
-                    </button>
                     <button type="button" class="btn btn-sm btn-outline-primary fw-semibold d-inline-flex align-items-center justify-content-center gap-1" onclick="toggleSideRiwayatSoap()" title="Buka / Tutup Riwayat Kunjungan Pasien (Alt + R / F2)">
                         <i class="bi bi-clock-history"></i>
                         <span>Riwayat</span>
                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle d-none d-md-inline py-0 px-1" style="font-size: 9.5px;">Alt+R</span>
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center justify-content-center gap-1" onclick="openSatuSehatRme()" style="border-color: #00877a; color: #007a6c;" title="Akses Rekam Medis Nasional SATUSEHAT (SSRME)">
-                        <i class="bi bi-shield-check" style="color: #00877a;"></i>
+                    <button type="button" class="btn btn-sm btn-erm-satusehat fw-semibold d-inline-flex align-items-center justify-content-center gap-1" onclick="openSatuSehatRme(0)" title="Akses Rekam Medis Nasional SATUSEHAT Reguler (Persetujuan Consent)">
+                        <i class="bi bi-shield-check"></i>
                         <span>SATUSEHAT</span>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-erm-ssrme-emergency fw-semibold d-inline-flex align-items-center justify-content-center gap-1" onclick="openSatuSehatRme(1)" title="Akses Emergency RME SATUSEHAT (Bypass Kode Akses Pasien)">
+                        <i class="bi bi-shield-fill-exclamation"></i>
+                        <span>SSRME Emergency</span>
+                    </button>
+                    <button type="button" id="btnErmRiwayatIcare" class="btn btn-sm btn-erm-icare fw-semibold d-inline-flex align-items-center justify-content-center gap-1 d-none" onclick="openErmRiwayatIcare()" title="Riwayat Perawatan ICare BPJS">
+                        <i class="bi bi-heart-pulse"></i>
+                        <span>ICare</span>
                     </button>
                     <button type="button" class="btn-close ms-1" data-bs-dismiss="modal" aria-label="Close" title="Tutup (Esc)"></button>
                 </div>
@@ -861,6 +908,7 @@
             tgl_registrasi: '',
             is_umum: false,
             png_jawab: '',
+            kd_dokter_bpjs: '',
         };
 
         // Sinkronisasi tampilan ringkasan pasien pada sticky header (read-only spans, tidak bentrok dengan input form)
@@ -924,20 +972,127 @@
                     .addClass(isBpjs ? 'text-bg-success' : 'text-bg-danger');
             }
 
-            // Simpan info untuk tombol Cek Status BPJS (mendukung pasien BPJS maupun UMUM via No. Kartu / NIK)
+            // Simpan info untuk tombol Cek Status BPJS & Riwayat ICare
             window._ermHdrPasienBpjs = {
                 no_peserta: (pasien.no_peserta || '').toString().trim(),
                 no_ktp: (pasien.no_ktp || '').toString().trim(),
                 tgl_registrasi: response.tgl_registrasi || "{{ date('Y-m-d') }}",
                 is_umum: !isBpjs,
                 png_jawab: pngJawab,
+                kd_dokter_bpjs: (response.dokter?.mapping_dokter?.kd_dokter_bpjs || '').toString().trim(),
             };
+
+            if (isBpjs) {
+                $('#btnErmRiwayatIcare').removeClass('d-none');
+                loadErmRujukanBpjs(false);
+            } else {
+                $('#btnErmRiwayatIcare').addClass('d-none');
+                if (window._ermRujukanXhr && window._ermRujukanXhr.readyState !== 4) {
+                    window._ermRujukanXhr.abort();
+                }
+                $('#ermHdrRujukanBadge').addClass('d-none').empty();
+            }
 
             // Reset badge hasil cek BPJS tiap ganti pasien & tampilkan tombol Cek Status BPJS
             $('#ermHdrBpjsStatusBadge').addClass('d-none').text('');
             $('#btnErmCekBpjs').removeClass('d-none').prop('disabled', false);
             $('#ermCekBpjsIcon').attr('class', 'bi bi-shield-check');
             $('#ermCekBpjsText').text(isBpjs ? 'Cek Status BPJS' : 'Cek Kepesertaan BPJS');
+        }
+
+        function loadErmRujukanBpjs(isManualRefresh = false) {
+            const info = window._ermHdrPasienBpjs || {};
+            const badge = $('#ermHdrRujukanBadge');
+            const noPeserta = (info.no_peserta || '').toString().trim();
+
+            if (info.is_umum || !noPeserta || noPeserta === '-' || typeof getRujukanPcarePeserta !== 'function') {
+                badge.addClass('d-none').empty();
+                return;
+            }
+
+            if (window._ermRujukanXhr && window._ermRujukanXhr.readyState !== 4) {
+                window._ermRujukanXhr.abort();
+            }
+
+            badge
+                .removeClass('d-none text-bg-danger text-bg-warning text-dark bg-success-subtle text-success border-success-subtle bg-danger-subtle text-danger border-danger-subtle')
+                .addClass('bg-light text-secondary border')
+                .attr('title', 'Sedang mengambil masa berlaku rujukan dari BPJS...')
+                .html('<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true" style="width: 9px; height: 9px; border-width: 1.5px;"></span>Cek Rujukan...');
+
+            window._ermRujukanXhr = getRujukanPcarePeserta(noPeserta)
+                .done(function(rujukan) {
+                    if ((window._ermHdrPasienBpjs?.no_peserta || '') !== noPeserta) return;
+
+                    if (rujukan && rujukan.metaData && rujukan.metaData.code == 200 && rujukan.response && rujukan.response.rujukan && rujukan.response.rujukan.tglKunjungan) {
+                        const rjk = rujukan.response.rujukan;
+                        const tglKunj = rjk.tglKunjungan;
+                        const dtExp = new Date(tglKunj + 'T00:00:00');
+                        dtExp.setDate(dtExp.getDate() + 90);
+                        const expIso = `${dtExp.getFullYear()}-${String(dtExp.getMonth() + 1).padStart(2, '0')}-${String(dtExp.getDate()).padStart(2, '0')}`;
+                        const expLabel = typeof formatTanggal === 'function' ? formatTanggal(expIso) : expIso;
+
+                        const today = new Date();
+                        today.setHours(0, 0, 0, 0);
+                        const sisaHari = Math.ceil((dtExp.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+
+                        const ppkNama = rjk.provPerujuk?.nama || '-';
+                        const noRujukan = rjk.noKunjungan || '-';
+                        const tooltip = `No. Rujukan: ${noRujukan} | Tgl Rujukan: ${tglKunj} | Asal: ${ppkNama} (Klik untuk refresh)`;
+
+                        badge.removeClass('bg-light text-secondary border text-bg-danger text-bg-warning text-dark bg-success-subtle text-success border-success-subtle bg-danger-subtle text-danger border-danger-subtle');
+
+                        if (sisaHari <= 0) {
+                            badge
+                                .addClass('text-bg-danger')
+                                .attr('title', tooltip)
+                                .html(`<i class="bi bi-calendar-x me-1"></i>Rujukan Habis (${expLabel})`);
+                        } else if (sisaHari <= 14) {
+                            badge
+                                .addClass('text-bg-warning text-dark')
+                                .attr('title', tooltip)
+                                .html(`<i class="bi bi-exclamation-triangle me-1"></i>Rujukan s.d. ${expLabel} (${sisaHari} hr)`);
+                        } else {
+                            badge
+                                .addClass('bg-success-subtle text-success border border-success-subtle')
+                                .attr('title', tooltip)
+                                .html(`<i class="bi bi-calendar-check me-1"></i>Rujukan s.d. ${expLabel} (${sisaHari} hr)`);
+                        }
+                    } else {
+                        badge
+                            .removeClass('bg-light text-secondary border')
+                            .addClass('bg-danger-subtle text-danger border border-danger-subtle')
+                            .attr('title', (rujukan?.metaData?.message || 'Tidak ada rujukan aktif dari FKTP') + ' (Klik untuk refresh)')
+                            .html('<i class="bi bi-info-circle me-1"></i>Tidak ada rujukan FKTP');
+                    }
+                })
+                .fail(function(xhr, status) {
+                    if (status === 'abort') return;
+                    if ((window._ermHdrPasienBpjs?.no_peserta || '') !== noPeserta) return;
+
+                    badge
+                        .removeClass('bg-light text-secondary border')
+                        .addClass('bg-warning-subtle text-dark border border-warning-subtle')
+                        .attr('title', 'Gagal terhubung ke service BPJS. Klik untuk coba lagi.')
+                        .html('<i class="bi bi-arrow-clockwise me-1"></i>Cek ulang rujukan');
+                });
+        }
+
+        function openErmRiwayatIcare() {
+            const info = window._ermHdrPasienBpjs || {};
+            if (!info.no_peserta || info.no_peserta === '-') {
+                Swal.fire('Peringatan', 'No. Kartu BPJS pasien tidak tersedia.', 'warning');
+                return;
+            }
+            if (!info.kd_dokter_bpjs) {
+                Swal.fire('Peringatan', 'Mapping kode dokter BPJS (DPJP) belum tersedia.', 'warning');
+                return;
+            }
+            if (typeof riwayatIcare === 'function') {
+                riwayatIcare(info.no_peserta, info.kd_dokter_bpjs);
+            } else {
+                Swal.fire('Error', 'Fungsi riwayatIcare tidak ditemukan.', 'error');
+            }
         }
 
         function setDetailPasienButtonState(isOpen) {

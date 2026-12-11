@@ -12,7 +12,7 @@
 
     #tbSoap {
         border-collapse: separate !important;
-        border-spacing: 0 8px !important;
+        border-spacing: 0 5px !important;
         width: 100% !important;
         margin-top: 0 !important;
     }
@@ -20,18 +20,18 @@
     #tbSoap thead th {
         background: #f1f5f9;
         color: #475569;
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         border: 1px solid #e2e8f0 !important;
-        padding: 8px 10px !important;
+        padding: 6px 8px !important;
         white-space: nowrap;
     }
 
     #tbSoap tbody tr {
         background: #ffffff !important;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
         transition: box-shadow 0.15s ease;
     }
 
@@ -39,44 +39,78 @@
         box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
     }
 
+    /* Highlight Sebaris Penuh: Satu Tone Blue-Slate Lembut agar Senada dengan UI ERM */
+    #tbSoap tbody tr.erm-row-own {
+        background: #eef4ff !important;
+    }
+    #tbSoap tbody tr.erm-row-own td {
+        border-color: #c7d9fc !important;
+    }
+    #tbSoap tbody tr.erm-row-own td:first-child {
+        background: #e0ebff !important;
+        border-left: 3.5px solid #2563eb !important;
+    }
+    #tbSoap tbody tr.erm-row-own .erm-soap-item,
+    #tbSoap tbody tr.erm-row-own .erm-ttv-chip {
+        background: rgba(255, 255, 255, 0.86);
+        border-color: #d4e3fd;
+    }
+
+    #tbSoap tbody tr.erm-row-dokter {
+        background: #f5f8fe !important;
+    }
+    #tbSoap tbody tr.erm-row-dokter td {
+        border-color: #dbe7fa !important;
+    }
+    #tbSoap tbody tr.erm-row-dokter td:first-child {
+        background: #eaf1fc !important;
+        border-left: 3px solid #60a5fa !important;
+    }
+    #tbSoap tbody tr.erm-row-dokter .erm-soap-item,
+    #tbSoap tbody tr.erm-row-dokter .erm-ttv-chip {
+        background: rgba(255, 255, 255, 0.88);
+        border-color: #e2ecfb;
+    }
+
     #tbSoap tbody td {
         vertical-align: top !important;
         border: 1px solid #e2e8f0 !important;
         border-left-width: 0 !important;
-        padding: 10px 12px !important;
+        padding: 7px 10px !important;
         background: transparent !important;
     }
 
     #tbSoap tbody td:first-child {
         border-left-width: 1px !important;
-        border-top-left-radius: 10px;
-        border-bottom-left-radius: 10px;
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
         background: #f8fafc !important;
-        width: 56px;
+        width: 42px;
+        padding: 7px 6px !important;
     }
 
     #tbSoap tbody td:last-child {
-        border-top-right-radius: 10px;
-        border-bottom-right-radius: 10px;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
     }
 
     .erm-cppt-meta-box {
         display: flex;
         flex-direction: column;
-        gap: 7px;
-        min-width: 215px;
+        gap: 4px;
+        min-width: 195px;
     }
 
     .erm-cppt-time-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 9px;
-        border-radius: 8px;
+        gap: 5px;
+        padding: 3px 8px;
+        border-radius: 6px;
         background: #eff6ff;
         border: 1px solid #bfdbfe;
         color: #1e40af;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 700;
         width: fit-content;
     }
@@ -84,20 +118,20 @@
     .erm-ttv-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 5px;
+        gap: 3px;
     }
 
     .erm-ttv-chip {
         background: #f8fafc;
         border: 1px solid #e2e8f0;
-        border-radius: 7px;
-        padding: 4px 7px;
-        line-height: 1.25;
+        border-radius: 5px;
+        padding: 2px 6px;
+        line-height: 1.15;
     }
 
     .erm-ttv-chip .ttv-lbl {
         display: block;
-        font-size: 9.5px;
+        font-size: 8.5px;
         font-weight: 600;
         text-transform: uppercase;
         color: #64748b;
@@ -106,7 +140,7 @@
 
     .erm-ttv-chip .ttv-val {
         display: block;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 700;
         color: #0f172a;
         word-break: break-word;
@@ -114,6 +148,11 @@
 
     .erm-ttv-chip.is-full {
         grid-column: span 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 3px 6px;
     }
 
     .erm-ttv-chip.is-alergi-alert {
@@ -148,16 +187,16 @@
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 6px;
-        padding-bottom: 8px;
-        margin-bottom: 8px;
+        padding-bottom: 4px;
+        margin-bottom: 5px;
         border-bottom: 1px dashed #e2e8f0;
     }
 
     .erm-cppt-author {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 12.5px;
+        gap: 5px;
+        font-size: 12px;
         font-weight: 700;
         color: #0f172a;
     }
@@ -169,16 +208,16 @@
     .erm-soap-blocks {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 3px;
     }
 
     .erm-soap-item {
         display: grid;
-        grid-template-columns: 92px 1fr;
+        grid-template-columns: 108px 1fr;
         gap: 8px;
         align-items: start;
-        padding: 6px 8px;
-        border-radius: 8px;
+        padding: 4px 8px;
+        border-radius: 6px;
         background: #f8fafc;
         border: 1px solid #f1f5f9;
     }
@@ -186,21 +225,22 @@
     .erm-soap-tag {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        font-size: 11px;
+        gap: 4px;
+        font-size: 10.5px;
         font-weight: 700;
         color: #334155;
         white-space: nowrap;
+        padding-top: 1px;
     }
 
     .erm-soap-letter {
-        width: 20px;
-        height: 20px;
-        border-radius: 6px;
+        width: 17px;
+        height: 17px;
+        border-radius: 5px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 800;
         color: #ffffff;
         flex-shrink: 0;
@@ -216,8 +256,8 @@
     .erm-soap-letter.is-e { background: #2563eb; }
 
     .erm-soap-body {
-        font-size: 12.5px;
-        line-height: 1.55;
+        font-size: 12px;
+        line-height: 1.38;
         color: #1e293b;
         word-break: break-word;
     }
@@ -226,14 +266,15 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
     }
 
     .erm-cppt-actions .btn {
-        width: 32px;
-        height: 32px;
+        width: 26px;
+        height: 26px;
         padding: 0;
-        border-radius: 8px;
+        font-size: 11px;
+        border-radius: 6px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -306,12 +347,15 @@
                 <option value="2">Petugas Medis Lain</option>
             </select>
         </div>
-        <div class="col-6 col-md-3 col-lg-2">
-            <button type="button" class="btn btn-success btn-sm w-100" id="cariCppt" onclick="cariSoap()">
+        <div class="col-12 col-md-5 col-lg-3 d-flex gap-1">
+            <button type="button" class="btn btn-success btn-sm flex-grow-1 text-nowrap" id="cariCppt" onclick="cariSoap()">
                 <i class="bi bi-search me-1"></i> Cari SOAP
             </button>
+            <button type="button" class="btn btn-outline-primary btn-sm text-nowrap" id="btnFilterCpptSaya" onclick="toggleFilterCpptSaya()" title="Tampilkan hanya CPPT yang saya tulis">
+                <i class="bi bi-person-check me-1"></i>CPPT Saya
+            </button>
         </div>
-        <div class="col-6 col-md-12 col-lg-3 text-lg-end">
+        <div class="col-12 col-md-12 col-lg-2 text-lg-end">
             @if (\App\Models\RsiaErmMenu::canAccessAudit(session()->get('pegawai')))
             <button type="button" class="btn btn-outline-danger btn-sm" id="btnLihatTrashSoap" onclick="bukaModalSampahSoap()" title="Lihat pemeriksaan ranap yang telah dihapus (Audit Log)">
                 <i class="bi bi-trash3 me-1"></i> Data Sampah <span class="badge bg-danger ms-1" id="badgeCountSampah">0</span>
@@ -589,7 +633,7 @@
                             return html;
                         },
                         name: 'ttv',
-                        width: '250px'
+                        width: '215px'
                     },
                     {
                         data: null,
@@ -604,6 +648,12 @@
                             }
 
                             const namaPetugas = row.petugas?.nama ?? '-';
+                            const loggedNik = "{{ session()->get('pegawai')->nik }}";
+                            const isOwnRow = String(row.nip || '') === loggedNik;
+                            const isDokterRow = isCpptDokterRow(row);
+                            const roleBadge = isOwnRow
+                                ? '<span class="badge bg-primary text-white ms-1" style="font-size:9.5px;">CPPT Saya</span>'
+                                : (isDokterRow ? '<span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1" style="font-size:9.5px;">Dokter</span>' : '');
                             let asoBanner = '';
                             if (row.aso) {
                                 asoBanner = `<div class="alert alert-warning py-1.5 px-2.5 mb-2 border-warning border rounded-2" style="font-size:11.5px;">
@@ -618,6 +668,7 @@
                                     <div class="erm-cppt-author">
                                         <i class="bi bi-person-circle fs-6"></i>
                                         <span>${namaPetugas}</span>
+                                        ${roleBadge}
                                     </div>
                                     <span class="badge text-bg-primary bg-opacity-10 text-primary border border-primary-subtle" style="font-size:10px;">CPPT SOAP</span>
                                 </div>
@@ -645,12 +696,57 @@
                         name: 'soap',
                     },
                 ],
+                "createdRow": function(tr, row) {
+                    const loggedNik = "{{ session()->get('pegawai')->nik }}";
+                    const rowNip = String(row.nip || row.sbar?.nip || row.adime?.nip || '');
+                    if (rowNip && rowNip === loggedNik) {
+                        $(tr).addClass('erm-row-own');
+                    } else if (isCpptDokterRow(row)) {
+                        $(tr).addClass('erm-row-dokter');
+                    }
+                },
                 "language": {
                     "zeroRecords": "Tidak ada data  data pemeriksaan",
                     "infoEmpty": "Tidak ada data data pemeriksaan",
                     "search": "Pencarian",
                 },
             });
+        }
+
+        window._filterCpptSayaOnly = false;
+
+        function isCpptDokterRow(row) {
+            if (!row) return false;
+            if (row.petugas?.pegawai?.dokter || row.sbar?.pegawai?.dokter) return true;
+            const nama = String(row.petugas?.nama || row.sbar?.pegawai?.nama || '').trim().toLowerCase();
+            if (nama.startsWith('dr.') || nama.startsWith('dr ')) return true;
+            const jbtn = String(row.petugas?.pegawai?.jbtn || '').toLowerCase();
+            return jbtn.includes('dokter');
+        }
+
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            if (settings.nTable.id !== 'tbSoap' || !window._filterCpptSayaOnly) {
+                return true;
+            }
+            const api = new $.fn.dataTable.Api(settings);
+            const row = api.row(dataIndex).data();
+            if (!row) return true;
+            const loggedNik = "{{ session()->get('pegawai')->nik }}";
+            const rowNip = String(row.nip || row.sbar?.nip || row.adime?.nip || '');
+            return rowNip === loggedNik;
+        });
+
+        function toggleFilterCpptSaya() {
+            window._filterCpptSayaOnly = !window._filterCpptSayaOnly;
+            const btn = $('#btnFilterCpptSaya');
+            if (window._filterCpptSayaOnly) {
+                btn.removeClass('btn-outline-primary').addClass('btn-primary');
+            } else {
+                btn.removeClass('btn-primary').addClass('btn-outline-primary');
+            }
+            if ($.fn.DataTable.isDataTable('#tbSoap')) {
+                $('#tbSoap').DataTable().draw();
+            }
         }
 
         function hapusSoap(no, tgl, jam) {
