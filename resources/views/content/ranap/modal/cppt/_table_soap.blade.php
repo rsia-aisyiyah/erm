@@ -39,24 +39,30 @@
         box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
     }
 
-    /* Highlight Sebaris Penuh: Hijau Eksklusif Hanya untuk CPPT Saya */
+    /* Highlight Sebaris Penuh: Border Luar Hijau Tua (#15803d) & Latar Hijau Muda Lembut Eksklusif untuk CPPT Saya */
     #tbSoap tbody tr.erm-row-own {
-        background: #dcfce7 !important;
+        background: #f0fdf4 !important;
     }
 
     #tbSoap tbody tr.erm-row-own td {
-        border-color: #86efac !important;
+        border-top: 2px solid #15803d !important;
+        border-bottom: 2px solid #15803d !important;
+        border-right: 1px solid #bbf7d0 !important;
     }
 
     #tbSoap tbody tr.erm-row-own td:first-child {
-        background: #bbf7d0 !important;
+        background: #dcfce7 !important;
         border-left: 5px solid #15803d !important;
+    }
+
+    #tbSoap tbody tr.erm-row-own td:last-child {
+        border-right: 2px solid #15803d !important;
     }
 
     #tbSoap tbody tr.erm-row-own .erm-soap-item,
     #tbSoap tbody tr.erm-row-own .erm-ttv-chip {
-        background: rgba(255, 255, 255, 0.9);
-        border-color: #86efac;
+        background: rgba(255, 255, 255, 0.94);
+        border-color: #bbf7d0;
     }
 
     #tbSoap tbody td {
@@ -323,16 +329,16 @@
         }
 
         #tbSoap tbody tr.erm-row-own {
-            border: 1.5px solid #22c55e !important;
+            border: 2px solid #15803d !important;
             border-left: 5px solid #15803d !important;
         }
 
         #tbSoap tbody tr.erm-row-own td {
-            border-bottom-color: #86efac !important;
+            border-bottom-color: #bbf7d0 !important;
         }
 
         #tbSoap tbody tr.erm-row-own td:first-child {
-            background: #bbf7d0 !important;
+            background: #dcfce7 !important;
         }
 
         .erm-cppt-actions {
