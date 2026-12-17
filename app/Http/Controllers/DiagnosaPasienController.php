@@ -64,21 +64,28 @@ class DiagnosaPasienController extends Controller
 	public function hapus(Request $request)
 	{
 		try {
-			$penyakit = $this->prosedur->where('no_rawat', $request->no_rawat);
+			$request->validate([
+				'no_rawat' => 'required',
+			]);
+
+			$query = $this->prosedur->where('no_rawat', $request->no_rawat);
 			$key = ['no_rawat' => $request->no_rawat];
-			if ($request->kd_penyakit) {
+
+			if ($request->filled('kd_penyakit')) {
+				$query->where('kd_penyakit', $request->kd_penyakit);
 				$key['kd_penyakit'] = $request->kd_penyakit;
-				$penyakit = $penyakit->where('kd_penyakit', $request->kd_penyakit)->delete();
 			}
 
-			$penyakit = $penyakit->delete();
-			if ($penyakit) {
+			$deleted = $query->delete();
+
+			if ($deleted > 0) {
 				$this->track->deleteSql($this->prosedur, $key);
+				return response()->json(['message' => 'Deleted', 'deleted_rows' => $deleted]);
 			}
-		} catch (\Exception $e) {
-			return response($e->getMessage(), 500);
-		}
 
-		return response()->json('Deleted');
+			return response()->json(['message' => 'Data not found'], 404);
+		} catch (\Exception $e) {
+			return response()->json(['message' => $e->getMessage()], 500);
+		}
 	}
 }

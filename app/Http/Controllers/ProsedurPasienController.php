@@ -62,7 +62,7 @@ class ProsedurPasienController extends Controller
 			$key = ['no_rawat' => $request->no_rawat];
 			if ($request->kode) {
 				$key['kode'] = $request->kode;
-				$prosedur = $prosedur->where('kd_penyakit', $request->kode);
+				$prosedur = $prosedur->where('kode', $request->kode);
 			}
 
 			$prosedur = $prosedur->delete();

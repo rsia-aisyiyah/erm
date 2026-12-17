@@ -416,7 +416,7 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/penyakit/pasien', [DiagnosaPasienController::class, 'insert']);
 	Route::post('/penyakit/pasien/tambah', [DiagnosaPasienController::class, 'tambah']);
 	Route::get('/penyakit/pasien/ambil', [DiagnosaPasienController::class, 'ambil']);
-	Route::delete('/penyakit/pasien/hapus', [DiagnosaPasienController::class, 'hapus']);
+	Route::delete('/penyakit/pasien/hapus', [DiagnosaPasienController::class, 'hapus'])->name('penyakit.pasien.hapus');
 
 	Route::get('/prosedur/cari', [Icd9Controller::class, 'cari']);
 	Route::post('/prosedur/pasien', [ProsedurPasienController::class, 'insert']);

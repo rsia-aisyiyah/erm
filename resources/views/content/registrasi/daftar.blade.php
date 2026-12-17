@@ -311,6 +311,8 @@
         </div>
     </div>
     @include('content.poliklinik.modal.modal_pemeriksaan')
+    @include('content.poliklinik.modal.modal_catatan')
+    @include('content.ranap.modal.modal_list_diagnosa')
     @include('content.ranap.modal.modal_riwayat')
     @include('content.ranap.modal.modal_penunjang')
     @include('content.ranap.modal.modal_audit_log')
