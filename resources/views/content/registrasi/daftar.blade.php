@@ -800,12 +800,14 @@
                         data: null,
                         title: 'Pasien',
                         render: function(data, type, row) {
+                            const colorPembiayaan = row.penjab.png_jawab.includes('BPJS') ? 'text-success' : 'text-danger';
                             return `
                                 <div class="d-flex align-items-center">
                                             ${setIconGender(row.pasien.jk)}
                                             <div class="ms-2">
                                                 <small>${row.no_rkm_medis}</small><br>
-                                                <b>${row.pasien.nm_pasien}</b>
+                                                <b>${row.pasien.nm_pasien}</b><br>
+                                                <strong class="${colorPembiayaan}">${row.penjab.png_jawab}</strong>
                                             </div>
                                 </div>`;
                         }
