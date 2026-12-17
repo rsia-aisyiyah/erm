@@ -928,6 +928,7 @@
                     },
                     success: function(response) {
                         getObatResepUmum(no_resep)
+                        getResepObat(no_rawat)
                         btnTambahObatUmum.removeClass('d-none')
                         tulisPlan()
                     },
@@ -1162,6 +1163,9 @@
             }
             const namaDepo = kdBangsal === 'RM' ? 'Apotek Ranap' : (kdBangsal === 'RM7' ? 'Apotek Rajal' : kdBangsal);
             $('.namaDepoText').text(namaDepo);
+
+            console.log('SET DEPO RESEP');
+
         }
 
         let selectedIndex = -1; // posisi item aktif
@@ -1808,52 +1812,186 @@
         }
 
 
+
         function getResepRawatInap(no_rawat) {
-            const tbResepRawatInap = $('.tbResepRawatInap').find('tbody');
-            tbResepRawatInap.empty();
-            getResepByRawat(no_rawat).done((response) => {
-                const content = response.map((item, index) => {
+            const tbody = $('.tbResepRawatInap tbody');
 
-                    const resepDokter = item.resep_dokter.map((rd, index) => {
-                        return `<li>${rd.data_barang.nama_brng}, @${rd.jml} ${rd.data_barang.kode_satuan.satuan} S: ${rd.aturan_pakai}</li>`;
-                    })
+            tbody.html(`
+        <tr>
+            <td colspan="4" class="text-center py-4 text-muted">
+                <div class="spinner-border spinner-border-sm text-primary"></div>
+                <div class="mt-2">Memuat data resep...</div>
+            </td>
+        </tr>
+    `);
 
-                    const resepRacikan = item.resep_racikan.map((rr, index) => {
-                        const racikan =
-                            `${rr.metode.nm_racik} ${rr.nama_racik}, jml : ${rr.jml_dr} aturan pakai ${rr.aturan_pakai}, isian :  </br>`
-                        const detailRacikan = rr.detail_racikan.map((dr, index) => {
-                            if (rr.no_racik == dr.no_racik) {
-                                return `<span class="badge text-bg-success">${dr.databarang.nama_brng} dosis ${dr.kandungan} mg, jml : ${dr.jml} </span></br>`
+            getResepByRawat(no_rawat)
+                .done((response) => {
+
+                    if (!response || !response.length) {
+                        tbody.html(`
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                            Belum ada riwayat resep rawat inap.
+                        </td>
+                    </tr>
+                `);
+                        return;
+                    }
+
+                    const formatTanggal = (tanggal, jam) => {
+                        if (!tanggal && !jam) return '-';
+                        return `${tanggal || ''} ${jam || ''}`.trim();
+                    };
+
+                    const timeline = (item) => {
+                        const data = [{
+                                icon: 'bi-prescription text-primary',
+                                label: 'Peresepan',
+                                value: formatTanggal(item.tgl_peresepan, item.jam_peresepan)
+                            },
+                            {
+                                icon: 'bi-clock-history text-warning',
+                                label: 'Proses',
+                                value: formatTanggal(item.tgl_perawatan, item.jam)
+                            },
+                            {
+                                icon: 'bi-check-circle text-success',
+                                label: 'Penyerahan',
+                                value: formatTanggal(item.tgl_penyerahan, item.jam_penyerahan)
                             }
-                        })
-                        return `${racikan}${detailRacikan.join('')}`
-                    })
-                    return `
-                        <tr>
-                            <td>
-                                <ul class="list-unstyled" style="font-size:12px">
-                                    <li title="Tanggal Peresepan">
-                                        <i class="bi bi-prescription text-primary"></i> : ${item.tgl_peresepan} ${item.jam_peresepan}
-                                    </li>
-                                    <li title="Tanggal Proses">
-                                        <i class="bi bi-clock text-warning"></i> : ${item.tgl_perawatan} ${item.jam}
-                                    </li>
-                                    <li title="Tanggal Penyerahan">
-                                        <i class="bi bi-check2-circle text-success"></i> : ${item.tgl_penyerahan} ${item.jam_penyerahan}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>${item.no_resep}</td>
-                            <td>${item.resep_dokter.length ? `<ul>${resepDokter.join('')}</ul>` : ''}</td>
-                            <td>${item.resep_racikan.length ? `<ul>${resepRacikan.join('')}</ul>` : ''}</td>
+                        ];
 
-                        </tr>
-                    `
+                        return `
+                    <ul class="resep-timeline">
+                        ${data.map(d => `
+                                        <li>
+                                            <i class="bi ${d.icon}"></i>
+                                            <div>
+                                                <span class="time-label">${d.label}</span>
+                                                <span class="time-value">${d.value}</span>
+                                            </div>
+                                        </li>
+                                    `).join('')}
+                    </ul>
+                `;
+                    };
+
+                    const obatNonRacikan = (resep) => {
+                        if (!resep || !resep.length) {
+                            return `<span class="text-muted">Tidak ada obat non-racikan</span>`;
+                        }
+
+                        return `
+                    <div class="resep-obat-list">
+                        ${resep.map(rd => `
+                                        <div class="resep-obat-item">
+                                            <div class="obat-name">
+                                                ${rd.data_barang?.nama_brng || '-'}
+                                            </div>
+                                            <div class="obat-detail">
+                                                <span>Jumlah: <strong>${rd.jml}</strong>
+                                                ${rd.data_barang?.kode_satuan?.satuan || ''}</span>
+                                                <span class="mx-1">|</span>
+                                                <span>Aturan pakai: <strong>${rd.aturan_pakai || '-'}</strong></span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                    </div>
+                `;
+                    };
+
+                    const obatRacikan = (resep) => {
+                        if (!resep || !resep.length) {
+                            return `<span class="text-muted">Tidak ada obat racikan</span>`;
+                        }
+
+                        return `
+                    <div>
+                        ${resep.map(rr => {
+
+                            const detail = (rr.detail_racikan || [])
+                                .filter(dr => dr.no_racik == rr.no_racik);
+
+                            return `
+                                            <div class="resep-racikan">
+                                                <div class="resep-racikan-header">
+                                                    <strong>
+                                                        <i class="bi bi-capsule me-1"></i>
+                                                        ${rr.metode?.nm_racik || 'Racikan'} 
+                                                        - ${rr.nama_racik || '-'}
+                                                    </strong>
+                                                </div>
+
+                                                <div class="resep-racikan-body">
+                                                    <div class="resep-racikan-info">
+                                                        <div>
+                                                            Jumlah: <strong>${rr.jml_dr ?? '-'}</strong>
+                                                        </div>
+                                                        <div>
+                                                            Aturan pakai: <strong>${rr.aturan_pakai || '-'}</strong>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="resep-komposisi">
+                                                        ${detail.map(dr => `
+                                                <div class="resep-komposisi-item">
+                                                    <span class="nama">
+                                                        ${dr.databarang?.nama_brng || '-'}
+                                                    </span>
+                                                    <span class="dosis">
+                                                        ${dr.kandungan ?? '-'} mg
+                                                        <span class="text-muted">
+                                                            (Jml: ${dr.jml ?? '-'})
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                            `).join('')}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `;
+                        }).join('')}
+                    </div>
+                `;
+                    };
+
+                    const content = response.map(item => `
+                <tr>
+                    <td>
+                        ${timeline(item)}
+                    </td>
+
+                    <td>
+                        <span class="resep-number">
+                            ${item.no_resep || '-'}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${obatNonRacikan(item.resep_dokter)}
+                    </td>
+
+                    <td>
+                        ${obatRacikan(item.resep_racikan)}
+                    </td>
+                </tr>
+            `).join('');
+
+                    tbody.html(content);
+
                 })
-
-                tbResepRawatInap.html(content);
-
-            })
+                .fail(() => {
+                    tbody.html(`
+                <tr>
+                    <td colspan="4" class="text-center text-danger py-4">
+                        <i class="bi bi-exclamation-circle me-1"></i>
+                        Gagal memuat data resep. Silakan coba kembali.
+                    </td>
+                </tr>
+            `);
+                });
         }
     </script>
 @endpush

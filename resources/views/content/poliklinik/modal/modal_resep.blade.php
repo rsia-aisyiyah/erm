@@ -15,8 +15,7 @@
                 <h2 class="modal-title fs-5" id="">Detail Racikan</h2>
             </div>
             <div class="modal-body">
-                <div class="alert alert-primary" style="padding:10px;border-radius:0px;font-size:12px"
-                    role="alert">
+                <div class="alert alert-primary" style="padding:10px;border-radius:0px;font-size:12px" role="alert">
                     Anda dapat menghapus / menambah daftar obat yang tercantum
                 </div>
                 <div class="row">
@@ -50,7 +49,8 @@
                                 <div class="col-md-3">
                                     <label for="jml" class="form-label mb-0">Aturan Pakai</label>
                                     <input type="search" autocomplete="off" onkeyup="cariAturan(this, event)"
-                                        class="form-control form-control-sm aturan_pakai mb-1" name="aturan_pakai" id="aturan_pakai" />
+                                        class="form-control form-control-sm aturan_pakai mb-1" name="aturan_pakai"
+                                        id="aturan_pakai" />
                                     <input type="hidden" class="nomor" name="nomorObat">
                                     <input type="hidden" value="" name="no_racik" class="no_racik" />
                                     <div class="list_aturan" style="display: none;"></div>
@@ -88,8 +88,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-sm" onclick="simpanDosisObat()"><i
-                        class="bi bi-save" data-bs-dismiss="modal"></i> Simpan</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="simpanDosisObat()"><i class="bi bi-save"
+                        data-bs-dismiss="modal"></i> Simpan</button>
                 <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal"><i
                         class="bi bi-x-circle"></i> Keluar</button>
             </div>
@@ -241,7 +241,7 @@
             const no_racik = $('#formTabelRacikan').find('.no_racik').val();
             const kd_racik = $('#formTabelRacikan').find('.kd_racik').val();
             const aturan_pakai = $('#formTabelRacikan').find('.aturan_pakai').val();
-
+            const no_rawat = $('#formInfoPasienResep input[name=no_rawat]').val()
             $.ajax({
                 url: '/erm/resep/racik/detail/ubah',
                 data: form,
@@ -279,6 +279,7 @@
                     riwayatResep($('#no_rm').val())
                     // cekResep($('#nomor_rawat').val());
                     getResepRacikan(no_resep)
+                    getResepObat(no_rawat)
                     tulisPlan();
                 })
             })

@@ -699,6 +699,228 @@
             justify-content: flex-end;
         }
     }
+
+    .tbResepRawatInap {
+        font-size: 12px;
+        margin-bottom: 0;
+        border-color: #e9edf2;
+    }
+
+    .tbResepRawatInap thead th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 700;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .35px;
+        padding: 12px 10px;
+        white-space: nowrap;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tbResepRawatInap tbody td {
+        padding: 12px 10px;
+        vertical-align: top;
+        border-color: #edf0f4;
+    }
+
+    .tbResepRawatInap tbody tr:hover {
+        background-color: #f8fbff;
+    }
+
+    /* Timeline */
+    .resep-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .resep-timeline li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    .resep-timeline i {
+        font-size: 14px;
+        min-width: 15px;
+        margin-top: 1px;
+    }
+
+    .resep-timeline .time-label {
+        color: #94a3b8;
+        display: block;
+        font-size: 10px;
+    }
+
+    .resep-timeline .time-value {
+        color: #334155;
+        font-weight: 600;
+    }
+
+    /* Nomor resep */
+    .resep-number {
+        display: inline-block;
+        background: #eff6ff;
+        color: #2563eb;
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* Obat */
+    .resep-obat-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .resep-obat-item {
+        background: #f8fafc;
+        border: 1px solid #edf0f4;
+        border-left: 3px solid #0d6efd;
+        border-radius: 6px;
+        padding: 8px 10px;
+    }
+
+    .resep-obat-item .obat-name {
+        color: #334155;
+        font-weight: 700;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .resep-obat-item .obat-detail {
+        color: #64748b;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* Racikan */
+    .resep-racikan {
+        border: 1px solid #dbeafe;
+        border-radius: 7px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .resep-racikan:last-child {
+        margin-bottom: 0;
+    }
+
+    .resep-racikan-header {
+        background: #eff6ff;
+        padding: 8px 10px;
+        color: #1e40af;
+    }
+
+    .resep-racikan-header strong {
+        font-size: 12px;
+    }
+
+    .resep-racikan-body {
+        padding: 9px 10px;
+        background: #fff;
+    }
+
+    .resep-racikan-info {
+        color: #64748b;
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .resep-komposisi {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .resep-komposisi-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 5px 7px;
+        background: #f8fafc;
+        border-radius: 4px;
+        font-size: 11px;
+    }
+
+    .resep-komposisi-item .nama {
+        color: #475569;
+        font-weight: 600;
+    }
+
+    .resep-komposisi-item .dosis {
+        color: #0f766e;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Tampilan mobile */
+    @media (max-width: 767.98px) {
+
+        .tbResepRawatInap,
+        .tbResepRawatInap tbody,
+        .tbResepRawatInap tr,
+        .tbResepRawatInap tbody td {
+            display: block;
+            width: 100%;
+        }
+
+        .tbResepRawatInap thead {
+            display: none;
+        }
+
+        .tbResepRawatInap tbody tr {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .tbResepRawatInap tbody td {
+            border: 0;
+            border-bottom: 1px solid #edf0f4;
+            padding: 11px;
+        }
+
+        .tbResepRawatInap tbody td:last-child {
+            border-bottom: 0;
+        }
+
+        .tbResepRawatInap tbody td:nth-child(1)::before {
+            content: "WAKTU RESEP";
+        }
+
+        .tbResepRawatInap tbody td:nth-child(2)::before {
+            content: "NOMOR RESEP";
+        }
+
+        .tbResepRawatInap tbody td:nth-child(3)::before {
+            content: "OBAT NON-RACIKAN";
+        }
+
+        .tbResepRawatInap tbody td:nth-child(4)::before {
+            content: "OBAT RACIKAN";
+        }
+
+        .tbResepRawatInap tbody td::before {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+    }
 </style>
 
 <div class="modal fade" id="modalSoapRanap" data-bs-focus="false" data-erm-loader="true"
@@ -737,8 +959,8 @@
                                     title="Klik untuk melihat / mengubah riwayat alergi pasien"
                                     style="font-size: 10.5px; cursor: pointer;">
                                     <i class="bi bi-shield-check text-success me-1"
-                                        id="ermRanapHdrAlergiIcon"></i>Alergi: <span
-                                        id="ermRanapHdrAlergiText">Tidak ada</span>
+                                        id="ermRanapHdrAlergiIcon"></i>Alergi: <span id="ermRanapHdrAlergiText">Tidak
+                                        ada</span>
                                 </span>
                                 <span class="badge rounded-pill d-none" id="ermRanapHdrEwsBadge" role="button"
                                     onclick="$('#tab-ews').trigger('click')" title="Klik untuk melihat tab EWS"
@@ -1100,29 +1322,44 @@
                                 <div class="col-sm-12 col-lg-5">
                                     @include('content.poliklinik.modal.pemeriksaan.resepRalan')
                                 </div>
+
                                 <div class="col-sm-12 col-lg-7">
-                                    <div class="card">
-                                        <div class="card-header fw-semibold">
-                                            Resep Rawat Inap
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-header bg-white border-bottom py-3">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="bi bi-prescription2 text-primary fs-5"></i>
+                                                <div>
+                                                    <h6 class="fw-bold mb-0">Resep Rawat Inap</h6>
+                                                    <small class="text-muted">Riwayat peresepan dan detail obat
+                                                        pasien</small>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="card-body">
+
+                                        <div class="card-body p-2 p-md-3">
                                             <div class="table-responsive">
-                                                <table
-                                                    class="table table-hover table-striped table-bordered tbResepRawatInap">
+                                                <table class="table table-hover align-middle tbResepRawatInap">
                                                     <thead>
                                                         <tr>
-                                                            <th>Tgl. &amp; Jam Resep</th>
-                                                            <th>No. Resep</th>
-                                                            <th>Non-Racikan</th>
-                                                            <th>Racikan</th>
+                                                            <th style="width: 190px">Tanggal & Jam</th>
+                                                            <th style="width: 120px">No. Resep</th>
+                                                            <th>Obat Non-Racikan</th>
+                                                            <th>Obat Racikan</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody></tbody>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td colspan="4" class="text-center text-muted py-4">
+                                                                Belum ada data resep
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
                                                 </table>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                         <div class="tab-pane fade" id="tab-laboratorium-pane" role="tabpanel"
@@ -1373,7 +1610,10 @@
             setTimeout(() => {
                 const el = document.querySelector('#formSoapRanap #alergi');
                 if (el) {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
                     el.focus();
                     el.select();
                 }
@@ -2103,6 +2343,7 @@
         $('button[data-bs-target="#tab-resep-pane"]').on('click', function() {
             const formInfoPasienResep = $('#formInfoPasienResep')
             const no_rawat = formInfoPasienResep.find('[name=no_rawat]').val();
+            setDepoResep('RM')
             getResepObat(no_rawat)
 
         })

@@ -32,7 +32,8 @@
             </tbody>
         </table>
         <div class="d-grid gap-2 d-md-flex justify-content-md-end ">
-            <button class="btn btn-primary btn-sm btn-umum" type="button"><i class="bi bi-plus-circle"></i> Tambah Obat</button>
+            <button class="btn btn-primary btn-sm btn-umum" type="button"><i class="bi bi-plus-circle"></i> Tambah
+                Obat</button>
         </div>
     </div>
     <div class="tab-pane fade" id="racikan">
@@ -72,15 +73,15 @@
         </table>
     </div>
 </div>
-<div class="modal fade" id="modalObatRacik" aria-labelledby="modalObatRacik" aria-hidden="true" style="background-color: #00000062!important; z-index: 1070 !important;">
+<div class="modal fade" id="modalObatRacik" aria-labelledby="modalObatRacik" aria-hidden="true"
+    style="background-color: #00000062!important; z-index: 1070 !important;">
     <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="">Isian Obat Racikan</h2>
             </div>
             <div class="modal-body">
-                <div class="alert alert-primary"
-                    role="alert">
+                <div class="alert alert-primary" role="alert">
                     Anda dapat menghapus / menambah daftar obat yang tercantum
                 </div>
                 <form action="" id="formDetailResep">
@@ -99,7 +100,8 @@
                                 </div>
                                 <div class="col-md-2">
                                     <label for="metode" style="font-size:12px">Metode</label>
-                                    <select name="metode" id="" class="form-select form-select-sm kd_racik" style="font-size:12px">
+                                    <select name="metode" id="" class="form-select form-select-sm kd_racik"
+                                        style="font-size:12px">
                                         <option value="R01" selected="">Puyer</option>
                                         <option value="R02">Sirup</option>
                                         <option value="R03">Salep</option>
@@ -116,7 +118,8 @@
                                 <div class="col-md-3">
                                     <label for="jml" style="font-size:12px">Aturan Pakai</label>
                                     <input type="search" autocomplete="off" onkeyup="cariAturan(this)"
-                                        class="form-control form-control-sm aturan_pakai mb-1" name="aturan_pakai" id="aturan_pakai" />
+                                        class="form-control form-control-sm aturan_pakai mb-1" name="aturan_pakai"
+                                        id="aturan_pakai" />
                                     <input type="hidden" class="nomor">
                                     <input type="hidden" value="" class="no_racik" name="no_racik" />
                                     <div class="list_aturan" style="display: none;"></div>
@@ -166,13 +169,23 @@
         function tambahDaftarRacik() {
             no = $('.nomor').val();
             html = '<tr class="obat-' + no + '">'
-            html += '<td><input type="hidden" id="kode_brng' + no + '"/><input type="search" onkeyup="cariObatRacikan(this, ' + no + ')" autocomplete="off" class="form-control form-control-sm nama_obat_' + no + ' form-underline" name="nama_obat" /><div class="list_obat_' + no + '"></div></td>'
-            html += '<td><input type="search" autocomplete="off" class="form-control form-control-sm form-underline" id="kps' +
+            html += '<td><input type="hidden" id="kode_brng' + no +
+                '"/><input type="search" onkeyup="cariObatRacikan(this, ' + no +
+                ')" autocomplete="off" class="form-control form-control-sm nama_obat_' + no +
+                ' form-underline" name="nama_obat" /><div class="list_obat_' + no + '"></div></td>'
+            html +=
+                '<td><input type="search" autocomplete="off" class="form-control form-control-sm form-underline" id="kps' +
                 no + '" name="kps" readonly /></td>'
-            html += '<td><input type="search" class="form-control form-control-sm form-underline" id="p1' + no + '" name="p1[]" onkeyup="hitungObatRacik(' + no + ')" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>'
+            html += '<td><input type="search" class="form-control form-control-sm form-underline" id="p1' + no +
+                '" name="p1[]" onkeyup="hitungObatRacik(' + no +
+                ')" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>'
             html += '<td>/</td>'
-            html += '<td><input type="search" class="form-control form-control-sm form-underline" id="p2' + no + '"name="p2[]" onkeyup="hitungObatRacik(' + no + ')" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>'
-            html += '<td><input type="search" onkeypress="return hanyaAngka(event)" class="form-control form-control-sm form-underline" id="kandungan' + no + '" name="kandungan[]" onkeyup="hitungDosis(' + no + ')" autocomplete="off"/></td>'
+            html += '<td><input type="search" class="form-control form-control-sm form-underline" id="p2' + no +
+                '"name="p2[]" onkeyup="hitungObatRacik(' + no +
+                ')" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>'
+            html +=
+                '<td><input type="search" onkeypress="return hanyaAngka(event)" class="form-control form-control-sm form-underline" id="kandungan' +
+                no + '" name="kandungan[]" onkeyup="hitungDosis(' + no + ')" autocomplete="off"/></td>'
             html += '<td>mg</td>'
             html +=
                 '<td><input type="search" class="form-control form-control-sm form-underline" id="jml_obat' +
@@ -257,17 +270,21 @@
 
         function setRowUmum(noResep, id) {
             html = `<tr id="umum-${id}">`;
-            html += `<td><input type="hidden" class="kode_brng" name="kode_brng"/><input type="hidden" class="_token" name="_token" value="{{ csrf_token() }}"/>`;
-            html += `<input type="text" class="no_resep form-control form-control-sm form-underline" name="no_resep" readonly value="${noResep}"/>`;
+            html +=
+                `<td><input type="hidden" class="kode_brng" name="kode_brng"/><input type="hidden" class="_token" name="_token" value="{{ csrf_token() }}"/>`;
+            html +=
+                `<input type="text" class="no_resep form-control form-control-sm form-underline" name="no_resep" readonly value="${noResep}"/>`;
             html += '</td>';
             html += '<td>';
-            html += '<input type="search" name="cari-obat" onkeyup="cariObat(this)" autocomplete="off" class="form-control form-control-sm nama_obat form-underline" name="nama_obat" /><div class="list_obat"></div>';
+            html +=
+                '<input type="search" name="cari-obat" onkeyup="cariObat(this)" autocomplete="off" class="form-control form-control-sm nama_obat form-underline" name="nama_obat" /><div class="list_obat"></div>';
             html += '</td>';
             html += '<td>';
             html += '<input type="search" name="jml" class="jml form-control form-control-sm form-underline"/>';
             html += '</td>';
             html += '<td>';
-            html += '<input type="search" name="aturan_pakai" autocomplete="off" class="form-control form-control-sm aturan_pakai form-underline" name="aturan_pakai" />';
+            html +=
+                '<input type="search" name="aturan_pakai" autocomplete="off" class="form-control form-control-sm aturan_pakai form-underline" name="aturan_pakai" />';
             html += '</td>';
             html += '<td>';
             html += `<div class="status">
@@ -296,7 +313,10 @@
                         html =
                             '<ul class="dropdown-menu" style="width:auto;display:block;position:absolute;font-size:12px">';
                         $.map(response, function(data) {
-                            html += '<li onclick="setNamaRacik(this)" data-nama="' + data.nm_racik + '" data-id="' + data.id + '"><a class="dropdown-item" href="javascript:void(0)" style="overflow:hidden">' + data.nm_racik + '</a></li>'
+                            html += '<li onclick="setNamaRacik(this)" data-nama="' + data.nm_racik +
+                                '" data-id="' + data.id +
+                                '"><a class="dropdown-item" href="javascript:void(0)" style="overflow:hidden">' +
+                                data.nm_racik + '</a></li>'
                         })
                         html += '</ul>';
                         $('.list_racik').fadeIn();
@@ -318,19 +338,23 @@
         function setRowRacikan(no_resep, id) {
             html = `<tr id="racikan-${id}">`;
             html += '<td>';
-            html += '<input type="text" name="no_racik" class="no_racik form-control form-control-sm form-underline" readonly/>';
+            html +=
+                '<input type="text" name="no_racik" class="no_racik form-control form-control-sm form-underline" readonly/>';
             html += '<input type="hidden" name="_token" value="{{ csrf_token() }}"/>';
             html += '<input type="hidden" name="keterangan" value="-"/>';
             html += '</td>';
             html += '<td>';
-            html += `<input type="text" name="no_resep" class="no_resep form-control form-control-sm form-underline" readonly value="${no_resep}"/>`;
+            html +=
+                `<input type="text" name="no_resep" class="no_resep form-control form-control-sm form-underline" readonly value="${no_resep}"/>`;
             html += '</td>';
             html += '<td>';
-            html += `<input type="search" autocomplete="off" class="form-control form-control-sm form-underline nama_racik" name="nama_racik" onkeyup="cariTemplateRacikan('-', this)"/><input type="hidden" class="id_racik" name="id_racik"/><div class="list_racik"></div>`;
+            html +=
+                `<input type="search" autocomplete="off" class="form-control form-control-sm form-underline nama_racik" name="nama_racik" onkeyup="cariTemplateRacikan('-', this)"/><input type="hidden" class="id_racik" name="id_racik"/><div class="list_racik"></div>`;
             html += '</td>';
 
             html += '<td>';
-            html += '<select name="kd_racik" id="" class="form-select form-select-sm kd_racik form-underline" style="font-size:12px"> <option value="R01" selected>Puyer</option> <option value="R02">Sirup</option> <option value="R03">Salep</option> <option value="R04">Kapsul</option> </select>';
+            html +=
+                '<select name="kd_racik" id="" class="form-select form-select-sm kd_racik form-underline" style="font-size:12px"> <option value="R01" selected>Puyer</option> <option value="R02">Sirup</option> <option value="R03">Salep</option> <option value="R04">Kapsul</option> </select>';
             html += '</td>';
             html += '<td>';
             html +=
@@ -341,7 +365,8 @@
                 '<input type="search" autocomplete="off" class="form-control form-control-sm aturan_pakai form-underline" name="aturan_pakai" /><div class="list_aturan"></div>';
             html += '</td>';
             html += '<td>';
-            html += `<div class="status"><button type="button" class="btn btn-primary btn-sm" onclick="simpanRacikan(${id})" style="font-size:12px"><i class="bi bi-plus-circle"></i></button>
+            html +=
+                `<div class="status"><button type="button" class="btn btn-primary btn-sm" onclick="simpanRacikan(${id})" style="font-size:12px"><i class="bi bi-plus-circle"></i></button>
                 <button type="button" class="btn btn-danger btn-sm hapus-baris" style="font-size:12px"><i class="bi bi-trash"></i></button></div>`;
             html += '</td>';
             html += '</tr>';
@@ -377,7 +402,8 @@
                 },
                 success: function(response) {
                     console.log('RESPONSE', response)
-                    html = '<ul class="dropdown-menu" style="width:auto;display:block;position:absolute;font-size:12px">';
+                    html =
+                        '<ul class="dropdown-menu" style="width:auto;display:block;position:absolute;font-size:12px">';
                     $.map(response.data, function(data) {
                         $.map(data.gudang_barang, function(item) {
 
@@ -389,15 +415,19 @@
                                         data.kode_brng +
                                         '" data-stok="' + item.stok +
                                         '" data-kapasitas="' + data.kapasitas +
-                                        '" data-nama="' + data.nama_brng + '" onclick="ambilObat(this)"><a class="dropdown-item" href="#" style="overflow:hidden">' +
-                                        data.nama_brng + ' <span class="text-primary">- Rp. ' + toRupiah(data.ralan) + ' - <i><b>Stok (' + item.stok + ')</b></i></span></a></li>'
+                                        '" data-nama="' + data.nama_brng +
+                                        '" onclick="ambilObat(this)"><a class="dropdown-item" href="#" style="overflow:hidden">' +
+                                        data.nama_brng + ' <span class="text-primary">- Rp. ' +
+                                        toRupiah(data.ralan) + ' - <i><b>Stok (' + item.stok +
+                                        ')</b></i></span></a></li>'
                                 } else {
                                     html +=
                                         '<li class="disable" data-id="' + data
                                         .kode_brng +
                                         '" data-stok="' + item.stok +
                                         '"><i><a class="dropdown-item" href="#" style="overflow:hidden;color:red">' +
-                                        data.nama_brng + ' - Rp. ' + toRupiah(data.ralan) + ' - <b>Stok Kosong' +
+                                        data.nama_brng + ' - Rp. ' + toRupiah(data.ralan) +
+                                        ' - <b>Stok Kosong' +
                                         '</b></a></i></li>'
                                 }
                             }
@@ -528,15 +558,22 @@
                 kandungan = res.kandungan != 0 ? res.kandungan : res.data_barang.kapasitas;
 
                 html = `<tr class="obat-${res.kode_brng}">`
-                html += `<td><input type="hidden" id="kode_brng${no}" value="${res.kode_brng}" name="kode_brng[]"/> ${res.data_barang.nama_brng}</td>`
-                html += `<td><input type="hidden" id="kps${no}" name="kps[]" value="${res.data_barang.kapasitas}"/>${res.data_barang.kapasitas} mg </td>`
-                html += `<td><input type="search" class="form-control form-control-sm form-underline" id="p1${no}" name="p1[]" value="${res.p1}" onkeyup="hitungObatRacik(${no})" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>`
+                html +=
+                    `<td><input type="hidden" id="kode_brng${no}" value="${res.kode_brng}" name="kode_brng[]"/> ${res.data_barang.nama_brng}</td>`
+                html +=
+                    `<td><input type="hidden" id="kps${no}" name="kps[]" value="${res.data_barang.kapasitas}"/>${res.data_barang.kapasitas} mg </td>`
+                html +=
+                    `<td><input type="search" class="form-control form-control-sm form-underline" id="p1${no}" name="p1[]" value="${res.p1}" onkeyup="hitungObatRacik(${no})" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>`
                 html += '<td>/</td>'
-                html += `<td><input type="search" class="form-control form-control-sm form-underline" id="p2${no}"name="p2[]" onkeyup="hitungObatRacik(${no})" value="${res.p2}" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>`
-                html += `<td><input type="search" class="form-control form-control-sm form-underline" id="kandungan${no}" name="kandungan[]" onkeypress="return hanyaAngka(event)" value="${kandungan}" onkeyup="hitungDosis(${no})" autocomplete="off"/></td>`
+                html +=
+                    `<td><input type="search" class="form-control form-control-sm form-underline" id="p2${no}"name="p2[]" onkeyup="hitungObatRacik(${no})" value="${res.p2}" onfocusout="setNilaiPembagi(this)" autocomplete="off"/></td>`
+                html +=
+                    `<td><input type="search" class="form-control form-control-sm form-underline" id="kandungan${no}" name="kandungan[]" onkeypress="return hanyaAngka(event)" value="${kandungan}" onkeyup="hitungDosis(${no})" autocomplete="off"/></td>`
                 html += '<td>mg</td>'
-                html += `<td><input type="search" class="form-control form-control-sm form-underline" id="jml_obat${no}" name="jml[]" value="${hitungJumlahObat(res.data_barang.kapasitas, res.p1, res.p2, jml)}" readonly/></td>`
-                html += `<td><button type="button" class="btn btn-danger btn-sm" style="font-size:12px" data-resep="${res.no_resep}" data-racik="${res.no_racik}" data-obat="${res.kode_brng}" data-no="${no}" onclick="hapusObatRacikan(this)"><i class="bi bi-trash-fill"></i></button></td>`
+                html +=
+                    `<td><input type="search" class="form-control form-control-sm form-underline" id="jml_obat${no}" name="jml[]" value="${hitungJumlahObat(res.data_barang.kapasitas, res.p1, res.p2, jml)}" readonly/></td>`
+                html +=
+                    `<td><button type="button" class="btn btn-danger btn-sm" style="font-size:12px" data-resep="${res.no_resep}" data-racik="${res.no_racik}" data-obat="${res.kode_brng}" data-no="${no}" onclick="hapusObatRacikan(this)"><i class="bi bi-trash-fill"></i></button></td>`
                 html += '</tr>'
                 no++
                 $('.table-racikan-detail').append(html);
@@ -614,7 +651,11 @@
         function simpanDosisObat() {
             const no_racik = $('#formDetailResep input[name=no_racik]').val()
             const no_resep = $('#formDetailResep input[name=no_resep]').val()
-            const no_rawat = $('#formResepUgd input[name=no_rawat]').val()
+            const no_rawat = $('#formInfoPasienResep input[name=no_rawat]').val()
+
+            console.log(no_rawat);
+
+
             let banyakBaris = $('.nomor').val()
             for (let no = 1; no < banyakBaris; no++) {
                 $.ajax({
@@ -735,7 +776,8 @@
                         method: 'DELETE',
                         data: data,
                         error: function(request, status, error) {
-                            Swal.fire('Gagal !', 'Tidak menghapus obat<br/>' + request.responseJSON.message, 'error', )
+                            Swal.fire('Gagal !', 'Tidak menghapus obat<br/>' + request.responseJSON
+                                .message, 'error', )
 
                         }
                     }).done(function() {
