@@ -513,6 +513,7 @@ class RegPeriksaController extends Controller
             'p_jawab',
             'hubunganpj',
             'status_poli',
+            'stts',
             'stts_daftar',
             'no_rawat',
             'umurdaftar',
@@ -526,20 +527,40 @@ class RegPeriksaController extends Controller
                 'poliklinik',
                 'generalConsent.pegawai',
                 'sep',
-                'suratKontrol'
+                'suratKontrol',
+                'upload',
+                'pemeriksaanRalan',
+                'kamarInap'
             ]);
 
-        // Filter tanggal
-        if ($request->filled('tgl_registrasi')) {
-            $regPeriksa->whereDate(
-                'tgl_registrasi',
-                $request->tgl_registrasi
-            );
+        // Filter range tanggal
+        if ($request->filled('tgl_awal') && $request->filled('tgl_akhir')) {
+            $regPeriksa->whereBetween('tgl_registrasi', [$request->tgl_awal, $request->tgl_akhir]);
+        } elseif ($request->filled('tgl_registrasi')) {
+            $regPeriksa->whereDate('tgl_registrasi', $request->tgl_registrasi);
         } else {
-            $regPeriksa->whereDate(
-                'tgl_registrasi',
-                date('Y-m-d')
-            );
+            $regPeriksa->whereDate('tgl_registrasi', date('Y-m-d'));
+        }
+
+        // Filter jenis perawatan (Ralan / Ranap)
+        if ($request->filled('status_lanjut') && $request->status_lanjut !== 'Semua') {
+            $regPeriksa->where('status_lanjut', $request->status_lanjut);
+        }
+
+        // Filter status (Selesai / Belum / Pulang)
+        if ($request->filled('status') && $request->status !== 'Semua') {
+            $st = $request->status;
+            if ($st === 'Selesai') {
+                $regPeriksa->where('stts', 'Sudah');
+            } elseif ($st === 'Belum') {
+                $regPeriksa->whereIn('stts', ['Belum', 'Berkas Diterima', 'Periksa']);
+            } elseif ($st === 'Pulang') {
+                $regPeriksa->where(function ($q) {
+                    $q->whereHas('kamarInap', function ($ki) {
+                        $ki->whereNotIn('stts_pulang', ['-', 'Pindah Kamar']);
+                    })->orWhere('stts', 'Pulang Paksa');
+                });
+            }
         }
 
         // Filter poli
@@ -560,7 +581,73 @@ class RegPeriksaController extends Controller
 
         $regPeriksa->orderByDesc('no_rawat');
 
+        // Hitung statistik berdasarkan filter sebelum pagination DataTables
+        $statsQuery = clone $regPeriksa;
+        $statsRows = $statsQuery->get(['no_rawat', 'stts']);
+        $currTotal = $statsRows->count();
+        $currSelesai = $statsRows->where('stts', 'Sudah')->count();
+        $currBelum = $statsRows->whereIn('stts', ['Belum', 'Berkas Diterima', 'Periksa'])->count();
+        $currBatal = $statsRows->where('stts', 'Batal')->count();
+        $currPulang = $statsRows->filter(function ($r) {
+            if ($r->stts === 'Pulang Paksa') {
+                return true;
+            }
+            return $r->kamarInap && $r->kamarInap->contains(fn($k) => $k->stts_pulang && $k->stts_pulang !== '-' && $k->stts_pulang !== 'Pindah Kamar');
+        })->count();
+
+        // Hitung periode pembanding (durasi hari yang sama tepat sebelum tgl_awal) untuk indikator naik/turun
+        $tglAwalStr = $request->filled('tgl_awal') ? $request->tgl_awal : ($request->filled('tgl_registrasi') ? $request->tgl_registrasi : date('Y-m-d'));
+        $tglAkhirStr = $request->filled('tgl_akhir') ? $request->tgl_akhir : $tglAwalStr;
+        $startC = Carbon::parse($tglAwalStr)->startOfDay();
+        $endC = Carbon::parse($tglAkhirStr)->startOfDay();
+        $spanDays = max(1, $startC->diffInDays($endC) + 1);
+        $prevEnd = $startC->copy()->subDay()->toDateString();
+        $prevStart = $startC->copy()->subDays($spanDays)->toDateString();
+
+        $prevQuery = RegPeriksa::whereBetween('tgl_registrasi', [$prevStart, $prevEnd]);
+        if ($request->filled('kd_poli')) {
+            $prevQuery->where(DB::raw('TRIM(kd_poli)'), trim($request->kd_poli));
+        }
+        if ($request->filled('kd_dokter')) {
+            $prevQuery->where(DB::raw('TRIM(kd_dokter)'), trim($request->kd_dokter));
+        }
+        $prevRows = $prevQuery->with('kamarInap')->get(['no_rawat', 'stts']);
+        $prevTotal = $prevRows->count();
+        $prevSelesai = $prevRows->where('stts', 'Sudah')->count();
+        $prevBelum = $prevRows->whereIn('stts', ['Belum', 'Berkas Diterima', 'Periksa'])->count();
+        $prevBatal = $prevRows->where('stts', 'Batal')->count();
+        $prevPulang = $prevRows->filter(function ($r) {
+            if ($r->stts === 'Pulang Paksa') {
+                return true;
+            }
+            return $r->kamarInap && $r->kamarInap->contains(fn($k) => $k->stts_pulang && $k->stts_pulang !== '-' && $k->stts_pulang !== 'Pindah Kamar');
+        })->count();
+
+        $calcDelta = function (int $curr, int $prev): array {
+            $diff = $curr - $prev;
+            $pct = $prev > 0 ? round(($diff / $prev) * 100, 1) : ($curr > 0 ? 100.0 : 0.0);
+            return ['diff' => $diff, 'pct' => $pct];
+        };
+
+        $stats = [
+            'total' => $currTotal,
+            'selesai' => $currSelesai,
+            'belum' => $currBelum,
+            'pulang' => $currPulang,
+            'batal' => $currBatal,
+            'delta' => [
+                'total' => $calcDelta($currTotal, $prevTotal),
+                'selesai' => $calcDelta($currSelesai, $prevSelesai),
+                'belum' => $calcDelta($currBelum, $prevBelum),
+                'pulang' => $calcDelta($currPulang, $prevPulang),
+                'batal' => $calcDelta($currBatal, $prevBatal),
+            ],
+        ];
+
+        $regPeriksa->orderByDesc('tgl_registrasi')->orderByDesc('jam_reg')->orderByDesc('no_rawat');
+
         return DataTables::of($regPeriksa)
+            ->with('stats', $stats)
             ->filter(function ($query) {
                 $search = request('search.value');
 

@@ -1,6 +1,30 @@
 @extends('index')
 
 @section('contents')
+    <!-- Statistik Pendaftaran di Luar Card Registrasi -->
+    <div class="row g-2 mb-3" id="daftarStatsRow">
+        @foreach ([
+            ['key' => 'total', 'label' => 'Total Registrasi', 'icon' => 'bi-people-fill', 'color' => '#2563eb', 'bg' => '#eff6ff', 'border' => '#bfdbfe', 'valId' => 'statDaftarTotal', 'deltaId' => 'deltaDaftarTotal'],
+            ['key' => 'selesai', 'label' => 'Selesai', 'icon' => 'bi-check-circle-fill', 'color' => '#16a34a', 'bg' => '#f0fdf4', 'border' => '#bbf7d0', 'valId' => 'statDaftarSelesai', 'deltaId' => 'deltaDaftarSelesai'],
+            ['key' => 'belum', 'label' => 'Belum / Proses', 'icon' => 'bi-hourglass-split', 'color' => '#d97706', 'bg' => '#fffbeb', 'border' => '#fde68a', 'valId' => 'statDaftarBelum', 'deltaId' => 'deltaDaftarBelum'],
+            ['key' => 'pulang', 'label' => 'Pulang', 'icon' => 'bi-box-arrow-right', 'color' => '#0284c7', 'bg' => '#f0f9ff', 'border' => '#bae6fd', 'valId' => 'statDaftarPulang', 'deltaId' => 'deltaDaftarPulang'],
+            ['key' => 'batal', 'label' => 'Batal', 'icon' => 'bi-x-circle-fill', 'color' => '#dc2626', 'bg' => '#fef2f2', 'border' => '#fecaca', 'valId' => 'statDaftarBatal', 'deltaId' => 'deltaDaftarBatal'],
+        ] as $stCard)
+            <div class="col-6 col-md-4 col-lg">
+                <div class="p-3 rounded-3 shadow-sm h-100" style="background: {{ $stCard['bg'] }}; border: 1px solid {{ $stCard['border'] }};">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small fw-bold" style="color: {{ $stCard['color'] }};">{{ $stCard['label'] }}</span>
+                        <i class="bi {{ $stCard['icon'] }} fs-5" style="color: {{ $stCard['color'] }};"></i>
+                    </div>
+                    <div class="d-flex align-items-baseline justify-content-between gap-2">
+                        <span class="fs-4 fw-bold text-dark" id="{{ $stCard['valId'] }}">0</span>
+                        <span class="badge bg-white border text-muted" id="{{ $stCard['deltaId'] }}" style="font-size: 10.5px;">0%</span>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
     <div class="row gy-2">
         <div class="col-sm-12">
             <div class="card">
@@ -11,31 +35,44 @@
                     <div class="row g-2 mb-3" id="filterTbRegistrasi">
 
                         <div class="col-md-3">
-                            <label>Tanggal Registrasi</label>
-                            <input type="date" class="form-control" id="tgl_registrasi" value="{{ date('Y-m-d') }}">
+                            <label class="form-label small fw-bold mb-1">Periode Tanggal</label>
+                            <div class="input-group input-group-sm">
+                                <input type="date" class="form-control" id="tgl_awal" value="{{ date('Y-m-d') }}">
+                                <span class="input-group-text">s.d</span>
+                                <input type="date" class="form-control" id="tgl_akhir" value="{{ date('Y-m-d') }}">
+                            </div>
                         </div>
 
-                        <div class="col-md-4">
-                            <label>Poliklinik</label>
-                            <select class="form-select select2" id="kd_poli">
-                                <option value="">Semua Poli</option>
-                                {{-- @foreach ($poli as $item)
-                                <option value="{{ $item->kd_poli }}">
-                                    {{ $item->nm_poli }}
-                                </option>
-                                @endforeach --}}
+                        <div class="col-md-2">
+                            <label class="form-label small fw-bold mb-1">Status</label>
+                            <select class="form-select form-select-sm" id="fil_status">
+                                <option value="Semua">Semua Status</option>
+                                <option value="Selesai">Selesai</option>
+                                <option value="Belum">Belum</option>
+                                <option value="Pulang">Pulang</option>
                             </select>
                         </div>
 
-                        <div class="col-md-4">
-                            <label>Dokter</label>
-                            <select class="form-select select2" id="kd_dokter">
+                        <div class="col-md-2">
+                            <label class="form-label small fw-bold mb-1">Jenis Rawat</label>
+                            <select class="form-select form-select-sm" id="fil_status_lanjut">
+                                <option value="Semua">Ralan &amp; Ranap</option>
+                                <option value="Ralan">Rawat Jalan</option>
+                                <option value="Ranap">Rawat Inap</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label small fw-bold mb-1">Poliklinik</label>
+                            <select class="form-select form-select-sm select2" id="kd_poli">
+                                <option value="">Semua Poli</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label small fw-bold mb-1">Dokter</label>
+                            <select class="form-select form-select-sm select2" id="kd_dokter">
                                 <option value="">Semua Dokter</option>
-                                {{-- @foreach ($dokter as $item)
-                                <option value="{{ $item->kd_dokter }}">
-                                    {{ $item->nm_dokter }}
-                                </option>
-                                @endforeach --}}
                             </select>
                         </div>
 
@@ -273,6 +310,10 @@
             </div>
         </div>
     </div>
+    @include('content.poliklinik.modal.modal_pemeriksaan')
+    @include('content.ranap.modal.modal_riwayat')
+    @include('content.ranap.modal.modal_penunjang')
+    @include('content.ranap.modal.modal_audit_log')
 @endsection
 
 
@@ -588,14 +629,109 @@
                 });
         });
 
+        // Auto-focus ke input pencarian Select2 saat dibuka
+        $(document).on('select2:open', function() {
+            setTimeout(function() {
+                const el = document.querySelector('.select2-container--open .select2-search__field');
+                if (el) el.focus();
+            }, 10);
+        });
+
+        function saveDaftarFiltersToStorage() {
+            localStorage.setItem('daftar_tgl_awal', $('#tgl_awal').val() || '');
+            localStorage.setItem('daftar_tgl_akhir', $('#tgl_akhir').val() || '');
+            localStorage.setItem('daftar_status', $('#fil_status').val() || 'Semua');
+            localStorage.setItem('daftar_status_lanjut', $('#fil_status_lanjut').val() || 'Semua');
+            localStorage.setItem('daftar_kd_poli', $('#kd_poli').val() || '');
+            localStorage.setItem('daftar_kd_dokter', $('#kd_dokter').val() || '');
+        }
+
+        function restoreDaftarFiltersFromStorage() {
+            const tAwal = localStorage.getItem('daftar_tgl_awal');
+            const tAkhir = localStorage.getItem('daftar_tgl_akhir');
+            const st = localStorage.getItem('daftar_status');
+            const stl = localStorage.getItem('daftar_status_lanjut');
+            const poli = localStorage.getItem('daftar_kd_poli');
+            const dok = localStorage.getItem('daftar_kd_dokter');
+            if (tAwal) $('#tgl_awal').val(tAwal);
+            if (tAkhir) $('#tgl_akhir').val(tAkhir);
+            if (st) $('#fil_status').val(st);
+            if (stl) $('#fil_status_lanjut').val(stl);
+            if (poli && $(`#kd_poli option[value="${poli}"]`).length) $('#kd_poli').val(poli).trigger('change.select2');
+            if (dok && $(`#kd_dokter option[value="${dok}"]`).length) $('#kd_dokter').val(dok).trigger('change.select2');
+        }
+
+        $(document).ready(function() {
+            restoreDaftarFiltersFromStorage();
+            $('#tgl_awal, #tgl_akhir, #fil_status, #fil_status_lanjut, #kd_poli, #kd_dokter').on('change', function() {
+                saveDaftarFiltersToStorage();
+                if ($.fn.DataTable && $.fn.DataTable.isDataTable('#tb_daftar_pasien')) {
+                    $('#tb_daftar_pasien').DataTable().ajax.reload();
+                }
+            });
+            $('#btnFilter').on('click', function() {
+                saveDaftarFiltersToStorage();
+            });
+            function renderDeltaBadge(elId, delta) {
+                const diff = Number(delta?.diff || 0);
+                const pct = Number(delta?.pct || 0);
+                const $el = $('#' + elId);
+                if (diff > 0) {
+                    $el.removeClass('text-muted text-danger').addClass('text-success border-success-subtle')
+                        .html(`<i class="bi bi-arrow-up-short"></i>+${diff} (${pct}%)`);
+                } else if (diff < 0) {
+                    $el.removeClass('text-muted text-success').addClass('text-danger border-danger-subtle')
+                        .html(`<i class="bi bi-arrow-down-short"></i>${diff} (${pct}%)`);
+                } else {
+                    $el.removeClass('text-success text-danger').addClass('text-muted')
+                        .html(`<i class="bi bi-dash"></i>0 (0%)`);
+                }
+            }
+
+            $('#tb_daftar_pasien').on('xhr.dt', function(e, settings, json) {
+                const s = json?.stats || {};
+                const d = s.delta || {};
+                $('#statDaftarTotal').text(s.total ?? 0);
+                $('#statDaftarSelesai').text(s.selesai ?? 0);
+                $('#statDaftarBelum').text(s.belum ?? 0);
+                $('#statDaftarPulang').text(s.pulang ?? 0);
+                $('#statDaftarBatal').text(s.batal ?? 0);
+                renderDeltaBadge('deltaDaftarTotal', d.total);
+                renderDeltaBadge('deltaDaftarSelesai', d.selesai);
+                renderDeltaBadge('deltaDaftarBelum', d.belum);
+                renderDeltaBadge('deltaDaftarPulang', d.pulang);
+                renderDeltaBadge('deltaDaftarBatal', d.batal);
+            });
+            if ($.fn.DataTable && $.fn.DataTable.isDataTable('#tb_daftar_pasien')) {
+                $('#tb_daftar_pasien').DataTable().ajax.reload();
+            }
+        });
+
+        window.reloadTabelPoli = function() {
+            if ($.fn.DataTable && $('#tb_daftar_pasien').length && $.fn.DataTable.isDataTable('#tb_daftar_pasien')) {
+                $('#tb_daftar_pasien').DataTable().ajax.reload(null, false);
+            }
+        };
+
+        function showSoapRalanDaftar(no_rawat) {
+            if (typeof window.showSoapRalan === 'function') {
+                window.showSoapRalan(no_rawat);
+                return;
+            }
+            window.id = no_rawat;
+            if ($('#no_rawat').length) $('#no_rawat').val(no_rawat);
+            if ($('#modal').length) $('#modal').modal('show');
+        }
+
         function tbDaftarPasien() {
 
             tbPasien = $('#tb_daftar_pasien').DataTable({
                 processing: false,
                 serverSide: true,
-                stateSave: true,
+                stateSave: false,
                 searching: true,
                 ordering: true,
+                order: [],
                 paging: true,
                 info: false,
                 scrollX: true,
@@ -603,15 +739,60 @@
                 ajax: {
                     url: "registrasi/ambil/table",
                     data: function(d) {
-                        const tanggal = localStorage.getItem('tgl_registrasi') ? localStorage.getItem('tgl_registrasi') : $('#tgl_registrasi').val();
-                        d.tgl_registrasi = tanggal;
+                        d.tgl_awal = $('#tgl_awal').val();
+                        d.tgl_akhir = $('#tgl_akhir').val();
+                        d.status = $('#fil_status').val();
+                        d.status_lanjut = $('#fil_status_lanjut').val();
                         d.kd_poli = $('#kd_poli').val();
                         d.kd_dokter = $('#kd_dokter').val();
 
                     }
                 },
 
-                columns: [{
+                columns: [
+                    {
+                        data: null,
+                        title: 'Menu',
+                        orderable: false,
+                        className: 'text-center',
+                        render: function(data, type, row, meta) {
+                            const hasUpload = Array.isArray(row.upload) && row.upload.length > 0;
+                            const hasSoap = Array.isArray(row.pemeriksaan_ralan) && row.pemeriksaan_ralan.length > 0;
+                            const statusLanjut = row.status_lanjut || 'Ralan';
+                            const soapCheck = hasSoap ? ' <i class="bi bi-check-circle-fill text-success ms-1"></i>' : '';
+                            const uploadCheck = hasUpload ? ' <i class="bi bi-check-circle-fill text-success ms-1"></i>' : '';
+
+                            return `
+                                <div class="dropdown">
+                                    <button class="btn btn-primary btn-sm dropdown-toggle shadow-sm px-2 py-1" type="button"
+                                        data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'
+                                        aria-expanded="false" id="dropdownMenuDaftar${meta.row}">
+                                        <i class="bi bi-list-task"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size: 12px; min-width: 210px;">
+                                        <li>
+                                            <a class="dropdown-item py-1 fw-semibold text-primary" href="javascript:void(0)"
+                                                onclick="showSoapRalanDaftar('${row.no_rawat}')">
+                                                <i class="bi bi-journal-medical me-2"></i>SOAP &amp; Pemeriksaan${soapCheck}
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item py-1" href="javascript:void(0)"
+                                                onclick="listRiwayatPasien('${row.no_rkm_medis}')">
+                                                <i class="bi bi-clock-history text-info me-2"></i>Riwayat Pasien
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item py-1" href="javascript:void(0)"
+                                                onclick="detailPeriksa('${row.no_rawat}', '${statusLanjut}')">
+                                                <i class="bi bi-cloud-upload-fill text-secondary me-2"></i>Upload Berkas Penunjang${uploadCheck}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            `;
+                        }
+                    },{
                         data: 'no_rawat',
                         title: 'No. Rawat'
                     },
@@ -646,6 +827,36 @@
                         title: 'Dokter'
                     },
                     {
+                        data : 'status_lanjut',
+                        title : 'Kategori',
+                        render : function(data, type, row){
+                             const rawatBadge = row.status_lanjut === 'Ranap'
+                                ? '<span class="badge bg-purple text-white" style="background-color:#6f42c1;">Rawat Inap</span>'
+                                : '<span class="badge bg-light text-primary border border-primary-subtle">Rawat Jalan</span>';
+                                return rawatBadge
+                        }
+
+                    },
+                    {
+                        data: null,
+                        title: 'Status',
+                        className: 'text-center',
+                        render: function(data, type, row) {
+                           
+                            const hasPulang = Array.isArray(row.kamar_inap) && row.kamar_inap.some(k => k.stts_pulang && k.stts_pulang !== '-' && k.stts_pulang !== 'Pindah Kamar');
+                            let sttsBadge = `<span class="badge bg-warning text-dark">${row.stts || 'Belum'}</span>`;
+                            if (hasPulang || row.stts === 'Pulang Paksa') {
+                                sttsBadge = '<span class="badge bg-info text-dark">Pulang</span>';
+                            } else if (row.stts === 'Sudah') {
+                                sttsBadge = '<span class="badge bg-success">Selesai</span>';
+                            } else if (row.stts === 'Batal') {
+                                sttsBadge = '<span class="badge bg-danger">Batal</span>';
+                            }
+                            return `${sttsBadge}`;
+                        }
+                    },
+                    
+                    {
                         data: null,
                         title: 'Persetujuan',
                         className: 'text-center',
@@ -669,6 +880,7 @@
                                                                                                                                                                             `;
                         }
                     }
+                    
                 ],
 
                 language: {
