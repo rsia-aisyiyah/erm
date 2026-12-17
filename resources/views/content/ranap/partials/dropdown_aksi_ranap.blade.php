@@ -439,7 +439,6 @@ checked: ctx.row.xxx, // opsional (tampilkan centang hijau bila data sudah ada)
                                     label: 'Plan of Care',
                                     icon: 'bi bi-clipboard-data text-primary',
                                     onclick: `modalPlanOfCare('${noRawat}')`,
-                                    show: grupAksesPoc.includes(isDokter),
                                     checked: row.reg_periksa?.poc,
                                 },
                                 {
