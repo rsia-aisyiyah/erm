@@ -97,41 +97,30 @@ class TriasePemeriksaanUgd extends Controller
 
     public function getIndikator(Request $request)
     {
+        $noRawat = $request->no_rawat;
+        $triaseFilter = function ($query) use ($noRawat) {
+            if (!empty($noRawat)) {
+                $query->where('no_rawat', $noRawat);
+            } else {
+                $query->whereRaw('1 = 0');
+            }
+        };
+
         $master = \App\Models\RsiaMasterTriasePemeriksaan::with([
-            'skala1' => function ($query) use ($request) {
-                $query->with(['triase' => function ($query) use ($request) {
-                    if ($request->no_rawat) {
-                        $query->where('no_rawat', $request->no_rawat);
-                    }
-                }]);
+            'skala1' => function ($query) use ($triaseFilter) {
+                $query->with(['triase' => $triaseFilter]);
             },
-            'skala2' => function ($query) use ($request) {
-                $query->with(['triase' => function ($query) use ($request) {
-                    if ($request->no_rawat) {
-                        $query->where('no_rawat', $request->no_rawat);
-                    }
-                }]);
+            'skala2' => function ($query) use ($triaseFilter) {
+                $query->with(['triase' => $triaseFilter]);
             },
-            'skala3' => function ($query) use ($request) {
-                $query->with(['triase' => function ($query) use ($request) {
-                    if ($request->no_rawat) {
-                        $query->where('no_rawat', $request->no_rawat);
-                    }
-                }]);
+            'skala3' => function ($query) use ($triaseFilter) {
+                $query->with(['triase' => $triaseFilter]);
             },
-            'skala4' => function ($query) use ($request) {
-                $query->with(['triase' => function ($query) use ($request) {
-                    if ($request->no_rawat) {
-                        $query->where('no_rawat', $request->no_rawat);
-                    }
-                }]);
+            'skala4' => function ($query) use ($triaseFilter) {
+                $query->with(['triase' => $triaseFilter]);
             },
-            'skala5' => function ($query) use ($request) {
-                $query->with(['triase' => function ($query) use ($request) {
-                    if ($request->no_rawat) {
-                        $query->where('no_rawat', $request->no_rawat);
-                    }
-                }]);
+            'skala5' => function ($query) use ($triaseFilter) {
+                $query->with(['triase' => $triaseFilter]);
             },
         ])->get();
 

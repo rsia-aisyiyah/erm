@@ -1259,6 +1259,7 @@
 
         function modalAsmedUgd(params) {
             resetFormAsmedUgd();
+            $('#formAsmedUgd input[name="no_rawat"]').val(params);
             $('#asmedUgdVerifBanner').addClass('d-none').empty();
 
             getAsmedUgd(params).done((response) => {
