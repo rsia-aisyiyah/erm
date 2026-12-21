@@ -91,104 +91,150 @@
         var nm_pasien = '';
         var dokter = '';
         var spesialis = '';
-        // var tableUdg = '';
         var dateStart = '';
         var sel = '';
         var getInstance = '';
+        var tableUgd = null;
+
+        function setSpesialisSafe(val) {
+            const $select = $('#spesialis');
+            const cleanVal = (val ?? '').toString();
+            const exists = $select.find('option').filter(function() {
+                return $(this).val() === cleanVal;
+            }).length > 0;
+
+            const finalVal = exists ? cleanVal : '';
+            $select.val(finalVal);
+            localStorage.setItem('spesialis', finalVal);
+            return finalVal;
+        }
+
+        function syncFilterFromStorage() {
+            dokter = ($('#formFilterUgd input[name=kd_dokter]').val() || '').trim();
+            nm_pasien = (localStorage.getItem('nm_pasien') || '').trim();
+            $('#cari-pasien').val(nm_pasien);
+
+            const savedSpesialis = localStorage.getItem('spesialis') || '';
+            spesialis = setSpesialisSafe(savedSpesialis);
+
+
+            console.log(localStorage.getItem('spesialis'));
+
+
+            const date = new Date();
+            const hari = ('0' + date.getDate()).slice(-2);
+            const bulan = ('0' + (date.getMonth() + 1)).slice(-2);
+            const tahun = date.getFullYear();
+            dateStart = `${hari}-${bulan}-${tahun}`;
+
+            const savedTglAwal = localStorage.getItem('tgl_awal');
+            const savedTglAkhir = localStorage.getItem('tgl_akhir');
+
+            tgl_awal = savedTglAwal ? savedTglAwal : splitTanggal(dateStart);
+            tgl_akhir = savedTglAkhir ? savedTglAkhir : splitTanggal(dateStart);
+        }
 
         $(document).ready(() => {
             if (document.querySelector('#tab-resep')) {
-                new bootstrap.Tab('#tab-resep')
+                new bootstrap.Tab('#tab-resep');
             }
-            new bootstrap.Tab('#tab-ews')
-            new bootstrap.Tab('#tab-tabel')
+            new bootstrap.Tab('#tab-ews');
+            new bootstrap.Tab('#tab-tabel');
 
-            sel = document.querySelector('#tab-tabel')
+            sel = document.querySelector('#tab-tabel');
             getInstance = bootstrap.Tab.getInstance(sel);
 
-            dokter = $('#formFilterUgd input[name=kd_dokter]').val();
-            nm_pasien = localStorage.getItem('nm_pasien') ? localStorage.getItem('nm_pasien') : '';
-            spesialis = localStorage.getItem('spesialis') ? localStorage.getItem('spesialis') : '';
-            $('#cari-pasien').val(nm_pasien)
-            $('#spesialis option[value="' + spesialis + '"]').prop('selected', true);
-            date = new Date()
-            hari = ('0' + (date.getDate())).slice(-2);
-            bulan = ('0' + (date.getMonth() + 1)).slice(-2);
-            tahun = date.getFullYear();
-            dateStart = hari + '-' + bulan + '-' + tahun;
-            let t1 = ''
-            let t2 = ''
-            tgl_awal = localStorage.getItem('tgl_awal') ? localStorage.getItem('tgl_awal') : splitTanggal(dateStart)
-            tgl_akhir = localStorage.getItem('tgl_akhir') ? localStorage.getItem('tgl_akhir') : splitTanggal(
-                dateStart)
+            syncFilterFromStorage();
+
             $('.tgl_awal').datepicker({
                 format: 'dd-mm-yyyy',
                 orientation: 'bottom',
                 autoclose: true,
                 todayHighlight: true,
-                setDate: 0,
                 todayBtn: true,
-
-            })
+            });
 
             $('.tgl_akhir').datepicker({
                 format: 'dd-mm-yyyy',
                 orientation: 'bottom',
                 autoclose: true,
                 todayHighlight: true,
-                startDate: 0,
                 todayBtn: true,
-            })
+            });
 
-            tbUgd()
-            // setInterval(() => {
-            //     tbUgd()
-            //     toastReload('Memperbaharui data pasien UGD', 2000)
-            // }, 50000);
+            $('.tgl_awal').datepicker('setDate', splitTanggal(tgl_awal));
+            $('.tgl_akhir').datepicker('setDate', splitTanggal(tgl_akhir));
 
-            $('.tgl_awal').datepicker('setDate', splitTanggal(tgl_awal))
-            $('.tgl_akhir').datepicker('setDate', splitTanggal(tgl_akhir))
+            tbUgd();
+        });
 
-            // var contentScrolled = $('.content-scrolled');
-            // console.log('WIDTH CONTENT', contentScrolled.width());
+        // Perubahan dropdown spesialis (pakai .val() agar tidak rancu)
+        $('#spesialis').on('change', function() {
+            spesialis = setSpesialisSafe($(this).val());
 
-        })
-        $('#spesialis').on('change', () => {
-            spesialis = $('#spesialis option:selected').val()
-            localStorage.setItem('spesialis', spesialis);
+            // Jika ingin pencarian nama pasien direset saat ganti spesialis, aktifkan baris berikut:
+            // nm_pasien = '';
+            // localStorage.setItem('nm_pasien', '');
+            // $('#cari-pasien').val('');
 
-            tbUgd()
-        })
+            if (tableUgd) {
+                tableUgd.ajax.reload(null, true);
+            } else {
+                tbUgd();
+            }
+        });
+
+        // Sinkronisasi input cari pasien eksternal (jika dipakai)
+        let searchTimer = null;
+        $('#cari-pasien').on('input', function() {
+            clearTimeout(searchTimer);
+            const val = $(this).val().trim();
+            searchTimer = setTimeout(() => {
+                nm_pasien = val;
+                localStorage.setItem('nm_pasien', nm_pasien);
+                if (tableUgd) {
+                    tableUgd.ajax.reload(null, true);
+                }
+            }, 300);
+        });
+
         $('#btn-filter-tgl').on('click', () => {
-            t1 = $('.tgl_awal').datepicker('getFormattedDate')
-            t2 = $('.tgl_akhir').datepicker('getFormattedDate')
+            const t1 = $('.tgl_awal').datepicker('getFormattedDate');
+            const t2 = $('.tgl_akhir').datepicker('getFormattedDate');
+
             tgl_awal = splitTanggal(t1);
             tgl_akhir = splitTanggal(t2);
-            localStorage.setItem('tgl_awal', tgl_awal)
-            localStorage.setItem('tgl_akhir', tgl_akhir)
+            dokter = ($('#formFilterUgd input[name=kd_dokter]').val() || '').trim();
 
-            tbUgd()
-        })
+            localStorage.setItem('tgl_awal', tgl_awal);
+            localStorage.setItem('tgl_akhir', tgl_akhir);
+
+            if (tableUgd) {
+                tableUgd.ajax.reload(null, true);
+            } else {
+                tbUgd();
+            }
+        });
 
         function tbUgd() {
-            $('#tb_ugd').DataTable({
+            tableUgd = $('#tb_ugd').DataTable({
                 destroy: true,
                 processing: true,
                 scrollX: true,
                 scrollY: '60vh',
-                stateSave: true,
-                // ordering: true,
+                stateSave: false, // Hindari konflik dengan filter tanggal & spesialis
                 paging: false,
                 info: false,
-                // searching: true,
                 ajax: {
                     url: "/erm/ugd/get/table",
-                    data: {
-                        tgl_awal: tgl_awal,
-                        tgl_akhir: tgl_akhir,
-                        nm_pasien: nm_pasien,
-                        spesialis: spesialis,
-                        kd_dokter: dokter,
+                    type: "GET",
+                    cache: false,
+                    data: function(d) {
+                        d.tgl_awal = tgl_awal;
+                        d.tgl_akhir = tgl_akhir;
+                        d.nm_pasien = nm_pasien;
+                        d.spesialis = spesialis; // '' berarti semua spesialis
+                        d.kd_dokter = ($('#formFilterUgd input[name=kd_dokter]').val() || '').trim();
                     },
                     error: (request) => {
                         if (request.status == 401) {
@@ -203,60 +249,61 @@
                                     window.location.href = (window.ERM_BASE_URL ||
                                         "{{ url('/') }}");
                                 }
-                            })
+                            });
                         } else {
-                            alertAjaxError(request)
+                            alertAjaxError(request);
                         }
                     },
                 },
-                initComplete: function() {
-                    // toastReload('Menampilkan data pasien UGD', 2000)
-                },
                 columnDefs: [{
                         target: 0,
-                        width: 10,
-                    }, {
+                        width: 10
+                    },
+                    {
                         target: 1,
-                        width: 100,
-                    }, {
+                        width: 100
+                    },
+                    {
                         target: 2,
-                        width: 300,
+                        width: 300
                     },
                     {
                         target: 3,
-                        width: 200,
-                    },
-                    {
-                        target: 5,
-                        width: 100,
+                        width: 200
                     },
                     {
                         target: 4,
-                        width: 80,
-                    }, {
+                        width: 80
+                    },
+                    {
+                        target: 5,
+                        width: 100
+                    },
+                    {
                         target: 6,
-                        width: 80,
-
+                        width: 80
                     },
                     {
                         target: 7,
-                        width: 100,
-                    }
+                        width: 100
+                    },
                 ],
-                createdRow: function(row, data, dataIndex) {
+                createdRow: function(row, data) {
+                    const pasien = data.pasien || {};
                     $(row).addClass('row-ugd')
                         .attr('data-id', data.no_rawat)
                         .attr('data-no_rkm_medis', data.no_rkm_medis)
-                        .attr('data-no_peserta', data.pasien.no_peserta)
+                        .attr('data-no_peserta', pasien.no_peserta || '')
                         .attr('data-penjab', data.kd_pj)
-                        .attr('data-dokter_bpjs', data.dokter.mapping_dokter?.kd_dokter_bpjs)
-                        .attr('data-pasien', JSON.stringify(data.pasien))
+                        .attr('data-dokter_bpjs', data.dokter?.mapping_dokter?.kd_dokter_bpjs || '')
+                        .attr('data-pasien', JSON.stringify(pasien))
                         .attr('data-umur', data.umurdaftar)
                         .attr('data-sttsumur', data.sttsumur)
                         .attr('data-tgl_registrasi', data.tgl_registrasi)
-                        .attr('data-tgl_lahir', data.pasien.tgl_lahir)
+                        .attr('data-tgl_lahir', pasien.tgl_lahir || '');
+
                     if (data.asmed_igd == null) {
-                        $(row).addClass('table-danger').prop('title', 'Belum Ada Asesmen Medis')
+                        $(row).addClass('table-danger').prop('title', 'Belum Ada Asesmen Medis');
                     }
 
                     const alertContainer = $('<div class="infection-alert mt-2"></div>');
@@ -267,6 +314,7 @@
                     }
 
                     const noRkmMedis = data.no_rkm_medis;
+                    if (!noRkmMedis) return;
 
                     if (window.labAlertCache[noRkmMedis]) {
                         renderInfectionAlertRow(alertContainer, window.labAlertCache[noRkmMedis], noRkmMedis);
@@ -279,8 +327,8 @@
                             renderInfectionAlertRow(alertContainer, response.infection_alert, noRkmMedis);
                             if (response.infection_alert?.highest_risk === 'HIGH') {
                                 $(`#pasien[data-no-rkm-medis="${noRkmMedis}"]`)
-                                    .addClass('text-danger fw-bold').attr('onclick',
-                                        `showLabInfectionAlert('${noRkmMedis}')`);
+                                    .addClass('text-danger fw-bold')
+                                    .attr('onclick', `showLabInfectionAlert('${noRkmMedis}')`);
                             }
                         });
                 },
@@ -288,7 +336,6 @@
                         data: '',
                         title: '',
                         render: function(data, type, row, meta) {
-                            // Komponen dropdown aksi terkategori dipisahkan di: resources/views/content/ugd/partials/dropdown_aksi_ugd.blade.php
                             const listItems = buildCategorizedMenuUgd(row);
                             return buildDropdownButtonUgd(meta.row, row.no_rawat, listItems);
                         }
@@ -296,14 +343,14 @@
                     {
                         title: 'No. Rawat',
                         data: 'no_rawat',
-                        render: (data, type, row, meta) => {
+                        render: (data, type, row) => {
                             return `<a href="javascript:void(0)" onclick="modalSoapUgd('${row.no_rawat}')" style="text-decoration: none; color: #000">${data}</a>`;
                         }
                     },
                     {
                         title: 'Pasien',
                         data: 'pasien',
-                        render: (data, type, row, meta) => {
+                        render: (data, type, row) => {
                             if (!data && !row.pasien) {
                                 return `<div class="text-danger small">${row.no_rkm_medis} (Data Pasien Tidak Ditemukan)</div>`;
                             }
@@ -311,59 +358,45 @@
                             const umurDaftar = hitungUmurDaftar(pasien.tgl_lahir, row.tgl_registrasi);
                             const umur =
                                 `${umurDaftar.tahun} Th ${umurDaftar.bulan} Bln ${umurDaftar.hari} Hr`;
-
-                            const kamarInap = (row.kamar_inap && Object.keys(row.kamar_inap).length) ?
-                                `<button title="Pindah Kamar" class="btn btn-sm btn-success rounded-circle" type="button"><i class="bi bi-box-arrow-right"></i></button>` :
-                                '';
-
-                            // Tentukan warna berdasarkan jenis kelamin
                             const badgeColor = pasien.jk == 'L' ? 'bg-info' : '';
                             const badgeStyle = pasien.jk == 'P' ? 'style="background-color: #ff6aaf;"' : '';
 
                             return `<div class="d-flex align-items-center gap-2">
-                                    <span class="badge ${badgeColor} rounded-pill" ${badgeStyle}>
-                                        ${pasien.jk == 'L' ? '<i class="bi bi-gender-male"></i>' : '<i class="bi bi-gender-female"></i>'}
-                                    </span>
-                                    <p class="m-0">
-                                        <strong id="pasien" data-no-rkm-medis="${row.no_rkm_medis}">${row.no_rkm_medis}<br/>${pasien.nm_pasien || '-'}</strong>
-                                        <br/><small class="text-muted">${umur}</small>
-                                    </p>
-                                </div>`;
+                        <span class="badge ${badgeColor} rounded-pill" ${badgeStyle}>
+                            ${pasien.jk == 'L' ? '<i class="bi bi-gender-male"></i>' : '<i class="bi bi-gender-female"></i>'}
+                        </span>
+                        <p class="m-0">
+                            <strong id="pasien" data-no-rkm-medis="${row.no_rkm_medis}">${row.no_rkm_medis}<br/>${pasien.nm_pasien || '-'}</strong>
+                            <br/><small class="text-muted">${umur}</small>
+                        </p>
+                    </div>`;
                         }
                     },
                     {
                         title: 'Dokter',
                         data: 'dokter',
-                        render: (data, type, row, meta) => {
-                            return (row.dokter && row.dokter.nm_dokter) ? row.dokter.nm_dokter : (data &&
-                                data.nm_dokter ? data.nm_dokter : (row.kd_dokter || '-'));
+                        render: (data, type, row) => {
+                            return row.dokter?.nm_dokter || data?.nm_dokter || row.kd_dokter || '-';
                         }
                     },
                     {
                         title: 'Tgl. Masuk',
                         data: 'tgl_registrasi',
-                        render: (data, type, row, meta) => {
+                        render: (data, type, row) => {
                             return `${moment(data).format('DD-MM-YYYY')} ${row.jam_reg}`;
                         }
                     },
-
                     {
                         title: 'Dx. Awal',
                         data: 'asmed_igd',
-                        render: (data, type, row, meta) => {
-                            if (data == null) {
-                                return '-'
-                            }
-                            return data?.diagnosis;
-
-                        }
+                        render: (data) => data == null ? '-' : (data?.diagnosis || '-')
                     },
                     {
                         title: 'Asesmen Medis',
                         data: 'asmed_igd',
-                        render: (data, type, row, meta) => {
+                        render: (data) => {
                             if (data == null) {
-                                return '<span class="text-danger"><b>Belum Ada Asmed</b></span>'
+                                return '<span class="text-danger"><b>Belum Ada Asmed</b></span>';
                             }
                             return moment(data.tanggal).format('DD-MM-YYYY HH:mm:ss');
                         }
@@ -371,88 +404,95 @@
                     {
                         title: 'Pembiayaan',
                         data: 'penjab',
-                        render: (data, type, row, meta) => {
-                            let penjab = '';
-                            if (data.kd_pj == 'A03') {
-                                penjab = `<span class="text-danger"><b>${row.penjab.png_jawab}</b></span>`
-                            } else if (data.kd_pj == 'A01' || row.penjab.kd_pj == 'A05') {
-                                penjab =
-                                    `<span class="text-success"><b>${row.penjab.png_jawab} ${row.sep?.no_sep ? '<i class="fa fa-check text-success"></i>' : ''}</b></span>`
+                        render: (data, type, row) => {
+                            const kdPj = data?.kd_pj || row.kd_pj;
+                            const namaPj = data?.png_jawab || '-';
+                            if (kdPj == 'A03') {
+                                return `<span class="text-danger"><b>${namaPj}</b></span>`;
                             }
-
-                            return penjab;
-
+                            if (kdPj == 'A01' || kdPj == 'A05') {
+                                return `<span class="text-success"><b>${namaPj} ${row.sep?.no_sep ? '<i class="fa fa-check text-success"></i>' : ''}</b></span>`;
+                            }
+                            return namaPj;
                         }
                     },
                     {
                         title: 'Status',
                         data: 'status_lanjut',
-                        render: (data, type, row, meta) => {
+                        render: (data) => {
                             if (data === 'Ralan') {
-                                return `<button type="button" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Rawat Jalan"><i class="bi bi-person-wheelchair"></i></button>`
-                            } else {
-                                return `<button type="button" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-title="Default tooltip"><i class="bi bi-house-add"></i></button>`
+                                return `<button type="button" class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Rawat Jalan"><i class="bi bi-person-wheelchair"></i></button>`;
                             }
+                            return `<button type="button" class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-title="Rawat Inap"><i class="bi bi-house-add"></i></button>`;
                         }
                     },
                     {
                         title: 'Catatan',
-                        data: 'reg_periksa.no_rkm_medis',
-                        render: function(data) {
-                            return `<span class="" id="riwayat_lab_${data}"></span>`
-                        },
+                        data: 'no_rkm_medis',
+                        render: (data) => `<span class="" id="riwayat_lab_${data}"></span>`,
                         name: 'no_rkm_medis',
                     },
                     {
                         title: 'Pindah Kamar',
                         data: '',
-                        render: (data, type, row, meta) => {
-                            return row.kamar_pulang ? row.kamar_pulang.kamar.bangsal.nm_bangsal : '';
-                        }
-                    }, {
+                        render: (data, type, row) => row.kamar_pulang?.kamar?.bangsal?.nm_bangsal || ''
+                    },
+                    {
                         title: 'Triase',
                         data: '',
-                        render: (data, type, row, meta) => {
+                        render: (data, type, row) => {
                             let ats = '';
                             let atsClass = '';
-                            if (row.triase_skala1.length > 0 || (row.triase_pre_reg && row.triase_pre_reg
-                                    .skala_triase == '1')) {
-                                ats = `ATS I`
+                            if (row.triase_skala1?.length > 0 || row.triase_pre_reg?.skala_triase == '1') {
+                                ats = 'ATS I';
                                 atsClass = 'bg-danger text-white';
-                            } else if (row.triase_skala2.length > 0 || (row.triase_pre_reg && row
-                                    .triase_pre_reg.skala_triase == '2')) {
-                                ats = `ATS II`
+                            } else if (row.triase_skala2?.length > 0 || row.triase_pre_reg?.skala_triase ==
+                                '2') {
+                                ats = 'ATS II';
                                 atsClass = 'bg-warning text-dark';
-                            } else if (row.triase_skala3.length > 0 || (row.triase_pre_reg && row
-                                    .triase_pre_reg.skala_triase == '3')) {
-                                ats = `ATS III`
+                            } else if (row.triase_skala3?.length > 0 || row.triase_pre_reg?.skala_triase ==
+                                '3') {
+                                ats = 'ATS III';
                                 atsClass = 'bg-success text-white';
-                            } else if (row.triase_skala4.length > 0 || (row.triase_pre_reg && row
-                                    .triase_pre_reg.skala_triase == '4')) {
-                                ats = `ATS IV`
+                            } else if (row.triase_skala4?.length > 0 || row.triase_pre_reg?.skala_triase ==
+                                '4') {
+                                ats = 'ATS IV';
                                 atsClass = 'bg-primary text-white';
-                            } else if (row.triase_skala5.length > 0 || (row.triase_pre_reg && row
-                                    .triase_pre_reg.skala_triase == '5')) {
-                                ats = `ATS V`
+                            } else if (row.triase_skala5?.length > 0 || row.triase_pre_reg?.skala_triase ==
+                                '5') {
+                                ats = 'ATS V';
                                 atsClass = 'bg-secondary text-white';
                             }
 
-                            let preBadge = row.triase_pre_reg ?
+                            const preBadge = row.triase_pre_reg ?
                                 `<div class="mt-1"><span class="badge bg-dark" style="font-size:9px;" title="Pre-Reg Linked: ${row.triase_pre_reg.id_triase}"><i class="bi bi-link-45deg"></i> Pre-Reg</span></div>` :
                                 '';
 
-                            return `<div class="${atsClass} p-1 text-center" style="font-family:monospace">${ats}${preBadge}</div>`
+                            return `<div class="${atsClass} p-1 text-center" style="font-family:monospace">${ats}${preBadge}</div>`;
                         }
                     }
-
                 ],
-                "language": {
-                    "zeroRecords": "Tidak ada data pasien terdaftar",
-                    "infoEmpty": "Tidak ada data pasien terdaftar",
-                    "search": "Cari Nama Pasien",
+                language: {
+                    zeroRecords: "Tidak ada data pasien terdaftar",
+                    infoEmpty: "Tidak ada data pasien terdaftar",
+                    search: "Cari Nama Pasien",
                 }
-            })
+            });
         }
+
+        // Sinkronisasi input cari pasien eksternal (jika dipakai)
+        let searchTimer = null;
+        $('#cari-pasien').on('input', function() {
+            clearTimeout(searchTimer);
+            const val = $(this).val().trim();
+            searchTimer = setTimeout(() => {
+                nm_pasien = val;
+                localStorage.setItem('nm_pasien', nm_pasien);
+                if (tableUgd) {
+                    tableUgd.ajax.reload(null, true);
+                }
+            }, 300);
+        });
         $('#cari-pasien').on('search', () => {
             const nama = $('#cari-pasien').val()
             if (nama.length == 0) {
