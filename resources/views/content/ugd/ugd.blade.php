@@ -480,19 +480,7 @@
             });
         }
 
-        // Sinkronisasi input cari pasien eksternal (jika dipakai)
-        let searchTimer = null;
-        $('#cari-pasien').on('input', function() {
-            clearTimeout(searchTimer);
-            const val = $(this).val().trim();
-            searchTimer = setTimeout(() => {
-                nm_pasien = val;
-                localStorage.setItem('nm_pasien', nm_pasien);
-                if (tableUgd) {
-                    tableUgd.ajax.reload(null, true);
-                }
-            }, 300);
-        });
+
         $('#cari-pasien').on('search', () => {
             const nama = $('#cari-pasien').val()
             if (nama.length == 0) {
