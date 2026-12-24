@@ -365,7 +365,7 @@
             let defaultVlpRuang = '';
             let currentVlpGender = 'L';
             const vlpCanvases = {};
-            const vlpImgBaseUrl = "{{ asset('img/site_marking') }}";
+            const vlpImgBaseUrl = "{{ parse_url(asset('img/site_marking'), PHP_URL_PATH) }}";
 
             // Ubah URL yang sama-origin secara logika (mis. domain di .env vs IP lokal)
             // menjadi path relatif agar tetap same-origin tanpa mengubah .env.
