@@ -1947,7 +1947,7 @@
                 $('#formAskepRanapNeonatus input[name=agama]').val(regPeriksa.pasien.agama)
                 $('#formAskepRanapNeonatus input[name=penjab]').val(regPeriksa.penjab.png_jawab)
                 $('#formAskepRanapNeonatus input[name=pekerjaan]').val(regPeriksa.pasien.pekerjaan)
-                $('#formAskepRanapNeonatus input[name=bahasa]').val(regPeriksa.pasien.bahasa.nama_bahasa)
+                $('#formAskepRanapNeonatus input[name=bahasa]').val(regPeriksa.pasien?.bahasa?.nama_bahasa || '-')
                 $('#formAskepRanapNeonatus input[name=riwayat_psiko_pendidikan]').val(regPeriksa.pasien.pnd)
                 $('#formAskepRanapNeonatus input[name=no_rkm_medis]').val(regPeriksa.no_rkm_medis)
                 setTbImunisasi(regPeriksa.no_rkm_medis)
@@ -1957,7 +1957,7 @@
 
             getAskepRanapNeonatus(no_rawat).done((response) => {
                 nip = "{{ session()->get('pegawai')->nik }}";
-                if (response) {
+                if (response && Object.keys(response).length > 0) {
                     $.each(response, (index, value) => {
                         select = $(`#formAskepRanapNeonatus select[name=${index}]`);
                         input = $(`#formAskepRanapNeonatus input[name=${index}]`);
@@ -1971,13 +1971,15 @@
                         }
                     })
 
-                    $(`#formAskepRanapNeonatus input[name=pengkaji2]`).val(response.pengkaji2.nama)
-                    $(`#formAskepRanapNeonatus input[name=pengkaji1]`).val(response.pengkaji1.nama)
-                    $(`#formAskepRanapNeonatus input[name=tanggal]`).val(splitTanggal(response.tanggal.split(' ')[0]))
-                    $(`#formAskepRanapNeonatus input[name=jam]`).val(response.tanggal.split(' ')[1])
+                    $(`#formAskepRanapNeonatus input[name=pengkaji2]`).val(response.pengkaji2?.nama || '-')
+                    $(`#formAskepRanapNeonatus input[name=pengkaji1]`).val(response.pengkaji1?.nama || '-')
+                    if (response.tanggal) {
+                        $(`#formAskepRanapNeonatus input[name=tanggal]`).val(splitTanggal(response.tanggal.split(' ')[0]))
+                        $(`#formAskepRanapNeonatus input[name=jam]`).val(response.tanggal.split(' ')[1] || '')
+                    }
                     // $('#formAskepRanapNeonatus input[name=tanggal]').datepicker('setDate', splitTanggal(response.tanggal.split(' ')[0]))
                     let arrMasalah = []
-                    $.map(response.masalah_keperawatan, (msl) => {
+                    $.map(response.masalah_keperawatan || [], (msl) => {
                         $('#kodeMasalahNeo' + msl.kode_masalah).attr('checked', 'checked')
                         arrMasalah.push(msl.kode_masalah)
 
