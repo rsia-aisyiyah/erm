@@ -367,9 +367,39 @@
             const vlpCanvases = {};
             const vlpImgBaseUrl = "{{ asset('img/site_marking') }}";
 
+            // Ubah URL yang sama-origin secara logika (mis. domain di .env vs IP lokal)
+            // menjadi path relatif agar tetap same-origin tanpa mengubah .env.
+            function toSameOriginUrl(rawUrl) {
+                if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+                const trimmed = rawUrl.trim();
+                if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
+                    return trimmed;
+                }
+                try {
+                    const parsed = new URL(trimmed, window.location.origin);
+                    if (parsed.origin === window.location.origin) {
+                        return parsed.pathname + parsed.search;
+                    }
+                    // Jika host berbeda dari host aktif (mis. domain .env vs IP server lokal),
+                    // paksa ke pathname jika aset memang ada di server yang sama.
+                    if (parsed.hostname !== window.location.hostname) {
+                        return parsed.pathname + parsed.search;
+                    }
+                    return parsed.href;
+                } catch (_) {
+                    return trimmed;
+                }
+            }
+
             function drawBaseBodyImage(ctx, viewKey, w, h, onDone) {
                 const prefix = currentVlpGender === 'P' ? 'female' : 'male';
                 const img = new Image();
+                const srcUrl = toSameOriginUrl(`${vlpImgBaseUrl}/${prefix}_${viewKey}.png`);
+
+                if (!srcUrl.startsWith('data:') && !srcUrl.startsWith('blob:')) {
+                    img.crossOrigin = 'anonymous';
+                }
+
                 img.onload = function() {
                     ctx.fillStyle = '#ffffff';
                     ctx.fillRect(0, 0, w, h);
@@ -381,7 +411,7 @@
                     ctx.drawImage(img, dx, dy, dw, dh);
                     if (typeof onDone === 'function') onDone();
                 };
-                img.src = `${vlpImgBaseUrl}/${prefix}_${viewKey}.png`;
+                img.src = srcUrl;
             }
 
             function initVlpCanvases() {
@@ -458,11 +488,31 @@
                     return;
                 }
                 const img = new Image();
+                const srcUrl = toSameOriginUrl(dataUrl);
+
+                if (!srcUrl.startsWith('data:') && !srcUrl.startsWith('blob:')) {
+                    img.crossOrigin = 'anonymous';
+                }
+
                 img.onload = function() {
                     obj.ctx.clearRect(0, 0, obj.canvas.width, obj.canvas.height);
                     obj.ctx.drawImage(img, 0, 0, obj.canvas.width, obj.canvas.height);
                 };
-                img.src = dataUrl;
+                img.onerror = function() {
+                    clearVlpCanvas(key);
+                };
+                img.src = srcUrl;
+            }
+
+            function safeCanvasToDataURL(key) {
+                const obj = vlpCanvases[key];
+                if (!obj || !obj.canvas) return '';
+                try {
+                    return obj.canvas.toDataURL('image/png');
+                } catch (err) {
+                    console.warn(`Canvas ${key} tainted saat toDataURL:`, err);
+                    return '';
+                }
             }
 
             function initVlpSelect2() {
@@ -605,6 +655,20 @@
                     if (v !== '') dataForm[k] = v;
                 });
 
+                const imgDepan = safeCanvasToDataURL('depan');
+                const imgBelakang = safeCanvasToDataURL('belakang');
+                const imgKanan = safeCanvasToDataURL('kanan');
+                const imgKiri = safeCanvasToDataURL('kiri');
+
+                if (!imgDepan || !imgBelakang || !imgKanan || !imgKiri) {
+                    Swal.fire(
+                        'Peringatan Canvas',
+                        'Gambar diagram tidak dapat diekspor karena lintas origin. Periksa akses host/CORS aset gambar.',
+                        'warning'
+                    );
+                    return;
+                }
+
                 $.ajax({
                     url: "{{ route('operasi.verif-lokasi.simpan') }}",
                     type: 'POST',
@@ -616,11 +680,10 @@
                         tanggal_asesmen: $('#vlp_tanggal_asesmen').val(),
                         jam_asesmen: $('#vlp_jam_asesmen').val(),
                         data_form: dataForm,
-                        img_depan: vlpCanvases.depan ? vlpCanvases.depan.canvas.toDataURL('image/png') : '',
-                        img_belakang: vlpCanvases.belakang ? vlpCanvases.belakang.canvas.toDataURL(
-                            'image/png') : '',
-                        img_kanan: vlpCanvases.kanan ? vlpCanvases.kanan.canvas.toDataURL('image/png') : '',
-                        img_kiri: vlpCanvases.kiri ? vlpCanvases.kiri.canvas.toDataURL('image/png') : '',
+                        img_depan: imgDepan,
+                        img_belakang: imgBelakang,
+                        img_kanan: imgKanan,
+                        img_kiri: imgKiri,
                         deskripsi_singkat: $('#vlp_deskripsi_singkat').val(),
                         nama_pasien_keluarga: $('#vlp_nama_pasien_keluarga').val(),
                         kd_dokter_operator: $('#vlp_kd_dokter_operator').val(),
