@@ -1837,31 +1837,32 @@
             // 4. Main Logic: Fetch Data
             getAskepRanapAnak(no_rawat).done((response) => {
                 let no_rkm_medis = '';
-                if (response) {
+                const hasExistingData = response && !Array.isArray(response) && Object.keys(response).length > 0;
+                if (hasExistingData) {
                     // --- DATA EKSISTING ---
                     fillFields(response);
 
-                    const tglLahir = response.pasien.tgl_lahir;
-                    const tglReg = response.reg_periksa.tgl_registrasi;
-                    const umur = hitungUmurDaftar(tglLahir, tglReg);
+                    const tglLahir = response.pasien?.tgl_lahir;
+                    const tglReg = response.reg_periksa?.tgl_registrasi;
+                    const umur = (tglLahir && tglReg) ? hitungUmurDaftar(tglLahir, tglReg) : { tahun: '-', bulan: '-', hari: '-' };
 
-                    $form.find('input[name=tanggal]').val(splitTanggal(response.tanggal));
-                    $form.find('input[name=pasien]').val(`${response.pasien.nm_pasien} (${response.pasien.jk === 'P' ? 'PEREMPUAN' : 'LAKI-LAKI'})`);
-                    $form.find('input[name=tgl_lahir]').val(`${formatTanggal(tglLahir)} / ${umur.tahun} Th ${umur.bulan} Bln ${umur.hari} Hr`);
-                    $form.find('input[name=dokter]').val(response.dokter.nm_dokter);
+                    $form.find('input[name=tanggal]').val(response.tanggal ? splitTanggal(response.tanggal) : '');
+                    $form.find('input[name=pasien]').val(`${response.pasien?.nm_pasien || '-'} (${response.pasien?.jk === 'P' ? 'PEREMPUAN' : 'LAKI-LAKI'})`);
+                    $form.find('input[name=tgl_lahir]').val(`${tglLahir ? formatTanggal(tglLahir) : '-'} / ${umur.tahun} Th ${umur.bulan} Bln ${umur.hari} Hr`);
+                    $form.find('input[name=dokter]').val(response.dokter?.nm_dokter || '-');
 
                     // Masalah & Rencana Keperawatan
-                    const arrMasalah = response.masalah_keperawatan.map(msl => {
+                    const arrMasalah = (response.masalah_keperawatan || []).map(msl => {
                         $(`#kodeMasalah${msl.kode_masalah}`).prop('checked', true);
                         return msl.kode_masalah;
                     });
                     tbRencanaKeperawatan(arrMasalah);
 
                     // Set Pengkaji
-                    setPetugas($selectPetugas1, response.pengkaji1.nip, response.pengkaji1.nama);
-                    setPetugas($selectPetugas2, response.pengkaji2.nip, response.pengkaji2.nama);
+                    setPetugas($selectPetugas1, response.pengkaji1?.nip, response.pengkaji1?.nama);
+                    setPetugas($selectPetugas2, response.pengkaji2?.nip, response.pengkaji2?.nama);
 
-                    no_rkm_medis = response.pasien.no_rkm_medis;
+                    no_rkm_medis = response.pasien?.no_rkm_medis || response.no_rkm_medis || '';
 
 
 
@@ -1876,21 +1877,21 @@
                     $form.find('input[name=tanggal]').val("{{ date('d-m-Y H:i:s') }}");
 
                     getRegPeriksa(no_rawat).done((reg) => {
-                        const jk = reg.pasien.jk === 'P' ? 'PEREMPUAN' : 'LAKI-LAKI';
+                        const jk = reg.pasien?.jk === 'P' ? 'PEREMPUAN' : 'LAKI-LAKI';
                         no_rkm_medis = reg.no_rkm_medis;
 
                         fillFields({
                             no_rawat: no_rawat,
                             no_rkm_medis: no_rkm_medis,
-                            pasien: `${reg.pasien.nm_pasien} (${jk})`,
-                            tgl_lahir: `${formatTanggal(reg.pasien.tgl_lahir)} / ${reg.umurdaftar} ${reg.sttsumur}`,
+                            pasien: `${reg.pasien?.nm_pasien || '-'} (${jk})`,
+                            tgl_lahir: `${reg.pasien?.tgl_lahir ? formatTanggal(reg.pasien.tgl_lahir) : '-'} / ${reg.umurdaftar} ${reg.sttsumur}`,
                             kd_dokter: reg.kd_dokter,
-                            dokter: reg.dokter.nm_dokter,
-                            agama: reg.pasien.agama,
-                            penjab: reg.penjab.png_jawab,
-                            pekerjaan: reg.pasien.pekerjaan,
-                            bahasa: reg.pasien.bahasa.nama_bahasa,
-                            riwayat_psiko_pendidikan: reg.pasien.pnd
+                            dokter: reg.dokter?.nm_dokter || '-',
+                            agama: reg.pasien?.agama || '-',
+                            penjab: reg.penjab?.png_jawab || '-',
+                            pekerjaan: reg.pasien?.pekerjaan || '-',
+                            bahasa: reg.pasien?.bahasa?.nama_bahasa || '-',
+                            riwayat_psiko_pendidikan: reg.pasien?.pnd || '-'
                         });
 
                         // Update UI Imunisasi setelah data registrasi didapat
