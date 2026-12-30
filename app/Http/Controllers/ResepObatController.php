@@ -399,7 +399,7 @@ class ResepObatController extends Controller
         }
     }
 
-    public function getDetailRalan($no_resep)
+    public function getDetailRalan(Request $request, $no_resep)
     {
         $resep = $this->resepObat->where('no_resep', $no_resep)
             ->with([
@@ -415,16 +415,50 @@ class ResepObatController extends Controller
             return response()->json(['message' => 'Data resep tidak ditemukan'], 404);
         }
 
-        // Tentukan depo bangsal berdasarkan status resep (Ranap = RM, Ralan = set_depo_ralan / RM7)
+        // Tentukan depo bangsal default berdasarkan status resep (Ranap = RM, Ralan = set_depo_ralan / RM7)
         if ($resep->status === 'ranap') {
-            $kdBangsal = 'RM';
-            $nmBangsal = 'Depo Farmasi Ranap';
+            $defaultKdBangsal = 'RM';
+            $defaultNmBangsal = DB::table('bangsal')->where('kd_bangsal', 'RM')->value('nm_bangsal') ?? 'Depo Farmasi Ranap';
         } else {
             $kdPoli = $resep->regPeriksa->kd_poli ?? '';
             $depoPoli = DB::table('set_depo_ralan')->where('kd_poli', $kdPoli)->first();
-            $kdBangsal = $depoPoli->kd_bangsal ?? 'RM7';
-            $nmBangsal = DB::table('bangsal')->where('kd_bangsal', $kdBangsal)->value('nm_bangsal') ?? 'Apotek Rajal';
+            $defaultKdBangsal = $depoPoli->kd_bangsal ?? 'RM7';
+            $defaultNmBangsal = DB::table('bangsal')->where('kd_bangsal', $defaultKdBangsal)->value('nm_bangsal') ?? 'Apotek Rajal';
         }
+
+        $kdBangsal = $defaultKdBangsal;
+        $nmBangsal = $defaultNmBangsal;
+        $isValidated = ($resep->tgl_perawatan !== '0000-00-00');
+
+        // Izinkan override depo saat resep belum divalidasi (jika dipilih oleh petugas farmasi)
+        if (!$isValidated && $request->filled('kd_bangsal')) {
+            $reqBangsal = DB::table('bangsal')
+                ->where('kd_bangsal', $request->kd_bangsal)
+                ->where('status', '1')
+                ->first();
+            if ($reqBangsal) {
+                $kdBangsal = $reqBangsal->kd_bangsal;
+                $nmBangsal = $reqBangsal->nm_bangsal;
+            }
+        } elseif ($isValidated) {
+            // Untuk resep yang sudah tervalidasi, tampilkan depo aktual dari detail_pemberian_obat jika tercatat
+            $actualKdBangsal = DB::table('detail_pemberian_obat')
+                ->where('no_rawat', $resep->no_rawat)
+                ->where('tgl_perawatan', $resep->tgl_perawatan)
+                ->where('jam', $resep->jam)
+                ->value('kd_bangsal');
+            if ($actualKdBangsal) {
+                $kdBangsal = $actualKdBangsal;
+                $nmBangsal = DB::table('bangsal')->where('kd_bangsal', $actualKdBangsal)->value('nm_bangsal') ?? $actualKdBangsal;
+            }
+        }
+
+        // Daftar depo/bangsal aktif untuk dropdown ganti depo saat validasi
+        $depoList = DB::table('bangsal')
+            ->where('status', '1')
+            ->select('kd_bangsal', 'nm_bangsal')
+            ->orderBy('nm_bangsal')
+            ->get();
 
         // Ambil pengaturan embalase dan tuslah
         $setEmbalase = DB::table('set_embalase')->first();
@@ -528,13 +562,15 @@ class ResepObatController extends Controller
             'resep' => $resep,
             'kdBangsal' => $kdBangsal,
             'nmBangsal' => $nmBangsal,
+            'default_kd_bangsal' => $defaultKdBangsal,
+            'depo_list' => $depoList,
             'items' => $items,
             'racikans' => $racikans,
             'metode_racik' => $metodeRacik,
             'embalase_per_obat' => $embalasePerObat,
             'tuslah_per_obat' => $tuslahPerObat,
             'soap_plan' => $soapPlan,
-            'is_validated' => $resep->tgl_perawatan !== '0000-00-00',
+            'is_validated' => $isValidated,
         ]);
     }
 
@@ -884,6 +920,18 @@ class ResepObatController extends Controller
             $kdPoli = $resep->regPeriksa->kd_poli ?? '';
             $depoPoli = DB::table('set_depo_ralan')->where('kd_poli', $kdPoli)->first();
             $kdBangsal = $depoPoli->kd_bangsal ?? 'RM7';
+        }
+
+        // Gunakan depo pilihan petugas jika dikirim dan valid di master bangsal aktif
+        if ($request->filled('kd_bangsal')) {
+            $selectedBangsal = DB::table('bangsal')
+                ->where('kd_bangsal', $request->kd_bangsal)
+                ->where('status', '1')
+                ->first();
+            if (!$selectedBangsal) {
+                return response()->json(['message' => 'Depo farmasi yang dipilih tidak valid atau tidak aktif.'], 422);
+            }
+            $kdBangsal = $selectedBangsal->kd_bangsal;
         }
 
         $tglValidasi = date('Y-m-d');

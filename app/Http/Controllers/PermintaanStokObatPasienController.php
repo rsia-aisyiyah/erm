@@ -1197,8 +1197,11 @@ class PermintaanStokObatPasienController extends Controller
                     $kamar = ($activeK->kamar->bangsal->nm_bangsal ?? '') . ' (' . ($activeK->kd_kamar ?? '-') . ')';
                 }
 
-                $hBeli = (float) ($rec->dataBarang->dasar ?: $rec->dataBarang->h_beli);
-                $biayaSatuan = (float) ($rec->dataBarang->kelas1 ?: ($hBeli > 0 ? ceil($hBeli * 1.2) : (float) $rec->dataBarang->ralan));
+                $barang = $rec->dataBarang;
+                $hBeli = $barang ? (float) ($barang->dasar ?: $barang->h_beli) : 0;
+                $biayaSatuan = $barang
+                    ? (float) ($barang->kelas1 ?: ($hBeli > 0 ? ceil($hBeli * 1.2) : (float) $barang->ralan))
+                    : 0;
 
                 $grouped[$key] = [
                     'no_rawat' => $rec->no_rawat,
@@ -1206,8 +1209,8 @@ class PermintaanStokObatPasienController extends Controller
                     'no_rkm_medis' => $rec->regPeriksa->pasien->no_rkm_medis ?? '-',
                     'kamar' => $kamar,
                     'kode_brng' => $rec->kode_brng,
-                    'nama_brng' => $rec->dataBarang->nama_brng ?? $rec->kode_brng,
-                    'satuan' => $rec->satuan ?: ($rec->dataBarang->kodeSatuan->satuan ?? 'satuan'),
+                    'nama_brng' => $barang->nama_brng ?? $rec->kode_brng,
+                    'satuan' => $rec->satuan ?: ($barang->kodeSatuan->satuan ?? 'satuan'),
                     'aturan_pakai' => $rec->aturan_pakai,
                     'kd_bangsal' => $rec->kd_bangsal,
                     'no_batch' => $rec->no_batch,
@@ -1246,30 +1249,20 @@ class PermintaanStokObatPasienController extends Controller
     }
 
     /**
-     * Farmasi Menyetujui & Membulatkan Tagihan E-MAR ke detail_pemberian_obat Khanza
+     * Proses internal satu item verifikasi billing E-MAR (dipakai single & batch)
      */
-    public function verifikasiBillingEmar(Request $request): JsonResponse
+    private function prosesVerifikasiSatuEmar(array $item, string $nipFarmasi, int $jamOffset = 0): array
     {
-        $request->validate([
-            'no_rawat' => 'required',
-            'kode_brng' => 'required',
-            'tgl_perawatan' => 'required',
-            'jml_billing' => 'required|numeric|min:0.01',
-        ]);
+        $noRawat = $item['no_rawat'];
+        $kodeBrng = $item['kode_brng'];
+        $tglPerawatan = $item['tgl_perawatan'];
+        $jmlBilling = (float) $item['jml_billing'];
 
-        $noRawat = $request->no_rawat;
-        $kodeBrng = $request->kode_brng;
-        $tglPerawatan = $request->tgl_perawatan;
-        $jmlBilling = (float) $request->jml_billing;
-        $nipFarmasi = session()->get('pegawai')->nik ?? (session()->get('user')->username ?? '-');
-
-        // Ambil data barang
         $barang = DataBarang::with('kodeSatuan')->where('kode_brng', $kodeBrng)->first();
         if (!$barang) {
-            return response()->json(['message' => 'Data obat tidak ditemukan'], 404);
+            throw new Exception("Data obat {$kodeBrng} tidak ditemukan.");
         }
 
-        // Hitung harga obat sesuai kelas kamar
         $kamarInap = KamarInap::where('no_rawat', $noRawat)->where('stts_pulang', '-')->with('kamar')->first();
         $kelas = $kamarInap->kamar->kelas ?? 'Kelas 1';
         $hBeli = (float) $barang->dasar ?: (float) $barang->h_beli;
@@ -1293,55 +1286,124 @@ class PermintaanStokObatPasienController extends Controller
             $biayaObat = $hBeli > 0 ? ceil($hBeli * 1.2) : (float) $barang->ralan;
         }
 
-        $jamNow = date('H:i:s');
-        $kdBangsal = $request->kd_bangsal ?: 'RM';
-        $noBatch = $request->no_batch ?? '';
-        $noFaktur = $request->no_faktur ?? '';
+        $jamNow = date('H:i:s', time() + $jamOffset);
+        $kdBangsal = !empty($item['kd_bangsal']) ? $item['kd_bangsal'] : 'RM';
+        $noBatch = $item['no_batch'] ?? '';
+        $noFaktur = $item['no_faktur'] ?? '';
+
+        DetailPemberianObat::create([
+            'tgl_perawatan' => $tglPerawatan,
+            'jam' => $jamNow,
+            'no_rawat' => $noRawat,
+            'kode_brng' => $kodeBrng,
+            'h_beli' => $hBeli,
+            'biaya_obat' => $biayaObat,
+            'jml' => $jmlBilling,
+            'embalase' => 0,
+            'tuslah' => 0,
+            'total' => $biayaObat * $jmlBilling,
+            'status' => 'Ranap',
+            'kd_bangsal' => $kdBangsal,
+            'no_batch' => $noBatch,
+            'no_faktur' => $noFaktur,
+        ]);
+
+        CatatanPemberianObatPasien::where('no_rawat', $noRawat)
+            ->where('kode_brng', $kodeBrng)
+            ->where('tgl_perawatan', $tglPerawatan)
+            ->where('sumber', 'permintaan_harian')
+            ->where('status_billing', 'Menunggu Verifikasi')
+            ->update([
+                'status_billing' => 'Sudah Dibilkan',
+                'jml_billing' => $jmlBilling,
+                'tgl_verifikasi_billing' => now(),
+                'nip_farmasi' => $nipFarmasi,
+            ]);
+
+        return [
+            'nama_brng' => $barang->nama_brng,
+            'satuan' => $barang->kodeSatuan->satuan ?? 'satuan',
+            'jml_billing' => $jmlBilling,
+        ];
+    }
+
+    /**
+     * Farmasi Menyetujui & Membulatkan Tagihan E-MAR ke detail_pemberian_obat Khanza
+     */
+    public function verifikasiBillingEmar(Request $request): JsonResponse
+    {
+        $request->validate([
+            'no_rawat' => 'required',
+            'kode_brng' => 'required',
+            'tgl_perawatan' => 'required',
+            'jml_billing' => 'required|numeric|min:0.01',
+        ]);
+
+        $nipFarmasi = session()->get('pegawai')->nik ?? (session()->get('user')->username ?? '-');
 
         DB::beginTransaction();
         try {
-            // 1. Masukkan ke detail_pemberian_obat Khanza dengan jumlah bulat yang disetujui Farmasi
-            DetailPemberianObat::create([
-                'tgl_perawatan' => $tglPerawatan,
-                'jam' => $jamNow,
-                'no_rawat' => $noRawat,
-                'kode_brng' => $kodeBrng,
-                'h_beli' => $hBeli,
-                'biaya_obat' => $biayaObat,
-                'jml' => $jmlBilling,
-                'embalase' => 0,
-                'tuslah' => 0,
-                'total' => $biayaObat * $jmlBilling,
-                'status' => 'Ranap',
-                'kd_bangsal' => $kdBangsal,
-                'no_batch' => $noBatch,
-                'no_faktur' => $noFaktur,
-            ]);
-
-            // 2. Update status_billing pada catatan_pemberian_obat_pasien
-            CatatanPemberianObatPasien::where('no_rawat', $noRawat)
-                ->where('kode_brng', $kodeBrng)
-                ->where('tgl_perawatan', $tglPerawatan)
-                ->where('sumber', 'permintaan_harian')
-                ->where('status_billing', 'Menunggu Verifikasi')
-                ->update([
-                    'status_billing' => 'Sudah Dibilkan',
-                    'jml_billing' => $jmlBilling,
-                    'tgl_verifikasi_billing' => now(),
-                    'nip_farmasi' => $nipFarmasi,
-                ]);
+            $hasil = $this->prosesVerifikasiSatuEmar($request->only([
+                'no_rawat',
+                'kode_brng',
+                'tgl_perawatan',
+                'jml_billing',
+                'kd_bangsal',
+                'no_batch',
+                'no_faktur',
+            ]), $nipFarmasi);
 
             DB::commit();
 
             return response()->json([
                 'status' => true,
-                'message' => "Pemakaian obat {$barang->nama_brng} berhasil diverifikasi & dibillkan ({$jmlBilling} {$barang->kodeSatuan->satuan})",
+                'message' => "Pemakaian obat {$hasil['nama_brng']} berhasil diverifikasi & dibillkan ({$hasil['jml_billing']} {$hasil['satuan']})",
             ]);
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json([
                 'status' => false,
                 'message' => 'Gagal memverifikasi billing E-MAR: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Farmasi Menyetujui & Membulatkan Tagihan E-MAR Secara Sekaligus (Batch)
+     */
+    public function verifikasiBillingEmarBatch(Request $request): JsonResponse
+    {
+        $request->validate([
+            'items' => 'required|array|min:1',
+            'items.*.no_rawat' => 'required',
+            'items.*.kode_brng' => 'required',
+            'items.*.tgl_perawatan' => 'required',
+            'items.*.jml_billing' => 'required|numeric|min:0.01',
+        ]);
+
+        $nipFarmasi = session()->get('pegawai')->nik ?? (session()->get('user')->username ?? '-');
+        $items = $request->input('items', []);
+
+        DB::beginTransaction();
+        try {
+            $count = 0;
+            foreach ($items as $idx => $item) {
+                $this->prosesVerifikasiSatuEmar($item, $nipFarmasi, $idx);
+                $count++;
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => true,
+                'count' => $count,
+                'message' => "{$count} item obat E-MAR berhasil diverifikasi & diterbitkan ke billing rawat inap.",
+            ]);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => false,
+                'message' => 'Gagal memverifikasi billing E-MAR sekaligus: ' . $e->getMessage(),
             ], 500);
         }
     }

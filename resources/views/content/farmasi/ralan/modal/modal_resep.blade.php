@@ -46,8 +46,12 @@
                             </div>
                             <div class="col-md-3 col-12 text-md-end">
                                 <small class="text-muted d-block" style="font-size: 11px;">DEPO FARMASI & STATUS</small>
-                                <span class="badge bg-secondary mb-1" id="ralanDepoNama">Depo Rajal</span><br>
-                                <span class="badge bg-warning text-dark" id="ralanStatusBadge">BELUM VALIDASI</span>
+                                <span class="badge bg-secondary mb-1" id="ralanDepoNama">Depo Rajal</span>
+                                <select class="form-select form-select-sm mb-1 d-none ms-md-auto" id="ralanDepoSelect" style="max-width: 230px; font-size: 11.5px;" title="Pilih depo farmasi sumber stok untuk validasi"></select>
+                                <div class="d-none text-warning-emphasis fw-semibold mb-1" id="ralanDepoOverrideHint" style="font-size: 10px;">
+                                    <i class="bi bi-arrow-left-right me-1"></i>Override dari depo default (<span id="ralanDepoDefaultCode">-</span>)
+                                </div>
+                                <div><span class="badge bg-warning text-dark" id="ralanStatusBadge">BELUM VALIDASI</span></div>
                             </div>
                         </div>
                     </div>
@@ -482,18 +486,21 @@
     <script>
         let currentNoResepRalan = '';
         let currentKdBangsalRalan = 'RM7';
+        let currentDefaultKdBangsalRalan = 'RM7';
         let currentIsValidatedRalan = false;
         let currentRawatDataRalan = {};
 
         // Fungsi Utama Buka Modal Detail & Validasi Resep Ralan
         function tampilResep(no_resep, kd_poli = '') {
             currentNoResepRalan = no_resep;
+            currentKdBangsalRalan = '';
+            currentDefaultKdBangsalRalan = '';
             $('#modalResepObat').modal('show');
-            loadDataDetailResepRalan(no_resep);
+            loadDataDetailResepRalan(no_resep, '');
         }
 
         // Load Data Lengkap Resep Ralan dari Server
-        function loadDataDetailResepRalan(no_resep) {
+        function loadDataDetailResepRalan(no_resep, kd_bangsal = null) {
             $('#infoNoResep').text(no_resep);
             $('#infoTglResep').text('Memuat...');
             $('#ralanPasienNama').text('Memuat...');
@@ -507,10 +514,16 @@
             $('#notifResep').val('Memuat resep by plan...').css('height', '110px');
             $('#tbodyDetailResepRalan').html('<tr><td colspan="10" class="text-center text-muted py-3">Memuat daftar obat...</td></tr>');
 
-            $.get(`{{ url('/farmasi/resep-ralan/detail') }}/${no_resep}`).done(function(res) {
+            const reqKdBangsal = (kd_bangsal !== null)
+                ? kd_bangsal
+                : (currentNoResepRalan === no_resep && currentKdBangsalRalan ? currentKdBangsalRalan : '');
+            const queryParams = reqKdBangsal ? { kd_bangsal: reqKdBangsal } : {};
+
+            $.get(`{{ url('/farmasi/resep-ralan/detail') }}/${no_resep}`, queryParams).done(function(res) {
                 const resep = res.resep;
                 currentRawatDataRalan = resep;
                 currentKdBangsalRalan = res.kdBangsal || 'RM7';
+                currentDefaultKdBangsalRalan = res.default_kd_bangsal || currentKdBangsalRalan;
                 currentIsValidatedRalan = res.is_validated;
 
                 // Render Header Info
@@ -542,6 +555,38 @@
                 $('#ralanPoliNama').text(regPeriksa?.poliklinik?.nm_poli || '-');
                 $('#ralanDokterNama').text(regPeriksa?.dokter?.nm_dokter || '-');
                 $('#ralanDepoNama').text(`${res.nmBangsal} (${currentKdBangsalRalan})`);
+
+                const $depoSelect = $('#ralanDepoSelect');
+                const $depoHint = $('#ralanDepoOverrideHint');
+                if (res.is_validated || !Array.isArray(res.depo_list) || res.depo_list.length === 0) {
+                    $depoSelect.addClass('d-none');
+                    $depoHint.addClass('d-none');
+                    $('#ralanDepoNama').removeClass('d-none');
+                } else {
+                    $depoSelect.empty();
+                    res.depo_list.forEach(function(d) {
+                        const isDefault = d.kd_bangsal === currentDefaultKdBangsalRalan;
+                        const label = `${d.nm_bangsal} (${d.kd_bangsal})${isDefault ? ' • Default' : ''}`;
+                        const opt = new Option(label, d.kd_bangsal, false, d.kd_bangsal === currentKdBangsalRalan);
+                        $depoSelect.append(opt);
+                    });
+                    $depoSelect.val(currentKdBangsalRalan).removeClass('d-none');
+                    $('#ralanDepoNama').addClass('d-none');
+
+                    if (currentKdBangsalRalan !== currentDefaultKdBangsalRalan) {
+                        $('#ralanDepoDefaultCode').text(currentDefaultKdBangsalRalan);
+                        $depoHint.removeClass('d-none');
+                    } else {
+                        $depoHint.addClass('d-none');
+                    }
+
+                    $depoSelect.off('change').on('change', function() {
+                        const selectedKd = $(this).val();
+                        if (!selectedKd || selectedKd === currentKdBangsalRalan) return;
+                        currentKdBangsalRalan = selectedKd;
+                        loadDataDetailResepRalan(currentNoResepRalan, selectedKd);
+                    });
+                }
 
                 // Status Badge & Tombol Validasi
                 if (res.is_validated) {
@@ -1159,9 +1204,13 @@
 
         // Eksekusi Validasi Resep Ralan
         function eksekusiValidasiRalan() {
+            const depoLabel = ($('#ralanDepoSelect').is(':visible')
+                ? $('#ralanDepoSelect option:selected').text()
+                : $('#ralanDepoNama').text()).replace(' • Default', '').trim();
+
             Swal.fire({
                 title: 'Validasi Resep Obat?',
-                text: `Validasi resep ${currentNoResepRalan}? Stok depo obat akan dikurangi dan otomatis masuk ke billing pasien.`,
+                text: `Validasi resep ${currentNoResepRalan}? Stok depo ${depoLabel || currentKdBangsalRalan} akan dikurangi dan otomatis masuk ke billing pasien.`,
                 icon: 'question',
                 showCancelButton: true,
                 confirmButtonColor: '#198754',
@@ -1175,7 +1224,8 @@
                         type: "POST",
                         data: {
                             _token: "{{ csrf_token() }}",
-                            no_resep: currentNoResepRalan
+                            no_resep: currentNoResepRalan,
+                            kd_bangsal: currentKdBangsalRalan
                         },
                         beforeSend: function() {
                             Swal.fire({

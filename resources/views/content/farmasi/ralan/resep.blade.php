@@ -583,22 +583,34 @@
                         <div class="col-12 mt-2">
                             <div class="card border-0 shadow-sm rounded-3">
                                 <div class="card-body p-2">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2 px-1">
+                                        <small class="text-muted" style="font-size: 11px;">
+                                            <i class="bi bi-check2-square me-1 text-primary"></i>
+                                            <b id="rekonSelectedCount">0</b> item dipilih untuk validasi sekaligus
+                                        </small>
+                                        <button type="button" class="btn btn-success btn-sm px-3 fw-semibold shadow-sm" id="btnTerbitkanEmarBatch" onclick="simpanVerifikasiBillingEmarBatch()" disabled style="font-size: 11.5px;">
+                                            <i class="bi bi-check-all me-1"></i> Terbitkan Terpilih
+                                        </button>
+                                    </div>
                                     <div class="table-responsive">
                                         <table class="table table-striped table-hover table-bordered table-sm align-middle mb-0" id="tb_rekonsiliasi_emar" style="font-size: 11.5px;">
                                             <thead class="table-light text-center">
                                                 <tr>
+                                                    <th width="3%">
+                                                        <input type="checkbox" class="form-check-input" id="checkAllRekonEmar" title="Pilih semua item yang menunggu verifikasi">
+                                                    </th>
                                                     <th width="3%">No</th>
-                                                    <th width="20%">Pasien &amp; Ruangan</th>
-                                                    <th width="20%">Nama Obat / BHP</th>
+                                                    <th width="19%">Pasien &amp; Ruangan</th>
+                                                    <th width="19%">Nama Obat / BHP</th>
                                                     <th width="13%">Akumulasi E-MAR</th>
                                                     <th width="17%">Persetujuan Billing</th>
-                                                    <th width="13%">Estimasi Biaya</th>
+                                                    <th width="12%">Estimasi Biaya</th>
                                                     <th width="14%">Aksi / Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="tbody_rekonsiliasi_emar">
                                                 <tr>
-                                                    <td colspan="7" class="text-center text-muted py-3">Pilih tanggal dan klik Muat Data untuk melihat antrean rekonsiliasi E-MAR.</td>
+                                                    <td colspan="8" class="text-center text-muted py-3">Pilih tanggal dan klik Muat Data untuk melihat antrean rekonsiliasi E-MAR.</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -2674,7 +2686,9 @@
 
             const $tbody = $('#tbody_rekonsiliasi_emar');
             if (!isBackgroundCountOnly) {
-                $tbody.html('<tr><td colspan="7" class="text-center text-muted py-3">Memuat antrean rekonsiliasi E-MAR...</td></tr>');
+                $('#checkAllRekonEmar').prop('checked', false);
+                updateRekonBatchButton();
+                $tbody.html('<tr><td colspan="8" class="text-center text-muted py-3">Memuat antrean rekonsiliasi E-MAR...</td></tr>');
             }
 
             $.get("{{ route('farmasi.permintaan-ranap.rekonsiliasi-emar') }}", {
@@ -2704,7 +2718,8 @@
 
                 $tbody.empty();
                 if (items.length === 0) {
-                    $tbody.html('<tr><td colspan="7" class="text-center text-muted py-3"><i>Tidak ada catatan E-MAR yang memerlukan rekonsiliasi pada filter ini.</i></td></tr>');
+                    $tbody.html('<tr><td colspan="8" class="text-center text-muted py-3"><i>Tidak ada catatan E-MAR yang memerlukan rekonsiliasi pada filter ini.</i></td></tr>');
+                    updateRekonBatchButton();
                     return;
                 }
 
@@ -2743,8 +2758,21 @@
                             </div>
                         `;
 
+                    const checkboxHtml = item.status_billing === 'Sudah Dibilkan' ?
+                        `<input type="checkbox" class="form-check-input" disabled>` :
+                        `<input type="checkbox" class="form-check-input chk-rekon-emar"
+                            data-no-rawat="${item.no_rawat}"
+                            data-kode-brng="${item.kode_brng}"
+                            data-tgl-perawatan="${item.tgl_perawatan}"
+                            data-input-id="input_rekon_bill_${idx}"
+                            data-kd-bangsal="${item.kd_bangsal || 'RM'}"
+                            data-no-batch="${item.no_batch || ''}"
+                            data-no-faktur="${item.no_faktur || ''}"
+                            data-biaya-satuan="${item.biaya_satuan || 0}">`;
+
                     const tr = `
                         <tr>
+                            <td class="text-center align-middle">${checkboxHtml}</td>
                             <td class="text-center align-middle">${idx + 1}</td>
                             <td class="align-middle">
                                 <strong class="text-dark d-block" style="font-size: 12px;">${item.pasien}</strong>
@@ -2829,6 +2857,102 @@
                         },
                         error: function(xhr) {
                             const msg = xhr.responseJSON?.message || 'Gagal menerbitkan billing E-MAR.';
+                            Swal.fire('Gagal!', msg, 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+        function updateRekonBatchButton() {
+            const totalChecked = $('.chk-rekon-emar:checked').length;
+            const totalAvailable = $('.chk-rekon-emar').length;
+            $('#rekonSelectedCount').text(totalChecked);
+            $('#btnTerbitkanEmarBatch').prop('disabled', totalChecked === 0);
+            $('#checkAllRekonEmar').prop('checked', totalAvailable > 0 && totalChecked === totalAvailable);
+        }
+
+        $(document).on('change', '#checkAllRekonEmar', function() {
+            const isChecked = $(this).is(':checked');
+            $('.chk-rekon-emar').prop('checked', isChecked);
+            updateRekonBatchButton();
+        });
+
+        $(document).on('change', '.chk-rekon-emar', function() {
+            updateRekonBatchButton();
+        });
+
+        function simpanVerifikasiBillingEmarBatch() {
+            const selected = $('.chk-rekon-emar:checked');
+            if (selected.length === 0) {
+                Swal.fire('Peringatan', 'Pilih minimal 1 item obat terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const items = [];
+            let totalEstimasi = 0;
+            let invalidQty = false;
+
+            selected.each(function() {
+                const $chk = $(this);
+                const inputId = $chk.data('input-id');
+                const jmlBilling = parseFloat($(`#${inputId}`).val()) || 0;
+                const biayaSatuan = parseFloat($chk.data('biaya-satuan')) || 0;
+
+                if (jmlBilling <= 0) {
+                    invalidQty = true;
+                    return false;
+                }
+
+                totalEstimasi += jmlBilling * biayaSatuan;
+                items.push({
+                    no_rawat: String($chk.data('no-rawat')),
+                    kode_brng: String($chk.data('kode-brng')),
+                    tgl_perawatan: String($chk.data('tgl-perawatan')),
+                    jml_billing: jmlBilling,
+                    kd_bangsal: String($chk.data('kd-bangsal') || 'RM'),
+                    no_batch: String($chk.data('no-batch') || ''),
+                    no_faktur: String($chk.data('no-faktur') || ''),
+                });
+            });
+
+            if (invalidQty) {
+                Swal.fire('Peringatan', 'Ada item terpilih dengan jumlah billing <= 0. Silakan periksa kembali.', 'warning');
+                return;
+            }
+
+            Swal.fire({
+                title: 'Terbitkan Billing Sekaligus?',
+                html: `Terbitkan tagihan untuk <b>${items.length} item obat</b> sekaligus ke rincian billing rawat inap (<code>detail_pemberian_obat</code>)?<br><small class="text-muted">Total estimasi: <b>Rp ${formatRupiah(totalEstimasi)}</b></small>`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#198754',
+                confirmButtonText: `<i class="bi bi-check-all me-1"></i> Ya, Terbitkan ${items.length} Item`,
+                cancelButtonText: 'Batal'
+            }).then((res) => {
+                if (res.isConfirmed) {
+                    $.ajax({
+                        url: "{{ route('farmasi.permintaan-ranap.verifikasi-billing-emar-batch') }}",
+                        type: "POST",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            items: items
+                        },
+                        beforeSend: function() {
+                            Swal.fire({
+                                title: `Menerbitkan ${items.length} billing...`,
+                                allowOutsideClick: false,
+                                didOpen: () => {
+                                    Swal.showLoading();
+                                }
+                            });
+                        },
+                        success: function(resp) {
+                            Swal.fire('Berhasil!', resp.message || 'Billing E-MAR berhasil diterbitkan sekaligus.', 'success');
+                            loadRekonsiliasiEmar();
+                        },
+                        error: function(xhr) {
+                            const msg = xhr.responseJSON?.message || 'Gagal menerbitkan billing E-MAR sekaligus.';
                             Swal.fire('Gagal!', msg, 'error');
                         }
                     });

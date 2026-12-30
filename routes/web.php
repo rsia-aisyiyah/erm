@@ -318,6 +318,7 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/farmasi/permintaan-ranap/ubah-aturan-pakai', [\App\Http\Controllers\PermintaanStokObatPasienController::class, 'ubahAturanPakai'])->name('farmasi.permintaan-ranap.ubah-aturan-pakai');
 	Route::get('/farmasi/permintaan-ranap/rekonsiliasi-emar', [\App\Http\Controllers\PermintaanStokObatPasienController::class, 'getRekonsiliasiEmar'])->name('farmasi.permintaan-ranap.rekonsiliasi-emar');
 	Route::post('/farmasi/permintaan-ranap/verifikasi-billing-emar', [\App\Http\Controllers\PermintaanStokObatPasienController::class, 'verifikasiBillingEmar'])->name('farmasi.permintaan-ranap.verifikasi-billing-emar');
+	Route::post('/farmasi/permintaan-ranap/verifikasi-billing-emar-batch', [\App\Http\Controllers\PermintaanStokObatPasienController::class, 'verifikasiBillingEmarBatch'])->name('farmasi.permintaan-ranap.verifikasi-billing-emar-batch');
 
 	// Validasi & Manajemen Item Resep Ralan & Ranap Farmasi
 	Route::get('/farmasi/resep-ranap/data', [ResepObatController::class, 'getResepRanap'])->name('farmasi.resep-ranap.data');
