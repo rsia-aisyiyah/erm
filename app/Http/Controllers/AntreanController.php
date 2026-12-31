@@ -57,7 +57,10 @@ class AntreanController extends Controller
                 'resepDokter',
                 'resepRacikan',
             ])
-            ->whereHas('regPeriksa.pasien')
+            ->whereHas('regPeriksa', function ($q) {
+                $q->whereHas('pasien')
+                    ->where('kd_poli', '!=', 'IGDK');
+            })
             ->where('tgl_peresepan', date('Y-m-d'))
             ->get();
 
