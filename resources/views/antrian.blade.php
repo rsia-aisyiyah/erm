@@ -188,17 +188,20 @@
                                     <h2 class="text-sm font-bold tracking-wide xl:text-base">NON-RACIKAN</h2>
                                     <p class="text-[11px] text-emerald-100">Estimasi maks. 30 menit</p>
                                 </div>
-                                <span id="badge_non_racik" class="rounded bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-800 xl:text-sm">0</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="page_non_racik" class="hidden rounded bg-emerald-800/70 px-2 py-0.5 text-[10px] font-semibold text-emerald-50 xl:text-xs">Hal 1/1</span>
+                                    <span id="badge_non_racik" class="rounded bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-800 xl:text-sm">0</span>
+                                </div>
                             </div>
                             <div class="queue-scroll no-scrollbar min-h-0 flex-1">
                                 <table class="queue-table w-full table-fixed border-collapse">
                                     <thead class="sticky top-0 z-10 bg-slate-100 text-slate-700 border-b border-slate-300">
                                         <tr>
-                                            <th class="w-[21%] px-2 py-2 text-center text-[11px] font-bold xl:text-xs">NO. RESEP</th>
-                                            <th class="w-[26%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">PASIEN</th>
-                                            <th class="w-[24%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">POLI / DOKTER</th>
-                                            <th class="w-[12%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">JAM</th>
-                                            <th class="w-[17%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">STATUS</th>
+                                            <th class="w-[25%] px-2 py-2 text-center text-[11px] font-bold whitespace-nowrap xl:text-xs">NO. RESEP</th>
+                                            <th class="w-[25%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">PASIEN</th>
+                                            <th class="w-[22%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">POLI / DOKTER</th>
+                                            <th class="w-[13%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">JAM</th>
+                                            <th class="w-[15%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">STATUS</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbody_non_racik">
@@ -217,17 +220,20 @@
                                     <h2 class="text-sm font-bold tracking-wide xl:text-base">RACIKAN</h2>
                                     <p class="text-[11px] text-amber-50">Estimasi maks. 1 jam</p>
                                 </div>
-                                <span id="badge_racik" class="rounded bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-amber-800 xl:text-sm">0</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="page_racik" class="hidden rounded bg-amber-700/70 px-2 py-0.5 text-[10px] font-semibold text-amber-50 xl:text-xs">Hal 1/1</span>
+                                    <span id="badge_racik" class="rounded bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-amber-800 xl:text-sm">0</span>
+                                </div>
                             </div>
                             <div class="queue-scroll no-scrollbar min-h-0 flex-1">
                                 <table class="queue-table w-full table-fixed border-collapse">
                                     <thead class="sticky top-0 z-10 bg-slate-100 text-slate-700 border-b border-slate-300">
                                         <tr>
-                                            <th class="w-[21%] px-2 py-2 text-center text-[11px] font-bold xl:text-xs">NO. RESEP</th>
-                                            <th class="w-[26%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">PASIEN</th>
-                                            <th class="w-[24%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">POLI / DOKTER</th>
-                                            <th class="w-[12%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">JAM</th>
-                                            <th class="w-[17%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">STATUS</th>
+                                            <th class="w-[25%] px-2 py-2 text-center text-[11px] font-bold whitespace-nowrap xl:text-xs">NO. RESEP</th>
+                                            <th class="w-[25%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">PASIEN</th>
+                                            <th class="w-[22%] px-2 py-2 text-left text-[11px] font-bold xl:text-xs">POLI / DOKTER</th>
+                                            <th class="w-[13%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">JAM</th>
+                                            <th class="w-[15%] px-1 py-2 text-center text-[11px] font-bold xl:text-xs">STATUS</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbody_racik">
@@ -396,7 +402,8 @@
 
             function buatBaris(item, noPanggil) {
                 const noResep = String(item.no_resep ?? '-');
-                const status = String(item.status_obat ?? 'MENUNGGU').trim();
+                const rawStatus = String(item.status_obat ?? '').trim();
+                const status = (!rawStatus || rawStatus === '-') ? 'MENUNGGU' : rawStatus;
                 const selesai = status.toUpperCase() === 'SELESAI';
                 const sedangDipanggil = noResep === String(noPanggil || '');
 
@@ -405,7 +412,7 @@
                 }).attr('data-no-resep', noResep);
 
                 $('<td>', {
-                        class: 'break-words px-1.5 py-2.5 text-center font-mono text-xs font-bold xl:text-sm'
+                        class: 'whitespace-nowrap px-1.5 py-2.5 text-center font-mono text-[11px] font-bold xl:text-xs'
                     })
                     .text(noResep).appendTo($row);
 
@@ -445,17 +452,45 @@
                 });
                 $('<span>', {
                     class: selesai ?
-                        'inline-block rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 border border-emerald-300 xl:text-[11px]' :
-                        'inline-block rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-800 border border-orange-300 xl:text-[11px]'
-                }).text(status || 'MENUNGGU').appendTo($statusCell);
+                        'inline-block min-w-[58px] rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 border border-emerald-300 xl:text-[11px]' :
+                        'inline-block min-w-[58px] rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-800 border border-orange-300 xl:text-[11px]'
+                }).text(status).appendTo($statusCell);
                 $row.append($statusCell);
 
                 return $row;
             }
 
-            function renderTabelKategori(selector, items, noPanggil, labelKosong) {
+            let cacheNonRacikan = [];
+            let cacheRacikan = [];
+            let pageNonRacik = 0;
+            let pageRacik = 0;
+            let pausePagingUntil = 0;
+
+            function urutkanAntrean(items) {
+                return items.slice().sort(function(a, b) {
+                    const aSelesai = String(a.status_obat || '').trim().toUpperCase() === 'SELESAI';
+                    const bSelesai = String(b.status_obat || '').trim().toUpperCase() === 'SELESAI';
+                    if (aSelesai !== bSelesai) return aSelesai ? 1 : -1;
+                    if (!aSelesai) {
+                        return String(a.jam_peresepan || '').localeCompare(String(b.jam_peresepan || ''));
+                    }
+                    return String(b.jam_penyerahan || b.jam_peresepan || '').localeCompare(String(a.jam_penyerahan || a.jam_peresepan || ''));
+                });
+            }
+
+            function hitungUkuranHalaman(selector) {
+                const $scroll = $(selector).closest('.queue-scroll');
+                const tinggi = $scroll.length ? $scroll.height() : 500;
+                const estimasiBaris = 56;
+                const header = 34;
+                return Math.max(5, Math.min(14, Math.floor((tinggi - header) / estimasiBaris)));
+            }
+
+            function renderTabelKategori(selector, pageBadgeSelector, items, currentPage, noPanggil, labelKosong) {
                 const $tbody = $(selector).empty();
+                const $pageBadge = $(pageBadgeSelector);
                 if (!items.length) {
+                    $pageBadge.addClass('hidden');
                     $('<tr>').append(
                         $('<td>', {
                             colspan: 5,
@@ -463,13 +498,48 @@
                         })
                         .text(labelKosong)
                     ).appendTo($tbody);
-                    return;
+                    return 0;
                 }
 
-                items.forEach(function(item) {
+                const pageSize = hitungUkuranHalaman(selector);
+                const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+                let targetPage = currentPage % totalPages;
+
+                if (totalPages > 1) {
+                    $pageBadge.text(`Hal ${targetPage + 1}/${totalPages}`).removeClass('hidden');
+                } else {
+                    $pageBadge.addClass('hidden');
+                }
+
+                const start = targetPage * pageSize;
+                const slice = items.slice(start, start + pageSize);
+                slice.forEach(function(item) {
                     $tbody.append(buatBaris(item, noPanggil));
                 });
+
+                return targetPage;
             }
+
+            function lompatKeResepDipanggil(noResep) {
+                if (!noResep || noResep === '-') return;
+                const idxNr = cacheNonRacikan.findIndex(item => String(item.no_resep) === String(noResep));
+                if (idxNr >= 0) {
+                    pageNonRacik = Math.floor(idxNr / hitungUkuranHalaman('#tbody_non_racik'));
+                    renderTabelKategori('#tbody_non_racik', '#page_non_racik', cacheNonRacikan, pageNonRacik, noResep, 'Belum ada antrean non-racikan');
+                }
+                const idxR = cacheRacikan.findIndex(item => String(item.no_resep) === String(noResep));
+                if (idxR >= 0) {
+                    pageRacik = Math.floor(idxR / hitungUkuranHalaman('#tbody_racik'));
+                    renderTabelKategori('#tbody_racik', '#page_racik', cacheRacikan, pageRacik, noResep, 'Belum ada antrean racikan');
+                }
+                pausePagingUntil = Date.now() + 15000;
+            }
+
+            const origHighlightResep = highlightResep;
+            highlightResep = function(no_resep) {
+                lompatKeResepDipanggil(no_resep);
+                origHighlightResep(no_resep);
+            };
 
             function getData() {
                 if (isLoadingAntrian) return;
@@ -482,28 +552,28 @@
                     success: function(data) {
                         const daftar = Array.isArray(data) ? data : [];
                         const noPanggil = localStorage.getItem('no_panggil') || '';
-                        const racikan = daftar.filter(item => kategoriRacikan(item.category_obat));
-                        const nonRacikan = daftar.filter(item => !kategoriRacikan(item.category_obat));
+                        cacheRacikan = urutkanAntrean(daftar.filter(item => kategoriRacikan(item.category_obat)));
+                        cacheNonRacikan = urutkanAntrean(daftar.filter(item => !kategoriRacikan(item.category_obat)));
 
-                        renderTabelKategori('#tbody_non_racik', nonRacikan, noPanggil, 'Belum ada antrean non-racikan');
-                        renderTabelKategori('#tbody_racik', racikan, noPanggil, 'Belum ada antrean racikan');
+                        pageNonRacik = renderTabelKategori('#tbody_non_racik', '#page_non_racik', cacheNonRacikan, pageNonRacik, noPanggil, 'Belum ada antrean non-racikan');
+                        pageRacik = renderTabelKategori('#tbody_racik', '#page_racik', cacheRacikan, pageRacik, noPanggil, 'Belum ada antrean racikan');
 
-                        const nonRacikSelesai = nonRacikan.filter(item => String(item.status_obat || '').trim().toUpperCase() === 'SELESAI').length;
-                        const racikSelesai = racikan.filter(item => String(item.status_obat || '').trim().toUpperCase() === 'SELESAI').length;
-                        const nonRacikMenunggu = nonRacikan.length - nonRacikSelesai;
-                        const racikMenunggu = racikan.length - racikSelesai;
+                        const nonRacikSelesai = cacheNonRacikan.filter(item => String(item.status_obat || '').trim().toUpperCase() === 'SELESAI').length;
+                        const racikSelesai = cacheRacikan.filter(item => String(item.status_obat || '').trim().toUpperCase() === 'SELESAI').length;
+                        const nonRacikMenunggu = cacheNonRacikan.length - nonRacikSelesai;
+                        const racikMenunggu = cacheRacikan.length - racikSelesai;
                         const totalMenunggu = nonRacikMenunggu + racikMenunggu;
 
-                        $('#cnon_racik').text(nonRacikan.length);
+                        $('#cnon_racik').text(cacheNonRacikan.length);
                         $('#nrselesai').text(nonRacikSelesai);
-                        $('#cracik').text(racikan.length);
+                        $('#cracik').text(cacheRacikan.length);
                         $('#rselesai').text(racikSelesai);
-                        $('#badge_non_racik').text(nonRacikan.length);
-                        $('#badge_racik').text(racikan.length);
+                        $('#badge_non_racik').text(cacheNonRacikan.length);
+                        $('#badge_racik').text(cacheRacikan.length);
                         $('#total_antrean').text(daftar.length);
                         $('#total_menunggu').text(totalMenunggu + ' resep');
 
-                        if (noPanggil) highlightResep(noPanggil);
+                        if (noPanggil) origHighlightResep(noPanggil);
                     },
                     error: function(xhr, status, error) {
                         console.error('[ANTRIAN] Gagal mengambil data:', status, error);
@@ -568,6 +638,20 @@
 
                 getData();
                 setInterval(getData, 4000);
+
+                // Auto-paging pelan per tabel tiap 9 detik bila daftar melebihi 1 layar
+                setInterval(function() {
+                    if (Date.now() < pausePagingUntil) return;
+                    const noPanggil = localStorage.getItem('no_panggil') || '';
+                    if (cacheNonRacikan.length > hitungUkuranHalaman('#tbody_non_racik')) {
+                        pageNonRacik++;
+                        pageNonRacik = renderTabelKategori('#tbody_non_racik', '#page_non_racik', cacheNonRacikan, pageNonRacik, noPanggil, 'Belum ada antrean non-racikan');
+                    }
+                    if (cacheRacikan.length > hitungUkuranHalaman('#tbody_racik')) {
+                        pageRacik++;
+                        pageRacik = renderTabelKategori('#tbody_racik', '#page_racik', cacheRacikan, pageRacik, noPanggil, 'Belum ada antrean racikan');
+                    }
+                }, 9000);
 
                 appendTglWaktu();
                 setInterval(appendTglWaktu, 1000);
