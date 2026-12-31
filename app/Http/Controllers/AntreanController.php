@@ -57,6 +57,7 @@ class AntreanController extends Controller
                 'resepDokter',
                 'resepRacikan',
             ])
+            ->whereHas('regPeriksa.pasien')
             ->where('tgl_peresepan', date('Y-m-d'))
             ->get();
 
@@ -64,11 +65,11 @@ class AntreanController extends Controller
             return [
                 'no_resep' => $item->no_resep,
                 'no_rawat' => $item->no_rawat,
-                'nm_pasien' => $item->regPeriksa->pasien->nm_pasien,
+                'nm_pasien' => $item->regPeriksa?->pasien?->nm_pasien ?? '-',
                 'status_obat' => $this->getStatus($item),
                 'category_obat' => $this->getCategory($item),
-                'poliklinik' => $item->regPeriksa->poliklinik->nm_poli,
-                'dokter' => $item->regPeriksa->dokter->nm_dokter,
+                'poliklinik' => $item->regPeriksa?->poliklinik?->nm_poli ?? '-',
+                'dokter' => $item->regPeriksa?->dokter?->nm_dokter ?? '-',
 
                 'tgl_peresepan' => $item->tgl_peresepan,
                 'jam_peresepan' => $item->jam_peresepan,
