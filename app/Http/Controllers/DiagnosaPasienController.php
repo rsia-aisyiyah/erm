@@ -35,16 +35,19 @@ class DiagnosaPasienController extends Controller
 	public function insert(Request $request)
 	{
 		try {
-			DB::transaction(function () use ($request) {
+			$data = $request->data;
+			DB::transaction(function () use ($request, $data) {
 				$this->hapus($request);
-				$create = $this->prosedur->insert($request->data);
-				if ($create) {
-					foreach ($request->data as $item) {
-						$this->track->insertSql($this->prosedur, $item);
+				if (is_array($data) && count($data) > 0) {
+					$create = $this->prosedur->insert($data);
+					if ($create) {
+						foreach ($data as $item) {
+							$this->track->insertSql($this->prosedur, $item);
+						}
 					}
 				}
 			});
-		} catch (\Exception $e) {
+		} catch (\Throwable $e) {
 			return response()->json($e->getMessage(), 500);
 		}
 
